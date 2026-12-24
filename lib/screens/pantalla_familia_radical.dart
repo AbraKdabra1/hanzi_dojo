@@ -113,7 +113,7 @@ class _PantallaFamiliaRadicalState extends State<PantallaFamiliaRadical> {
               child: Text(r.nombre, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             ),
             const SizedBox(height: 12),
-            BarraAvance(valor: r.aprendidosHsk, total: r.totalHsk, color: (context.colores.oscuro ? const Color(0xFFCE93D8) : const Color(0xFF6A1B9A))),
+            BarraAvance(valor: r.aprendidosHsk, total: r.totalHsk),
             const SizedBox(height: 4),
             Align(
               alignment: Alignment.centerLeft,
@@ -216,7 +216,7 @@ class _PantallaFamiliaRadicalState extends State<PantallaFamiliaRadical> {
   }
 }
 
-/// Celda con un carácter; verde si ya lo estudiaste.
+/// Celda con un carácter; con fondo de tinta suave si ya lo estudiaste.
 class _CeldaCaracter extends StatelessWidget {
   const _CeldaCaracter({required this.caracter, required this.onTap});
 
@@ -231,12 +231,7 @@ class _CeldaCaracter extends StatelessWidget {
       radio: 12,
       sombra: false,
       relleno: const EdgeInsets.symmetric(vertical: 4),
-      color: visto
-          ? (context.colores.oscuro ? const Color(0x332E7D32) : const Color(0xBFE8F5E9))
-          : context.colores.tarjeta,
-      colorBorde: visto
-          ? (context.colores.oscuro ? const Color(0x664CAF50) : const Color(0xCCA5D6A7))
-          : context.colores.bordeTarjeta,
+      color: visto ? context.colores.visto : null,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

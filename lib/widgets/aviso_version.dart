@@ -3,7 +3,9 @@
 //
 //   preguntarAvisoVersiones  la única vez que se pregunta si quieres el aviso
 //                            (después se cambia en Ajustes).
-//   TarjetaVersionNueva      el aviso en el inicio: «Descargar» o «Ahora no».
+//   TarjetaVersionNueva      el aviso, arriba en Ajustes: «Descargar» o «Ahora
+//                            no». En el inicio solo hay un punto sobre el
+//                            engrane.
 //
 // La consulta y sus reglas están en helpers/actualizaciones.dart.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -14,6 +16,7 @@ import '../helpers/actualizaciones.dart';
 import '../helpers/archivos.dart';
 import '../idioma.dart';
 import '../tema.dart';
+import 'simbolo.dart';
 import 'tarjeta_vidrio.dart';
 
 /// true = sí, false = no; null si se cerró sin elegir (se vuelve a preguntar
@@ -59,8 +62,8 @@ class TarjetaVersionNueva extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Text('🌸', style: TextStyle(fontSize: 20)),
-              const SizedBox(width: 10),
+              const Simbolo('新', tamano: 34), // nuevo
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   tr('Versión nueva: {0}', [nueva.version]),

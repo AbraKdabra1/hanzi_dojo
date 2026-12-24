@@ -416,7 +416,7 @@ class Repositorio {
     return filas.isEmpty ? null : Libro.desdeFila(filas.first);
   }
 
-  /// El último capítulo que terminaste y de qué libro (para «Sigue: …» en el
+  /// El último capítulo que terminaste y de qué libro (para el renglón «Leer» del
   /// inicio). null si aún no has leído nada (o ya no está ese libro).
   Future<(Libro, int)?> ultimaLectura() async {
     final filas = await _db.rawQuery('SELECT libro, capitulo FROM lectura ORDER BY momento DESC LIMIT 1');
@@ -655,6 +655,11 @@ class Repositorio {
 
   /// ¿Los trazos correctos se acomodan en su forma caligráfica? (Activo por defecto.)
   Future<bool> ajusteCaligrafico() async => await base.leerAjuste('ajuste_caligrafico') != '0';
+
+  /// Novato (con silueta) o experto: lo último que elegiste en Estudiar.
+  Future<bool> modoNovato() async => await base.leerAjuste('modo_novato') != '0';
+
+  Future<void> guardarModoNovato(bool novato) => base.guardarAjuste('modo_novato', novato ? '1' : '0');
 
   /// ¿Vibrar al trazar? (Activo por defecto.)
   Future<bool> vibracion() async => await base.leerAjuste('vibracion') != '0';

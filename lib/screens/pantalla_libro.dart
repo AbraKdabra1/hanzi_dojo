@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // pantalla_libro.dart — Un libro: de qué trata, qué tan difícil es y sus
-// capítulos (con ✓ en los que ya leíste). Sirve igual para los libros de la
+// capítulos (con palomita los que ya leíste). Sirve igual para los libros de la
 // app y para los que agregaste tú (nivel estimado a partir de sus caracteres).
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -55,7 +55,7 @@ class _PantallaLibroState extends State<PantallaLibro> {
   Widget build(BuildContext context) {
     final libro = widget.libro;
     final capitulos = _capitulos;
-    final color = EtiquetaNivel.colorPara(context, libro.nivelHsk);
+    final c = context.colores;
     final siguiente = capitulos?.indexWhere((c) => !c.leido) ?? -1;
     return FondoTintaChina(
       child: Scaffold(
@@ -72,7 +72,7 @@ class _PantallaLibroState extends State<PantallaLibro> {
                 children: [
                   Row(
                     children: [
-                      PortadaLibro(libro: libro, color: color, tamano: 64),
+                      PortadaLibro(libro: libro, tamano: 64),
                       const SizedBox(width: 16),
                       Expanded(
                         child: Column(
@@ -135,13 +135,17 @@ class _PantallaLibroState extends State<PantallaLibro> {
                   relleno: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   child: Row(
                     children: [
+                      // El que sigue, en el acento; los leídos, con palomita.
                       CircleAvatar(
                         radius: 15,
-                        backgroundColor: cap.leido ? color : color.withValues(alpha: 0.10),
+                        backgroundColor: i == siguiente ? c.acento : c.separador,
                         child: cap.leido
-                            ? Icon(Icons.check, size: 16, color: context.colores.lienzo)
+                            ? Icon(Icons.check, size: 16, color: c.suave)
                             : Text('${cap.orden}',
-                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: color)),
+                                style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: i == siguiente ? c.textoAcento : c.tinta)),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

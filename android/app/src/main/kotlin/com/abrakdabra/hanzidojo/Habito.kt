@@ -227,17 +227,17 @@ object Recordatorios {
         }
         val texto = if (en) {
             when {
-                r == null -> "A few minutes of practice today 🌸"
-                r.pendientes > 0 -> "You have ${r.pendientes} reviews waiting. A few minutes is enough 🌸"
-                r.hoy > 0 -> "${r.hoy} of ${r.meta} done today. Almost there! 🎯"
-                else -> "Today's practice is waiting for you 🖌️"
+                r == null -> "A few minutes of practice today"
+                r.pendientes > 0 -> "You have ${r.pendientes} reviews waiting. A few minutes is enough"
+                r.hoy > 0 -> "${r.hoy} of ${r.meta} done today. Almost there!"
+                else -> "Today's practice is waiting for you"
             }
         } else {
             when {
-                r == null -> "Unos minutos de práctica hoy 🌸"
-                r.pendientes > 0 -> "Tienes ${r.pendientes} repasos esperando. Unos minutos bastan 🌸"
-                r.hoy > 0 -> "Llevas ${r.hoy} de ${r.meta} hoy. ¡Ya casi! 🎯"
-                else -> "Tu práctica de hoy te espera 🖌️"
+                r == null -> "Unos minutos de práctica hoy"
+                r.pendientes > 0 -> "Tienes ${r.pendientes} repasos esperando. Unos minutos bastan"
+                r.hoy > 0 -> "Llevas ${r.hoy} de ${r.meta} hoy. ¡Ya casi!"
+                else -> "Tu práctica de hoy te espera"
             }
         }
         val abrir = PendingIntent.getActivity(

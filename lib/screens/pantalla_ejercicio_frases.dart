@@ -181,7 +181,7 @@ class _PantallaEjercicioFrasesState extends State<PantallaEjercicioFrases> {
 
   Widget _cuerpo(BuildContext context) {
     if (_cargando) return const Center(child: CircularProgressIndicator());
-    if (_ronda.isEmpty) return MensajeCentrado(emoji: '💬', titulo: tr('No hay frases para practicar'));
+    if (_ronda.isEmpty) return MensajeCentrado(simbolo: '空', titulo: tr('No hay frases para practicar'));
     if (_indice >= _ronda.length) {
       return ResumenRonda(aciertos: _aciertos, total: _ronda.length, onOtraRonda: _nuevaRonda);
     }

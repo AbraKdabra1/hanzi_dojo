@@ -10,23 +10,25 @@ import 'package:flutter/material.dart';
 import 'geometria.dart';
 
 class PistaRojaPainter extends CustomPainter {
-  const PistaRojaPainter(this.contorno);
+  const PistaRojaPainter(this.contorno, {required this.color});
 
   /// Contorno del trazo esperado (coordenadas de 1024×1024).
   final Path contorno;
 
-  static final Paint _pintura = Paint()
-    ..color = const Color(0x66F44336)
-    ..style = PaintingStyle.fill;
+  /// El rojo de error del tema (aquí va translúcido).
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final pintura = Paint()
+      ..color = color.withValues(alpha: 0.38)
+      ..style = PaintingStyle.fill;
     canvas.save();
     GeometriaLienzo.aplicar(canvas, size);
-    canvas.drawPath(contorno, _pintura);
+    canvas.drawPath(contorno, pintura);
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(PistaRojaPainter old) => !identical(old.contorno, contorno);
+  bool shouldRepaint(PistaRojaPainter old) => !identical(old.contorno, contorno) || old.color != color;
 }

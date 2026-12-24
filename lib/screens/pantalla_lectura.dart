@@ -6,7 +6,7 @@
 // En medio: los párrafos (texto_lectura.dart). Toca un carácter para ver su
 // ficha; cada párrafo se puede escuchar y traducir.
 // Abajo: tres preguntas de comprensión (fase 7), "Terminé este capítulo"
-// (queda marcado ✓) y el siguiente.
+// (queda marcado como leído) y el siguiente.
 //
 // Botones de la barra (se recuerdan para la próxima vez):
 //   拼  pinyin encima de los caracteres
@@ -268,7 +268,7 @@ class _PantallaLecturaState extends State<PantallaLectura> {
     if (!mounted) return;
     setState(() => _leidosAhora.add(_capitulo.orden));
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr('Capítulo {0} leído ✓', [_capitulo.orden]))),
+      SnackBar(content: Text(tr('Capítulo {0} leído', [_capitulo.orden]))),
     );
   }
 
@@ -302,13 +302,12 @@ class _PantallaLecturaState extends State<PantallaLectura> {
               preguntas: _preguntas,
               respuestas: _respuestas,
               onResponder: _responder,
-              color: EtiquetaNivel.colorPara(context, widget.libro.nivelHsk),
             ),
             const SizedBox(height: 18),
           ],
           _leido
               ? Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(Icons.check_circle, color: EtiquetaNivel.colorPara(context, widget.libro.nivelHsk)),
+                  Icon(Icons.check_circle, color: context.colores.suave),
                   const SizedBox(width: 6),
                   Text(tr('Capítulo leído'), style: TextStyle(fontWeight: FontWeight.w600)),
                 ])

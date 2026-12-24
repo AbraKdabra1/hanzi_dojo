@@ -238,7 +238,7 @@ void main() {
     });
     // Alta, para que quepan las seis (la lista solo arma lo que se ve).
     await mostrar(tester, const PantallaDesdeCero(), alto: 1600);
-    expect(find.byIcon(Icons.check_circle), findsNWidgets(DesdeCeroRepositorio.totalLecciones - 1));
+    expect(find.byIcon(Icons.check_rounded), findsNWidgets(DesdeCeroRepositorio.totalLecciones - 1));
     expect(find.text('Ir a Estudiar'), findsNothing);
 
     await tester.runAsync(() => repo.terminarLeccion(DesdeCeroRepositorio.totalLecciones - 1));
@@ -313,7 +313,7 @@ void main() {
     });
     await mostrar(tester, const PantallaInicio(), alto: 800);
     await esperarInicio(tester);
-    expect(find.text('🎉 ¡Terminaste «Chino desde cero»!'), findsOneWidget);
+    expect(find.text('¡Terminaste «Chino desde cero»!'), findsOneWidget);
     await tester.tap(find.text('Después'));
     await esperarInicio(tester);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
@@ -329,7 +329,7 @@ void main() {
     });
     await mostrar(tester, const PantallaDesdeCero(), alto: 1600);
     await esperarInicio(tester);
-    expect(find.text('🎉 ¡Terminaste «Chino desde cero»!'), findsOneWidget);
+    expect(find.text('¡Terminaste «Chino desde cero»!'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, 'Ir a Estudiar').last);
     await esperarInicio(tester);
     expect(find.byType(PantallaModo), findsOneWidget);

@@ -15,6 +15,7 @@ import '../datos/repositorio_habito.dart';
 import '../tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
+import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import 'pantalla_compartir.dart';
 import '../idioma.dart';
@@ -87,8 +88,8 @@ class _PantallaLogrosState extends State<PantallaLogros> {
                       child: TarjetaVidrio(
                         child: Row(
                           children: [
-                            const Text('🔥', style: TextStyle(fontSize: 36)),
-                            const SizedBox(width: 12),
+                            const Simbolo('连', tamano: 48), // seguido
+                            const SizedBox(width: 14),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,8 +102,8 @@ class _PantallaLogrosState extends State<PantallaLogros> {
                                   const SizedBox(height: 6),
                                   Text(
                                     _protector
-                                        ? tr('🛡️ Protector de racha disponible: si un día no practicas, tu racha sigue. Hay uno por semana.')
-                                        : tr('🛡️ Ya usaste el protector de esta semana; vuelve el lunes.'),
+                                        ? tr('Protector de racha disponible: si un día no practicas, tu racha sigue. Hay uno por semana.')
+                                        : tr('Ya usaste el protector de esta semana; vuelve el lunes.'),
                                     style: TextStyle(fontSize: 12, color: c.tenue, height: 1.3),
                                   ),
                                 ],
@@ -166,11 +167,8 @@ class _TarjetaLogro extends StatelessWidget {
       sombra: logrado,
       child: Column(
         children: [
-          Opacity(
-            opacity: logrado ? 1 : 0.3,
-            child: Text(logro.emoji, style: const TextStyle(fontSize: 36)),
-          ),
-          const SizedBox(height: 6),
+          Sello(logro.sello, tamano: 46, ganado: logrado),
+          const SizedBox(height: 8),
           Text(logro.titulo,
               textAlign: TextAlign.center,
               maxLines: 1,

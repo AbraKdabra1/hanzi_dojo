@@ -26,8 +26,8 @@ avisarte de versiones nuevas.
 | Estudio por radical | Los 214 radicales Kangxi; cada uno muestra su familia de caracteres agrupada por nivel. |
 | Búsqueda | Por carácter, pinyin sin tonos (`hao`, `nv`) o significado en español/inglés. |
 | Buscar dibujando | Botón del lápiz junto a la búsqueda. Dibuja un carácter que no sabes leer y la app sugiere los más parecidos de los 3,000 HSK con cada trazo (compara la forma y el orden de tus trazos, sin internet). |
-| Orden de trazos | En el estudio, «Orden de trazos» anima el carácter trazo por trazo, con el número de cada trazo; se puede repetir. |
-| Modo novato / experto | Novato: silueta gris y pista del trazo. Experto: cuadrícula vacía. |
+| Orden de trazos | En el estudio, «Más» → «Orden de trazos» anima el carácter trazo por trazo, con el número de cada trazo; se puede repetir. |
+| Modo novato / experto | Novato: silueta gris y pista del trazo. Experto: cuadrícula vacía. Se elige en Estudiar y la app lo recuerda. |
 | Revisión de trazos | Compara tu trazo con el correcto (DTW) y revisa el sentido: si va al revés te lo dice y muestra por dónde empieza. Si fallas, el trazo se pinta de rojo y se borra. |
 | Ajuste caligráfico | Cada trazo correcto se transforma, con un rebote de resorte, en la forma exacta del pincel (kaishu). Se puede apagar en Ajustes. |
 | Repetición espaciada | SM-2. Calificas "Difícil / Medio / Fácil"; la app sugiere una según tus errores. Lo "Difícil" vuelve a salir a las 3 tarjetas. |
@@ -41,11 +41,11 @@ avisarte de versiones nuevas.
 | Examen de ubicación | Practicar → Examen de ubicación. Cinco preguntas por nivel, de HSK 1 hacia arriba, hasta encontrar el nivel por el que te conviene empezar. |
 | Meta diaria | Ajustes → Tu hábito: 10, 20, 40 o 60 repasos y ejercicios al día. En el inicio se ve como un anillo que se llena; al cumplirla, la app lo celebra. |
 | Recordatorio | Ajustes → Tu hábito: un aviso al día a la hora que elijas, solo si todavía no cumples tu meta. Lo programa Android (sin servicios de Google: funciona en Huawei) y sobrevive a reinicios. |
-| Racha y protector | Los días seguidos practicando (escritura o audio). Un protector por semana cubre un día sin práctica para que la racha no se rompa (🛡️ en el inicio y en el calendario). |
-| Logros | Inicio → 🏆. Rachas de 7, 30 y 100 días, cada nivel HSK completo, 100 a 3,000 caracteres, palabras, «Oído fino» (10 tonos seguidos), libros terminados… Se desbloquean solos y se pueden compartir. |
+| Racha y protector | Los días seguidos practicando (escritura o audio). Un protector por semana cubre un día sin práctica para que la racha no se rompa (un escudo en el inicio y un borde en el calendario). |
+| Logros | Mi progreso → trofeo. Rachas de 7, 30 y 100 días, cada nivel HSK completo, 100 a 3,000 caracteres, palabras, «Oído fino» (10 tonos seguidos), libros terminados… Se desbloquean solos y se pueden compartir. |
 | Tarjeta para compartir | Una imagen 1080 × 1350 con tu racha o un logro, tus cifras y el avance por nivel, para enviarla por WhatsApp, Instagram, etc. o guardarla. |
 | Widget | En la pantalla de inicio del teléfono: carácter del día (de los que ya estudiaste), repasos pendientes y avance de hoy. Se actualiza al salir de la app y cada 3 horas. |
-| Estadísticas | Caracteres estudiados, dominados, repasos para hoy, avance por nivel (caracteres y vocabulario), aciertos de cada ejercicio con audio y los tonos que más confundes. |
+| Mi progreso | Al tocar el resumen del día en el inicio. Caracteres estudiados, dominados, repasos para hoy, avance por nivel (caracteres y vocabulario), aciertos de cada ejercicio con audio y los tonos que más confundes. |
 | Historial | Cada repaso queda registrado: cuánto tardaste, qué trazos fallaste (y si fue al revés), en qué modo y con qué calificación. Es la base de las estadísticas que vienen. |
 | Apoyar el proyecto | Ajustes → Apoyar el proyecto (también al final de Créditos): un donativo voluntario con PayPal. No desbloquea nada; la app es igual para todos. Se sugiere una sola vez, después de un logro, y no vuelve a aparecer. La versión para Google Play se compila sin este botón. |
 | Exportar / importar | Ajustes → Tus datos. Guarda tu progreso en un archivo `.meizi` (los `.hanzidojo` de antes también se importan) y recupéralo en otro teléfono. Antes de importar se guarda una copia para poder deshacerlo. |
@@ -227,7 +227,7 @@ lib/
 ├── main.dart                     Arranque: abre la base, idioma, apariencia, energía y licencias
 ├── idioma.dart                   Español / inglés: tr('texto') y fechas
 ├── textos_en.dart                Los textos de la interfaz en inglés (español → inglés)
-├── tema.dart                     Colores claro/oscuro (ColoresTinta) y Apariencia
+├── tema.dart                     Todos los colores, claro y oscuro (ColoresTinta), y Apariencia
 ├── datos/
 │   ├── base_datos.dart           Abre progreso.db y adjunta contenido.db (ATTACH)
 │   ├── repositorio.dart          Todas las consultas: siguiente tarjeta, búsqueda, radicales…
@@ -261,6 +261,7 @@ lib/
 │   ├── rama_ciruelo.dart         Rama de ciruelo en flor del fondo (viento y pétalos)
 │   └── capa_fija.dart            Dibuja una vez en imagen lo que no cambia (cuadrícula, silueta)
 ├── widgets/
+│   ├── simbolo.dart              Caracteres en lugar de emojis: símbolo, sello y renglón de lista
 │   ├── lienzo_escritura.dart     El lienzo donde escribes (eventos táctiles crudos)
 │   ├── texto_lectura.dart        Párrafo con pinyin encima y ficha del carácter tocado
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono

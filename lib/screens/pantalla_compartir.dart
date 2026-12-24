@@ -25,6 +25,7 @@ import '../helpers/habito.dart';
 import '../tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
+import '../widgets/simbolo.dart';
 import '../idioma.dart';
 
 /// Lo que muestra la tarjeta.
@@ -210,8 +211,8 @@ class TarjetaProgreso extends StatelessWidget {
                 ),
                 const Spacer(),
                 if (logro != null) ...[
-                  Text(logro.emoji, textAlign: TextAlign.center, style: const TextStyle(fontSize: 64)),
-                  const SizedBox(height: 4),
+                  Center(child: Sello(logro.sello, tamano: 76)),
+                  const SizedBox(height: 12),
                   Text(tr('Logro desbloqueado'),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.tenue, letterSpacing: 1)),
@@ -219,14 +220,9 @@ class TarjetaProgreso extends StatelessWidget {
                       textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
                   Text(logro.descripcion, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.suave)),
                 ] else ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text('🔥', style: TextStyle(fontSize: 48)),
-                      const SizedBox(width: 8),
-                      Text('${datos.racha}', style: const TextStyle(fontSize: 72, fontWeight: FontWeight.w700, height: 1)),
-                    ],
-                  ),
+                  Text('${datos.racha}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 80, fontWeight: FontWeight.w700, height: 1.1)),
                   Text(datos.racha == 1 ? tr('día seguido practicando') : tr('días seguidos practicando'),
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: c.suave)),
                 ],
@@ -251,7 +247,7 @@ class TarjetaProgreso extends StatelessWidget {
                             minHeight: 6,
                             borderRadius: BorderRadius.circular(4),
                             backgroundColor: c.separador,
-                            color: EtiquetaNivel.colorPara(context, n.nivel),
+                            color: c.tinta,
                           ),
                         ),
                         SizedBox(

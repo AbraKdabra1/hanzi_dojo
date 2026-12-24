@@ -2,7 +2,7 @@
 // ejercicio.dart — Piezas comunes de los ejercicios con audio
 //
 //   EncabezadoRonda → "3 / 10" con barra de avance y aciertos.
-//   BotonEscuchar   → botón grande para oír (y 🐢 para oír lento).
+//   BotonEscuchar   → botón grande para oír (y 慢, «lento», para oír despacio).
 //   BotonOpcion     → una opción de respuesta (normal, correcta, incorrecta).
 //   ContornoTono    → dibujo de la curva de un tono (escala de 5 alturas).
 //   ResumenRonda    → resultado al terminar una ronda.
@@ -20,17 +20,16 @@ import '../helpers/pinyin_entrada.dart';
 import '../helpers/pinyin_helper.dart';
 import '../tema.dart';
 import 'comunes.dart';
+import 'simbolo.dart';
 import '../idioma.dart';
 
 /// Verde y rojo de acierto/error, legibles en claro y oscuro.
 class ColoresRespuesta {
   ColoresRespuesta._();
 
-  static Color bien(BuildContext context) =>
-      context.colores.oscuro ? const Color(0xFF81C784) : const Color(0xFF2E7D32);
+  static Color bien(BuildContext context) => context.colores.bien;
 
-  static Color mal(BuildContext context) =>
-      context.colores.oscuro ? const Color(0xFFE57373) : const Color(0xFFC62828);
+  static Color mal(BuildContext context) => context.colores.mal;
 }
 
 /// "Pregunta 3 de 10" con barra y aciertos.
@@ -69,7 +68,7 @@ class EncabezadoRonda extends StatelessWidget {
   }
 }
 
-/// Botón redondo grande para escuchar, con un botón pequeño 🐢 al lado.
+/// Botón redondo grande para escuchar, con uno pequeño, 慢 (lento), al lado.
 class BotonEscuchar extends StatelessWidget {
   const BotonEscuchar({super.key, required this.onEscuchar, this.onLento, this.sonando = false, this.tamano = 96});
 
@@ -112,18 +111,10 @@ class BotonEscuchar extends StatelessWidget {
           const SizedBox(width: 12),
           Tooltip(
             message: tr('Escuchar más lento'),
-            child: Material(
-              color: c.tarjeta,
-              shape: CircleBorder(side: BorderSide(color: c.bordeLienzo, width: 1.2)),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: onLento,
-                child: SizedBox(
-                  width: tamano * 0.5,
-                  height: tamano * 0.5,
-                  child: const Center(child: Text('🐢', style: TextStyle(fontSize: 22))),
-                ),
-              ),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onLento,
+              child: Simbolo('慢', tamano: tamano * 0.5),
             ),
           ),
         ],
@@ -279,14 +270,15 @@ class ResumenRonda extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fraccion = total == 0 ? 0.0 : aciertos / total;
-    final (emoji, titulo) = switch (fraccion) {
-      >= 0.9 => ('🏆', tr('¡Excelente oído!')),
-      >= 0.7 => ('🎯', tr('¡Muy bien!')),
-      >= 0.5 => ('👍', tr('Vas por buen camino')),
-      _ => ('🌱', tr('Cada ronda entrena el oído')),
+    // 优, 良 y 中 son las notas de la escuela en China; 练, practicar.
+    final (simbolo, titulo) = switch (fraccion) {
+      >= 0.9 => ('优', tr('¡Excelente oído!')),
+      >= 0.7 => ('良', tr('¡Muy bien!')),
+      >= 0.5 => ('中', tr('Vas por buen camino')),
+      _ => ('练', tr('Cada ronda entrena el oído')),
     };
     return MensajeCentrado(
-      emoji: emoji,
+      simbolo: simbolo,
       titulo: tr('{0}\n{1} de {2}', [titulo, aciertos, total]),
       texto: detalle,
       acciones: [
@@ -328,7 +320,7 @@ class SelectorNivel extends StatelessWidget {
                 showCheckmark: false,
                 labelStyle: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: n == nivel ? c.textoBoton : EtiquetaNivel.colorPara(context, n),
+                  color: n == nivel ? c.textoBoton : c.tinta,
                 ),
                 selectedColor: c.boton,
                 backgroundColor: c.tarjeta,

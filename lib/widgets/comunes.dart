@@ -8,6 +8,7 @@ import '../datos/modelos.dart';
 import '../helpers/pinyin_helper.dart';
 import '../tema.dart';
 import '../idioma.dart';
+import 'simbolo.dart';
 
 /// Barra superior transparente con flecha para regresar.
 class BarraSuperior extends StatelessWidget implements PreferredSizeWidget {
@@ -41,40 +42,20 @@ class BarraSuperior extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// Etiqueta pequeña de nivel: "HSK 3", "HSK 7-9", "Fuera de HSK".
+/// Etiqueta pequeña de nivel: "HSK 3", "HSK 7-9", "Fuera de HSK". Todos los
+/// niveles iguales, en tinta: el número ya dice cuál es.
 class EtiquetaNivel extends StatelessWidget {
   const EtiquetaNivel({super.key, required this.nivel});
   final int nivel;
 
-  static Color colorDe(int nivel) => switch (nivel) {
-        1 => const Color(0xFF2E7D32),
-        2 => const Color(0xFF00838F),
-        3 => const Color(0xFF1565C0),
-        4 => const Color(0xFF4527A0),
-        5 => const Color(0xFF6A1B9A),
-        6 => const Color(0xFFAD1457),
-        7 => const Color(0xFFC62828),
-        _ => const Color(0xFF757575),
-      };
-
-  /// Color del nivel para texto sobre el fondo actual: en modo oscuro, más
-  /// claro (los tonos profundos no se leerían sobre negro).
-  static Color colorPara(BuildContext context, int nivel) {
-    final base = colorDe(nivel);
-    return context.colores.oscuro ? Color.lerp(base, Colors.white, 0.45)! : base;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final color = colorPara(context, nivel);
+    final c = context.colores;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(8),
-      ),
+      decoration: BoxDecoration(color: c.separador, borderRadius: BorderRadius.circular(8)),
       child: Text(nombreDeNivel(nivel),
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: c.suave)),
     );
   }
 }
@@ -170,18 +151,19 @@ class TextoSignificado extends StatelessWidget {
   }
 }
 
-/// Mensaje centrado con un emoji, un título y un texto (listas vacías, fin
+/// Mensaje centrado con un carácter, un título y un texto (listas vacías, fin
 /// de sesión…).
 class MensajeCentrado extends StatelessWidget {
   const MensajeCentrado({
     super.key,
-    required this.emoji,
+    required this.simbolo,
     required this.titulo,
     this.texto,
     this.acciones = const [],
   });
 
-  final String emoji;
+  /// Un carácter chino (ver simbolo.dart).
+  final String simbolo;
   final String titulo;
   final String? texto;
   final List<Widget> acciones;
@@ -194,7 +176,7 @@ class MensajeCentrado extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 48)),
+            Simbolo(simbolo, tamano: 76),
             const SizedBox(height: 16),
             Text(titulo,
                 textAlign: TextAlign.center,

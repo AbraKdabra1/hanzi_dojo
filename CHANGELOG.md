@@ -3,6 +3,17 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 2.2.0
+
+**Calma.** La app hace lo mismo con mucho menos ruido en la pantalla.
+
+- **Caracteres en lugar de emojis**, en todas las pantallas y en los avisos: 写 escribir, 听 escuchar, 读 leer, 说 hablar… siempre junto a su nombre. Los 22 logros son ahora sellos rojos de un solo carácter (始, 七, 百, 千…); los que te faltan se ven en contorno.
+- **Un solo color de acento**, el rojo ciruelo, que marca únicamente lo que sigue: el renglón que toca, la calificación sugerida, el día de hoy. Los niveles HSK ya no tienen cada uno su color; los tonos del pinyin conservan los suyos. Diálogos, interruptores y campos de texto van en tinta.
+- **Inicio más simple**: tu día, y Estudiar, Practicar y Leer con una línea cada uno. El resumen del día abre «Mi progreso», y desde ahí se llega a los logros. Si hay una versión nueva, se ve un punto en el engrane y se ofrece en Ajustes.
+- **Practicar y Estudiar en listas cortas**. Novato o Experto se elige con un toque y la app lo recuerda.
+- **Al escribir**, arriba del lienzo solo queda el pinyin, el significado y el sonido. El orden de trazos, los ejemplos y el radical están juntos en «Más».
+- **Corregido**: los nombres de la meta diaria (Suave, Normal, Seria, Intensa) salían en español con la app en inglés.
+
 ## 2.1.0
 
 Primera versión pública.

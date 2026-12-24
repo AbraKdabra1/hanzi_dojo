@@ -172,7 +172,7 @@ class _PantallaEscuchaState extends State<PantallaEscucha> {
       return Column(children: [
         selector,
         Expanded(
-          child: MensajeCentrado(emoji: '🔇', titulo: tr('No encontré grabaciones para este nivel')),
+          child: MensajeCentrado(simbolo: '无', titulo: tr('No encontré grabaciones para este nivel')),
         ),
       ]);
     }

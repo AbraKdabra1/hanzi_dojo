@@ -6,7 +6,7 @@
 //   · Dos ejercicios con esas frases (pantalla_ejercicio_frases.dart):
 //     «Escuchar y elegir» y «Armar la frase».
 //   · Cada frase con su pinyin, su traducción, cuándo se usa y el botón para
-//     oírla (mantenerlo presionado la dice lento). ✓ si ya la practicaste.
+//     oírla (mantenerlo presionado la dice lento). Palomita si ya la practicaste.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
@@ -20,6 +20,7 @@ import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
+import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import '../idioma.dart';
 import 'pantalla_ejercicio_frases.dart';
@@ -155,15 +156,15 @@ class _Ejercicios extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
-    Widget tarjeta(String emoji, String titulo, String texto, ModoFrases modo) => Expanded(
+    Widget tarjeta(String hanzi, String titulo, String texto, ModoFrases modo) => Expanded(
           child: TarjetaVidrio(
             onTap: () => onPracticar(modo),
             relleno: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(emoji, style: const TextStyle(fontSize: 28)),
-                const SizedBox(height: 6),
+                Simbolo(hanzi, tamano: 40),
+                const SizedBox(height: 10),
                 Text(titulo, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(texto, style: TextStyle(fontSize: 12, color: c.suave, height: 1.3)),
@@ -178,9 +179,9 @@ class _Ejercicios extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            tarjeta('👂', tr('Escuchar y elegir'), tr('Oye la frase y elige qué significa.'), ModoFrases.escuchar),
+            tarjeta('听', tr('Escuchar y elegir'), tr('Oye la frase y elige qué significa.'), ModoFrases.escuchar),
             const SizedBox(width: 12),
-            tarjeta('🧩', tr('Armar la frase'), tr('Ordena las palabras para decirla en chino.'), ModoFrases.armar),
+            tarjeta('组', tr('Armar la frase'), tr('Ordena las palabras para decirla en chino.'), ModoFrases.armar),
           ],
         ),
       ),

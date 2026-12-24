@@ -251,7 +251,7 @@ class ResumenBeta {
     String siNo(bool v) => v ? tr('sí') : tr('no');
 
     final b = StringBuffer()
-      ..writeln('📋 ${tr('Resumen de la beta')} · Meizi Hanzi')
+      ..writeln('${tr('Resumen de la beta')} · Meizi Hanzi')
       ..writeln(dispositivo)
       ..writeln('${tr('Idioma: {0}', [Idioma.ingles ? 'English' : 'español'])} · '
           '${tr('Tutorial: {0}', [switch (d.tutorial) {
@@ -260,23 +260,23 @@ class ResumenBeta {
             'omitido' => tr('omitido'),
             _ => '—',
           }])}')
-      ..writeln('🌱 ${tr('Desde cero: {0} · lecciones: {1} de {2}', [switch (d.desdeCero) {
+      ..writeln(tr('Desde cero: {0} · lecciones: {1} de {2}', [switch (d.desdeCero) {
             'si' => tr('lo eligió'),
             'hecho' => tr('terminado'),
             'no' => tr('omitido'),
             _ => '—',
-          }, d.lecciones, DesdeCeroRepositorio.totalLecciones])}');
+          }, d.lecciones, DesdeCeroRepositorio.totalLecciones]));
 
     final comentarioLimpio = comentario.trim();
     if (comentarioLimpio.isNotEmpty) {
       b
         ..writeln()
-        ..writeln('💬 $comentarioLimpio');
+        ..writeln(tr('Comentario: {0}', [comentarioLimpio]));
     }
 
     b
       ..writeln()
-      ..writeln('✍️ ${tr('Escritura')}')
+      ..writeln(tr('Escritura'))
       ..writeln('· ${tr('Días con actividad: {0}', [d.dias.length])}'
           '${d.dias.isEmpty ? '' : ' (${dia(d.dias.first)} → ${dia(d.dias.last)})'}')
       ..writeln('· ${tr('Repasos: {0} · caracteres distintos: {1}', [d.repasos, d.distintos])}')
@@ -287,15 +287,15 @@ class ResumenBeta {
         ? '—'
         : [for (final e in d.ejercicios.entries) '${TipoEjercicio.nombre(e.key)} ${e.value}'].join(' · ');
     b
-      ..writeln('🎧 ${tr('Práctica: {0}', [practica])}')
-      ..writeln('📖 ${tr('Lectura: {0} capítulos · libros propios: {1}', [d.capitulos, d.misLibros])}')
-      ..writeln('🔥 ${tr('Racha: {0} días (máxima {1}) · meta diaria: {2}', [d.racha.actual, d.racha.maxima, d.metaDiaria])}')
-      ..writeln('🔔 ${tr('Recordatorio: {0} · carácter del día: {1} · logros: {2}', [siNo(d.recordatorio), siNo(d.caracterDia), d.logros])}');
+      ..writeln(tr('Práctica: {0}', [practica]))
+      ..writeln(tr('Lectura: {0} capítulos · libros propios: {1}', [d.capitulos, d.misLibros]))
+      ..writeln(tr('Racha: {0} días (máxima {1}) · meta diaria: {2}', [d.racha.actual, d.racha.maxima, d.metaDiaria]))
+      ..writeln(tr('Recordatorio: {0} · carácter del día: {1} · logros: {2}', [siNo(d.recordatorio), siNo(d.caracterDia), d.logros]));
 
     if (d.trazos.isNotEmpty) {
       b
         ..writeln()
-        ..writeln('✋ ${tr('Trazos que la app marcó mal ({0})', [d.trazos.length])}');
+        ..writeln(tr('Trazos que la app marcó mal ({0})', [d.trazos.length]));
       for (final t in d.trazos) {
         final como = [
           if (t.alReves) tr('al revés'),
@@ -307,7 +307,7 @@ class ResumenBeta {
 
     b
       ..writeln()
-      ..writeln('⚠️ ${tr('Errores de la app: {0}', [errores.length])}');
+      ..writeln(tr('Errores de la app: {0}', [errores.length]));
     for (final e in errores.take(erroresMaximos)) {
       final linea = e.mensaje.split('\n').first;
       final corta = linea.length > 120 ? '${linea.substring(0, 120)}…' : linea;

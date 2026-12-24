@@ -4,8 +4,8 @@
 // De arriba hacia abajo:
 //   · Cifras: caracteres estudiados, dominados, repasos para hoy, racha de
 //     días seguidos y minutos de esta semana.
-//   · Calendario de los últimos 4 meses: cada cuadrito es un día; más oscuro =
-//     más repasos (un solo tono, de claro a oscuro). Al tocarlo dice cuántos.
+//   · Calendario de los últimos 4 meses: cada cuadrito es un día; más tinta =
+//     más repasos. Hoy lleva el borde del acento. Al tocarlo dice cuántos.
 //   · Últimos 7 días: barras con los repasos de cada día.
 //   · Precisión: repasos sin ningún trazo fallado (novato y experto).
 //   · Los caracteres que más te cuestan, con un botón para practicarlos.
@@ -32,15 +32,8 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import '../tema.dart';
 import 'pantalla_estudio.dart';
+import 'pantalla_logros.dart';
 import '../idioma.dart';
-
-/// Rampa de un solo tono (verde), de poco a mucho. El primero es "sin nada".
-const _rampaClara = [Color(0x14000000), Color(0xFFC8E6C9), Color(0xFF81C784), Color(0xFF43A047), Color(0xFF1B5E20)];
-
-/// De noche la rampa va de verde apagado a verde vivo (más días = más brillo).
-const _rampaOscura = [Color(0x1FFFFFFF), Color(0xFF0E4429), Color(0xFF006D32), Color(0xFF26A641), Color(0xFF39D353)];
-
-List<Color> _rampaDe(BuildContext context) => context.colores.oscuro ? _rampaOscura : _rampaClara;
 
 String _fecha(DateTime d) => '${diasCortos[d.weekday - 1]} ${d.day} ${mesesCortos[d.month - 1]}';
 
@@ -122,7 +115,19 @@ class _PantallaEstadisticasState extends State<PantallaEstadisticas> {
         _actividad.where((d) => !d.dia.isBefore(lunes)).fold(0, (s, d) => s + d.segundos) ~/ 60;
     return FondoTintaChina(
       child: Scaffold(
-        appBar: BarraSuperior(titulo: tr('Mi progreso')),
+        appBar: BarraSuperior(
+          titulo: tr('Mi progreso'),
+          acciones: [
+            IconButton(
+              icon: Icon(Icons.emoji_events_outlined, color: context.colores.icono),
+              tooltip: tr('Logros'),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (_) => const PantallaLogros()),
+              ),
+            ),
+          ],
+        ),
         body: niveles == null
             ? Center(child: CircularProgressIndicator(color: context.colores.icono))
             : ListView(
@@ -147,7 +152,7 @@ class _PantallaEstadisticasState extends State<PantallaEstadisticas> {
                     children: [
                       Expanded(
                         child: _Cifra(
-                          valor: '🔥 ${_racha.actual}',
+                          valor: '${_racha.actual}',
                           etiqueta: _racha.actual == 1 ? tr('día seguido') : tr('días seguidos'),
                         ),
                       ),
@@ -214,7 +219,7 @@ class _PantallaEstadisticasState extends State<PantallaEstadisticas> {
                                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
                           ]),
                           const SizedBox(height: 10),
-                          BarraAvance(valor: n.estudiados, total: n.total, color: EtiquetaNivel.colorPara(context, n.nivel)),
+                          BarraAvance(valor: n.estudiados, total: n.total),
                           const SizedBox(height: 4),
                           Text(tr('{0} dominados', [n.dominados]),
                               style: TextStyle(fontSize: 11, color: context.colores.tenue)),
@@ -225,7 +230,7 @@ class _PantallaEstadisticasState extends State<PantallaEstadisticas> {
                             BarraAvance(
                               valor: w.estudiadas,
                               total: w.total,
-                              color: EtiquetaNivel.colorPara(context, n.nivel).withValues(alpha: 0.6),
+                              color: context.colores.suave,
                             ),
                           ],
                         ],
@@ -268,7 +273,7 @@ class _VistaPractica extends StatelessWidget {
                       minHeight: 6,
                       borderRadius: BorderRadius.circular(4),
                       backgroundColor: c.separador,
-                      color: ColoresRespuesta.bien(context),
+                      color: c.tinta,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -361,7 +366,7 @@ class _Calendario extends StatelessWidget {
   final List<DiaActividad> actividad;
   final DateTime hoy;
 
-  /// Días que cubrió el protector de racha (se marcan con un borde azul).
+  /// Días que cubrió el protector de racha (se marcan con un borde de tinta).
   final Set<DateTime> protegidos;
 
   static const semanas = 18;
@@ -415,7 +420,7 @@ class _Calendario extends StatelessWidget {
                   final protegido = protegidos.contains(dia);
                   return Tooltip(
                     message: n == 0
-                        ? '${_fecha(dia)} · ${protegido ? tr('protegido 🛡️') : tr('sin repasos')}'
+                        ? '${_fecha(dia)} · ${protegido ? tr('protegido') : tr('sin repasos')}'
                         : tr('{0} · {1} · {2} min', [_fecha(dia), n == 1 ? tr('1 repaso') : tr('{0} repasos', [n]), a!.minutos]),
                     triggerMode: TooltipTriggerMode.tap,
                     child: Container(
@@ -423,12 +428,12 @@ class _Calendario extends StatelessWidget {
                       height: lado,
                       margin: const EdgeInsets.only(right: separacion, bottom: separacion),
                       decoration: BoxDecoration(
-                        color: _rampaDe(context)[Estadisticas.nivelCalendario(n)],
+                        color: context.colores.rampa[Estadisticas.nivelCalendario(n)],
                         borderRadius: BorderRadius.circular(3),
                         border: dia == hoyDia
-                            ? Border.all(color: context.colores.icono, width: 1.2)
+                            ? Border.all(color: context.colores.acento, width: 1.6)
                             : protegido
-                                ? Border.all(color: const Color(0xFF42A5F5), width: 1.4)
+                                ? Border.all(color: context.colores.tinta, width: 1.4)
                                 : null,
                       ),
                     ),
@@ -440,7 +445,7 @@ class _Calendario extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(tr('Menos '), style: etiqueta),
-              for (final c in _rampaDe(context))
+              for (final c in context.colores.rampa)
                 Container(
                   width: 10,
                   height: 10,
@@ -502,7 +507,7 @@ class _UltimosDias extends StatelessWidget {
                             width: 18,
                             height: ((porDia[d]?.repasos ?? 0) / maximo * alto).clamp(2.0, alto),
                             decoration: BoxDecoration(
-                              color: d == hoyDia ? _rampaDe(context)[3] : const Color(0xFF9E9E9E),
+                              color: d == hoyDia ? context.colores.acento : context.colores.rampa[2],
                               borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
                             ),
                           ),
@@ -616,7 +621,9 @@ class _FilaTrazo extends StatelessWidget {
             ),
             child: contornos.isEmpty || trazo.indice >= contornos.length
                 ? Center(child: Text(trazo.caracter, style: const TextStyle(fontSize: 30)))
-                : CustomPaint(painter: _MiniaturaTrazo(contornos, trazo.indice)),
+                : CustomPaint(
+                    painter: _MiniaturaTrazo(contornos, trazo.indice,
+                        resto: context.colores.rampa[1], fallado: context.colores.mal)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -641,24 +648,25 @@ class _FilaTrazo extends StatelessWidget {
 
 /// El carácter en gris con el trazo [indice] en rojo.
 class _MiniaturaTrazo extends CustomPainter {
-  _MiniaturaTrazo(this.contornos, this.indice);
+  _MiniaturaTrazo(this.contornos, this.indice, {required this.resto, required this.fallado});
 
   final List<Path> contornos;
   final int indice;
-
-  static final Paint _gris = Paint()..color = const Color(0xFFBDBDBD);
-  static final Paint _rojo = Paint()..color = const Color(0xFFD32F2F);
+  final Color resto;
+  final Color fallado;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final pincel = Paint();
     canvas.save();
     GeometriaLienzo.aplicar(canvas, size);
     for (int i = 0; i < contornos.length; i++) {
-      canvas.drawPath(contornos[i], i == indice ? _rojo : _gris);
+      canvas.drawPath(contornos[i], pincel..color = i == indice ? fallado : resto);
     }
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_MiniaturaTrazo old) => old.indice != indice || !identical(old.contornos, contornos);
+  bool shouldRepaint(_MiniaturaTrazo old) =>
+      old.indice != indice || old.resto != resto || old.fallado != fallado || !identical(old.contornos, contornos);
 }

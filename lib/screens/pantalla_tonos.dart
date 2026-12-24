@@ -246,7 +246,7 @@ class _PantallaTonosState extends State<PantallaTonos> {
         selector,
         Expanded(
           child: MensajeCentrado(
-            emoji: '🔇',
+            simbolo: '无',
             titulo: tr('No encontré grabaciones para este nivel'),
             texto: tr('Prueba con otro nivel o con el otro modo.'),
           ),

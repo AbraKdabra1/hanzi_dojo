@@ -1,10 +1,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // pantalla_estudio.dart — Sesión de escritura
 //
-// Arriba: pinyin, significado, audio, ejemplos y el radical del carácter.
+// Arriba: pinyin, significado, audio y «Más» (orden de trazos, ejemplos, el
+//         radical, el nivel y cuántos trazos tiene).
 // En medio: el lienzo donde lo escribes trazo por trazo.
 // Abajo: al terminar, tus errores y los botones Difícil / Medio / Fácil
-//        (se resalta el que sugiere la app según tus errores).
+//        (el que sugiere la app según tus errores va en el acento).
 //
 // Qué carácter sigue lo decide SesionEstudio (repasos vencidos, "Difícil"
 // que vuelven en la misma sesión y nuevos hasta tu límite diario).
@@ -30,6 +31,7 @@ import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/lienzo_escritura.dart';
+import '../widgets/simbolo.dart';
 import 'pantalla_familia_radical.dart';
 import 'pantalla_reporte.dart';
 import '../idioma.dart';
@@ -141,6 +143,53 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
     }
   }
 
+  /// «Más»: lo que sirve de vez en cuando, en una hoja, para que arriba del
+  /// lienzo solo quede qué escribir.
+  Future<void> _verMas(Caracter c) async {
+    final r = _radical;
+    final ver = await showModalBottomSheet<VoidCallback>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (contexto) => _HojaMas(
+        caracter: c,
+        filas: [
+          FilaLista(
+            hanzi: '笔',
+            titulo: tr('Orden de trazos'),
+            detalle: tr('Míralo dibujarse'),
+            onTap: () => Navigator.pop(
+              contexto,
+              () => mostrarOrdenDeTrazos(context, caracter: c.caracter, trazosSvg: _trazosSvg, medianas: _medianas),
+            ),
+          ),
+          FilaLista(
+            hanzi: '句',
+            titulo: tr('Ejemplos'),
+            detalle: tr('Oraciones con este carácter'),
+            onTap: () => Navigator.pop(contexto, () => _verEjemplos(c)),
+          ),
+          if (r != null)
+            FilaLista(
+              hanzi: '部',
+              titulo: tr('Radical {0} {1}', [r.formaPrincipal, r.nombre]),
+              detalle: tr('Los caracteres de su familia'),
+              onTap: () => Navigator.pop(
+                contexto,
+                () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => PantallaFamiliaRadical(numero: r.numero, modoNovato: widget.modoNovato),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (mounted) ver?.call();
+  }
+
   Future<void> _verEjemplos(Caracter c) async {
     final ejemplos = await _repo.ejemplos(c.id);
     if (!mounted) return;
@@ -160,7 +209,7 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
       child: Scaffold(
         appBar: BarraSuperior(
           titulo: widget.filtro.titulo,
-          subtitulo: widget.modoNovato ? tr('🐣 Novato') : tr('🥋 Experto'),
+          subtitulo: widget.modoNovato ? tr('Novato') : tr('Experto'),
           acciones: [
             if (c != null)
               IconButton(
@@ -236,8 +285,6 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
   // ── Panel superior: qué carácter escribir ────────────────────────────────
 
   Widget _panelSuperior(Caracter c) {
-    final r = _radical;
-    final colores = context.colores;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
@@ -246,52 +293,13 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
           PinyinColoreado(caracter: c),
           const SizedBox(height: 6),
           TextoSignificado(caracter: c, maxLineas: 2),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            alignment: WrapAlignment.center,
-            children: [
-              BotonVoz(texto: c.caracter, pinyin: [c.pinyin]),
-              _Pastilla(
-                icono: Icons.play_circle_outline_rounded,
-                texto: tr('Orden de trazos'),
-                color: colores.oscuro ? const Color(0xFFFFAB91) : const Color(0xFFBF360C),
-                onTap: () => mostrarOrdenDeTrazos(context,
-                    caracter: c.caracter, trazosSvg: _trazosSvg, medianas: _medianas),
-              ),
-              _Pastilla(
-                icono: Icons.menu_book_rounded,
-                texto: tr('Ejemplos'),
-                color: colores.oscuro ? const Color(0xFF90CAF9) : const Color(0xFF1565C0),
-                onTap: () => _verEjemplos(c),
-              ),
-              if (r != null)
-                _Pastilla(
-                  icono: Icons.account_tree_outlined,
-                  texto: tr('Radical {0} {1}', [r.formaPrincipal, r.nombre]),
-                  color: colores.oscuro ? const Color(0xFFCE93D8) : const Color(0xFF6A1B9A),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) => PantallaFamiliaRadical(numero: r.numero, modoNovato: widget.modoNovato),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              EtiquetaNivel(nivel: c.nivelHsk),
-              if (c.nivelEscritura != null) ...[
-                const SizedBox(width: 6),
-                Text(tr('✍ escritura oficial'), style: TextStyle(fontSize: 11, color: colores.tenue)),
-              ],
-              const SizedBox(width: 6),
-              Text(tr('· {0} trazos', [c.numTrazos]), style: TextStyle(fontSize: 11, color: colores.tenue)),
+              BotonVoz(texto: c.caracter, pinyin: [c.pinyin]),
+              const SizedBox(width: 10),
+              _BotonMas(onTap: () => _verMas(c)),
             ],
           ),
         ],
@@ -405,7 +413,7 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
           spacing: 4,
           children: [
             Text(
-              _errores == 0 ? tr('Sin errores ✨') : (_errores == 1 ? tr('1 error de trazo') : tr('{0} errores de trazo', [_errores])),
+              _errores == 0 ? tr('Sin errores') : (_errores == 1 ? tr('1 error de trazo') : tr('{0} errores de trazo', [_errores])),
               style: TextStyle(fontSize: 13, color: colores.suave),
             ),
             if (puedeAvisar) _botonAvisarTrazo(tr('¿Alguno estaba bien?')),
@@ -415,14 +423,9 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            for (final (cal, color) in const [
-              (Calificacion.dificil, Colors.red),
-              (Calificacion.medio, Colors.orange),
-              (Calificacion.facil, Colors.green),
-            ])
+            for (final cal in Calificacion.values)
               _BotonCalificacion(
                 calificacion: cal,
-                color: color,
                 resaltado: cal == sugerida,
                 onTap: _guardando ? null : () => _calificar(cal),
               ),
@@ -439,7 +442,7 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
     final volver = OutlinedButton(onPressed: () => Navigator.pop(context), child: Text(tr('Volver')));
     return switch (_sesion.fin) {
       FinSesion.limiteDiario => MensajeCentrado(
-          emoji: '🎯',
+          simbolo: '好',
           titulo: tr('Cumpliste tu meta de caracteres nuevos por hoy'),
           texto: tr('{0}\n\nPuedes seguir con más nuevos o volver mañana para tus repasos.', [resumen]),
           acciones: [
@@ -453,9 +456,9 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
             ),
           ],
         ),
-      FinSesion.unicoTerminado => MensajeCentrado(emoji: '✅', titulo: tr('Práctica terminada'), acciones: [volver]),
+      FinSesion.unicoTerminado => MensajeCentrado(simbolo: '完', titulo: tr('Práctica terminada'), acciones: [volver]),
       _ => MensajeCentrado(
-          emoji: '🎉',
+          simbolo: '完',
           titulo: tr('No hay nada pendiente aquí'),
           texto: tr('{0}\n\nTerminaste los nuevos y los repasos de este grupo por ahora.', [resumen]),
           acciones: [volver],
@@ -466,36 +469,78 @@ class _PantallaEstudioState extends State<PantallaEstudio> {
 
 // ─── Piezas de la pantalla ───────────────────────────────────────────────────
 
-/// Botón redondeado pequeño con ícono y texto.
-class _Pastilla extends StatelessWidget {
-  const _Pastilla({required this.icono, required this.texto, required this.color, required this.onTap});
+/// «Más», del mismo alto y forma que el botón de sonido.
+class _BotonMas extends StatelessWidget {
+  const _BotonMas({required this.onTap});
 
-  final IconData icono;
-  final String texto;
-  final Color color;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colores;
     return Material(
-      color: color.withValues(alpha: 0.08),
+      color: c.separador,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: color.withValues(alpha: 0.30)),
+        side: BorderSide(color: c.bordeTarjeta, width: 1.2),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icono, size: 16, color: color),
-              const SizedBox(width: 6),
-              Text(texto, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color)),
-            ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 38),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(tr('Más'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: c.tinta)),
+                const SizedBox(width: 4),
+                Icon(Icons.expand_more_rounded, size: 18, color: c.icono),
+              ],
+            ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// La hoja de «Más»: el carácter con su nivel y sus trazos, y qué ver de él.
+class _HojaMas extends StatelessWidget {
+  const _HojaMas({required this.caracter, required this.filas});
+
+  final Caracter caracter;
+  final List<Widget> filas;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colores;
+    final datos = [
+      tr('{0} trazos', [caracter.numTrazos]),
+      if (caracter.nivelEscritura != null) tr('escritura oficial'),
+    ].join(' · ');
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              child: Row(
+                children: [
+                  Text(caracter.caracter, style: const TextStyle(fontSize: 30)),
+                  const SizedBox(width: 12),
+                  EtiquetaNivel(nivel: caracter.nivelHsk),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(datos, style: TextStyle(fontSize: 13, color: c.suave))),
+                ],
+              ),
+            ),
+            Divider(height: 1, color: c.separador),
+            ListaFilas(filas: filas),
+            const SizedBox(height: 12),
+          ],
         ),
       ),
     );
@@ -505,41 +550,36 @@ class _Pastilla extends StatelessWidget {
 class _BotonCalificacion extends StatelessWidget {
   const _BotonCalificacion({
     required this.calificacion,
-    required this.color,
     required this.resaltado,
     required this.onTap,
   });
 
   final Calificacion calificacion;
-  final MaterialColor color;
+
+  /// La que sugiere la app: va en el acento.
   final bool resaltado;
   /// null = desactivado (mientras se guarda la respuesta anterior).
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final oscuro = context.colores.oscuro;
-    // De noche: fondo del color muy apagado y texto claro (los pasteles de día
-    // deslumbrarían sobre negro).
-    final fondo = oscuro
-        ? color.shade900.withValues(alpha: resaltado ? 0.75 : 0.45)
-        : (resaltado ? color.shade100 : color.shade50);
+    final c = context.colores;
     return AnimatedScale(
       scale: resaltado ? 1.08 : 1.0,
       duration: const Duration(milliseconds: 200),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          backgroundColor: fondo,
-          elevation: resaltado ? 2 : 0,
+          backgroundColor: resaltado ? c.acento : c.tarjeta,
+          elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(15),
-            side: resaltado ? BorderSide(color: oscuro ? color.shade400 : color.shade300, width: 1.5) : BorderSide.none,
+            side: BorderSide(color: resaltado ? c.acento : c.bordeLienzo, width: 1.2),
           ),
         ),
         onPressed: onTap,
         child: Text(calificacion.etiqueta,
-            style: TextStyle(color: oscuro ? color.shade200 : color.shade800, fontWeight: FontWeight.w700)),
+            style: TextStyle(color: resaltado ? c.textoAcento : c.tinta, fontWeight: FontWeight.w700)),
       ),
     );
   }
@@ -619,7 +659,6 @@ class _FilaEjemplo extends StatelessWidget {
   Widget build(BuildContext context) {
     final esEspanol = ejemplo.traduccionEnIdioma;
     final colores = context.colores;
-    final rojo = colores.oscuro ? const Color(0xFFEF9A9A) : const Color(0xFFC62828);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -634,7 +673,7 @@ class _FilaEjemplo extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 19,
                       fontWeight: ch == resaltar ? FontWeight.w700 : FontWeight.w400,
-                      color: ch == resaltar ? rojo : colores.tinta,
+                      color: ch == resaltar ? colores.acento : colores.tinta,
                     ),
                   ),
               ])),

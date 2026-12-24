@@ -27,6 +27,7 @@ import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/piezas_desde_cero.dart';
+import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import 'pantalla_modo.dart';
 
@@ -40,9 +41,10 @@ class PasoLeccion {
 }
 
 class Leccion {
-  const Leccion({required this.emoji, required this.titulo, required this.resumen, required this.pasos});
+  const Leccion({required this.hanzi, required this.titulo, required this.resumen, required this.pasos});
 
-  final String emoji;
+  /// El carácter que la distingue en la lista.
+  final String hanzi;
   final String titulo;
   final String resumen;
   final List<PasoLeccion> pasos;
@@ -54,7 +56,7 @@ class Leccion {
 /// Las seis lecciones (se arman al mostrarse, en el idioma de la app).
 List<Leccion> leccionesDesdeCero() => [
       Leccion(
-        emoji: '字',
+        hanzi: '字',
         titulo: tr('¿Qué es un hanzi?'),
         resumen: tr('Por qué el chino no tiene alfabeto y cuántos caracteres hace falta saber.'),
         pasos: [
@@ -101,7 +103,7 @@ List<Leccion> leccionesDesdeCero() => [
         ],
       ),
       Leccion(
-        emoji: '日',
+        hanzi: '日',
         titulo: tr('De dónde vienen'),
         resumen: tr('Dibujos, ideas juntas y partes que dan el sonido: así se forman los caracteres.'),
         pasos: [
@@ -161,7 +163,7 @@ List<Leccion> leccionesDesdeCero() => [
         ],
       ),
       Leccion(
-        emoji: '✍️',
+        hanzi: '笔',
         titulo: tr('Los trazos'),
         resumen: tr('Los trazos básicos, las reglas del orden y tus primeros caracteres en el lienzo.'),
         pasos: [
@@ -206,7 +208,7 @@ List<Leccion> leccionesDesdeCero() => [
         ],
       ),
       Leccion(
-        emoji: '🔤',
+        hanzi: '拼',
         titulo: tr('El pinyin'),
         resumen: tr('Cómo se escribe la pronunciación con nuestras letras, y los sonidos que engañan.'),
         pasos: [
@@ -265,7 +267,7 @@ List<Leccion> leccionesDesdeCero() => [
         ],
       ),
       Leccion(
-        emoji: '🎵',
+        hanzi: '调',
         titulo: tr('Los tonos'),
         resumen: tr('La melodía de cada sílaba: cuatro tonos (y uno ligero) que cambian el significado.'),
         pasos: [
@@ -299,7 +301,7 @@ List<Leccion> leccionesDesdeCero() => [
         ],
       ),
       Leccion(
-        emoji: '👋',
+        hanzi: '你',
         titulo: tr('Tus primeras palabras'),
         resumen: tr('Saludar, agradecer y escribir tres caracteres que vas a ver todo el tiempo.'),
         pasos: [
@@ -338,9 +340,9 @@ List<Leccion> leccionesDesdeCero() => [
               spacing: 10,
               runSpacing: 10,
               children: [
-                _Pastilla(emoji: '✍️', texto: tr('Estudiar')),
-                _Pastilla(emoji: '🎧', texto: tr('Practicar')),
-                _Pastilla(emoji: '📖', texto: tr('Leer')),
+                _Pastilla(hanzi: '写', texto: tr('Estudiar')),
+                _Pastilla(hanzi: '练', texto: tr('Practicar')),
+                _Pastilla(hanzi: '读', texto: tr('Leer')),
               ],
             ),
           ),
@@ -349,18 +351,18 @@ List<Leccion> leccionesDesdeCero() => [
     ];
 
 class _Pastilla extends StatelessWidget {
-  const _Pastilla({required this.emoji, required this.texto});
+  const _Pastilla({required this.hanzi, required this.texto});
 
-  final String emoji;
+  final String hanzi;
   final String texto;
 
   @override
   Widget build(BuildContext context) => TarjetaVidrio(
         radio: 24,
-        relleno: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        relleno: const EdgeInsets.fromLTRB(8, 7, 16, 7),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(emoji, style: const TextStyle(fontSize: 20)),
-          const SizedBox(width: 8),
+          Simbolo(hanzi, tamano: 34),
+          const SizedBox(width: 10),
           Text(texto, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
         ]),
       );
@@ -405,8 +407,8 @@ class PantallaComenzarDesdeCero extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               const SizedBox(height: 16),
-                              const Text('🌱', style: TextStyle(fontSize: 56)),
-                              const SizedBox(height: 10),
+                              const Simbolo('始', tamano: 76), // comenzar
+                              const SizedBox(height: 14),
                               Text(
                                 tr('¿Nunca has estudiado chino?'),
                                 textAlign: TextAlign.center,
@@ -431,7 +433,9 @@ class PantallaComenzarDesdeCero extends StatelessWidget {
                                           children: [
                                             SizedBox(
                                               width: 30,
-                                              child: Text(l.emoji, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18)),
+                                              child: ExcludeSemantics(
+                                                child: Text(l.hanzi, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18)),
+                                              ),
                                             ),
                                             const SizedBox(width: 10),
                                             Expanded(child: Text(l.titulo, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600))),
@@ -507,7 +511,7 @@ Future<bool> festejarDesbloqueo(BuildContext context) async {
   final ir = await showDialog<bool>(
     context: context,
     builder: (contexto) => AlertDialog(
-      title: Text(tr('🎉 ¡Terminaste «Chino desde cero»!')),
+      title: Text(tr('¡Terminaste «Chino desde cero»!')),
       content: Text(
         tr('Ya se abrieron Estudiar, Leer y Practicar. Empieza por Estudiar, en modo novato y nivel 1. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.'),
         style: TextStyle(fontSize: 15, color: c.suave, height: 1.4),
@@ -655,14 +659,10 @@ class _FilaLeccion extends StatelessWidget {
     final c = context.colores;
     return TarjetaVidrio(
       onTap: onTap,
-      colorBorde: siguiente ? c.tinta : null,
       child: Row(
         children: [
-          SizedBox(
-            width: 44,
-            child: Text(leccion.emoji, textAlign: TextAlign.center, style: const TextStyle(fontSize: 30)),
-          ),
-          const SizedBox(width: 12),
+          Simbolo(leccion.hanzi, sigue: siguiente),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -677,7 +677,7 @@ class _FilaLeccion extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           hecha
-              ? Icon(Icons.check_circle, color: c.oscuro ? const Color(0xFF81C784) : const Color(0xFF2E7D32))
+              ? Icon(Icons.check_rounded, color: c.suave)
               : Icon(Icons.arrow_forward_ios, size: 14, color: c.tenue),
         ],
       ),

@@ -124,7 +124,7 @@ class _PantallaErroresState extends State<PantallaErrores> {
                   const SizedBox(height: 12),
                   if (!hay)
                     MensajeCentrado(
-                      emoji: '✅',
+                      simbolo: '好',
                       titulo: tr('Sin errores registrados'),
                       texto: tr('Todo ha funcionado bien hasta ahora.'),
                     )

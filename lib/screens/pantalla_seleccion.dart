@@ -90,7 +90,7 @@ class _PantallaSeleccionState extends State<PantallaSeleccion> {
       child: Scaffold(
         appBar: BarraSuperior(
           titulo: tr('Niveles HSK'),
-          subtitulo: widget.modoNovato ? tr('🐣 Modo novato') : tr('🥋 Modo experto'),
+          subtitulo: widget.modoNovato ? tr('Modo novato') : tr('Modo experto'),
         ),
         body: Column(
           children: [
@@ -149,12 +149,12 @@ class _PantallaSeleccionState extends State<PantallaSeleccion> {
                 height: 52,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: EtiquetaNivel.colorPara(context, n.nivel).withValues(alpha: 0.10),
+                  color: context.colores.separador,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Text(n.nivel == 7 ? '7-9' : '${n.nivel}',
                     style: TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.w700, color: EtiquetaNivel.colorPara(context, n.nivel))),
+                        fontSize: 20, fontWeight: FontWeight.w700, color: context.colores.tinta)),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -168,7 +168,7 @@ class _PantallaSeleccionState extends State<PantallaSeleccion> {
                       style: TextStyle(fontSize: 12, color: context.colores.tenue),
                     ),
                     const SizedBox(height: 6),
-                    BarraAvance(valor: n.estudiados, total: n.total, color: EtiquetaNivel.colorPara(context, n.nivel)),
+                    BarraAvance(valor: n.estudiados, total: n.total),
                   ],
                 ),
               ),
@@ -183,7 +183,7 @@ class _PantallaSeleccionState extends State<PantallaSeleccion> {
 
   Widget _listaResultados() {
     if (_resultados.isEmpty) {
-      return MensajeCentrado(emoji: '🔍', titulo: tr('Sin resultados'));
+      return MensajeCentrado(simbolo: '无', titulo: tr('Sin resultados'));
     }
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -200,8 +200,7 @@ class _PantallaSeleccionState extends State<PantallaSeleccion> {
             EtiquetaNivel(nivel: c.nivelHsk),
           ]),
           subtitle: Text(c.significado, maxLines: 1, overflow: TextOverflow.ellipsis),
-          trailing: Icon(Icons.draw_outlined,
-              size: 18, color: context.colores.oscuro ? const Color(0xFF90CAF9) : Colors.blue),
+          trailing: Icon(Icons.draw_outlined, size: 18, color: context.colores.icono),
           onTap: () => _estudiar(FiltroEstudio.unico(c.id)),
         );
       },

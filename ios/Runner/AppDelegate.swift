@@ -371,16 +371,16 @@ enum Recordatorios {
   /// Los mismos textos que en Android (Habito.kt).
   private static func texto(_ r: DatosHanzi.Resumen?, ingles: Bool) -> String {
     guard let r = r else {
-      return ingles ? "Today's practice is waiting for you 🖌️" : "Tu práctica de hoy te espera 🖌️"
+      return ingles ? "Today's practice is waiting for you" : "Tu práctica de hoy te espera"
     }
     if ingles {
-      if r.pendientes > 0 { return "You have \(r.pendientes) reviews waiting. A few minutes is enough 🌸" }
-      if r.hoy > 0 { return "\(r.hoy) of \(r.meta) done today. Almost there! 🎯" }
-      return "Today's practice is waiting for you 🖌️"
+      if r.pendientes > 0 { return "You have \(r.pendientes) reviews waiting. A few minutes is enough" }
+      if r.hoy > 0 { return "\(r.hoy) of \(r.meta) done today. Almost there!" }
+      return "Today's practice is waiting for you"
     }
-    if r.pendientes > 0 { return "Tienes \(r.pendientes) repasos esperando. Unos minutos bastan 🌸" }
-    if r.hoy > 0 { return "Llevas \(r.hoy) de \(r.meta) hoy. ¡Ya casi! 🎯" }
-    return "Tu práctica de hoy te espera 🖌️"
+    if r.pendientes > 0 { return "Tienes \(r.pendientes) repasos esperando. Unos minutos bastan" }
+    if r.hoy > 0 { return "Llevas \(r.hoy) de \(r.meta) hoy. ¡Ya casi!" }
+    return "Tu práctica de hoy te espera"
   }
 }
 

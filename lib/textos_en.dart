@@ -91,8 +91,8 @@ const textosEn = <String, String>{
       '{0}{1}\nIt has {2} characters and {3} reviews.\n\nIt will replace your current progress ({4} characters). A copy is saved first, in case you want to undo it.',
   'Importar':
       'Import',
-  'Progreso importado ✓':
-      'Progress imported ✓',
+  'Progreso importado':
+      'Progress imported',
   'deshacer la importación':
       'undo the import',
   '¿Deshacer la importación?':
@@ -187,8 +187,8 @@ const textosEn = <String, String>{
       'Always at maximum',
   '120 Hz todo el tiempo. Gasta más.':
       '120 Hz all the time. Uses more battery.',
-  '🔋 Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama del inicio no se mueve.':
-      '🔋 Your phone\'s battery saver is on: the app doesn\'t ask for 120 Hz and the branch on the home screen stays still.',
+  'Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama del inicio no se mueve.':
+      'Your phone\'s battery saver is on: the app doesn\'t ask for 120 Hz and the branch on the home screen stays still.',
   'Qué hace la app para ahorrar':
       'What the app does to save battery',
   '• 120 Hz solo cuando hace falta (modo automático).\n• La rama del inicio se anima a 30 cuadros por segundo, 30 segundos, y se apaga sola.\n• Nada se anima ni corre con otra pantalla encima o con la app en segundo plano.\n• Al escribir, la cuadrícula y la silueta se dibujan una sola vez.\n• El sonido suelta el reproductor al terminar.':
@@ -237,8 +237,8 @@ const textosEn = <String, String>{
       'Battery dropped',
   '{0} puntos':
       '{0} points',
-  '⚠️ El teléfono estuvo cargando: esta medición no sirve. Reiníciala.':
-      '⚠️ The phone was charging: this measurement isn\'t valid. Restart it.',
+  'El teléfono estuvo cargando: esta medición no sirve. Reiníciala.':
+      'The phone was charging: this measurement isn\'t valid. Restart it.',
   'Empezar a medir':
       'Start measuring',
   'Reiniciar':
@@ -479,10 +479,10 @@ const textosEn = <String, String>{
       'Missed {0} times{1}',
   ' ({0} al revés)':
       ' ({0} backwards)',
-  '🐣 Novato':
-      '🐣 Beginner',
-  '🥋 Experto':
-      '🥋 Expert',
+  'Novato':
+      'Beginner',
+  'Experto':
+      'Expert',
   'Reportar un error en este carácter':
       'Report an error in this character',
   'Carácter {0} ({1}) · {2}':
@@ -493,14 +493,12 @@ const textosEn = <String, String>{
       'Examples',
   'Radical {0} {1}':
       'Radical {0} {1}',
-  '✍ escritura oficial':
-      '✍ official writing list',
-  '· {0} trazos':
-      '· {0} strokes',
+  'escritura oficial':
+      'official writing list',
   'Escribe el carácter trazo por trazo':
       'Write the character stroke by stroke',
-  'Sin errores ✨':
-      'No mistakes ✨',
+  'Sin errores':
+      'No mistakes',
   '1 error de trazo':
       '1 stroke mistake',
   '{0} errores de trazo':
@@ -543,26 +541,16 @@ const textosEn = <String, String>{
       'Show characters outside HSK ({0})',
   'Poco comunes; útiles para leer, no para el examen':
       'Uncommon; useful for reading, not for the exam',
-  'El viaje de mil millas comienza con un solo paso.':
-      'A journey of a thousand miles begins with a single step.',
-  'Aprender es un tesoro que seguirá a su dueño a todas partes.':
-      'Learning is a treasure that will follow its owner everywhere.',
-  'No temas ir despacio, teme solo a detenerte.':
-      'Do not fear going slowly; fear only standing still.',
-  'Con suficiente constancia, una barra de hierro se vuelve aguja.':
-      'With enough persistence, an iron rod can be ground into a needle.',
-  '🛡️ Tu protector de racha cubrió el día que no practicaste. Hay uno por semana.':
-      '🛡️ Your streak shield covered the day you didn\'t practice. You get one per week.',
-  '🛡️ Tus protectores de racha cubrieron {0} días.':
-      '🛡️ Your streak shields covered {0} days.',
-  '🎯 ¡Meta del día cumplida! {0} de {1}':
-      '🎯 Daily goal reached! {0} of {1}',
+  'Tu protector de racha cubrió el día que no practicaste. Hay uno por semana.':
+      'Your streak shield covered the day you didn\'t practice. You get one per week.',
+  'Tus protectores de racha cubrieron {0} días.':
+      'Your streak shields covered {0} days.',
+  '¡Meta del día cumplida! {0} de {1}':
+      'Daily goal reached! {0} of {1}',
   'Ajustes y créditos':
       'Settings and credits',
   'Practicar':
       'Practice',
-  'Ver mis estadísticas':
-      'See my statistics',
   'Hoy llevas {0} de {1}. {2} repasos pendientes. Racha de {3} días.':
       'Today: {0} of {1}. {2} reviews pending. {3}-day streak.',
   'Meta de hoy cumplida':
@@ -571,8 +559,8 @@ const textosEn = <String, String>{
       'Today: {0} of {1}',
   'Libro «{0}», capítulo {1} · párrafo «{2}»':
       'Book “{0}”, chapter {1} · paragraph “{2}”',
-  'Capítulo {0} leído ✓':
-      'Chapter {0} read ✓',
+  'Capítulo {0} leído':
+      'Chapter {0} read',
   'Capítulo leído':
       'Chapter read',
   'Terminé este capítulo':
@@ -615,38 +603,12 @@ const textosEn = <String, String>{
       'Share my progress',
   'La más larga: {0}':
       'Longest: {0}',
-  '🛡️ Protector de racha disponible: si un día no practicas, tu racha sigue. Hay uno por semana.':
-      '🛡️ Streak shield available: if you skip a day, your streak survives. You get one per week.',
-  '🛡️ Ya usaste el protector de esta semana; vuelve el lunes.':
-      '🛡️ You\'ve used this week\'s shield; it comes back on Monday.',
+  'Protector de racha disponible: si un día no practicas, tu racha sigue. Hay uno por semana.':
+      'Streak shield available: if you skip a day, your streak survives. You get one per week.',
+  'Ya usaste el protector de esta semana; vuelve el lunes.':
+      'You\'ve used this week\'s shield; it comes back on Monday.',
   'Pendiente':
       'Locked',
-  'Primero elige tu nivel de experiencia':
-      'First choose your experience level',
-  '¿Cómo quieres estudiar?':
-      'How do you want to study?',
-  'Tu nivel de experiencia':
-      'Your experience level',
-  'Soy novato':
-      'I\'m a beginner',
-  'Silueta y guía de trazos':
-      'Outline and stroke guide',
-  'Tengo experiencia':
-      'I\'m experienced',
-  'De memoria, sin silueta':
-      'From memory, no outline',
-  '¿Qué quieres estudiar?':
-      'What do you want to study?',
-  'Los 3,000 caracteres de la lista oficial HSK 3.0':
-      'The 3,000 characters of the official HSK 3.0 list',
-  'Los 214 radicales y la familia de caracteres de cada uno':
-      'The 214 radicals and each one\'s family of characters',
-  'Radical → familia':
-      'Radical → family',
-  'Modo novato: verás la silueta del carácter y una animación del trazo correcto cuando te equivoques.':
-      'Beginner mode: you\'ll see the character\'s outline and an animation of the correct stroke when you make a mistake.',
-  'Modo experto: sin silueta. Escribes de memoria; solo al equivocarte ves en rojo el trazo que tocaba.':
-      'Expert mode: no outline. You write from memory; only when you make a mistake do you see the right stroke in red.',
   'No hay palabras en este nivel':
       'There are no words at this level',
   'p. ej. ni3hao3 o nǐhǎo':
@@ -667,26 +629,8 @@ const textosEn = <String, String>{
       'It\'s read like this:',
   'Escribiste: {0}':
       'You wrote: {0}',
-  'Practicar con audio':
-      'Practice with audio',
-  'Grabaciones de hablantes nativos':
-      'Native-speaker recordings',
-  'Nivel':
-      'Level',
   'Tonos':
       'Tones',
-  'Oye una sílaba y elige su tono. Con palabras de dos sílabas, los dos.':
-      'Hear a syllable and choose its tone. With two-syllable words, both.',
-  'Oye una palabra y elige cuál es: por su carácter o por su significado.':
-      'Hear a word and pick which one it is: by its characters or by its meaning.',
-  'Repaso espaciado de palabras HSK. Hoy tienes {0} por repasar.':
-      'Spaced review of HSK words. You have {0} to review today.',
-  'Repaso espaciado de las palabras HSK, como con los caracteres.':
-      'Spaced review of HSK words, just like characters.',
-  'Ve una palabra y escribe cómo se lee, con sus tonos.':
-      'See a word and type how it\'s read, with its tones.',
-  'Consejo: mantén presionado cualquier botón de sonido para oírlo más lento. En Ajustes puedes hacer que todas las grabaciones suenen lentas.':
-      'Tip: press and hold any sound button to hear it more slowly. In Settings you can make every recording play slowly.',
   '{0} de 214 practicados':
       '{0} of 214 practiced',
   'Buscar: 水, 85, agua, shui…':
@@ -733,10 +677,10 @@ const textosEn = <String, String>{
       'GitHub opens the project\'s form already filled in; to send it you need an account (it\'s free). If you don\'t have one, copy the report and send it however you like.',
   'Niveles HSK':
       'HSK levels',
-  '🐣 Modo novato':
-      '🐣 Beginner mode',
-  '🥋 Modo experto':
-      '🥋 Expert mode',
+  'Modo novato':
+      'Beginner mode',
+  'Modo experto':
+      'Expert mode',
   'Buscar: 好, hao, bueno…':
       'Search: 好, hao, good…',
   '{0} dominados':
@@ -821,8 +765,8 @@ const textosEn = <String, String>{
       '{0}\n{1} of {2}',
   'Otra ronda':
       'Another round',
-  '↺  Al revés: empieza donde inicia la flecha':
-      '↺  Backwards: start where the arrow begins',
+  'Al revés: empieza donde inicia la flecha':
+      'Backwards: start where the arrow begins',
   '¡Logro desbloqueado!':
       'Achievement unlocked!',
   '¡{0} logros nuevos!':
@@ -991,8 +935,8 @@ const textosEn = <String, String>{
       'Preparing the characters…',
   'Dibuja un carácter en el cuadro, de preferencia en su orden de trazos. Con cada trazo verás aquí los más parecidos.':
       'Draw a character in the box, ideally in its stroke order. With each stroke you\'ll see the closest matches here.',
-  'protegido 🛡️':
-      'shielded 🛡️',
+  'protegido':
+      'shielded',
   'sin repasos':
       'no reviews',
   ' · cargando':
@@ -1039,12 +983,6 @@ const textosEn = <String, String>{
       'Done',
   'Simulacro HSK':
       'HSK mock exam',
-  '30 preguntas en 12 minutos: escucha, lectura y caracteres. Se aprueba con 60.':
-      '30 questions in 12 minutes: listening, reading and characters. Passing score: 60.',
-  '30 preguntas en 12 minutos. Tu mejor calificación en este nivel: {0}.':
-      '30 questions in 12 minutes. Your best score at this level: {0}.',
-  'Unas preguntas por nivel para saber por dónde empezar.':
-      'A few questions per level to find out where to start.',
   'Detener la lectura':
       'Stop reading',
   'Omitir':
@@ -1645,8 +1583,8 @@ const textosEn = <String, String>{
       'Study, Read and Practice unlock when you finish them. Already know some Chinese? Skip it: the lessons stay at the end of Settings.',
   'Empezar desde cero':
       'Start from scratch',
-  '🎉 ¡Terminaste «Chino desde cero»!':
-      '🎉 You finished “Chinese from zero”!',
+  '¡Terminaste «Chino desde cero»!':
+      'You finished “Chinese from zero”!',
   'Ya se abrieron Estudiar, Leer y Practicar. Empieza por Estudiar, en modo novato y nivel 1. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.':
       'Study, Read and Practice are now unlocked. Start with Study, in beginner mode and level 1. The lessons stay at the end of Settings in case you want to review them.',
   'Después':
@@ -1664,24 +1602,14 @@ const textosEn = <String, String>{
       '{0} new',
   'Todo al día por hoy':
       'All caught up for today',
-  'Tonos, escucha, vocabulario y pinyin':
-      'Tones, listening, vocabulary and pinyin',
-  '1 palabra por repasar · tonos, escucha…':
-      '1 word to review · tones, listening…',
-  '{0} palabras por repasar · tonos, escucha…':
-      '{0} words to review · tones, listening…',
-  'Cuentos y leyendas por nivel, con audio':
-      'Stories and legends by level, with audio',
   'Terminaste {0}: elige otro':
       'You finished {0}: pick another',
-  'Sigue: {0} · capítulo {1}':
-      'Continue: {0} · chapter {1}',
+  '{0} · capítulo {1}':
+      '{0} · chapter {1}',
   '{0} de {1} lecciones':
       '{0} of {1} lessons',
   'Hoy llevas {0} de {1}. Racha de {2} días.':
       'Today: {0} of {1}. {2}-day streak.',
-  'Escribe caracteres, trazo a trazo':
-      'Write characters, stroke by stroke',
   'Frases esenciales':
       'Essential phrases',
   'frases esenciales':
@@ -1728,10 +1656,6 @@ const textosEn = <String, String>{
       'That\'s how you say it!',
   'Se dice así:':
       'Here\'s how you say it:',
-  'Lo que hay que saber decir. Hoy tienes {0} por repasar.':
-      'What you need to be able to say. {0} to review today.',
-  'Lo que hay que saber decir: saludos, compras, comida, emergencias…':
-      'What you need to be able to say: greetings, shopping, food, emergencies…',
   // Bandera «Reportar un error» en cada ejercicio
   'Chino desde cero · lección {0} «{1}» · paso {2}: {3}':
       'Chinese from zero · lesson {0} "{1}" · step {2}: {3}',
@@ -1757,4 +1681,70 @@ const textosEn = <String, String>{
       'Pinyin · word {0} ({1}) · {2}',
   '{0} · pregunta {1}: {2} ({3})':
       '{0} · question {1}: {2} ({3})',
+  // Fase 1, «Calma»: una línea por renglón
+  '1 palabra por repasar':
+      '1 word to review',
+  '{0} palabras por repasar':
+      '{0} words to review',
+  'Tonos, escucha y vocabulario':
+      'Tones, listening and vocabulary',
+  'Cuentos y leyendas con audio':
+      'Tales and legends with audio',
+  'Escribe trazo a trazo':
+      'Write stroke by stroke',
+  'Racha: 1 día':
+      'Streak: 1 day',
+  'Racha: {0} días':
+      'Streak: {0} days',
+  'Ajustes: hay una versión nueva':
+      'Settings: a new version is available',
+  'Lo básico para hablar':
+      'The basics for speaking',
+  '{0} por repasar hoy':
+      '{0} to review today',
+  'Oye una sílaba y elige su tono':
+      'Hear a syllable, pick its tone',
+  'Oye una palabra y elige cuál es':
+      'Hear a word, pick which one it is',
+  'Las palabras del nivel':
+      'The words of this level',
+  'Escribe cómo se lee':
+      'Type how it\'s read',
+  '30 preguntas en 12 minutos':
+      '30 questions in 12 minutes',
+  'Mejor: {0}':
+      'Best: {0}',
+  'Para saber por dónde empezar':
+      'Find out where to start',
+  'Mantén presionado un botón de sonido para oírlo más lento.':
+      'Press and hold any sound button to hear it slower.',
+  'Ves la silueta del carácter y, si te equivocas, cómo va el trazo.':
+      'You see the character\'s outline and, if you slip, how the stroke goes.',
+  'Escribes de memoria, sin silueta.':
+      'You write from memory, with no outline.',
+  'Los 3,000 caracteres, por nivel':
+      'The 3,000 characters, by level',
+  'Los 214 y sus familias':
+      'All 214 and their families',
+  'Más':
+      'More',
+  'Míralo dibujarse':
+      'Watch it being drawn',
+  'Oraciones con este carácter':
+      'Sentences with this character',
+  'Los caracteres de su familia':
+      'The characters in its family',
+  'Aprobado':
+      'Passed',
+  'Comentario: {0}':
+      'Comment: {0}',
+  // Meta diaria (HabitoRepositorio.opcionesMeta)
+  'Suave':
+      'Gentle',
+  'Normal':
+      'Normal',
+  'Seria':
+      'Serious',
+  'Intensa':
+      'Intense',
 };

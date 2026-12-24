@@ -155,7 +155,7 @@ class _PantallaPinyinState extends State<PantallaPinyin> {
     final c = context.colores;
     if (_cargando) return const Center(child: CircularProgressIndicator());
     if (_palabras.isEmpty) {
-      return MensajeCentrado(emoji: '📭', titulo: tr('No hay palabras en este nivel'));
+      return MensajeCentrado(simbolo: '空', titulo: tr('No hay palabras en este nivel'));
     }
     if (_indice >= _palabras.length) {
       return ResumenRonda(aciertos: _aciertos, total: _palabras.length, onOtraRonda: _nuevaRonda);

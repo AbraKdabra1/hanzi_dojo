@@ -18,7 +18,7 @@
 // con las grabaciones. Pausa, velocidad y detener funcionan con las dos.
 //
 // Velocidad: Voz.velocidad (1.0 normal; 0.75 con «Voz lenta» en Ajustes). Los
-// ejercicios tienen además un botón 🐢 para repetir algo más despacio, y Leer
+// ejercicios tienen además un botón 慢 para repetir algo más despacio, y Leer
 // tiene su propia velocidad (0.6× a 1.5×) que se puede cambiar mientras suena.
 //
 // Varias grabaciones seguidas (una oración, un párrafo) se tocan como UNA lista
@@ -75,7 +75,7 @@ class Voz {
   /// Velocidad normal de las grabaciones (1.0; 0.75 con «Voz lenta»).
   static double velocidad = 1.0;
 
-  /// Velocidad del botón 🐢 de los ejercicios.
+  /// Velocidad del botón 慢 (lento) de los ejercicios.
   static const velocidadLenta = 0.7;
 
   /// Solo para las pruebas automáticas: no se intenta sonar nada (en la
@@ -589,7 +589,6 @@ class _BotonVozState extends State<BotonVoz> {
 
   @override
   Widget build(BuildContext context) {
-    const azul = Color(0xFF007AFF);
     final c = context.colores;
     return Semantics(
       button: true,
@@ -602,16 +601,16 @@ class _BotonVozState extends State<BotonVoz> {
           width: 64,
           height: 38,
           decoration: BoxDecoration(
-            color: _activo ? const Color(0x22007AFF) : c.separador,
+            color: _activo ? c.acento.withValues(alpha: 0.13) : c.separador,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: _activo ? const Color(0x55007AFF) : c.bordeTarjeta,
+              color: _activo ? c.acento.withValues(alpha: 0.35) : c.bordeTarjeta,
               width: 1.2,
             ),
           ),
           child: Icon(
             _activo ? Icons.volume_up_rounded : Icons.volume_up_outlined,
-            color: _activo ? azul : c.icono,
+            color: _activo ? c.acento : c.icono,
             size: widget.tamano,
           ),
         ),

@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // trazo_guia_painter.dart — Animación del trazo correcto (modo novato)
 //
-// Cuando te equivocas en modo novato, una línea azul recorre el trazo que
-// tocaba, de inicio a fin, con una flecha que indica por dónde empezar.
+// Cuando te equivocas en modo novato, una línea recorre el trazo que tocaba,
+// de inicio a fin, con una flecha que indica por dónde empezar.
 // [progreso] va de 0.0 a 1.0 y lo mueve un AnimationController.
 // Los puntos ya vienen en píxeles del lienzo (GeometriaLienzo.trazoALienzo).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -10,16 +10,20 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// Dibuja el trazo esperado como una línea animada azul que avanza
-/// de inicio a fin según [progreso] (0.0 → 1.0).
+/// Dibuja el trazo esperado como una línea animada que avanza de inicio a
+/// fin según [progreso] (0.0 → 1.0).
 /// Incluye un punto brillante en la punta para mayor claridad.
 class TrazoGuiaPainter extends CustomPainter {
   final List<Offset> puntos;
   final double progreso; // 0.0 a 1.0
 
+  /// Color de la línea (ColoresTinta.guia).
+  final Color color;
+
   const TrazoGuiaPainter({
     required this.puntos,
     required this.progreso,
+    required this.color,
   });
 
   @override
@@ -36,9 +40,9 @@ class TrazoGuiaPainter extends CustomPainter {
 
     final double objetivo = longitudTotal * progreso;
 
-    // Pincel principal — trazo azul semitransparente
+    // Pincel principal — trazo semitransparente
     final paintLinea = Paint()
-      ..color = const Color(0xCC2979FF)
+      ..color = color.withValues(alpha: 0.8)
       ..strokeWidth = 5.0
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
@@ -46,7 +50,7 @@ class TrazoGuiaPainter extends CustomPainter {
 
     // Pincel de fondo — halo suave
     final paintHalo = Paint()
-      ..color = const Color(0x332979FF)
+      ..color = color.withValues(alpha: 0.2)
       ..strokeWidth = 12.0
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -94,7 +98,7 @@ class TrazoGuiaPainter extends CustomPainter {
         ..color = Colors.white
         ..style = PaintingStyle.fill;
       final paintPuntaBorde = Paint()
-        ..color = const Color(0xFF2979FF)
+        ..color = color
         ..style = PaintingStyle.fill;
 
       canvas.drawCircle(puntoActual, 7, paintPuntaBorde);
@@ -114,7 +118,7 @@ class TrazoGuiaPainter extends CustomPainter {
     const double apertura = 0.5;
 
     final paint = Paint()
-      ..color = const Color(0xCC2979FF)
+      ..color = color.withValues(alpha: 0.8)
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -141,5 +145,5 @@ class TrazoGuiaPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant TrazoGuiaPainter old) =>
-      old.progreso != progreso || old.puntos != puntos;
+      old.progreso != progreso || old.puntos != puntos || old.color != color;
 }

@@ -117,7 +117,7 @@ class ParrafoLectura extends StatelessWidget {
           height: 1.25,
           color: colores.tinta,
           decoration: nombre ? TextDecoration.underline : null,
-          decorationColor: colores.oscuro ? const Color(0x99BCAAA4) : const Color(0x99795548),
+          decorationColor: colores.tenue,
           decorationThickness: 1.5,
         ),
       );
@@ -145,9 +145,9 @@ class ParrafoLectura extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 1),
           decoration: marcado
-              ? BoxDecoration(color: const Color(0x40FFC107), borderRadius: BorderRadius.circular(4))
+              ? BoxDecoration(color: colores.marcado, borderRadius: BorderRadius.circular(4))
               : suena
-                  ? BoxDecoration(color: const Color(0x4029B6F6), borderRadius: BorderRadius.circular(4))
+                  ? BoxDecoration(color: colores.sonando, borderRadius: BorderRadius.circular(4))
                   : null,
           child: columna,
         ),
@@ -190,7 +190,7 @@ class ParrafoLectura extends StatelessWidget {
                 icon: Icon(
                   leyendo ? Icons.stop_circle_outlined : Icons.volume_up_outlined,
                   size: 20,
-                  color: leyendo ? const Color(0xFF007AFF) : colores.icono,
+                  color: leyendo ? colores.acento : colores.icono,
                 ),
               ),
             if (p.espanol.isNotEmpty)

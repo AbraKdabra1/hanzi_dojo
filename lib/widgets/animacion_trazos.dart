@@ -147,7 +147,7 @@ class _AnimacionTrazosState extends State<AnimacionTrazos> with SingleTickerProv
                     progreso: _control,
                     n: _n,
                     tinta: c.trazo,
-                    actual: c.oscuro ? const Color(0xFFFF8A80) : const Color(0xFFC62828),
+                    actual: c.acento,
                     silueta: c.silueta,
                     numero: c.tenue,
                   ),

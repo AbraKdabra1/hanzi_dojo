@@ -106,7 +106,7 @@ void main() {
     await tester.tap(_texto('Estudiar', 'Study'));
     await _esperar(tester, 2);
     await captura('02_modo');
-    await tester.tap(_texto('Soy novato', "I'm a beginner"));
+    await tester.tap(_texto('Niveles HSK', 'HSK levels'));
     await _esperar(tester, 3);
     await captura('03_niveles');
 

@@ -164,16 +164,12 @@ class _CeldaRadical extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = radical;
     final visto = r.practicado;
+    final c = context.colores;
     return TarjetaVidrio(
       onTap: onTap,
       radio: 16,
       relleno: const EdgeInsets.fromLTRB(8, 6, 8, 8),
-      color: visto
-          ? (context.colores.oscuro ? const Color(0x332E7D32) : const Color(0xBFE8F5E9))
-          : context.colores.tarjeta,
-      colorBorde: visto
-          ? (context.colores.oscuro ? const Color(0x664CAF50) : const Color(0xCCA5D6A7))
-          : context.colores.bordeTarjeta,
+      color: visto ? c.visto : null,
       child: Column(
         children: [
           Row(
@@ -182,11 +178,9 @@ class _CeldaRadical extends StatelessWidget {
                   style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
-                      color: visto
-                          ? (context.colores.oscuro ? const Color(0xFF81C784) : const Color(0xFF2E7D32))
-                          : const Color(0xFF9E9E9E))),
+                      color: c.tenue)),
               const Spacer(),
-              if (visto) Icon(Icons.check_circle, size: 12, color: Colors.green.shade400),
+              if (visto) Icon(Icons.check_rounded, size: 13, color: c.suave),
             ],
           ),
           Expanded(
@@ -213,7 +207,7 @@ class _CeldaRadical extends StatelessWidget {
               minHeight: 3,
               borderRadius: BorderRadius.circular(3),
               backgroundColor: context.colores.separador,
-              color: (context.colores.oscuro ? const Color(0xFFCE93D8) : const Color(0xFF6A1B9A)),
+              color: c.suave,
             ),
         ],
       ),

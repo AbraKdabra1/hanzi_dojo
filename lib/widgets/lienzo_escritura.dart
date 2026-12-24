@@ -368,7 +368,7 @@ class LienzoEscrituraState extends State<LienzoEscritura>
                 child: AnimatedOpacity(
                   opacity: _mostrarPista ? 1 : 0,
                   duration: const Duration(milliseconds: 200),
-                  child: CustomPaint(painter: PistaRojaPainter(_contornos[_siguienteTrazo])),
+                  child: CustomPaint(painter: PistaRojaPainter(_contornos[_siguienteTrazo], color: colores.mal)),
                 ),
               ),
             if (_mostrarGuia && _siguienteTrazo < _medianasLienzo.length)
@@ -377,6 +377,7 @@ class LienzoEscrituraState extends State<LienzoEscritura>
                   animation: _guia,
                   builder: (context, _) => CustomPaint(
                     painter: TrazoGuiaPainter(
+                      color: colores.guia,
                       puntos: _medianasLienzo[_siguienteTrazo],
                       progreso: Curves.easeInOut.transform(_guia.value),
                     ),
@@ -387,7 +388,7 @@ class LienzoEscrituraState extends State<LienzoEscritura>
               child: AnimatedOpacity(
                 opacity: _destello ? 1 : 0,
                 duration: const Duration(milliseconds: 180),
-                child: const ColoredBox(color: Color(0x1A00C853)),
+                child: ColoredBox(color: colores.bien.withValues(alpha: 0.12)),
               ),
             ),
             RepaintBoundary(child: CustomPaint(painter: PincelPainter(_tinta, color: colores.trazo))),
@@ -422,13 +423,21 @@ class _AvisoAlReves extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.hoja,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0x55D32F2F)),
+        border: Border.all(color: c.mal.withValues(alpha: 0.35)),
         boxShadow: [BoxShadow(color: c.sombra, blurRadius: 8, offset: const Offset(0, 2))],
       ),
-      child: Text(
-        tr('↺  Al revés: empieza donde inicia la flecha'),
-        style: TextStyle(
-            fontSize: 13, fontWeight: FontWeight.w600, color: c.oscuro ? const Color(0xFFEF9A9A) : const Color(0xFFC62828)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.undo_rounded, size: 16, color: c.mal),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              tr('Al revés: empieza donde inicia la flecha'),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.mal),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -4,9 +4,10 @@
 // Quien instala el APK de GitHub no se entera solo de las versiones nuevas.
 // Si el usuario lo acepta (se pregunta una vez; se cambia en Ajustes), la
 // app consulta una vez al día la lista de versiones del repositorio en
-// GitHub y, si hay una más nueva, la ofrece en el inicio con un botón que
-// descarga el APK de su procesador. La consulta no lleva nada del usuario:
-// es la misma página pública que cualquiera puede abrir.
+// GitHub y, si hay una más nueva, la ofrece en Ajustes (en el inicio, un
+// punto sobre el engrane) con un botón que descarga el APK de su procesador.
+// La consulta no lleva nada del usuario: es la misma página pública que
+// cualquiera puede abrir.
 //
 // Solo en las versiones que se instalan desde GitHub: la web se actualiza
 // sola, y las de tiendas (--dart-define=TIENDA=play, fdroid o appgallery) las actualiza

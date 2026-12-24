@@ -23,7 +23,6 @@ class PreguntasComprension extends StatelessWidget {
     required this.preguntas,
     required this.respuestas,
     required this.onResponder,
-    this.color,
   });
 
   final List<PreguntaComprension> preguntas;
@@ -32,9 +31,6 @@ class PreguntasComprension extends StatelessWidget {
   final Map<int, int> respuestas;
 
   final void Function(int pregunta, int opcion) onResponder;
-
-  /// Color del ícono (el del nivel del libro).
-  final Color? color;
 
   int get aciertos =>
       respuestas.entries.where((e) => e.key < preguntas.length && preguntas[e.key].correcta == e.value).length;
@@ -59,7 +55,7 @@ class PreguntasComprension extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(Icons.quiz_outlined, size: 20, color: color ?? c.icono),
+            Icon(Icons.quiz_outlined, size: 20, color: c.icono),
             const SizedBox(width: 8),
             Expanded(
               child: Text(tr('¿Qué entendiste?'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),

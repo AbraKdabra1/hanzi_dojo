@@ -28,6 +28,7 @@ import '../tema.dart';
 import '../widgets/animacion_trazos.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/lienzo_escritura.dart';
+import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
 
 class PantallaBienvenida extends StatefulWidget {
@@ -169,9 +170,9 @@ class _PantallaBienvenidaState extends State<PantallaBienvenida> {
                         spacing: 10,
                         runSpacing: 10,
                         children: [
-                          _Etiqueta(emoji: '🔁', texto: tr('Repasos a tiempo')),
-                          _Etiqueta(emoji: '🎯', texto: tr('Meta diaria')),
-                          _Etiqueta(emoji: '🔥', texto: tr('Racha')),
+                          _Etiqueta(hanzi: '复', texto: tr('Repasos a tiempo')),
+                          _Etiqueta(hanzi: '标', texto: tr('Meta diaria')),
+                          _Etiqueta(hanzi: '连', texto: tr('Racha')),
                         ],
                       ),
                       titulo: tr('Un poco cada día'),
@@ -182,13 +183,13 @@ class _PantallaBienvenidaState extends State<PantallaBienvenida> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           _Tarjeta(
-                            emoji: '🎧',
+                            hanzi: '练',
                             titulo: tr('Practicar'),
                             texto: tr('Tonos, escucha, vocabulario, pinyin y simulacros del examen HSK.'),
                           ),
                           const SizedBox(height: 10),
                           _Tarjeta(
-                            emoji: '📖',
+                            hanzi: '读',
                             titulo: tr('Leer'),
                             texto: tr('Cuentos y leyendas por nivel, con pinyin, traducción y audio.'),
                           ),
@@ -278,21 +279,21 @@ class _Pagina extends StatelessWidget {
 }
 
 class _Etiqueta extends StatelessWidget {
-  const _Etiqueta({required this.emoji, required this.texto});
+  const _Etiqueta({required this.hanzi, required this.texto});
 
-  final String emoji;
+  final String hanzi;
   final String texto;
 
   @override
   Widget build(BuildContext context) {
     return TarjetaVidrio(
       radio: 24,
-      relleno: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      relleno: const EdgeInsets.fromLTRB(8, 8, 16, 8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 22)),
-          const SizedBox(width: 8),
+          Simbolo(hanzi, tamano: 34),
+          const SizedBox(width: 10),
           Flexible(child: Text(texto, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600))),
         ],
       ),
@@ -301,9 +302,9 @@ class _Etiqueta extends StatelessWidget {
 }
 
 class _Tarjeta extends StatelessWidget {
-  const _Tarjeta({required this.emoji, required this.titulo, required this.texto});
+  const _Tarjeta({required this.hanzi, required this.titulo, required this.texto});
 
-  final String emoji;
+  final String hanzi;
   final String titulo;
   final String texto;
 
@@ -313,7 +314,7 @@ class _Tarjeta extends StatelessWidget {
       relleno: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 32)),
+          Simbolo(hanzi),
           const SizedBox(width: 14),
           Expanded(
             child: Column(

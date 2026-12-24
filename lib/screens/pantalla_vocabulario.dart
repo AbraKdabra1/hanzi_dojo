@@ -146,7 +146,7 @@ class _PantallaVocabularioState extends State<PantallaVocabulario> {
     if (p == null) {
       if (sesion.fin == FinSesionPalabras.limiteDiario) {
         return MensajeCentrado(
-          emoji: '✅',
+          simbolo: '好',
           titulo: tr('Listas las palabras nuevas de hoy'),
           texto: tr('Repasaste {0} y aprendiste {1}. Puedes seguir con más o volver mañana (el límite se cambia en Ajustes).', [sesion.repasadas, sesion.nuevas]),
           acciones: [
@@ -162,7 +162,7 @@ class _PantallaVocabularioState extends State<PantallaVocabulario> {
         );
       }
       return MensajeCentrado(
-        emoji: '🎉',
+        simbolo: '完',
         titulo: tr('¡Vocabulario al día!'),
         texto: sesion.nuevas + sesion.repasadas == 0
             ? tr('No hay palabras por repasar ni nuevas en {0}.', [nombreDeNivel(widget.nivel)])
@@ -217,17 +217,12 @@ class _PantallaVocabularioState extends State<PantallaVocabulario> {
           child: _revelada
               ? Row(
                   children: [
-                    for (final (cal, color) in [
-                      (Calificacion.dificil, Colors.red),
-                      (Calificacion.medio, Colors.orange),
-                      (Calificacion.facil, Colors.green),
-                    ]) ...[
+                    for (final cal in Calificacion.values) ...[
                       if (cal != Calificacion.dificil) const SizedBox(width: 10),
                       Expanded(
                         child: _BotonNota(
                           etiqueta: cal.etiqueta,
                           detalle: _cuando(p, cal),
-                          color: color,
                           onTap: _guardando ? null : () => _calificar(cal),
                         ),
                       ),
@@ -301,20 +296,19 @@ class _PantallaVocabularioState extends State<PantallaVocabulario> {
 
 /// Botón de calificación con "cuándo vuelve" debajo.
 class _BotonNota extends StatelessWidget {
-  const _BotonNota({required this.etiqueta, required this.detalle, required this.color, required this.onTap});
+  const _BotonNota({required this.etiqueta, required this.detalle, required this.onTap});
 
   final String etiqueta;
   final String detalle;
-  final MaterialColor color;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final oscuro = context.colores.oscuro;
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: oscuro ? color.shade900.withValues(alpha: 0.55) : color.shade50,
-        elevation: 0,
+    final c = context.colores;
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: c.tarjeta,
+        side: BorderSide(color: c.bordeLienzo, width: 1.2),
         padding: const EdgeInsets.symmetric(vertical: 10),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       ),
@@ -323,9 +317,8 @@ class _BotonNota extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(etiqueta,
-              style: TextStyle(color: oscuro ? color.shade200 : color.shade800, fontWeight: FontWeight.w700)),
-          Text(detalle,
-              style: TextStyle(fontSize: 11, color: (oscuro ? color.shade200 : color.shade800).withValues(alpha: 0.75))),
+              style: TextStyle(color: c.tinta, fontWeight: FontWeight.w700)),
+          Text(detalle, style: TextStyle(fontSize: 11, color: c.suave)),
         ],
       ),
     );

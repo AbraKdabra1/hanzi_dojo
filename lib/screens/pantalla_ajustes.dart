@@ -48,7 +48,10 @@ import 'pantalla_resumen_beta.dart';
 import '../idioma.dart';
 
 class PantallaAjustes extends StatefulWidget {
-  const PantallaAjustes({super.key});
+  const PantallaAjustes({super.key, this.versionNueva});
+
+  /// Si el inicio encontró una versión nueva, se avisa arriba de la lista.
+  final VersionNueva? versionNueva;
 
   @override
   State<PantallaAjustes> createState() => _PantallaAjustesState();
@@ -85,6 +88,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
   bool? _avisarVersiones;
   String _version = '';
   bool _buscandoVersion = false;
+  late VersionNueva? _versionNueva = widget.versionNueva;
 
   /// «Chino desde cero»: mientras lo cursas está en el inicio; si no, al
   /// final de esta lista (null = cargando).
@@ -139,6 +143,12 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
   Future<void> _cambiarAvisoVersiones(bool avisar) async {
     setState(() => _avisarVersiones = avisar);
     await DatosApp.de(context).guardarAvisarVersiones(avisar);
+  }
+
+  /// «Ahora no»: esta versión no se vuelve a ofrecer.
+  Future<void> _descartarVersion(VersionNueva nueva) async {
+    setState(() => _versionNueva = null);
+    await DatosApp.de(context).descartarVersion(nueva.version);
   }
 
   /// «Buscar ahora»: revisa en el momento (aunque el aviso esté apagado).
@@ -231,7 +241,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
         if (!ok) return;
         await Respaldo.importar(repo.base, datos);
         await _cargar();
-        _aviso(tr('Progreso importado ✓'));
+        _aviso(tr('Progreso importado'));
       });
 
   Future<void> _deshacer() => _mientrasOcupado(tr('deshacer la importación'), () async {
@@ -320,6 +330,10 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
+            if (_versionNueva case final nueva?) ...[
+              TarjetaVersionNueva(nueva: nueva, onDescartar: () => _descartarVersion(nueva)),
+              const SizedBox(height: 12),
+            ],
             TarjetaVidrio(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -423,7 +437,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
                         ),
                         segments: [
                           for (final (n, nombre) in HabitoRepositorio.opcionesMeta)
-                            ButtonSegment(value: n, label: Text('$nombre\n$n', textAlign: TextAlign.center)),
+                            ButtonSegment(value: n, label: Text('${tr(nombre)}\n$n', textAlign: TextAlign.center)),
                         ],
                         selected: {
                           HabitoRepositorio.opcionesMeta.any((o) => o.$1 == _metaDiaria)
@@ -856,7 +870,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
                 ),
                 child: Row(
                   children: [
-                    const Text('🌱', style: TextStyle(fontSize: 20)),
+                    const Icon(Icons.auto_stories_outlined),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(

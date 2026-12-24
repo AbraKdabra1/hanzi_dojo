@@ -58,7 +58,7 @@ class DatosLogros {
 class Logro {
   const Logro({
     required this.clave,
-    required this.emoji,
+    required this.sello,
     required String titulo,
     required String descripcion,
     required this.meta,
@@ -69,7 +69,9 @@ class Logro {
 
   /// Identificador fijo (es lo que se guarda en la base).
   final String clave;
-  final String emoji;
+
+  /// El carácter de su sello (widgets/simbolo.dart); ninguno se repite.
+  final String sello;
 
   /// Textos en español ({0} = argumentos[0]); se muestran con tr().
   final String tituloEs;
@@ -96,7 +98,7 @@ class Logros {
 
   static Logro _nivel(int n) => Logro(
         clave: 'nivel_$n',
-        emoji: n == 7 ? '🐉' : '🎓',
+        sello: '一二三四五六龙'[n - 1], // 龙, dragón: el nivel más alto
         titulo: '{0} completo',
         descripcion: 'Estudia todos los caracteres de {0}',
         argumentos: [nombreDeNivel(n)],
@@ -111,7 +113,7 @@ class Logros {
   static final todos = <Logro>[
     Logro(
       clave: 'primer_caracter',
-      emoji: '🖌️',
+      sello: '始', // comienzo
       titulo: 'Primer trazo',
       descripcion: 'Estudia tu primer carácter',
       meta: 1,
@@ -119,7 +121,7 @@ class Logros {
     ),
     Logro(
       clave: 'racha_7',
-      emoji: '🔥',
+      sello: '七', // siete
       titulo: 'Una semana',
       descripcion: 'Practica 7 días seguidos',
       meta: 7,
@@ -127,7 +129,7 @@ class Logros {
     ),
     Logro(
       clave: 'racha_30',
-      emoji: '🌙',
+      sello: '月', // mes
       titulo: 'Un mes',
       descripcion: 'Practica 30 días seguidos',
       meta: 30,
@@ -135,7 +137,7 @@ class Logros {
     ),
     Logro(
       clave: 'racha_100',
-      emoji: '🏮',
+      sello: '百', // cien
       titulo: 'Cien días',
       descripcion: 'Practica 100 días seguidos',
       meta: 100,
@@ -143,7 +145,7 @@ class Logros {
     ),
     Logro(
       clave: 'meta_7',
-      emoji: '🎯',
+      sello: '恒', // constancia
       titulo: 'Constancia',
       descripcion: 'Cumple tu meta diaria 7 días',
       meta: 7,
@@ -151,7 +153,7 @@ class Logros {
     ),
     Logro(
       clave: 'caracteres_100',
-      emoji: '🌱',
+      sello: '字', // carácter
       titulo: 'Cien caracteres',
       descripcion: 'Estudia 100 caracteres',
       meta: 100,
@@ -159,7 +161,7 @@ class Logros {
     ),
     Logro(
       clave: 'caracteres_500',
-      emoji: '🎋',
+      sello: '文', // escritura
       titulo: 'Quinientos caracteres',
       descripcion: 'Estudia 500 caracteres',
       meta: 500,
@@ -167,7 +169,7 @@ class Logros {
     ),
     Logro(
       clave: 'caracteres_1000',
-      emoji: '🌳',
+      sello: '千', // mil
       titulo: 'Mil caracteres',
       descripcion: 'Estudia 1,000 caracteres',
       meta: 1000,
@@ -175,7 +177,7 @@ class Logros {
     ),
     Logro(
       clave: 'caracteres_3000',
-      emoji: '🏯',
+      sello: '全', // completo
       titulo: 'Los 3,000',
       descripcion: 'Estudia los 3,000 caracteres HSK',
       meta: 3000,
@@ -184,7 +186,7 @@ class Logros {
     for (var n = 1; n <= 7; n++) _nivel(n),
     Logro(
       clave: 'palabras_100',
-      emoji: '💬',
+      sello: '词', // palabra
       titulo: 'Cien palabras',
       descripcion: 'Aprende 100 palabras del vocabulario',
       meta: 100,
@@ -192,7 +194,7 @@ class Logros {
     ),
     Logro(
       clave: 'palabras_1000',
-      emoji: '📚',
+      sello: '语', // lengua
       titulo: 'Mil palabras',
       descripcion: 'Aprende 1,000 palabras del vocabulario',
       meta: 1000,
@@ -200,7 +202,7 @@ class Logros {
     ),
     Logro(
       clave: 'oido_10',
-      emoji: '👂',
+      sello: '耳', // oído
       titulo: 'Oído fino',
       descripcion: 'Acierta 10 tonos seguidos',
       meta: 10,
@@ -208,7 +210,7 @@ class Logros {
     ),
     Logro(
       clave: 'libro_1',
-      emoji: '📖',
+      sello: '书', // libro
       titulo: 'Primer libro',
       descripcion: 'Termina un libro de «Leer»',
       meta: 1,
@@ -216,7 +218,7 @@ class Logros {
     ),
     Logro(
       clave: 'libros_todos',
-      emoji: '🏛️',
+      sello: '馆', // biblioteca (图书馆)
       titulo: 'Biblioteca completa',
       descripcion: 'Termina los libros de «Leer»',
       meta: 7,
@@ -224,7 +226,7 @@ class Logros {
     ),
     Logro(
       clave: 'repasos_1000',
-      emoji: '⛰️',
+      sello: '山', // montaña
       titulo: 'Mil repasos',
       descripcion: 'Haz 1,000 repasos y ejercicios',
       meta: 1000,

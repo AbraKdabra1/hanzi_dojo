@@ -9,8 +9,12 @@
 // Las pantallas no usan colores fijos (Colors.black87, grey.shade600…) sino
 // los de ColoresTinta, que cambian con el modo:
 //     final c = context.colores;   Text('Hola', style: TextStyle(color: c.tinta))
-// Los colores con significado propio (niveles HSK, tonos del pinyin, rojo de
-// error, verde de acierto) son iguales en los dos modos.
+//
+// Regla de color: tinta y papel, con UN acento (rojo ciruelo) que marca solo
+// lo que sigue: el renglón que toca, la calificación sugerida, hoy en el
+// calendario, el trazo que va. Verde y rojo (bien, mal) quedan para las
+// respuestas, y los colores del pinyin para los tonos (pinyin_helper.dart).
+// Fuera de aquí no hay colores sueltos: lo revisa test/calma_test.dart.
 //
 // Apariencia (Ajustes): Automática (la del teléfono), Clara u Oscura.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -45,6 +49,17 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
     required this.cuadricula,
     required this.silueta,
     required this.trazo,
+    required this.acento,
+    required this.textoAcento,
+    required this.bien,
+    required this.mal,
+    required this.burbuja,
+    required this.bordeBurbuja,
+    required this.cristal,
+    required this.cristalOpaco,
+    required this.brilloCristal,
+    required this.sombraCristal,
+    required this.rampa,
   });
 
   /// true en modo oscuro (para dibujos con variante nocturna: rama, lienzo).
@@ -80,6 +95,34 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
   /// Lienzo de escritura.
   final Color lienzo, bordeLienzo, cuadricula, silueta, trazo;
 
+  /// El único acento: marca lo que sigue. Y el texto que va encima de él.
+  final Color acento, textoAcento;
+
+  /// Respuesta correcta e incorrecta.
+  final Color bien, mal;
+
+  /// El círculo de los símbolos (widgets/simbolo.dart) y su borde.
+  final Color burbuja, bordeBurbuja;
+
+  /// PanelCristal: el degradado con desenfoque y sin él (ahorro de batería),
+  /// el brillo de la orilla y la sombra.
+  final List<Color> cristal, cristalOpaco;
+  final Color brilloCristal, sombraCristal;
+
+  /// Tinta de poco a mucho, para el calendario (el primero es «sin nada»).
+  final List<Color> rampa;
+
+  /// Lo que ya estudiaste (celdas de radicales y caracteres).
+  Color get visto => Color.alphaBlend(separador, tarjeta);
+
+  /// La línea que enseña el trazo correcto, sobre la pista roja: en tinta,
+  /// para que se distinga de ella.
+  Color get guia => tinta;
+
+  /// En los libros: el carácter que tocaste y lo que está sonando.
+  Color get marcado => tinta.withValues(alpha: 0.16);
+  Color get sonando => acento.withValues(alpha: oscuro ? 0.28 : 0.16);
+
   static const claro = ColoresTinta(
     oscuro: false,
     papelArriba: Color(0xFFF8F4EE),
@@ -102,6 +145,17 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
     cuadricula: Color(0xFFE0E0E0),
     silueta: Color(0x1F9E9E9E),
     trazo: Color(0xFF111111),
+    acento: Color(0xFF9E1F3D),
+    textoAcento: Colors.white,
+    bien: Color(0xFF2E7D32),
+    mal: Color(0xFFC62828),
+    burbuja: Color(0x99FFFFFF),
+    bordeBurbuja: Color(0x1A000000),
+    cristal: [Color(0xA6FFFFFF), Color(0x59FFFFFF)],
+    cristalOpaco: [Color(0xD9FFFFFF), Color(0xBFFFFFFF)],
+    brilloCristal: Color(0xE6FFFFFF),
+    sombraCristal: Color(0x12000000),
+    rampa: [Color(0x12000000), Color(0xFFD6CEC4), Color(0xFFA89D91), Color(0xFF6F655B), Color(0xFF2B2520)],
   );
 
   /// Noche de tinta: fondos casi negros y cálidos (en OLED, casi apagados),
@@ -128,6 +182,17 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
     cuadricula: Color(0xFF3A342E),
     silueta: Color(0x24FFFFFF),
     trazo: Color(0xFFF2ECE2),
+    acento: Color(0xFFFF8BA3),
+    textoAcento: Color(0xFF2B0A13),
+    bien: Color(0xFF81C784),
+    mal: Color(0xFFE57373),
+    burbuja: Color(0x1AFFFFFF),
+    bordeBurbuja: Color(0x1FFFFFFF),
+    cristal: [Color(0x33FFFFFF), Color(0x14FFFFFF)],
+    cristalOpaco: [Color(0xD92A2622), Color(0xCC1F1C19)],
+    brilloCristal: Color(0x2EFFFFFF),
+    sombraCristal: Color(0x59000000),
+    rampa: [Color(0x1AFFFFFF), Color(0xFF4A433B), Color(0xFF7A7065), Color(0xFFB0A598), Color(0xFFEDE6DB)],
   );
 
   @override
@@ -137,6 +202,7 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
   ColoresTinta lerp(ThemeExtension<ColoresTinta>? otro, double t) {
     if (otro is! ColoresTinta) return this;
     Color c(Color a, Color b) => Color.lerp(a, b, t)!;
+    List<Color> cs(List<Color> a, List<Color> b) => [for (var i = 0; i < a.length; i++) c(a[i], b[i])];
     return ColoresTinta(
       oscuro: t < 0.5 ? oscuro : otro.oscuro,
       papelArriba: c(papelArriba, otro.papelArriba),
@@ -159,6 +225,17 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
       cuadricula: c(cuadricula, otro.cuadricula),
       silueta: c(silueta, otro.silueta),
       trazo: c(trazo, otro.trazo),
+      acento: c(acento, otro.acento),
+      textoAcento: c(textoAcento, otro.textoAcento),
+      bien: c(bien, otro.bien),
+      mal: c(mal, otro.mal),
+      burbuja: c(burbuja, otro.burbuja),
+      bordeBurbuja: c(bordeBurbuja, otro.bordeBurbuja),
+      cristal: cs(cristal, otro.cristal),
+      cristalOpaco: cs(cristalOpaco, otro.cristalOpaco),
+      brilloCristal: c(brilloCristal, otro.brilloCristal),
+      sombraCristal: c(sombraCristal, otro.sombraCristal),
+      rampa: cs(rampa, otro.rampa),
     );
   }
 }
@@ -172,15 +249,22 @@ extension ColoresDelTema on BuildContext {
 ThemeData temaHanziDojo([Brightness brillo = Brightness.light]) {
   final oscuro = brillo == Brightness.dark;
   final c = oscuro ? ColoresTinta.oscuroTinta : ColoresTinta.claro;
+  final hoja = c.hoja.withValues(alpha: 1);
   return ThemeData(
     fontFamily: 'NotoSansSC',
     // Versión web: los emoji y símbolos viajan con la app (ver simbolos_web.dart).
     fontFamilyFallback: kIsWeb ? familiasSimbolosWeb : null,
+    // En grises y con la tinta como color principal: interruptores, cursores y
+    // campos de texto van en tinta. (Material sacaría de la semilla un rosa
+    // que competiría con el acento.)
     colorScheme: ColorScheme.fromSeed(
       seedColor: Colors.black,
       brightness: brillo,
-      surface: oscuro ? const Color(0xFF1E1B18) : null,
+      dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
+      surface: hoja,
       onSurface: c.tinta,
+      primary: Color.alphaBlend(c.boton, c.papelArriba),
+      onPrimary: c.textoBoton,
     ),
     useMaterial3: true,
     scaffoldBackgroundColor: Colors.transparent,
@@ -195,6 +279,14 @@ ThemeData temaHanziDojo([Brightness brillo = Brightness.light]) {
       systemOverlayStyle: oscuro ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
     ),
     dividerColor: c.separador,
+    // Los diálogos y las hojas que suben, del mismo papel.
+    dialogTheme: DialogThemeData(backgroundColor: hoja, surfaceTintColor: Colors.transparent),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: hoja,
+      modalBackgroundColor: hoja,
+      surfaceTintColor: Colors.transparent,
+      dragHandleColor: c.tenue.withValues(alpha: 0.5),
+    ),
     // Botones principales en tinta (negro de día, papel de noche), como el
     // botón «Estudiar» del inicio; sin el rosa que daría el color semilla.
     filledButtonTheme: FilledButtonThemeData(

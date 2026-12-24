@@ -6,7 +6,10 @@
 //
 // Solo corre si se pide (para que `flutter test` siga siendo rápido):
 //   CAPTURAS=1 flutter test test/capturas_test.dart
+// o solo algunas, por el principio de su nombre:
+//   CAPTURAS=01_,04 flutter test test/capturas_test.dart
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -18,11 +21,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hanzi_dojo/datos/base_datos.dart';
 import 'package:hanzi_dojo/datos/datos_app.dart';
 import 'package:hanzi_dojo/datos/desde_cero.dart';
+import 'package:hanzi_dojo/datos/logros.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
 import 'package:hanzi_dojo/datos/repositorio_habito.dart';
 import 'package:hanzi_dojo/datos/resumen_beta.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
 import 'package:hanzi_dojo/helpers/energia.dart';
+import 'package:hanzi_dojo/painters/geometria.dart';
 import 'package:hanzi_dojo/painters/rama_ciruelo.dart';
 import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
 import 'package:hanzi_dojo/screens/pantalla_bateria.dart';
@@ -31,13 +36,17 @@ import 'package:hanzi_dojo/screens/pantalla_bienvenida.dart';
 import 'package:hanzi_dojo/screens/pantalla_compartir.dart';
 import 'package:hanzi_dojo/screens/pantalla_creditos.dart';
 import 'package:hanzi_dojo/screens/pantalla_desde_cero.dart';
+import 'package:hanzi_dojo/screens/pantalla_errores.dart';
 import 'package:hanzi_dojo/screens/pantalla_estadisticas.dart';
 import 'package:hanzi_dojo/screens/pantalla_buscar_dibujo.dart';
 import 'package:hanzi_dojo/screens/pantalla_escucha.dart';
 import 'package:hanzi_dojo/screens/pantalla_examen.dart';
 import 'package:hanzi_dojo/screens/pantalla_estudio.dart';
+import 'package:hanzi_dojo/screens/pantalla_familia_radical.dart';
+import 'package:hanzi_dojo/screens/pantalla_frases.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
 import 'package:hanzi_dojo/screens/pantalla_lectura.dart';
+import 'package:hanzi_dojo/screens/pantalla_libro.dart';
 import 'package:hanzi_dojo/screens/pantalla_logros.dart';
 import 'package:hanzi_dojo/screens/pantalla_modo.dart';
 import 'package:hanzi_dojo/screens/pantalla_pinyin.dart';
@@ -51,10 +60,20 @@ import 'package:hanzi_dojo/idioma.dart';
 import 'package:hanzi_dojo/tema.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
 import 'package:hanzi_dojo/widgets/ejercicio.dart';
+import 'package:hanzi_dojo/widgets/fondo_tinta.dart';
+import 'package:hanzi_dojo/widgets/lienzo_escritura.dart';
+import 'package:hanzi_dojo/widgets/logro_dialogo.dart';
 import 'package:hanzi_dojo/widgets/preguntas_comprension.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 final _pedidas = Platform.environment.containsKey('CAPTURAS');
+
+/// ¿Se pidió esta captura? («1» = todas).
+bool _toca(String nombre) {
+  final cuales = Platform.environment['CAPTURAS'] ?? '';
+  return cuales == '1' || cuales.split(',').any((c) => c.isNotEmpty && nombre.startsWith(c));
+}
+
 final _clave = GlobalKey();
 
 Future<ByteData> _leerContenido() async =>
@@ -78,6 +97,32 @@ Future<void> _cargarFuentes() async {
   if (iconos.existsSync()) {
     final cargador = FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(iconos.readAsBytesSync())));
     await cargador.load();
+  }
+}
+
+/// Dibuja con el "dedo" un trazo del lienzo, siguiendo su mediana.
+Future<void> _trazar(WidgetTester t, int cual, {bool alReves = false}) async {
+  final lienzo = find.byType(LienzoEscritura);
+  final mediana = t.widget<LienzoEscritura>(lienzo).medianas[cual];
+  final puntos = alReves ? mediana.reversed.toList() : mediana;
+  final origen = t.getTopLeft(lienzo), tamano = t.getSize(lienzo);
+  Offset aPantalla(Offset p) => origen + GeometriaLienzo.aLienzo(p, tamano);
+  final gesto = await t.startGesture(aPantalla(puntos.first));
+  for (var i = 1; i < puntos.length; i++) {
+    for (var j = 1; j <= 6; j++) {
+      await gesto.moveTo(aPantalla(Offset.lerp(puntos[i - 1], puntos[i], j / 6)!));
+      await t.pump(const Duration(milliseconds: 8));
+    }
+  }
+  await gesto.up();
+  await t.pump(const Duration(milliseconds: 400));
+}
+
+/// Escribe el carácter entero.
+Future<void> _escribir(WidgetTester t) async {
+  final trazos = t.widget<LienzoEscritura>(find.byType(LienzoEscritura)).medianas.length;
+  for (var i = 0; i < trazos; i++) {
+    await _trazar(t, i);
   }
 }
 
@@ -106,9 +151,14 @@ void main() {
 
   /// Muestra [pantalla], deja que cargue sus datos (consultas reales) y guarda
   /// la captura como build/capturas/[nombre]_{claro,oscuro}.png ([escala] 2 =
-  /// 720 × 1600; 3 = la resolución completa, 1080 × 2400).
+  /// 720 × 1600; 3 = la resolución completa, 1080 × 2400). Con [alMomento] no
+  /// espera después de [accion] (para lo que se mueve).
   Future<void> capturar(WidgetTester tester, String nombre, Widget pantalla,
-      {Future<void> Function(WidgetTester)? accion, double escala = 2, bool soloClaro = false}) async {
+      {Future<void> Function(WidgetTester)? accion,
+      double escala = 2,
+      bool soloClaro = false,
+      bool alMomento = false}) async {
+    if (!_toca(nombre)) return;
     for (final oscuro in soloClaro ? [false] : [false, true]) {
       await tester.pumpWidget(RepaintBoundary(
         key: _clave,
@@ -132,7 +182,7 @@ void main() {
       await esperar();
       if (accion != null) {
         await accion(tester);
-        await esperar();
+        if (!alMomento) await esperar();
       }
       final caja = tester.renderObject<RenderRepaintBoundary>(find.byKey(_clave));
       await tester.runAsync(() async {
@@ -240,11 +290,25 @@ void main() {
     await capturar(tester, '01b_inicio_ahorro', const PantallaInicio());
     Energia.ahorro.value = false;
     await capturar(tester, '02_modo', const PantallaModo(),
-        accion: (t) => t.tap(find.text('Soy novato'), warnIfMissed: false));
+        accion: (t) => t.tap(find.text('Experto'), warnIfMissed: false));
+    await tester.runAsync(() => repo.guardarModoNovato(true));
     await capturar(tester, '03_niveles', const PantallaSeleccion(modoNovato: true));
     await capturar(tester, '04_estudio', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true));
+    await capturar(tester, '04b_estudio_mas', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true),
+        accion: (t) => t.tap(find.text('Más'), warnIfMissed: false));
+    // Escrito sin errores (la calificación sugerida) y con el primer trazo
+    // dibujado al revés (la pista).
+    await capturar(tester, '04c_calificar', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true),
+        accion: _escribir);
+    await capturar(tester, '04d_al_reves', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true),
+        alMomento: true, accion: (t) async {
+      await _trazar(t, 0, alReves: true);
+      await t.pump(const Duration(milliseconds: 300));
+    });
     await capturar(tester, '05_radicales', const PantallaRadicales(modoNovato: true));
+    await capturar(tester, '05b_familia', const PantallaFamiliaRadical(numero: 38, modoNovato: true));
     await capturar(tester, '06_biblioteca', const PantallaBiblioteca());
+    await capturar(tester, '06b_libro', PantallaLibro(libro: libro));
     await capturar(tester, '07_lectura', PantallaLectura(libro: libro, capitulos: capitulos, indice: 0));
     await capturar(tester, '07b_ficha', PantallaLectura(libro: libro, capitulos: capitulos, indice: 0),
         accion: (t) => t.tap(find.text('四').first, warnIfMissed: false));
@@ -258,7 +322,17 @@ void main() {
       await t.tap(opciones.at(6), warnIfMissed: false);
     });
     await capturar(tester, '08_estadisticas', const PantallaEstadisticas());
-    await capturar(tester, '09_ajustes', const PantallaAjustes());
+    // Con una versión nueva: se avisa aquí, no en el inicio.
+    await capturar(
+        tester,
+        '09_ajustes',
+        PantallaAjustes(
+          versionNueva: VersionNueva(
+            version: '2.1.0-beta.3',
+            pagina: Uri.parse('https://github.com/AbraKdabra1/hanzi_dojo/releases'),
+            descarga: Uri.parse('https://github.com/AbraKdabra1/hanzi_dojo/releases'),
+          ),
+        ));
     await capturar(tester, '09b_ajustes_versiones', const PantallaAjustes(), accion: (t) async {
       await t.scrollUntilVisible(find.text('Enviar mi opinión'), 300, scrollable: find.byType(Scrollable).first);
     });
@@ -266,7 +340,9 @@ void main() {
       await t.enterText(find.byType(TextField), 'El tutorial se entiende muy bien. No sabía dónde estaban los tonos.');
     });
     await capturar(tester, '10_bateria', const PantallaBateria());
+    await capturar(tester, '10b_errores', const PantallaErrores());
     await capturar(tester, '11_practica', const PantallaPractica());
+    await capturar(tester, '11b_frases', const PantallaFrases());
     await capturar(tester, '12_tonos', const PantallaTonos(nivel: 1),
         accion: (t) => t.tap(find.text('3.º tono'), warnIfMissed: false));
     await capturar(tester, '12b_tonos_palabras', const PantallaTonos(nivel: 2),
@@ -278,8 +354,36 @@ void main() {
       await t.enterText(find.byType(TextField), 'ni3hao');
     });
     await capturar(tester, '16_logros', const PantallaLogros());
+    // Con algunos ganados, y el aviso de que ganaste uno.
+    await tester.runAsync(() async {
+      for (final (i, clave) in ['primer_caracter', 'racha_7', 'caracteres_100'].indexed) {
+        await base.db.insert('logros', {'clave': clave, 'momento': 1790000000 + i * 86400});
+      }
+    });
+    await capturar(tester, '16b_logros_ganados', const PantallaLogros());
+    await capturar(tester, '16c_logro_nuevo', const PantallaLogros(), accion: (t) async {
+      unawaited(mostrarLogrosNuevos(t.element(find.byType(PantallaLogros)), [Logros.todos[1]]));
+    });
+    await tester.runAsync(() => base.db.delete('logros'));
+    await capturar(
+        tester,
+        '13b_fin_de_ronda',
+        FondoTintaChina(
+          child: Scaffold(body: ResumenRonda(aciertos: 8, total: 10, onOtraRonda: () {})),
+        ));
     await capturar(tester, '17_compartir', const PantallaCompartir());
     await capturar(tester, '18_simulacro', const PantallaExamen.simulacro(nivel: 1));
+    // Los resultados: sin saber ninguna.
+    Future<void> sinSaber(WidgetTester t) async {
+      for (var i = 0; i < 40 && find.text('No lo sé').evaluate().isNotEmpty; i++) {
+        await t.tap(find.text('No lo sé'), warnIfMissed: false);
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+        await t.pump(const Duration(milliseconds: 400));
+      }
+    }
+
+    await capturar(tester, '18b_resultado', const PantallaExamen.simulacro(nivel: 1), accion: sinSaber);
+    await capturar(tester, '18c_ubicacion', const PantallaExamen.ubicacion(), accion: sinSaber);
     await capturar(tester, '19_buscar_dibujo', const PantallaBuscarDibujo());
     await capturar(tester, '19b_apoyo', const PantallaCreditos(), accion: (t) async {
       await t.scrollUntilVisible(find.text('Apoyar el proyecto'), 300, scrollable: find.byType(Scrollable).first);

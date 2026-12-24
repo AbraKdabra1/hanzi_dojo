@@ -3,12 +3,16 @@
 //
 // Primero, las frases esenciales (pantalla_frases.dart): lo que hay que saber
 // decir sí o sí, sin importar el nivel.
-// Después, cuatro ejercicios que usan las grabaciones de hablantes nativos:
+// Después, con el nivel HSK que elijas (se recuerda), lo que usa las
+// grabaciones de hablantes nativos:
 //   · Tonos        → oír una sílaba (o una palabra) y elegir su tono.
 //   · Escucha      → oír una palabra y elegir su carácter o su significado.
 //   · Vocabulario  → repaso espaciado de las palabras HSK (no solo caracteres).
 //   · Pinyin       → ver una palabra y escribir cómo se lee.
-// Para esos se elige el nivel HSK (se recuerda).
+// Y al final, los exámenes: el simulacro y el de ubicación.
+//
+// Un renglón por ejercicio y una línea por renglón. Solo se marca con el
+// acento lo que tiene algo por repasar hoy (lo primero que haya).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
@@ -20,7 +24,7 @@ import '../tema.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
-import '../widgets/tarjeta_vidrio.dart';
+import '../widgets/simbolo.dart';
 import 'pantalla_escucha.dart';
 import 'pantalla_examen.dart';
 import 'pantalla_frases.dart';
@@ -38,7 +42,9 @@ class PantallaPractica extends StatefulWidget {
 
 class _PantallaPracticaState extends State<PantallaPractica> {
   int _nivel = 1;
-  int? _pendientes;
+
+  /// Palabras por repasar hoy.
+  int _pendientes = 0;
   AvancePalabras? _avance;
   int? _mejorSimulacro;
 
@@ -85,148 +91,88 @@ class _PantallaPracticaState extends State<PantallaPractica> {
     _cargar();
   }
 
+  static String _porRepasar(int n) => tr('{0} por repasar hoy', [n]);
+
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
-    final avance = _avance;
-    final pendientes = _pendientes ?? 0;
     return FondoTintaChina(
       child: Scaffold(
-        appBar: BarraSuperior(titulo: tr('Practicar con audio'), subtitulo: tr('Grabaciones de hablantes nativos')),
+        appBar: BarraSuperior(titulo: tr('Practicar')),
         body: ListView(
-          padding: const EdgeInsets.only(bottom: 32),
+          padding: const EdgeInsets.fromLTRB(0, 8, 0, 32),
           children: [
-            const SizedBox(height: 8),
-            _Ejercicio(
-              emoji: '💬',
-              titulo: tr('Frases esenciales'),
-              texto: _frasesPendientes > 0
-                  ? tr('Lo que hay que saber decir. Hoy tienes {0} por repasar.', [_frasesPendientes])
-                  : tr('Lo que hay que saber decir: saludos, compras, comida, emergencias…'),
-              insignia: _frasesPendientes > 0 ? '$_frasesPendientes' : null,
-              pie: switch (_avanceFrases) {
-                (final practicadas, final total) when total > 0 => BarraAvance(valor: practicadas, total: total),
-                _ => null,
-              },
-              onTap: () => _ir(const PantallaFrases()),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-              child: Text(tr('Nivel'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.tenue)),
-            ),
+            TarjetaFilas(filas: [
+              FilaLista(
+                hanzi: '说',
+                titulo: tr('Frases esenciales'),
+                detalle: _frasesPendientes > 0 ? _porRepasar(_frasesPendientes) : tr('Lo básico para hablar'),
+                sigue: _frasesPendientes > 0,
+                dato: switch (_avanceFrases) {
+                  (final practicadas, final total) when total > 0 => '$practicadas / $total',
+                  _ => null,
+                },
+                onTap: () => _ir(const PantallaFrases()),
+              ),
+            ]),
+            const SizedBox(height: 20),
             SelectorNivel(nivel: _nivel, onCambio: _cambiarNivel),
-            const SizedBox(height: 16),
-            _Ejercicio(
-              emoji: '🎵',
-              titulo: tr('Tonos'),
-              texto: tr('Oye una sílaba y elige su tono. Con palabras de dos sílabas, los dos.'),
-              onTap: () => _ir(PantallaTonos(nivel: _nivel)),
-            ),
-            _Ejercicio(
-              emoji: '👂',
-              titulo: tr('Escucha'),
-              texto: tr('Oye una palabra y elige cuál es: por su carácter o por su significado.'),
-              onTap: () => _ir(PantallaEscucha(nivel: _nivel)),
-            ),
-            _Ejercicio(
-              emoji: '📖',
-              titulo: tr('Vocabulario'),
-              texto: pendientes > 0
-                  ? tr('Repaso espaciado de palabras HSK. Hoy tienes {0} por repasar.', [pendientes])
-                  : tr('Repaso espaciado de las palabras HSK, como con los caracteres.'),
-              insignia: pendientes > 0 ? '$pendientes' : null,
-              pie: avance == null
-                  ? null
-                  : BarraAvance(valor: avance.estudiadas, total: avance.total),
-              onTap: () => _ir(PantallaVocabulario(nivel: _nivel)),
-            ),
-            _Ejercicio(
-              emoji: '⌨️',
-              titulo: tr('Pinyin'),
-              texto: tr('Ve una palabra y escribe cómo se lee, con sus tonos.'),
-              onTap: () => _ir(PantallaPinyin(nivel: _nivel)),
-            ),
-            _Ejercicio(
-              emoji: '📝',
-              titulo: tr('Simulacro HSK'),
-              texto: _mejorSimulacro == null
-                  ? tr('30 preguntas en 12 minutos: escucha, lectura y caracteres. Se aprueba con 60.')
-                  : tr('30 preguntas en 12 minutos. Tu mejor calificación en este nivel: {0}.', [_mejorSimulacro]),
-              onTap: () => _ir(PantallaExamen.simulacro(nivel: _nivel)),
-            ),
-            _Ejercicio(
-              emoji: '🧭',
-              titulo: tr('Examen de ubicación'),
-              texto: tr('Unas preguntas por nivel para saber por dónde empezar.'),
-              onTap: () => _ir(const PantallaExamen.ubicacion()),
-            ),
+            const SizedBox(height: 12),
+            TarjetaFilas(filas: [
+              FilaLista(
+                hanzi: '调',
+                titulo: tr('Tonos'),
+                detalle: tr('Oye una sílaba y elige su tono'),
+                onTap: () => _ir(PantallaTonos(nivel: _nivel)),
+              ),
+              FilaLista(
+                hanzi: '听',
+                titulo: tr('Escucha'),
+                detalle: tr('Oye una palabra y elige cuál es'),
+                onTap: () => _ir(PantallaEscucha(nivel: _nivel)),
+              ),
+              FilaLista(
+                hanzi: '词',
+                titulo: tr('Vocabulario'),
+                detalle: _pendientes > 0 ? _porRepasar(_pendientes) : tr('Las palabras del nivel'),
+                sigue: _pendientes > 0 && _frasesPendientes == 0,
+                dato: switch (_avance) {
+                  final a? => '${a.estudiadas} / ${a.total}',
+                  _ => null,
+                },
+                onTap: () => _ir(PantallaVocabulario(nivel: _nivel)),
+              ),
+              FilaLista(
+                hanzi: '拼',
+                titulo: tr('Pinyin'),
+                detalle: tr('Escribe cómo se lee'),
+                onTap: () => _ir(PantallaPinyin(nivel: _nivel)),
+              ),
+            ]),
+            const SizedBox(height: 20),
+            TarjetaFilas(filas: [
+              FilaLista(
+                hanzi: '考',
+                titulo: tr('Simulacro HSK'),
+                detalle: tr('30 preguntas en 12 minutos'),
+                dato: _mejorSimulacro == null ? null : tr('Mejor: {0}', [_mejorSimulacro]),
+                onTap: () => _ir(PantallaExamen.simulacro(nivel: _nivel)),
+              ),
+              FilaLista(
+                hanzi: '测',
+                titulo: tr('Examen de ubicación'),
+                detalle: tr('Para saber por dónde empezar'),
+                onTap: () => _ir(const PantallaExamen.ubicacion()),
+              ),
+            ]),
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+              padding: const EdgeInsets.fromLTRB(24, 18, 24, 0),
               child: Text(
-                tr('Consejo: mantén presionado cualquier botón de sonido para oírlo más lento. En Ajustes puedes hacer que todas las grabaciones suenen lentas.'),
+                tr('Mantén presionado un botón de sonido para oírlo más lento.'),
+                textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: c.tenue, height: 1.4),
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Ejercicio extends StatelessWidget {
-  const _Ejercicio({
-    required this.emoji,
-    required this.titulo,
-    required this.texto,
-    required this.onTap,
-    this.insignia,
-    this.pie,
-  });
-
-  final String emoji;
-  final String titulo;
-  final String texto;
-  final VoidCallback onTap;
-
-  /// Numerito a la derecha (repasos pendientes).
-  final String? insignia;
-
-  /// Algo debajo del texto (barra de avance).
-  final Widget? pie;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colores;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: TarjetaVidrio(
-        onTap: onTap,
-        child: Row(
-          children: [
-            Text(emoji, style: const TextStyle(fontSize: 32)),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(titulo, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 4),
-                  Text(texto, style: TextStyle(fontSize: 13, color: c.suave, height: 1.35)),
-                  if (pie != null) ...[const SizedBox(height: 8), pie!],
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            if (insignia != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: c.boton, borderRadius: BorderRadius.circular(10)),
-                child: Text(insignia!,
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.textoBoton)),
-              )
-            else
-              Icon(Icons.arrow_forward_ios, size: 14, color: c.tenue),
           ],
         ),
       ),

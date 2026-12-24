@@ -2,28 +2,25 @@
 // pantalla_inicio.dart — Pantalla principal
 //
 // - Resumen del día: anillo con lo que llevas de tu meta diaria y tu racha
-//   (🔥; 🛡️ si el protector la salvó).
+//   (con un escudo si el protector la salvó). Al tocarlo, «Mi progreso»
+//   (pantalla_estadisticas.dart), y desde ahí los logros.
 // - Al volver de estudiar: aplica el protector de racha si hace falta, avisa
 //   si cumpliste la meta y muestra los logros nuevos (fase 6).
 // - Una lista de cristal (widgets/tarjeta_vidrio.dart, PanelCristal), cada
-//   renglón con lo que te toca:
-//     ✍️ Estudiar  → repasos pendientes y nuevos de hoy (pantalla_modo.dart)
-//     🎧 Practicar → palabras por repasar; tonos, escucha… (pantalla_practica.dart)
-//     📖 Leer      → por dónde ibas (pantalla_biblioteca.dart)
-// - Estadísticas y Ajustes.
+//   renglón con lo que te toca en una línea. El que sigue va en el acento:
+//     写 Estudiar  → repasos pendientes y nuevos de hoy (pantalla_modo.dart)
+//     练 Practicar → palabras por repasar; tonos, escucha… (pantalla_practica.dart)
+//     读 Leer      → por dónde ibas (pantalla_biblioteca.dart)
+// - Ajustes, con un punto si hay una versión nueva.
 // - La primera vez, tras el tutorial: «¿Nunca has estudiado chino?». Si
-//   eliges empezar desde cero, «🌱 Chino desde cero» va primero en la lista y
+//   eliges empezar desde cero, 始 «Chino desde cero» va primero en la lista y
 //   Estudiar, Practicar y Leer tienen candado hasta terminar las seis
 //   lecciones (o desbloquearlas ya); ver pantalla_desde_cero.dart y
 //   datos/desde_cero.dart.
-// - Abajo, una frase que cambia cada 4 segundos con un giro suave (solo
-//   mientras la pantalla se ve: con otra pantalla encima o la app en segundo
-//   plano el reloj se detiene, para no gastar batería).
 // - Fondo: rama de ciruelo en flor que se mece con el viento y suelta pétalos
 //   (ver fondo_tinta.dart y painters/rama_ciruelo.dart).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -40,13 +37,13 @@ import '../widgets/apoyo.dart';
 import '../widgets/aviso_version.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/logro_dialogo.dart';
+import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import 'pantalla_ajustes.dart';
 import 'pantalla_bienvenida.dart';
 import 'pantalla_biblioteca.dart';
 import 'pantalla_desde_cero.dart';
 import 'pantalla_estadisticas.dart';
-import 'pantalla_logros.dart';
 import 'pantalla_modo.dart';
 import 'pantalla_practica.dart';
 import '../idioma.dart';
@@ -58,16 +55,7 @@ class PantallaInicio extends StatefulWidget {
   State<PantallaInicio> createState() => _PantallaInicioState();
 }
 
-class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObserver {
-  static List<String> get _frases => [
-    tr('El viaje de mil millas comienza con un solo paso.'),
-    tr('Aprender es un tesoro que seguirá a su dueño a todas partes.'),
-    tr('No temas ir despacio, teme solo a detenerte.'),
-    tr('Con suficiente constancia, una barra de hierro se vuelve aguja.'),
-  ];
-  int _indiceFrase = 0;
-  Timer? _temporizador;
-
+class _PantallaInicioState extends State<PantallaInicio> {
   /// Repasos de escritura pendientes (null = cargando), nuevos de hoy y el
   /// límite diario de nuevos.
   int? _repasos;
@@ -83,17 +71,14 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
   int _hoy = 0;
   int _metaDiaria = HabitoRepositorio.metaPorDefecto;
 
-  /// La racha sigue gracias al protector (se ve un 🛡️).
+  /// La racha sigue gracias al protector (se ve un escudo).
   bool _protegida = false;
-
-  bool _visible = true;
-  bool _enPrimerPlano = true;
 
   /// El tutorial se revisa una sola vez por apertura de la app.
   bool _tutorialRevisado = false;
 
   /// La versión nueva también (helpers/actualizaciones.dart); si hay una,
-  /// se avisa arriba.
+  /// Ajustes lleva un punto y ahí se ofrece.
   bool _versionRevisada = false;
   VersionNueva? _versionNueva;
 
@@ -106,42 +91,7 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _cargarResumen());
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // false mientras otra pantalla está encima.
-    _visible = ModalRoute.of(context)?.isCurrent ?? true;
-    _actualizarFrases();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    _enPrimerPlano = state == AppLifecycleState.resumed;
-    _actualizarFrases();
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _temporizador?.cancel();
-    super.dispose();
-  }
-
-  /// El reloj de las frases corre solo mientras la pantalla se ve.
-  void _actualizarFrases() {
-    final correr = _visible && _enPrimerPlano;
-    if (correr && _temporizador == null) {
-      _temporizador = Timer.periodic(const Duration(seconds: 4), (_) {
-        if (mounted) setState(() => _indiceFrase = (_indiceFrase + 1) % _frases.length);
-      });
-    } else if (!correr && _temporizador != null) {
-      _temporizador!.cancel();
-      _temporizador = null;
-    }
   }
 
   Future<void> _cargarResumen() async {
@@ -220,13 +170,13 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
     if (cubiertos.isNotEmpty) {
       aviso.showSnackBar(SnackBar(
         content: Text(cubiertos.length == 1
-            ? tr('🛡️ Tu protector de racha cubrió el día que no practicaste. Hay uno por semana.')
-            : tr('🛡️ Tus protectores de racha cubrieron {0} días.', [cubiertos.length])),
+            ? tr('Tu protector de racha cubrió el día que no practicaste. Hay uno por semana.')
+            : tr('Tus protectores de racha cubrieron {0} días.', [cubiertos.length])),
         duration: const Duration(seconds: 5),
       ));
     }
     if (celebrarMeta) {
-      aviso.showSnackBar(SnackBar(content: Text(tr('🎯 ¡Meta del día cumplida! {0} de {1}', [hoy, metaDiaria]))));
+      aviso.showSnackBar(SnackBar(content: Text(tr('¡Meta del día cumplida! {0} de {1}', [hoy, metaDiaria]))));
     }
     if (logros.isNotEmpty) {
       await mostrarLogrosNuevos(context, logros);
@@ -259,9 +209,13 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
     setState(() => _versionNueva = nueva);
   }
 
-  Future<void> _descartarVersion(VersionNueva nueva) async {
-    setState(() => _versionNueva = null);
-    await DatosApp.de(context).descartarVersion(nueva.version);
+  /// Ajustes ofrece la versión nueva; si ahí tocaste «Ahora no», se quita el
+  /// punto.
+  Future<void> _irAjustes() async {
+    final repo = DatosApp.de(context);
+    await _ir(PantallaAjustes(versionNueva: _versionNueva));
+    final descartada = await repo.versionDescartada();
+    if (mounted && _versionNueva?.version == descartada) setState(() => _versionNueva = null);
   }
 
   Future<void> _ir(Widget pantalla) async {
@@ -357,53 +311,71 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
   }
 
   String get _textoPracticar => switch (_palabras) {
-        0 => tr('Tonos, escucha, vocabulario y pinyin'),
-        1 => tr('1 palabra por repasar · tonos, escucha…'),
-        final n => tr('{0} palabras por repasar · tonos, escucha…', [n]),
+        0 => tr('Tonos, escucha y vocabulario'),
+        1 => tr('1 palabra por repasar'),
+        final n => tr('{0} palabras por repasar', [n]),
       };
 
   String get _textoLeer {
     final lectura = _lectura;
-    if (lectura == null) return tr('Cuentos y leyendas por nivel, con audio');
+    if (lectura == null) return tr('Cuentos y leyendas con audio');
     final (libro, capitulo) = lectura;
     if (libro.capitulosLeidos >= libro.capitulos) return tr('Terminaste {0}: elige otro', [libro.titulo]);
-    return tr('Sigue: {0} · capítulo {1}', [libro.titulo, math.min(capitulo + 1, libro.capitulos)]);
+    return tr('{0} · capítulo {1}', [libro.titulo, math.min(capitulo + 1, libro.capitulos)]);
+  }
+
+  /// Lo que toca ahora, en orden: las lecciones, escribir, las palabras y, con
+  /// todo al día, leer.
+  _Toca? get _sigue {
+    if (_repasos == null) return null; // aún cargando
+    if (_ruta?.enInicio ?? false) return _Toca.desdeCero;
+    if (_repasos! > 0 || _meta > _nuevosHoy) return _Toca.estudiar;
+    return _palabras > 0 ? _Toca.practicar : _Toca.leer;
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
+    final pista = _bloqueado ? tr('Se abre al terminar «Chino desde cero»') : null;
+    final sigue = _sigue;
     // Con candado, cada renglón dice para qué sirve (aún no hay nada
     // pendiente); al tocarlo se explica cuánto falta.
     final filas = <Widget>[
       // Mientras cursas «Chino desde cero», va primero: es lo que toca.
       if (_ruta?.enInicio ?? false)
-        _FilaInicio(
-          emoji: '🌱',
+        FilaLista(
+          hanzi: '始',
           titulo: tr('Chino desde cero'),
-          subtitulo: tr('{0} de {1} lecciones', [_lecciones.length, DesdeCeroRepositorio.totalLecciones]),
+          detalle: tr('{0} de {1} lecciones', [_lecciones.length, DesdeCeroRepositorio.totalLecciones]),
           avance: _lecciones.length / DesdeCeroRepositorio.totalLecciones,
+          sigue: sigue == _Toca.desdeCero,
           onTap: () => _ir(const PantallaDesdeCero()),
         ),
-      _FilaInicio(
-        emoji: '✍️',
+      FilaLista(
+        hanzi: '写',
         titulo: tr('Estudiar'),
-        subtitulo: _bloqueado ? tr('Escribe caracteres, trazo a trazo') : _textoEstudiar,
+        detalle: _bloqueado ? tr('Escribe trazo a trazo') : _textoEstudiar,
+        sigue: sigue == _Toca.estudiar,
         bloqueado: _bloqueado,
+        pista: pista,
         onTap: () => _abrir(const PantallaModo()),
       ),
-      _FilaInicio(
-        emoji: '🎧',
+      FilaLista(
+        hanzi: '练',
         titulo: tr('Practicar'),
-        subtitulo: _bloqueado ? tr('Tonos, escucha, vocabulario y pinyin') : _textoPracticar,
+        detalle: _bloqueado ? tr('Tonos, escucha y vocabulario') : _textoPracticar,
+        sigue: sigue == _Toca.practicar,
         bloqueado: _bloqueado,
+        pista: pista,
         onTap: () => _abrir(const PantallaPractica()),
       ),
-      _FilaInicio(
-        emoji: '📖',
+      FilaLista(
+        hanzi: '读',
         titulo: tr('Leer'),
-        subtitulo: _bloqueado ? tr('Cuentos y leyendas por nivel, con audio') : _textoLeer,
+        detalle: _bloqueado ? tr('Cuentos y leyendas con audio') : _textoLeer,
+        sigue: sigue == _Toca.leer,
         bloqueado: _bloqueado,
+        pista: pista,
         onTap: () => _abrir(const PantallaBiblioteca()),
       ),
     ];
@@ -421,31 +393,25 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
                 child: IntrinsicHeight(
                   child: Column(
             children: [
-              Row(
-                children: [
-                  IconButton(
-                    icon: Icon(Icons.emoji_events_outlined, color: c.icono),
-                    tooltip: tr('Logros'),
-                    onPressed: () => _ir(const PantallaLogros()),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: IconButton(
+                  icon: Badge(
+                    isLabelVisible: _versionNueva != null,
+                    smallSize: 9,
+                    backgroundColor: c.acento,
+                    child: Icon(Icons.settings_outlined, color: c.icono),
                   ),
-                  const Spacer(),
-                  IconButton(
-                    icon: Icon(Icons.settings_outlined, color: c.icono),
-                    tooltip: tr('Ajustes y créditos'),
-                    onPressed: () => _ir(const PantallaAjustes()),
-                  ),
-                ],
-              ),
-              if (_versionNueva case final nueva?)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                  child: TarjetaVersionNueva(nueva: nueva, onDescartar: () => _descartarVersion(nueva)),
+                  tooltip: _versionNueva == null
+                      ? tr('Ajustes y créditos')
+                      : tr('Ajustes: hay una versión nueva'),
+                  onPressed: _irAjustes,
                 ),
+              ),
               const Spacer(),
-              const Text('梅字', style: TextStyle(fontSize: 48, fontWeight: FontWeight.w400, letterSpacing: 10)),
-              const SizedBox(height: 2),
-              Text('Meizi Hanzi', style: TextStyle(fontSize: 14, color: c.tenue, letterSpacing: 2)),
-              const SizedBox(height: 22),
+              const Text('梅字', style: TextStyle(fontSize: 36, fontWeight: FontWeight.w400, letterSpacing: 8)),
+              Text('Meizi Hanzi', style: TextStyle(fontSize: 13, color: c.tenue, letterSpacing: 2)),
+              const SizedBox(height: 26),
 
               // El día y la lista, del mismo ancho (cristal: ver PanelCristal).
               Padding(
@@ -460,68 +426,17 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
                         protegida: _protegida,
                         hoy: _hoy,
                         metaDiaria: _metaDiaria,
+                        onTap: () => _ir(const PantallaEstadisticas()),
                       ),
                       const SizedBox(height: 14),
-                      PanelCristal(
-                        child: Column(
-                          children: [
-                            for (var i = 0; i < filas.length; i++) ...[
-                              if (i > 0) Divider(height: 1, thickness: 1, indent: 74, color: c.separador),
-                              filas[i],
-                            ],
-                          ],
-                        ),
-                      ),
+                      PanelCristal(child: ListaFilas(filas: filas)),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
-
-              // Estadísticas (con fondo de papel translúcido: si un pétalo
-              // pasa por detrás, el texto se sigue leyendo bien).
-              TextButton.icon(
-                style: TextButton.styleFrom(
-                  backgroundColor: c.translucido,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                ),
-                icon: Icon(Icons.pie_chart_outline, color: c.suave, size: 20),
-                label: Text(tr('Ver mis estadísticas'),
-                    style: TextStyle(color: c.suave, fontSize: 15, fontWeight: FontWeight.w500)),
-                onPressed: () => _ir(const PantallaEstadisticas()),
-              ),
-              const Spacer(),
-
-              // Frase que gira cada 4 s
-              SizedBox(
-                height: 60,
-                width: double.infinity,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 30),
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 600),
-                    transitionBuilder: (child, animacion) {
-                      final giro = Tween(begin: math.pi / 2, end: 0.0)
-                          .animate(CurvedAnimation(parent: animacion, curve: Curves.easeOutCubic));
-                      return AnimatedBuilder(
-                        animation: animacion,
-                        child: child,
-                        builder: (context, child) => Transform(
-                          transform: Matrix4.rotationX(giro.value),
-                          alignment: Alignment.center,
-                          child: Opacity(opacity: animacion.value, child: child),
-                        ),
-                      );
-                    },
-                    child: Text(
-                      _frases[_indiceFrase],
-                      key: ValueKey<int>(_indiceFrase),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: c.suave, fontStyle: FontStyle.italic, fontSize: 14),
-                    ),
-                  ),
-                ),
-              ),
+              // Más aire abajo que arriba: la lista queda al alcance del
+              // pulgar sin pegarse a la orilla.
+              const Spacer(flex: 2),
               const SizedBox(height: 16),
             ],
                   ),
@@ -535,101 +450,15 @@ class _PantallaInicioState extends State<PantallaInicio> with WidgetsBindingObse
   }
 }
 
-/// Un renglón de la lista del inicio: emoji, qué es, lo que te toca y ›.
-/// Con candado se ve apagado y al tocarlo explica por qué; [avance] dibuja
-/// una barrita (las lecciones de «Chino desde cero»).
-class _FilaInicio extends StatelessWidget {
-  const _FilaInicio({
-    required this.emoji,
-    required this.titulo,
-    required this.subtitulo,
-    required this.onTap,
-    this.bloqueado = false,
-    this.avance,
-  });
+/// El renglón que va en el acento.
+enum _Toca { desdeCero, estudiar, practicar, leer }
 
-  final String emoji;
-  final String titulo;
-  final String subtitulo;
-  final VoidCallback onTap;
-  final bool bloqueado;
-  final double? avance;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colores;
-    final apagado = bloqueado ? 0.55 : 1.0;
-    return Semantics(
-      button: true,
-      hint: bloqueado ? tr('Se abre al terminar «Chino desde cero»') : null,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 13, 14, 13),
-          child: Row(
-            children: [
-              // El emoji en una burbuja de cristal más clara (el lector de
-              // pantalla no lo dice: basta con el título).
-              ExcludeSemantics(
-                child: Opacity(
-                  opacity: apagado,
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: c.oscuro ? const Color(0x1AFFFFFF) : const Color(0x99FFFFFF),
-                      border: Border.all(color: c.oscuro ? const Color(0x1FFFFFFF) : const Color(0xFFFFFFFF)),
-                    ),
-                    child: Text(emoji, style: const TextStyle(fontSize: 22)),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Opacity(
-                  opacity: bloqueado ? 0.7 : 1,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(titulo, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.tinta)),
-                      const SizedBox(height: 2),
-                      Text(subtitulo, style: TextStyle(fontSize: 13, color: c.suave, height: 1.3)),
-                      if (avance case final a?) ...[
-                        const SizedBox(height: 7),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(3),
-                          child: LinearProgressIndicator(
-                            value: a,
-                            minHeight: 4,
-                            backgroundColor: c.separador,
-                            color: c.tinta,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                bloqueado ? Icons.lock_outline_rounded : Icons.chevron_right_rounded,
-                size: bloqueado ? 20 : 24,
-                color: c.tenue,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Lo que llevas hoy de tu meta (anillo) y tu racha, en cristal.
+/// Lo que llevas hoy de tu meta (anillo) y tu racha, en cristal. Al tocarlo,
+/// «Mi progreso».
 class _ResumenDelDia extends StatelessWidget {
   const _ResumenDelDia({
     required this.cargado,
+    required this.onTap,
     this.racha = 0,
     this.protegida = false,
     this.hoy = 0,
@@ -637,6 +466,7 @@ class _ResumenDelDia extends StatelessWidget {
   });
 
   final bool cargado;
+  final VoidCallback onTap;
 
   /// Días seguidos estudiando (0 = no se muestra).
   final int racha;
@@ -651,47 +481,69 @@ class _ResumenDelDia extends StatelessWidget {
     if (!cargado) return const SizedBox(height: 66);
     final c = context.colores;
     final cumplida = hoy >= metaDiaria;
-    final verde = c.oscuro ? const Color(0xFF81C784) : const Color(0xFF2E7D32);
     return Semantics(
+      button: true,
       label: tr('Hoy llevas {0} de {1}. Racha de {2} días.', [hoy, metaDiaria, racha]),
+      hint: tr('Mi progreso'),
+      excludeSemantics: true,
+      onTap: onTap,
       child: PanelCristal(
         radio: 20,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 18, 10),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 46,
-                height: 46,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    CircularProgressIndicator(
-                      value: metaDiaria == 0 ? 1 : (hoy / metaDiaria).clamp(0.0, 1.0).toDouble(),
-                      strokeWidth: 4,
-                      strokeCap: StrokeCap.round,
-                      backgroundColor: c.separador,
-                      color: cumplida ? verde : c.tinta,
-                    ),
-                    Center(
-                      child: cumplida
-                          ? Icon(Icons.check_rounded, size: 22, color: verde)
-                          : Text('$hoy', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: c.tinta)),
-                    ),
-                  ],
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 10, 14, 10),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      CircularProgressIndicator(
+                        value: metaDiaria == 0 ? 1 : (hoy / metaDiaria).clamp(0.0, 1.0).toDouble(),
+                        strokeWidth: 4,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: c.separador,
+                        color: c.tinta,
+                      ),
+                      Center(
+                        child: cumplida
+                            ? Icon(Icons.check_rounded, size: 22, color: c.tinta)
+                            : Text('$hoy', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: c.tinta)),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  cumplida ? tr('Meta de hoy cumplida') : tr('Hoy: {0} de {1}', [hoy, metaDiaria]),
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.tinta),
+                const SizedBox(width: 15),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        cumplida ? tr('Meta de hoy cumplida') : tr('Hoy: {0} de {1}', [hoy, metaDiaria]),
+                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.tinta),
+                      ),
+                      if (racha > 0)
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(racha == 1 ? tr('Racha: 1 día') : tr('Racha: {0} días', [racha]),
+                                  style: TextStyle(fontSize: 13, color: c.suave)),
+                            ),
+                            if (protegida) ...[
+                              const SizedBox(width: 5),
+                              Icon(Icons.shield_outlined, size: 14, color: c.suave),
+                            ],
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-              if (racha > 0)
-                Text('🔥 $racha${protegida ? ' 🛡️' : ''}',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c.tinta)),
-            ],
+                Icon(Icons.chevron_right_rounded, size: 24, color: c.tenue),
+              ],
+            ),
           ),
         ),
       ),

@@ -12,6 +12,7 @@ import '../datos/logros.dart';
 import '../screens/pantalla_compartir.dart';
 import '../tema.dart';
 import '../idioma.dart';
+import 'simbolo.dart';
 
 Future<void> mostrarLogrosNuevos(BuildContext context, List<Logro> logros) async {
   if (logros.isEmpty) return;
@@ -43,8 +44,8 @@ class _DialogoLogros extends StatelessWidget {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(principal.emoji, style: const TextStyle(fontSize: 64)),
-          const SizedBox(height: 8),
+          Sello(principal.sello, tamano: 76),
+          const SizedBox(height: 14),
           Text(
             logros.length == 1 ? tr('¡Logro desbloqueado!') : tr('¡{0} logros nuevos!', [logros.length]),
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c.tenue, letterSpacing: 0.5),
@@ -66,7 +67,7 @@ class _DialogoLogros extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         child: Row(
                           children: [
-                            Text(l.emoji, style: const TextStyle(fontSize: 26)),
+                            Sello(l.sello, tamano: 34),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(

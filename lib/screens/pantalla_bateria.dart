@@ -111,7 +111,7 @@ class _PantallaBateriaState extends State<PantallaBateria> {
                         ? Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(
-                              tr('🔋 Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama del inicio no se mueve.'),
+                              tr('Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama del inicio no se mueve.'),
                               style: suave,
                             ),
                           )
@@ -231,7 +231,7 @@ class _Medicion extends StatelessWidget {
                 _Fila(nombre: tr('Equivale a bajar'), valor: tr('{0} % por hora', [_numero(m.porcentajePorHora!, 1)])),
               if (m.bajo != null) _Fila(nombre: tr('Bajó la batería'), valor: tr('{0} puntos', [m.bajo])),
               if (m.huboCarga)
-                Text(tr('⚠️ El teléfono estuvo cargando: esta medición no sirve. Reiníciala.'), style: estiloSuave),
+                Text(tr('El teléfono estuvo cargando: esta medición no sirve. Reiníciala.'), style: estiloSuave),
             ],
             const SizedBox(height: 8),
             Row(

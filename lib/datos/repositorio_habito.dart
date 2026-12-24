@@ -33,7 +33,8 @@ extension HabitoRepositorio on Repositorio {
 
   static const metaPorDefecto = 20;
 
-  /// Opciones de meta (repasos y ejercicios por día) con su nombre.
+  /// Opciones de meta (repasos y ejercicios por día) con su nombre (en español;
+  /// al mostrarlo, tr()).
   static const opcionesMeta = [(10, 'Suave'), (20, 'Normal'), (40, 'Seria'), (60, 'Intensa')];
 
   Future<int> metaDiaria() async => int.tryParse(await base.leerAjuste('meta_diaria') ?? '') ?? metaPorDefecto;

@@ -98,19 +98,13 @@ class PanelCristal extends StatelessWidget {
       builder: (context, ahorro, _) {
         // Sin desenfoque el relleno va más opaco, para que el texto se lea
         // igual de bien sobre la rama.
-        final colores = c.oscuro
-            ? (ahorro
-                ? const [Color(0xD92A2622), Color(0xCC1F1C19)]
-                : const [Color(0x33FFFFFF), Color(0x14FFFFFF)])
-            : (ahorro
-                ? const [Color(0xD9FFFFFF), Color(0xBFFFFFFF)]
-                : const [Color(0xA6FFFFFF), Color(0x59FFFFFF)]);
+        final colores = ahorro ? c.cristalOpaco : c.cristal;
         final contenido = DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: forma,
             gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colores),
             // El brillo de la orilla (más fuerte arriba, como la luz).
-            border: Border.all(color: c.oscuro ? const Color(0x2EFFFFFF) : const Color(0xE6FFFFFF), width: 1.2),
+            border: Border.all(color: c.brilloCristal, width: 1.2),
           ),
           child: Material(type: MaterialType.transparency, child: child),
         );
@@ -118,11 +112,7 @@ class PanelCristal extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: forma,
             boxShadow: [
-              BoxShadow(
-                color: c.oscuro ? const Color(0x59000000) : const Color(0x12000000),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
+              BoxShadow(color: c.sombraCristal, blurRadius: 24, offset: const Offset(0, 10)),
             ],
           ),
           child: ClipRRect(

@@ -156,8 +156,8 @@ void main() {
       );
       expect(texto, contains('Meizi Hanzi 2.1.0-beta.2 (4) · Prueba'));
       expect(texto, contains('Tutorial: terminado, escribió 人'));
-      expect(texto, contains('🌱 Desde cero: lo eligió · lecciones: 2 de 6'));
-      expect(texto, contains('💬 El tutorial me gustó'));
+      expect(texto, contains('Desde cero: lo eligió · lecciones: 2 de 6'));
+      expect(texto, contains('Comentario: El tutorial me gustó'));
       expect(texto, contains('Días con actividad: 2 (8/10 → 10/10)'));
       expect(texto, contains('Repasos: 4 · caracteres distintos: 3'));
       expect(texto, contains('Sin errores: 75 % · en modo novato: 75 %'));
@@ -182,7 +182,8 @@ void main() {
       RegistroErrores.reiniciarParaPruebas();
       await tester.runAsync(() => repo.reportarTrazo(_trazo('人')));
       await tester.pumpWidget(DatosApp(repo: repo, child: const MaterialApp(home: PantallaResumenBeta())));
-      for (var i = 0; i < 6; i++) {
+      // Hasta que cargue (las consultas son de verdad y su tiempo varía).
+      for (var i = 0; i < 100 && find.text('Lo que se comparte').evaluate().isEmpty; i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
         await tester.pump(const Duration(milliseconds: 100));
       }
@@ -190,7 +191,7 @@ void main() {
       expect(find.textContaining('Trazos que la app marcó mal (1)'), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'Me encantó');
       await tester.pump();
-      expect(find.textContaining('💬 Me encantó'), findsOneWidget);
+      expect(find.textContaining('Comentario: Me encantó'), findsOneWidget);
     });
   });
 }

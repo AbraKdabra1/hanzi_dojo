@@ -262,13 +262,12 @@ class _PantallaBibliotecaState extends State<PantallaBiblioteca> {
                   ),
                   for (final (i, libro) in libros.indexed) ...[
                     if (i == 0 || libros[i - 1].nivelHsk != libro.nivelHsk)
-                      _Encabezado(texto: nombreDeNivel(libro.nivelHsk), color: EtiquetaNivel.colorPara(context, libro.nivelHsk)),
+                      _Encabezado(texto: nombreDeNivel(libro.nivelHsk)),
                     _TarjetaLibro(libro: libro, onTap: () => _abrir(libro)),
                     const SizedBox(height: 10),
                   ],
                   _Encabezado(
                     texto: tr('MIS LIBROS'),
-                    color: context.colores.tinta,
                     accion: TextButton.icon(
                       icon: const Icon(Icons.add, size: 18),
                       label: Text(tr('Agregar')),
@@ -304,10 +303,9 @@ class _PantallaBibliotecaState extends State<PantallaBiblioteca> {
 }
 
 class _Encabezado extends StatelessWidget {
-  const _Encabezado({required this.texto, required this.color, this.accion});
+  const _Encabezado({required this.texto, this.accion});
 
   final String texto;
-  final Color color;
   final Widget? accion;
 
   @override
@@ -318,7 +316,8 @@ class _Encabezado extends StatelessWidget {
         children: [
           Expanded(
             child: Text(texto,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 1, color: color)),
+                style: TextStyle(
+                    fontSize: 13, fontWeight: FontWeight.w800, letterSpacing: 1, color: context.colores.suave)),
           ),
           ?accion,
         ],
@@ -338,9 +337,6 @@ class _TarjetaLibro extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = libro.propio
-        ? (context.colores.oscuro ? const Color(0xFFBCAAA4) : const Color(0xFF5D4037))
-        : EtiquetaNivel.colorPara(context, libro.nivelHsk);
     final nivel = libro.propio
         ? (libro.nivelHsk == 0 ? tr(' · más difícil que HSK 7-9') : tr(' · {0} aprox.', [nombreDeNivel(libro.nivelHsk)]))
         : '';
@@ -349,7 +345,7 @@ class _TarjetaLibro extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PortadaLibro(libro: libro, color: color),
+          PortadaLibro(libro: libro),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -372,7 +368,7 @@ class _TarjetaLibro extends StatelessWidget {
                   style: TextStyle(fontSize: 12, color: context.colores.suave),
                 ),
                 const SizedBox(height: 8),
-                BarraAvance(valor: libro.capitulosLeidos, total: libro.capitulos, color: color),
+                BarraAvance(valor: libro.capitulosLeidos, total: libro.capitulos),
               ],
             ),
           ),
@@ -389,30 +385,29 @@ class _TarjetaLibro extends StatelessWidget {
   }
 }
 
-/// "Portada" sencilla: el primer carácter del título en un recuadro del
-/// color del nivel, como el sello de un libro.
+/// "Portada" sencilla: el primer carácter del título en un recuadro de tinta.
 class PortadaLibro extends StatelessWidget {
-  const PortadaLibro({super.key, required this.libro, required this.color, this.tamano = 56});
+  const PortadaLibro({super.key, required this.libro, this.tamano = 56});
 
   final Libro libro;
-  final Color color;
   final double tamano;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colores;
     final inicial = libro.titulo.characters.isEmpty ? '书' : libro.titulo.characters.first;
     return Container(
       width: tamano,
       height: tamano * 1.3,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: c.separador,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.45), width: 1.5),
+        border: Border.all(color: c.tinta.withValues(alpha: 0.25), width: 1.2),
       ),
       child: Text(
         inicial,
-        style: TextStyle(fontSize: tamano * 0.55, color: color, fontWeight: FontWeight.w500),
+        style: TextStyle(fontSize: tamano * 0.55, color: c.tinta, fontWeight: FontWeight.w500),
       ),
     );
   }

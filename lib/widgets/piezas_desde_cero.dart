@@ -286,8 +286,8 @@ class _Opcion extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colores;
     final color = switch (estado) {
-      true => c.oscuro ? const Color(0xFF81C784) : const Color(0xFF2E7D32),
-      false => c.oscuro ? const Color(0xFFE57373) : const Color(0xFFC62828),
+      true => c.bien,
+      false => c.mal,
       null => null,
     };
     return TarjetaVidrio(

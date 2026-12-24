@@ -241,7 +241,7 @@ class _PantallaExamenState extends State<PantallaExamen> {
   Widget _cuerpo(BuildContext context) {
     if (_cargando) return const Center(child: CircularProgressIndicator());
     if (_preguntas.isEmpty) {
-      return MensajeCentrado(emoji: '📭', titulo: tr('No hay palabras en este nivel'));
+      return MensajeCentrado(simbolo: '空', titulo: tr('No hay palabras en este nivel'));
     }
     if (_terminado) return widget.esUbicacion ? _resultadoUbicacion(context) : _resultadoSimulacro(context);
 
@@ -388,7 +388,6 @@ class _PantallaExamenState extends State<PantallaExamen> {
         TarjetaVidrio(
           child: Column(
             children: [
-              Text(aprobo ? '🏅' : '📘', style: const TextStyle(fontSize: 44)),
               Text('$nota',
                   style: TextStyle(
                       fontSize: 56,
@@ -508,11 +507,10 @@ class _PantallaExamenState extends State<PantallaExamen> {
         TarjetaVidrio(
           child: Column(
             children: [
-              const Text('🧭', style: TextStyle(fontSize: 44)),
               Text(tr('Tu nivel para empezar'), style: TextStyle(fontSize: 15, color: c.suave)),
               const SizedBox(height: 4),
               Text(nombreDeNivel(nivel),
-                  style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: EtiquetaNivel.colorPara(context, nivel))),
+                  style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: c.tinta)),
               const SizedBox(height: 8),
               Text(
                 tr('Quedó elegido para la práctica con audio. Para escribir, elige este nivel en Estudiar › Niveles HSK.'),
@@ -527,10 +525,8 @@ class _PantallaExamenState extends State<PantallaExamen> {
                     children: [
                       EtiquetaNivel(nivel: i + 1),
                       const SizedBox(width: 10),
-                      Text(a >= Examen.aciertosParaPasar ? '✓' : '·',
-                          style: TextStyle(
-                              fontSize: 16,
-                              color: a >= Examen.aciertosParaPasar ? ColoresRespuesta.bien(context) : c.tenue)),
+                      if (a >= Examen.aciertosParaPasar)
+                        Icon(Icons.check_rounded, size: 18, color: c.bien, semanticLabel: tr('Aprobado')),
                       const Spacer(),
                       Text('$a / ${Examen.preguntasUbicacion}', style: TextStyle(fontSize: 13, color: c.suave)),
                     ],
