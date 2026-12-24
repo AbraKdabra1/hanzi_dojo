@@ -424,6 +424,19 @@ class _Renglon extends StatelessWidget {
   /// Entre la flor y su nombre.
   static const _aire = 42.0;
 
+  /// Entre la rama y el título de un tramo.
+  static const _aireTramo = 22.0;
+
+  /// Dónde empieza el espacio del nombre. Un título de tramo no tiene flor
+  /// que lo separe de la rama, que ahí pasa en diagonal: se cuenta desde lo
+  /// más que se acerca a todo su alto, no solo al centro.
+  double _orilla(double ancho, bool aLaDerecha) {
+    final centro = ramaX(indice.toDouble()) * ancho;
+    if (!punto.esTramo) return aLaDerecha ? centro + _aire : centro - _aire;
+    final cerca = [for (final d in const [-0.35, -0.2, 0.0, 0.2, 0.35]) ramaX(indice + d) * ancho];
+    return aLaDerecha ? cerca.reduce(math.max) + _aireTramo : cerca.reduce(math.min) - _aireTramo;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
@@ -433,6 +446,7 @@ class _Renglon extends StatelessWidget {
       final x = ramaX(indice.toDouble()) * espacio.maxWidth;
       final aLaDerecha = x < espacio.maxWidth / 2; // el nombre, del lado con más lugar
       final alinea = aLaDerecha ? TextAlign.start : TextAlign.end;
+      final orilla = _orilla(espacio.maxWidth, aLaDerecha);
       final conAnillo = p.toca || (p.flor == EstadoFlor.boton && (p.avance ?? 0) > 0);
       final contenido = CustomPaint(
         painter: PintorRamaCamino(
@@ -447,8 +461,8 @@ class _Renglon extends StatelessWidget {
         ),
         child: Padding(
           padding: EdgeInsets.only(
-            left: aLaDerecha ? x + (p.esTramo ? 26 : _aire) : 16,
-            right: aLaDerecha ? 16 : espacio.maxWidth - x + (p.esTramo ? 26 : _aire),
+            left: aLaDerecha ? orilla : 16,
+            right: aLaDerecha ? 16 : espacio.maxWidth - orilla,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -467,7 +481,11 @@ class _Renglon extends StatelessWidget {
                 ),
               ),
               if (p.detalle case final detalle?)
-                Text(detalle, textAlign: alinea, style: TextStyle(fontSize: 13, color: c.suave)),
+                Text(detalle,
+                    textAlign: alinea,
+                    maxLines: p.esTramo ? 1 : null, // su renglón es más bajo
+                    overflow: p.esTramo ? TextOverflow.ellipsis : null,
+                    style: TextStyle(fontSize: 13, color: c.suave)),
             ],
           ),
         ),

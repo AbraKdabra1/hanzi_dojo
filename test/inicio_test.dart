@@ -199,6 +199,17 @@ void main() {
   testWidgets('cabe con la letra del teléfono al doble', (tester) async {
     await mostrarInicio(tester, letra: 2);
     expect(find.text('Continuar'), findsOneWidget);
+    // Todo el camino, de la primera lección a los temas.
+    final camino = tester.state<ScrollableState>(find.byType(Scrollable).first).position;
+    var tramos = 0;
+    for (var y = 0.0; y < camino.maxScrollExtent; y += 450) {
+      camino.jumpTo(y);
+      await tester.pump();
+      if (find.textContaining('HSK 7-9').evaluate().isNotEmpty) tramos++;
+    }
+    expect(tramos, greaterThan(0), reason: 'se llegó hasta el final');
+    camino.jumpTo(0);
+    await tester.pump();
     for (final p in ['Repasar', 'Leer', 'Yo']) {
       await pestana(tester, p);
     }
