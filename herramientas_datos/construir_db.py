@@ -626,7 +626,10 @@ CREATE TABLE unidades (
     dialogo_es TEXT    NOT NULL,         -- título del diálogo
     dialogo_en TEXT    NOT NULL,
     lectura_es TEXT,                     -- título de su lectura; NULL si no trae (HSK 1)
-    lectura_en TEXT
+    lectura_en TEXT,
+    parrafo_es TEXT,                     -- sobre qué escribir; NULL si no trae (antes de HSK 4)
+    parrafo_en TEXT,
+    parrafo_palabras TEXT                -- las que conviene usar, separadas por espacio
 );
 
 CREATE TABLE unidad_palabras (
@@ -963,7 +966,7 @@ def repartir_pinyin(chino, pinyin, validas):
     han = [i for i, c in enumerate(chino) if "㐀" <= c <= "鿿"]
     silabas, palabras = [""] * len(chino), []
     siguiente = 0                         # posición en `han` del próximo carácter sin sílaba
-    for trozo in re.findall(r"[^\s,.?!;:，。？！；：]+", pinyin):
+    for trozo in re.findall(r"[^\s,.?!;:…，。？！；：]+", pinyin):
         sils = silabas_de_pinyin(trozo, validas)
         if not sils or siguiente + len(sils) > len(han):
             return None

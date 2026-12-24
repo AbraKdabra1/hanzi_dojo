@@ -71,12 +71,14 @@ import 'package:hanzi_dojo/screens/pantalla_vocabulario.dart';
 import 'package:hanzi_dojo/tema.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
 import 'package:hanzi_dojo/widgets/ejercicio.dart';
+import 'package:hanzi_dojo/widgets/comunes.dart';
 import 'package:hanzi_dojo/widgets/fondo_tinta.dart';
 import 'package:hanzi_dojo/widgets/lienzo_escritura.dart';
 import 'package:hanzi_dojo/widgets/logro_dialogo.dart';
 import 'package:hanzi_dojo/widgets/preguntas_comprension.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_escribir.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_frase.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_parrafo.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_pregunta.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -355,6 +357,36 @@ void main() {
     });
     await capturar(tester, '01k_paso_leer_pregunta', pasoDeDos(PasoUnidad.leer), accion: (t) async {
       await t.tap(find.text('Ya lo leí'));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    final deCuatro = camino.unidades.firstWhere((u) => u.id == 420);
+    PantallaPaso leerDeCuatro() => PantallaPaso(unidad: deCuatro, paso: PasoUnidad.leer);
+    final parrafo = (await tester.runAsync(() => repo.contenidoDeUnidad(420)))!.lectura!;
+    Future<void> hoja(WidgetTester t, String texto) async {
+      await t.enterText(find.byType(TextField), texto);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await t.pump(const Duration(milliseconds: 400));
+    }
+
+    Widget escribir() => FondoTintaChina(
+          child: Scaffold(
+            appBar: BarraSuperior(titulo: 'Leer', subtitulo: 'Unidad 20 · ${deCuatro.titulo}'),
+            body: SafeArea(
+              child: TarjetaParrafo(
+                  parrafo: parrafo.parrafo!, modelo: parrafo, onGuardar: (_) {}, onSiguiente: () {}),
+            ),
+          ),
+        );
+    await capturar(tester, '01s_unidad_hsk4', PantallaUnidad(unidad: deCuatro));
+    await capturar(tester, '01t_texto_oido', leerDeCuatro());
+    await capturar(tester, '01u_pregunta_oida', leerDeCuatro(), accion: (t) async {
+      await t.tap(find.text('Ya lo oí'));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    await capturar(tester, '01v_parrafo', escribir(), accion: (t) => hoja(t, '我和${parrafo.parrafo!.palabras.first}。'));
+    await capturar(tester, '01w_parrafo_modelo', escribir(), accion: (t) async {
+      await hoja(t, '我和${parrafo.parrafo!.palabras.first}。');
+      await t.tap(find.text('Comparar con un modelo'));
       await t.pump(const Duration(milliseconds: 400));
     });
     await capturar(tester, '01l_teclado', const PantallaTeclado());

@@ -324,7 +324,8 @@ def main():
             if c == "儿" and sil == "r":       # erhua: va con la sílaba de antes
                 continue
             num = acentos_a_num(sil) if sil else ""
-            propias = lecturas.get(c, set())
+            # El temario enseña 嗯 como ǹg; el diccionario solo trae «en».
+            propias = lecturas.get(c, set()) | ({"ng4"} if c == "嗯" else set())
             cambia = num.endswith("5") or c in "一不"
             if not num or not (num in propias or (cambia and sin_num(num) in {sin_num(x) for x in propias})):
                 error(f"{nombre}: «{c}» se lee «{sil}», que no es una lectura suya "

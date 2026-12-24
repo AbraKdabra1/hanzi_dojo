@@ -33,6 +33,7 @@ import 'package:hanzi_dojo/widgets/tarjeta_escribir.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_frase.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_gramatica.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_lectura.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_parrafo.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_palabra.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_pregunta.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_teclado.dart';
@@ -75,6 +76,7 @@ void main() {
       1: (unidades: 25, palabras: 300, puntos: (1, 70), letras: 75),
       2: (unidades: 20, palabras: 197, puntos: (71, 148), letras: 25),
       3: (unidades: 35, palabras: 491, puntos: (149, 244), letras: 150),
+      4: (unidades: 50, palabras: 990, puntos: (245, 339), letras: 150),
     };
 
     test('cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas', () async {
@@ -88,7 +90,7 @@ void main() {
       final deNivel = {for (final n in temario.keys) n: 0}, letras = {...deNivel};
       for (final u in camino.unidades) {
         final c = await repo.contenidoDeUnidad(u.id);
-        expect(c.palabras.length, inInclusiveRange(8, 17), reason: u.titulo);
+        expect(c.palabras.length, inInclusiveRange(8, u.nivel < 4 ? 17 : 25), reason: u.titulo);
         deNivel[u.nivel] = deNivel[u.nivel]! + c.palabras.length;
         letras[u.nivel] = letras[u.nivel]! + c.caracteres.length;
         expect(u.conLectura, u.nivel >= 2, reason: u.titulo);
@@ -96,7 +98,12 @@ void main() {
         if (c.lectura case final l?) {
           expect(l.titulo, isNotEmpty);
           expect(l.oraciones.length, greaterThanOrEqualTo(4), reason: u.titulo);
-          expect(l.preguntas, hasLength(FormatoExamen.preguntasPorTexto), reason: u.titulo);
+          expect(l.preguntas, hasLength(Examen.formatosNuevos[u.nivel]!.preguntasPorTexto), reason: u.titulo);
+          expect(l.parrafo != null, u.nivel >= nivelConParrafo, reason: u.titulo);
+          if (l.parrafo case final p?) {
+            expect(p.consigna, isNotEmpty);
+            expect(p.palabras.toSet(), hasLength(greaterThanOrEqualTo(3)), reason: u.titulo);
+          }
           expect(l.silabas.length, l.chino.length, reason: u.titulo);
           expect(c.oraciones.toSet().intersection(l.oraciones.toSet()), isEmpty);
           for (final p in l.preguntas) {
@@ -130,6 +137,7 @@ void main() {
       }
       expect(await repo.caracteresAMano(2), hasLength(100));
       expect(await repo.caracteresAMano(3), hasLength(250));
+      expect(await repo.caracteresAMano(4), hasLength(400));
     });
 
     test('en todos los pasos, cada pregunta tiene una sola respuesta', () async {
@@ -368,7 +376,7 @@ void main() {
     Element? ficha() {
       for (final tipo in [
         TarjetaDialogo, TarjetaPalabra, TarjetaPregunta, TarjetaGramatica, TarjetaFrase, TarjetaEscribir, TarjetaDecir, //
-        TarjetaTeclado, TarjetaLectura, TarjetaComprension,
+        TarjetaTeclado, TarjetaLectura, TarjetaComprension, TarjetaParrafo,
       ]) {
         final e = find.byType(tipo).evaluate().firstOrNull;
         if (e != null) return e;
@@ -433,7 +441,13 @@ void main() {
           await tester.pump();
           await tocar(tester, find.text('Comprobar'));
         case final TarjetaComprension t:
+          expect(find.byType(TextoParaLeer).evaluate().isEmpty, t.oida, reason: 'de oído, sin el texto');
           await tocar(tester, find.byType(BotonOpcion).at(bien ? t.pregunta.correcta : (t.pregunta.correcta + 1) % 3));
+          expect(find.byType(TextoParaLeer), findsOneWidget);
+        case final TarjetaParrafo t:
+          await tester.enterText(find.byType(TextField), t.modelo.chino);
+          await tester.pump();
+          await tocar(tester, find.text('Comparar con un modelo'));
         case TarjetaEscribir():
           tester.widget<LienzoEscritura>(find.byType(LienzoEscritura)).onCompletado(0);
           await tester.pump();
@@ -451,7 +465,8 @@ void main() {
           }
         default:
       }
-      final boton = ['Siguiente', 'Medio', 'Ya lo leí'].firstWhere((x) => find.text(x).evaluate().isNotEmpty);
+      final boton =
+          ['Siguiente', 'Medio', 'Ya lo leí', 'Ya lo oí'].firstWhere((x) => find.text(x).evaluate().isNotEmpty);
       await tocar(tester, find.text(boton));
       await esperarA(tester, () => ficha() != antes);
     }
@@ -469,9 +484,9 @@ void main() {
       return n;
     }
 
-    for (final nivel in [1, 2]) {
+    for (final (nivel, antes) in [(1, 0), (2, 125), (4, 335)]) {
       testWidgets('HSK $nivel: una unidad entera, paso por paso, hasta que se abre la flor', (tester) async {
-        if (nivel == 2) await tester.runAsync(() => terminarCamino(base, hasta: 125));
+        await tester.runAsync(() => terminarCamino(base, hasta: antes));
         final u = (await tester.runAsync(repo.unidadActual))!;
         expect(u.id, nivel * 100 + 1);
         await abrir(tester, PantallaPaso(unidad: u, paso: PasoUnidad.oir));
@@ -495,6 +510,8 @@ void main() {
           // Las palabras y los caracteres quedaron en sus repasos, una vez cada uno.
           expect(c.palabras.every((x) => x.progreso?.vecesVisto == 1), isTrue);
           expect(c.caracteres.every((x) => x.progreso != null), isTrue);
+          // Lo que escribiste se guarda.
+          if (c.lectura case LecturaCamino(parrafo: _?, :final chino)) expect(await repo.parrafoEscrito(u.id), chino);
         });
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(seconds: 3));
@@ -517,6 +534,51 @@ void main() {
       expect(find.text(l.oraciones[0].traduccion), findsNothing);
       await tocar(tester, find.text('Traducción'));
       expect(find.text(l.oraciones[0].traduccion), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('el párrafo: marca las palabras que usas, no se pierde y se compara sin calificarlo', (tester) async {
+      final l = (await tester.runAsync(() => repo.contenidoDeUnidad(401)))!.lectura!;
+      final p = l.parrafo!;
+      expect(p.usadas(p.palabras.first), {p.palabras.first});
+      final guardados = <String>[];
+      var siguio = false;
+      Widget hoja(String escrito) => Scaffold(
+          body: TarjetaParrafo(
+              parrafo: p, modelo: l, escrito: escrito, onGuardar: guardados.add, onSiguiente: () => siguio = true));
+      await abrir(tester, hoja(''));
+      expect(find.text(p.consigna), findsOneWidget);
+      expect(find.text(l.chino), findsNothing);
+      FilledButton comparar() => tester.widget(find.widgetWithText(FilledButton, 'Comparar con un modelo'));
+      expect(comparar().onPressed, isNull);
+      await tester.enterText(find.byType(TextField), 'me gusta');
+      await tester.pump();
+      expect(comparar().onPressed, isNull, reason: 'en letras no cuenta');
+      final mio = '我喜欢${p.palabras.first}。';
+      await tester.enterText(find.byType(TextField), mio);
+      await tester.pump();
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      expect(find.text('Llevas ${mio.length - 1} de unos 60 caracteres'), findsOneWidget);
+      // Salirse a medias guarda lo escrito.
+      await tester.pumpWidget(const SizedBox());
+      expect(guardados, [mio]);
+
+      await abrir(tester, hoja(mio));
+      await tocar(tester, find.text('Comparar con un modelo'));
+      expect(find.text(mio), findsOneWidget);
+      expect(find.text(l.chino), findsOneWidget);
+      expect(find.textContaining('La app no califica párrafos.'), findsOneWidget);
+      await tocar(tester, find.text('Siguiente'));
+      expect(siguio, isTrue);
+      expect(guardados, [mio], reason: 'no cambió');
+
+      // Sin teclado chino, en papel.
+      await tester.pumpWidget(const SizedBox());
+      await abrir(tester, hoja(''));
+      await tocar(tester, find.text('Ya lo escribí en papel'));
+      expect(find.text('Ten tu hoja a la mano.'), findsOneWidget);
+      expect(find.text(l.chino), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 3));
     });

@@ -38,6 +38,7 @@ import '../widgets/tarjeta_escribir.dart';
 import '../widgets/tarjeta_frase.dart';
 import '../widgets/tarjeta_gramatica.dart';
 import '../widgets/tarjeta_lectura.dart';
+import '../widgets/tarjeta_parrafo.dart';
 import '../widgets/tarjeta_palabra.dart';
 import '../widgets/tarjeta_pregunta.dart';
 import '../widgets/tarjeta_teclado.dart';
@@ -84,6 +85,9 @@ class _PantallaPasoState extends State<PantallaPaso> {
   /// Lo que sigue al terminar.
   Unidad? _sigue;
 
+  /// Lo que ya habías escrito en su párrafo.
+  String _parrafo = '';
+
   bool get _esPrueba => widget.paso == PasoUnidad.prueba;
 
   @override
@@ -104,9 +108,11 @@ class _PantallaPasoState extends State<PantallaPaso> {
     final radicales = widget.paso == PasoUnidad.escribir
         ? {for (final c in contenido.caracteres) c.id: await _repo.radical(c.radical)}
         : const <int, Radical?>{};
+    final parrafo = widget.paso == PasoUnidad.leer ? await _repo.parrafoEscrito(widget.unidad.id) : '';
     if (!mounted) return;
     setState(() {
       _contenido = contenido;
+      _parrafo = parrafo;
       _ajusteCaligrafico = ajuste;
       _radicales = radicales;
       _cola
@@ -205,6 +211,7 @@ class _PantallaPasoState extends State<PantallaPaso> {
       FichaOracion(:final oracion) || FichaTeclado(:final oracion) => oracion.chino,
       FichaEscribir(:final caracter) => caracter.caracter,
       FichaLectura(:final lectura) => lectura.titulo,
+      FichaParrafo(:final parrafo) => parrafo.consigna,
       FichaComprension(:final pregunta) => pregunta.pregunta,
       FichaDialogo() || FichaDecir() => tr('el diálogo'),
       null => '',
@@ -298,10 +305,22 @@ class _PantallaPasoState extends State<PantallaPaso> {
           onSiguiente: _avanzar,
           onConFichas: () => setState(() => _conFichas = true),
         ),
-      FichaLectura(:final lectura) => TarjetaLectura(lectura: lectura, onSiguiente: _avanzar),
-      FichaComprension(:final lectura, :final pregunta) => TarjetaComprension(
+      FichaLectura(:final lectura, :final soloOir) =>
+        TarjetaLectura(lectura: lectura, soloOir: soloOir, onSiguiente: _avanzar),
+      FichaParrafo(:final lectura, :final parrafo) => TarjetaParrafo(
+          parrafo: parrafo,
+          modelo: lectura,
+          escrito: _parrafo,
+          onGuardar: (texto) => _repo.guardarParrafo(lectura.unidad, texto),
+          onSiguiente: () {
+            _repo.anotarEnCamino('parrafo:${lectura.unidad}', correcto: true);
+            _avanzar();
+          },
+        ),
+      FichaComprension(:final lectura, :final pregunta, :final oida) => TarjetaComprension(
           lectura: lectura,
           pregunta: pregunta,
+          oida: oida,
           onContestada: (bien, ms) {
             _bien = bien;
             _repo.anotarEnCamino('lectura:${lectura.unidad}:${pregunta.id}', correcto: bien, duracionMs: ms);

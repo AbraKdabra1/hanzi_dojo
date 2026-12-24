@@ -5,8 +5,8 @@
 // con 60 de 100. Hay dos formatos:
 //   · Los niveles que ya tienen su camino usan los tamaños y tiempos del examen
 //     nuevo ([formatosNuevos]) y preguntan sus palabras y sus oraciones. HSK 1:
-//     20 de escucha y 20 de lectura; HSK 2 y 3 suman 10 de escritura. Los tipos
-//     de pregunta son nuestros:
+//     20 de escucha y 20 de lectura; HSK 2 y 3 suman 10 de escritura, y HSK 4,
+//     con más textos, 6. Los tipos de pregunta son nuestros:
 //       escucha   → una palabra y su significado; una oración y si la
 //                   traducción es cierta; una oración y su traducción; un texto
 //                   corto y qué dice.
@@ -15,7 +15,8 @@
 //       escritura → poner en orden una oración; escribir a mano el carácter
 //                   que falta, a partir de su pinyin.
 //     El examen de hablar es aparte: aquí es una parte que no cuenta
-//     (pantalla_parte_oral.dart).
+//     (pantalla_parte_oral.dart). Desde HSK 4 tampoco cuenta el párrafo
+//     (pantalla_parrafo.dart): la app no sabe calificarlo.
 //   · Los demás siguen con el de antes, 30 preguntas de palabras: escucha,
 //     lectura y caracteres (10 de cada una).
 //
@@ -156,15 +157,18 @@ class FormatoExamen {
     this.escritura = 0,
     this.textosOidos = 0,
     this.textosLeidos = 0,
+    this.preguntasPorTexto = 2,
+    this.conParrafo = false,
   });
 
   final int escucha, lectura, escritura, minutos;
 
-  /// Cuántos textos cortos, con [preguntasPorTexto] cada uno, hay dentro de la
+  /// Cuántos textos, con [preguntasPorTexto] cada uno, hay dentro de la
   /// escucha y de la lectura.
-  final int textosOidos, textosLeidos;
+  final int textosOidos, textosLeidos, preguntasPorTexto;
 
-  static const preguntasPorTexto = 2;
+  /// Al terminar propone escribir un párrafo, que no cuenta.
+  final bool conParrafo;
 
   int get total => escucha + lectura + escritura;
 }
@@ -182,6 +186,9 @@ class Examen {
     1: FormatoExamen(escucha: 20, lectura: 20, minutos: 32),
     2: FormatoExamen(escucha: 25, lectura: 25, escritura: 10, textosOidos: 2, textosLeidos: 3, minutos: 55),
     3: FormatoExamen(escucha: 30, lectura: 30, escritura: 10, textosOidos: 3, textosLeidos: 4, minutos: 78),
+    4: FormatoExamen(
+        escucha: 32, lectura: 32, escritura: 6, //
+        textosOidos: 4, textosLeidos: 5, preguntasPorTexto: 3, minutos: 75, conParrafo: true),
   };
 
   static int preguntasDe(int nivel) => formatosNuevos[nivel]?.total ?? porSeccion * 3;
@@ -237,7 +244,7 @@ class Examen {
     final tomarTextos = _SinRepetir<LecturaCamino>(azar, (l) => l.unidad);
     List<PreguntaExamen> deTextos(SeccionExamen s, int cuantos) => [
           for (final l in tomarTextos(textos, cuantos))
-            for (final p in l.preguntas.take(FormatoExamen.preguntasPorTexto)) _texto(s, l, p, azar),
+            for (final p in l.preguntas.take(formato.preguntasPorTexto)) _texto(s, l, p, azar),
         ];
     final oidos = deTextos(SeccionExamen.escucha, formato.textosOidos);
     final leidos = deTextos(SeccionExamen.lectura, formato.textosLeidos);

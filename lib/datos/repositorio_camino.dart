@@ -129,9 +129,8 @@ extension CaminoRepositorio on Repositorio {
   }
 
   Future<List<LecturaCamino>> _lecturas(String donde, int valor) async {
-    final unidades = await _bd.rawQuery(
-        'SELECT u.id, u.lectura_es, u.lectura_en FROM c.unidades u WHERE u.lectura_es IS NOT NULL AND $donde ORDER BY u.id',
-        [valor]);
+    final unidades = await _bd
+        .rawQuery('SELECT u.* FROM c.unidades u WHERE u.lectura_es IS NOT NULL AND $donde ORDER BY u.id', [valor]);
     final oraciones = await _bd.rawQuery(
         'SELECT o.* FROM c.oraciones o JOIN c.unidades u ON u.id = o.unidad_id WHERE o.lectura = 1 AND $donde ORDER BY o.id',
         [valor]);
@@ -146,12 +145,26 @@ extension CaminoRepositorio on Repositorio {
           titulo: u[Idioma.ingles ? 'lectura_en' : 'lectura_es'] as String,
           oraciones: [for (final o in oraciones) if (o['unidad_id'] == u['id']) OracionCamino.desdeFila(o)],
           preguntas: [for (final p in preguntas) if (p['unidad_id'] == u['id']) PreguntaComprension.desdeFila(p)],
+          parrafo: switch (u[Idioma.ingles ? 'parrafo_en' : 'parrafo_es']) {
+            final String consigna => ParrafoCamino(
+                consigna: consigna,
+                palabras: (u['parrafo_palabras'] as String).split(' '),
+                largo: ParrafoCamino.largoDe(u['nivel'] as int),
+              ),
+            _ => null,
+          },
         ),
     ];
   }
 
   /// Los textos de un nivel (para el simulacro).
   Future<List<LecturaCamino>> lecturasDelCamino(int nivel) => _lecturas('u.nivel = ?', nivel);
+
+  /// Lo que escribiste en el párrafo de una unidad (va en el respaldo, con los
+  /// ajustes).
+  Future<String> parrafoEscrito(int unidad) async => await base.leerAjuste('parrafo_$unidad') ?? '';
+
+  Future<void> guardarParrafo(int unidad, String texto) => base.guardarAjuste('parrafo_$unidad', texto.trim());
 
   /// Las palabras de las unidades [desde] a [hasta], en el orden del camino.
   Future<List<Palabra>> palabrasDeUnidades(int desde, int hasta) async {

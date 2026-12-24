@@ -29,7 +29,8 @@ for _vocal, _formas in _ACENTOS.items():
     for _tono, _forma in enumerate(_formas, start=1):
         _INVERSO[_forma] = (_vocal, _tono)
 # Interjecciones sin vocal (呣 ḿ, 嗯 ńg): la m y la n también llevan tono.
-_INVERSO.update({"ḿ": ("m", 2), "ń": ("n", 2), "ň": ("n", 3), "ǹ": ("n", 4)})
+_NASALES = {"ḿ": ("m", 2), "ń": ("n", 2), "ň": ("n", 3), "ǹ": ("n", 4)}
+_INVERSO.update(_NASALES)
 
 
 def normalizar_num(pinyin: str) -> str:
@@ -55,7 +56,8 @@ def num_a_acentos(silaba: str) -> str:
     else:
         vocales = [k for k, ch in enumerate(base) if ch in _ACENTOS]
         if not vocales:
-            return base
+            con_tono = {v: k for k, v in _NASALES.items()}.get((base[0], tono))
+            return con_tono + base[1:] if con_tono else base
         i = vocales[-1]
     return base[:i] + _ACENTOS[base[i]][tono - 1] + base[i + 1:]
 
@@ -83,7 +85,7 @@ def sin_tono(pinyin: str) -> str:
 if __name__ == "__main__":
     # Pruebas rápidas: python herramientas_datos/pinyin_util.py
     casos = {"hao3": "hǎo", "lv4": "lǜ", "lu:4": "lǜ", "nv3": "nǚ", "gou3": "gǒu",
-             "gui4": "guì", "liu2": "liú", "ma5": "ma", "er4": "èr", "xue2": "xué"}
+             "gui4": "guì", "liu2": "liú", "ma5": "ma", "er4": "èr", "xue2": "xué", "ng4": "ǹg"}
     for num, acentos in casos.items():
         assert num_a_acentos(num) == acentos, (num, num_a_acentos(num))
         assert acentos_a_num(acentos) == normalizar_num(num) or num == "ma5", (acentos, acentos_a_num(acentos))

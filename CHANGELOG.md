@@ -3,6 +3,15 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 3.3.0
+
+**HSK 4.** Con esto el camino pasa de saber frases a sostener una conversación y contar algo por escrito: 50 unidades más, con las palabras y los 95 puntos de gramática que el examen nuevo agrega en ese nivel.
+
+- **Los textos se oyen antes de leerlos.** Desde HSK 4, el paso «Leer» empieza solo con el sonido y una pregunta de oído; después se ve el texto, más largo que los de antes, con otras dos.
+- **Escribir un párrafo**, al final de ese paso: qué contar, algunas palabras que conviene usar (se marcan solas cuando aparecen) y, al terminar, un modelo que habla de lo mismo para compararlo. La app no lo califica, y lo dice. Lo que escribes se guarda y va en tu respaldo. Sin teclado chino, se hace en papel.
+- **Simulacro de HSK 4 con el tamaño del examen nuevo**: 70 preguntas en 75 minutos, con nueve textos. Al terminar ofrece un párrafo y la parte oral, que no cuentan.
+- Los 150 caracteres que se piden a mano en HSK 4 están repartidos en sus unidades.
+
 ## 3.2.0
 
 **HSK 2 y 3.** El camino llega hasta HSK 3: 80 unidades, las 1,000 palabras y los 244 puntos de gramática de los tres primeros niveles del examen nuevo.

@@ -57,6 +57,7 @@ enum PasoUnidad {
         escribir when u.nivel >= nivelConTeclado => tr('A mano y con el teclado'),
         escribir => tr('Algunos caracteres, a mano'),
         decir => tr('El diálogo en voz alta'),
+        leer when u.nivel >= nivelConParrafo => tr('Oír, leer y escribir un texto'),
         leer => tr('Un texto corto y sus preguntas'),
         prueba => tr('Diez preguntas para abrir la flor'),
       };
@@ -64,6 +65,10 @@ enum PasoUnidad {
 
 /// Desde este nivel también se escribe con el teclado, como en el examen.
 const nivelConTeclado = 2;
+
+/// Y desde este, el texto de la unidad se oye antes de leerlo y al final se
+/// escribe un párrafo propio.
+const nivelConParrafo = 4;
 
 class Unidad {
   const Unidad({
@@ -232,9 +237,35 @@ class PuntoGramatica {
   String get explicacion => Idioma.ingles ? explicacionEn : explicacionEs;
 }
 
+/// Lo que se pide escribir al final de una unidad. La app no lo califica: se
+/// compara con el texto de la unidad, que habla de lo mismo.
+class ParrafoCamino {
+  const ParrafoCamino({required this.consigna, required this.palabras, required this.largo});
+
+  final String consigna;
+
+  /// Palabras de la unidad que conviene usar.
+  final List<String> palabras;
+
+  /// Unos cuántos caracteres.
+  final int largo;
+
+  static const _largos = {4: 60, 5: 100, 6: 150};
+  static int largoDe(int nivel) => _largos[nivel] ?? 60;
+
+  /// Las de [palabras] que ya aparecen en [texto].
+  Set<String> usadas(String texto) => {for (final p in palabras) if (texto.contains(p)) p};
+}
+
 /// Un texto corto con sus preguntas.
 class LecturaCamino {
-  const LecturaCamino({required this.unidad, required this.titulo, required this.oraciones, required this.preguntas});
+  const LecturaCamino({
+    required this.unidad,
+    required this.titulo,
+    required this.oraciones,
+    required this.preguntas,
+    this.parrafo,
+  });
 
   final int unidad;
   final String titulo;
@@ -242,6 +273,9 @@ class LecturaCamino {
 
   /// La primera opción de cada una es la correcta: ver [revuelta].
   final List<PreguntaComprension> preguntas;
+
+  /// Lo que se escribe después de leerlo (null antes de HSK 4).
+  final ParrafoCamino? parrafo;
 
   /// Todo seguido.
   String get chino => oraciones.map((o) => o.chino).join();
@@ -425,20 +459,33 @@ class FichaTeclado extends Ficha {
   bool get sePregunta => true;
 }
 
-/// El texto de la unidad, para leerlo con calma.
+/// El texto de la unidad, para leerlo con calma o, con [soloOir], para oírlo
+/// sin verlo.
 class FichaLectura extends Ficha {
-  const FichaLectura(this.lectura);
+  const FichaLectura(this.lectura, {this.soloOir = false});
   final LecturaCamino lectura;
+  final bool soloOir;
 }
 
-/// Una pregunta sobre el texto, que sigue a la vista.
+/// Una pregunta sobre el texto, que sigue a la vista. [oida]: aún no se lee, y
+/// en su lugar se puede volver a oír.
 class FichaComprension extends Ficha {
-  const FichaComprension(this.lectura, this.pregunta);
+  const FichaComprension(this.lectura, this.pregunta, {this.oida = false});
   final LecturaCamino lectura;
   final PreguntaComprension pregunta;
+  final bool oida;
 
   @override
   bool get sePregunta => true;
+}
+
+/// Escribir un párrafo sobre lo que se leyó.
+class FichaParrafo extends Ficha {
+  const FichaParrafo(this.lectura, this.parrafo);
+
+  /// El modelo.
+  final LecturaCamino lectura;
+  final ParrafoCamino parrafo;
 }
 
 /// El diálogo, para decir tu parte en voz alta.
@@ -535,8 +582,16 @@ List<Ficha> _escribir(ContenidoUnidad u, Random azar) {
 /// Ni tan corta que no enseñe ni tan larga que se olvide al escribirla.
 bool seTeclea(Oracion o) => o.palabras.length >= 3 && o.palabras.length <= 8;
 
-/// El texto y luego sus preguntas.
+/// El texto y luego sus preguntas. Desde HSK 4, primero se oye (y una pregunta
+/// se contesta de oído), y al final se escribe un párrafo.
 List<Ficha> _leer(ContenidoUnidad u, Random azar) => switch (u.lectura) {
+      LecturaCamino(:final parrafo?) && final l => [
+          FichaLectura(l, soloOir: true),
+          FichaComprension(l, LecturaCamino.revuelta(l.preguntas.first, azar), oida: true),
+          FichaLectura(l),
+          for (final p in l.preguntas.skip(1)) FichaComprension(l, LecturaCamino.revuelta(p, azar)),
+          FichaParrafo(l, parrafo),
+        ],
       final l? => [
           FichaLectura(l),
           for (final p in l.preguntas) FichaComprension(l, LecturaCamino.revuelta(p, azar)),

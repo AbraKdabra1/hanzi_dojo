@@ -40,6 +40,7 @@ import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_frase.dart' show FichasParaOrdenar;
 import '../widgets/tarjeta_lectura.dart' show TextoParaLeer;
 import '../widgets/tarjeta_vidrio.dart';
+import 'pantalla_parrafo.dart';
 import 'pantalla_parte_oral.dart';
 
 class PantallaExamen extends StatefulWidget {
@@ -534,9 +535,19 @@ class _PantallaExamenState extends State<PantallaExamen> {
             ),
           ),
         ],
-        if (Examen.formatosNuevos.containsKey(widget.nivel)) ...[
+        if (Examen.formatosNuevos[widget.nivel] case final formato?) ...[
           const SizedBox(height: 12),
           TarjetaFilas(margen: 0, filas: [
+            if (formato.conParrafo)
+              FilaLista(
+                hanzi: '写',
+                titulo: tr('Un párrafo'),
+                detalle: tr('Lo escribes y lo comparas. No cuenta'),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => PantallaParrafo(nivel: widget.nivel!)),
+                ),
+              ),
             FilaLista(
               hanzi: '说',
               titulo: tr('Parte oral'),

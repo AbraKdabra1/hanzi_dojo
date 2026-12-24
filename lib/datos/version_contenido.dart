@@ -3,4 +3,4 @@
 // Huella del contenido de assets/db/contenido.db. Cuando cambia, la app
 // reemplaza la copia local de la base de contenido (el progreso del
 // usuario vive en otra base y no se toca).
-const String kVersionContenido = 'b861b53e691d';
+const String kVersionContenido = '2b3bd5e42d02';

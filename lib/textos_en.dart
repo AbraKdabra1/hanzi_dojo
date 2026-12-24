@@ -1997,4 +1997,50 @@ const textosEn = <String, String>{
       'That\'s how it\'s written!',
   '¿No tienes teclado chino?':
       'No Chinese keyboard?',
+  'Primero óyelo, las veces que quieras. El texto viene después.':
+      'Listen first, as many times as you like. The text comes next.',
+  'Oración {0} de {1}':
+      'Sentence {0} of {1}',
+  '{0} oraciones':
+      '{0} sentences',
+  'Ya lo oí':
+      'I\'ve heard it',
+  'Comparar con un modelo':
+      'Compare with a model',
+  'Escribe aquí, en chino':
+      'Write here, in Chinese',
+  'Llevas {0} de unos {1} caracteres':
+      '{0} of about {1} characters',
+  'Ya lo escribí en papel':
+      'I wrote it on paper',
+  'El tuyo':
+      'Yours',
+  'Ten tu hoja a la mano.':
+      'Keep your sheet of paper handy.',
+  'Volver a escribir':
+      'Back to writing',
+  'Un modelo: {0}':
+      'A model: {0}',
+  'Fíjate en el tuyo':
+      'Check yours',
+  '¿Cuenta lo que se pide?':
+      'Does it cover what was asked?',
+  '¿Las oraciones se unen, como en el modelo?':
+      'Do the sentences link up, as in the model?',
+  '¿Cada una termina con su signo?':
+      'Does each one end with its punctuation mark?',
+  'La app no califica párrafos. Si puedes, enséñaselo a alguien que hable chino.':
+      'The app doesn\'t grade paragraphs. If you can, show yours to someone who speaks Chinese.',
+  '{0}, ya la usaste':
+      '{0}, already used',
+  'Un párrafo':
+      'A paragraph',
+  'Otro tema':
+      'Another topic',
+  'Lo escribes y lo comparas. No cuenta':
+      'You write it and compare it. It doesn\'t count',
+  'Copiado':
+      'Copied',
+  'Oír, leer y escribir un texto':
+      'Hear, read and write a text',
 };
