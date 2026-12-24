@@ -103,7 +103,25 @@ class Voz {
   /// La voz del teléfono no avisa cuándo empieza ni cuándo termina (pasa en
   /// algunos motores y en el simulador de iPhone): sin esos avisos no se
   /// puede leer de corrido, así que Leer usa las grabaciones en esta sesión.
+  /// También si empezó y se quedó callada a media frase.
   static bool _lecturaSinAvisos = false;
+
+  /// Lo que se le da de más a cada palabra antes de creer que la voz del
+  /// teléfono se quedó callada.
+  static const _silencioDeMasMs = 2500;
+
+  /// Solo para las pruebas automáticas: en vez de sonar, recibe las
+  /// grabaciones que tocarían.
+  @visibleForTesting
+  static Future<bool> Function(List<Clip> clips, void Function(int indice)? alCambiar)? grabacionesDePrueba;
+
+  /// Solo para las pruebas automáticas: como recién abierta la app.
+  @visibleForTesting
+  static void olvidarVozDelTelefono() {
+    _ttsChino = null;
+    _ttsFallo = false;
+    _lecturaSinAvisos = false;
+  }
 
   /// Velocidad normal de la voz del teléfono con este motor (Android y iOS
   /// cuentan distinto; 0.42 se oye un poco más lento que lo normal).
@@ -256,16 +274,19 @@ class Voz {
     final turno = ++_turno;
     await _detenerSonido();
     try {
+      var desde = 0; // la runa donde empiezan las grabaciones
       if (leerConVozDelTelefono && !_lecturaSinAvisos && await _hayVozChina() && turno == _turno) {
-        final leido = await _leerConTelefono(texto, turno, rapidez ?? velocidad, alSonar, tono);
+        final (leido, hasta) = await _leerConTelefono(texto, turno, rapidez ?? velocidad, alSonar, tono);
         if (leido != null) return leido;
-        // No arrancó: con las grabaciones.
+        // No arrancó o se quedó callada: con las grabaciones, desde donde iba.
+        desde = hasta;
       }
       final (palabras, silabas) = await _cargarListas();
       final plan = Audio.planDeLectura(texto,
           pinyin: pinyin, palabras: palabras, silabas: silabas, lecturas: await _cargarLecturas());
-      return await _reproducir(plan.clips, turno, rapidez ?? velocidad, alCambiar: (k) {
-        final clip = plan.clips[k];
+      final clips = desde == 0 ? plan.clips : plan.clips.skipWhile((c) => c.fin <= desde).toList();
+      return await _reproducir(clips, turno, rapidez ?? velocidad, alCambiar: (k) {
+        final clip = clips[k];
         if (!clip.esPausa) alSonar(clip.inicio, clip.fin);
       });
     } catch (e, pila) {
@@ -277,12 +298,13 @@ class Voz {
   }
 
   /// Lee [texto] con la voz del teléfono. true al terminar, false si lo
-  /// interrumpieron, null si no pudo empezar (se lee con grabaciones).
+  /// interrumpieron, null si no pudo empezar o se quedó callada: hay que
+  /// seguir con las grabaciones desde la runa que devuelve.
   ///
   /// La voz del teléfono no tiene "pausa" en todos los motores: pausar la
   /// detiene y reanudar vuelve a empezar desde la palabra que iba. Igual al
   /// cambiar la velocidad.
-  static Future<bool?> _leerConTelefono(
+  static Future<(bool?, int)> _leerConTelefono(
       String texto, int turno, double rapidez, void Function(int, int) alSonar, double tono) async {
     // Posición en UTF-16 (como la informa el motor) → posición en runas.
     final runaDe = <int>[];
@@ -296,7 +318,8 @@ class Voz {
     int aRuna(int i) => runaDe[i.clamp(0, runaDe.length - 1)];
 
     var desde = 0; // dónde empieza lo que se le pide decir
-    var ultimo = 0; // dónde empieza la palabra que va diciendo
+    var ultimo = 0, finUltimo = 0; // la palabra que va diciendo
+    var ultimoAviso = DateTime.now();
     _leyendoConTelefono = true;
     _telefonoPausado = false;
     _telefonoReiniciar = false;
@@ -306,6 +329,8 @@ class Voz {
       if (turno != _turno || !_leyendoConTelefono) return;
       sono = true;
       ultimo = desde + inicio;
+      finUltimo = desde + fin;
+      ultimoAviso = DateTime.now();
       alSonar(aRuna(desde + inicio), aRuna(desde + fin));
     });
     try {
@@ -313,14 +338,16 @@ class Voz {
       while (turno == _turno) {
         await _velocidadTelefono(_rapidezLectura, tono);
         final resto = texto.substring(desde);
-        if (resto.trim().isEmpty) return true;
+        if (resto.trim().isEmpty) return (true, 0);
         final fin = _finFrase = Completer<void>();
         _inicioFrase = DateTime.now();
         _arrancoFrase = false;
+        var avisoPalabras = false;
+        final antes = ultimoAviso;
         final r = await _tts.speak(resto);
         if (r != 1 && r != true) {
           _ttsFallo = true;
-          return primera ? null : false;
+          return (primera ? null : false, 0);
         }
         // Si en unos segundos no avisa ni que empezó, este motor no sirve para
         // leer de corrido (no se sabría cuándo seguir): con las grabaciones.
@@ -331,13 +358,35 @@ class Voz {
         if (!avisoATiempo && !_arrancoFrase && !sono && turno == _turno && !_telefonoPausado) {
           _lecturaSinAvisos = true;
           await _tts.stop();
-          return primera ? null : false;
+          return (primera ? null : false, 0);
         }
         // Termina (o lo detienen); por si el motor no avisa, un tope generoso.
-        final tope = Duration(milliseconds: 4000 + (resto.length * 700 / _rapidezLectura).round());
-        await fin.future.timeout(tope, onTimeout: () {});
-        if (turno != _turno) return false;
-        if (_ttsFallo) return primera && !sono ? null : false;
+        // Si venía avisando palabra por palabra y de pronto no dice nada, se
+        // quedó callada: no se espera el tope.
+        final tope = DateTime.now().add(Duration(milliseconds: 4000 + (resto.length * 700 / _rapidezLectura).round()));
+        var callada = false;
+        while (!fin.isCompleted && turno == _turno && !_telefonoPausado && !_telefonoReiniciar) {
+          await Future.any([fin.future, Future<void>.delayed(const Duration(milliseconds: 150))]);
+          final ahora = DateTime.now();
+          if (fin.isCompleted || ahora.isAfter(tope)) break;
+          avisoPalabras = avisoPalabras || ultimoAviso != antes;
+          final palabra = _silencioDeMasMs + ((finUltimo - ultimo) * 700 / _rapidezLectura).round();
+          if (avisoPalabras && ahora.difference(ultimoAviso).inMilliseconds > palabra) {
+            callada = true;
+            break;
+          }
+        }
+        if (turno != _turno) return (false, 0);
+        if (_ttsFallo) return (primera && !sono ? null : false, 0);
+        if (callada && !_telefonoPausado && !_telefonoReiniciar) {
+          _lecturaSinAvisos = true;
+          await _tts.stop();
+          if (turno != _turno) return (false, 0);
+          // Ya había dicho la última palabra: solo le faltó avisar.
+          final falta = texto.substring(finUltimo.clamp(0, texto.length));
+          if (!RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(falta)) return (true, 0);
+          return (null, aRuna(ultimo));
+        }
         primera = false;
         if (_telefonoPausado) {
           while (_telefonoPausado && turno == _turno) {
@@ -351,9 +400,9 @@ class Voz {
           desde = ultimo;
           continue;
         }
-        return true;
+        return (true, 0);
       }
-      return false;
+      return (false, 0);
     } finally {
       _leyendoConTelefono = false;
       _telefonoPausado = false;
@@ -433,6 +482,7 @@ class Voz {
       {void Function(int indice)? alCambiar}) async {
     final grabaciones = clips.where((c) => !c.esPausa).length;
     if (grabaciones == 0) return true;
+    if (grabacionesDePrueba != null) return grabacionesDePrueba!(clips, alCambiar);
     if (kIsWeb) return _reproducirWeb(clips, turno, rapidez, alCambiar: alCambiar);
     final audio = _audio;
     StreamSubscription<int?>? avisos;
