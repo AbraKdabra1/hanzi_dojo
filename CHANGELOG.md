@@ -5,6 +5,10 @@ notas de cada versión (la sección `## X.Y.Z`).
 
 ## 4.0.0
 
+**Novedades de la beta 2**
+- **Actualizar desde la app** (Android): cuando salga una versión nueva, toca **Actualizar** en Ajustes. Se baja ahí mismo, la app comprueba que sea el archivo oficial y se abre el instalador, sin pasar por el navegador. Si se corta la conexión, sigue desde donde se quedó. Android pide confirmar siempre y, la primera vez, también un permiso.
+- Esta beta todavía se instala como las anteriores. El botón nuevo sirve a partir de la siguiente.
+
 **Si vienes de la 2.1, esto es lo que cambia.** La app ya no es solo para escribir: enseña chino completo, de cero a HSK 6. Se instala encima y conserva tu progreso; por si acaso, antes guarda un respaldo en Ajustes → Exportar progreso.
 
 - **El camino**: 266 unidades en una rama de ciruelo. En cada una se oye un diálogo, se aprenden sus palabras, se arman oraciones, se habla y se escribe.
