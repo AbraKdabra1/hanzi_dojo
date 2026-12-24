@@ -5,6 +5,7 @@
 //   · Adaptados: historias clásicas chinas (de dominio público) contadas de
 //     nuevo para la app con los caracteres de su nivel.
 //   · Originales: textos clásicos tal cual, con traducción (niveles altos).
+//   · Temas de HSK 7-9: textos cortos de hoy (pantalla_temas.dart).
 //   · Mis libros: los que agregas tú (TXT, EPUB o texto pegado). Se quedan
 //     solo en el teléfono; la app estima su nivel HSK y calcula el pinyin
 //     (ver importar_libro.dart).
@@ -23,6 +24,7 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import '../tema.dart';
 import 'pantalla_libro.dart';
+import 'pantalla_temas.dart';
 import '../idioma.dart';
 
 class PantallaBiblioteca extends StatefulWidget {
@@ -37,6 +39,7 @@ class PantallaBiblioteca extends StatefulWidget {
 
 class _PantallaBibliotecaState extends State<PantallaBiblioteca> {
   List<Libro>? _libros;
+  List<Libro> _temas = const [];
   List<Libro> _misLibros = const [];
 
   @override
@@ -54,10 +57,12 @@ class _PantallaBibliotecaState extends State<PantallaBiblioteca> {
   Future<void> _cargar() async {
     final repo = DatosApp.de(context);
     final libros = await repo.libros();
+    final temas = await repo.temas();
     final mios = await repo.misLibros();
     if (mounted) {
       setState(() {
         _libros = libros;
+        _temas = temas;
         _misLibros = mios;
       });
     }
@@ -66,6 +71,11 @@ class _PantallaBibliotecaState extends State<PantallaBiblioteca> {
   Future<void> _abrir(Libro libro) async {
     await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => PantallaLibro(libro: libro)));
     _cargar(); // al volver, actualizar lo leído
+  }
+
+  Future<void> _abrirTemas() async {
+    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const PantallaTemas()));
+    _cargar();
   }
 
   void _aviso(String texto) {
@@ -275,6 +285,9 @@ class _PantallaBibliotecaState extends State<PantallaBiblioteca> {
                     _TarjetaLibro(libro: libro, onTap: () => _abrir(libro)),
                     const SizedBox(height: 10),
                   ],
+                  // Los libros terminan en HSK 7-9: aquí siguen sus temas.
+                  _TarjetaTemas(temas: _temas, onTap: _abrirTemas),
+                  const SizedBox(height: 10),
                   _Encabezado(
                     texto: tr('MIS LIBROS'),
                     accion: TextButton.icon(
@@ -335,6 +348,40 @@ class _Encabezado extends StatelessWidget {
   }
 }
 
+/// La entrada a «HSK 7-9, por temas».
+class _TarjetaTemas extends StatelessWidget {
+  const _TarjetaTemas({required this.temas, required this.onTap});
+
+  final List<Libro> temas;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colores;
+    return TarjetaVidrio(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Expanded(
+              child: Text(tr('Textos por temas'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            ),
+            Icon(Icons.arrow_forward_ios, size: 14, color: c.tenue),
+          ]),
+          const SizedBox(height: 4),
+          Text(
+            tr('{0} temas con textos cortos de hoy. Elige los que te interesan.', [temas.length]),
+            style: TextStyle(fontSize: 13, color: c.suave, height: 1.35),
+          ),
+          const SizedBox(height: 10),
+          BarraAvance(valor: temas.where((t) => t.terminado).length, total: temas.length),
+        ],
+      ),
+    );
+  }
+}
+
 class _TarjetaLibro extends StatelessWidget {
   const _TarjetaLibro({required this.libro, required this.onTap, this.onBorrar});
 
@@ -366,9 +413,9 @@ class _TarjetaLibro extends StatelessWidget {
                     style: TextStyle(fontSize: libro.propio ? 17 : 20, fontWeight: FontWeight.w600)),
                 if (libro.tituloPinyin.isNotEmpty)
                   Text(libro.tituloPinyin, style: TextStyle(fontSize: 12, color: context.colores.tenue)),
-                if (libro.tituloEs.isNotEmpty) ...[
+                if (libro.traducido.isNotEmpty) ...[
                   const SizedBox(height: 2),
-                  Text(libro.tituloEs, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                  Text(libro.traducido, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                 ],
                 const SizedBox(height: 6),
                 Text(
@@ -394,7 +441,8 @@ class _TarjetaLibro extends StatelessWidget {
   }
 }
 
-/// "Portada" sencilla: el primer carácter del título en un recuadro de tinta.
+/// "Portada" sencilla: el primer carácter del título (o el del tema) en un
+/// recuadro de tinta.
 class PortadaLibro extends StatelessWidget {
   const PortadaLibro({super.key, required this.libro, this.tamano = 56});
 
@@ -404,7 +452,11 @@ class PortadaLibro extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
-    final inicial = libro.titulo.characters.isEmpty ? '书' : libro.titulo.characters.first;
+    final inicial = libro.caracter.isNotEmpty
+        ? libro.caracter
+        : libro.titulo.characters.isEmpty
+            ? '书'
+            : libro.titulo.characters.first;
     return Container(
       width: tamano,
       height: tamano * 1.3,

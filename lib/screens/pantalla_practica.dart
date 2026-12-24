@@ -33,6 +33,7 @@ import '../widgets/simbolo.dart';
 import 'pantalla_escucha.dart';
 import 'pantalla_examen.dart';
 import 'pantalla_frases.dart';
+import 'pantalla_guiones.dart';
 import 'pantalla_pares.dart';
 import 'pantalla_pinyin.dart';
 import 'pantalla_radicales.dart';
@@ -216,6 +217,13 @@ class _PantallaPracticaState extends State<PantallaPractica> {
                 detalle: tr('Escribe cómo se lee'),
                 onTap: () => _ir(PantallaPinyin(nivel: _nivel)),
               ),
+              if (_nivel <= PantallaGuiones.ultimoNivel)
+                FilaLista(
+                  hanzi: '谈',
+                  titulo: tr('Practica con alguien'),
+                  detalle: tr('Guiones para hablar entre dos'),
+                  onTap: () => _ir(PantallaGuiones(nivel: _nivel)),
+                ),
             ]),
             const SizedBox(height: 20),
             TarjetaFilas(filas: [

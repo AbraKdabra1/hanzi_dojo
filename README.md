@@ -6,8 +6,8 @@ que escribes. Suena casi como 美字 (měizì), "letra bonita".
 
 App (Flutter) para **aprender chino desde cero**, y a escribirlo trazo por
 trazo, en Android, iPhone/iPad y el navegador. Un camino de unidades cortas
-(de HSK 1 a 6) enseña a oír, leer, armar oraciones, escribir y
-hablar; los repasos se programan con repetición espaciada (FSRS). Se abre, se
+(de HSK 1 a 6, y después textos por temas) enseña a oír, leer, armar
+oraciones, escribir y hablar; los repasos se programan con repetición espaciada (FSRS). Se abre, se
 toca **Continuar** y listo. También se puede practicar **por nivel HSK** o
 **por radical**.
 
@@ -27,6 +27,8 @@ avisarte de versiones nuevas.
 | Cuatro pestañas | 路 **Camino** (lo que toca), 习 **Repasar** (los repasos de hoy y la práctica libre), 读 **Leer** y 我 **Yo** (tu avance, los logros y los ajustes). |
 | El camino | Una rama de ciruelo con una flor por unidad: botón cerrado, flor abierta y, si la estás olvidando, un pétalo caído. Sin candados: se puede entrar a cualquiera. Un botón en la orilla lleva de un nivel a otro. De HSK 1 a 6 son 266 unidades (25, 20, 35, 50, 64 y 72) con las 5,400 palabras y los 459 puntos de gramática del examen nuevo, y un diálogo en cada una. |
 | Una unidad | Pasos cortos: **Oír** un diálogo, **Palabras** nuevas, **Armar** oraciones con su gramática, **Escribir** algunos caracteres (y, desde HSK 2, oraciones con el teclado), **Decir** el diálogo en voz alta (si quieres, te grabas y te comparas), **Leer** un texto corto (desde HSK 2; desde HSK 4 primero se oye y al final se escribe un párrafo, que se compara con un modelo: la app no lo califica) y la **Prueba**, que abre la flor con 8 de 10. Quien ya la sabe hace la prueba y la salta. Lo que fallas vuelve a salir. |
+| HSK 7-9, por temas | Donde termina HSK 6 la rama se abre en los 29 temas del examen nuevo, en cinco grupos: dos textos cortos por tema, con pinyin, voz, traducción, tres preguntas y sus palabras de HSK 7-9, que se pueden practicar al terminar. Sin orden. También en Leer. Es una puerta de entrada, no el nivel completo: usan unas 490 de sus 5,600 palabras. |
+| Practica con alguien | Al final de cada nivel de la rama y en Repasar: dos guiones para hablar con otra persona. Cada quien elige un papel y ve solo lo suyo (qué tiene que lograr, con datos que el otro no sabe, y unas frases por si se atora). La app no escucha ni califica: platicar con soltura se aprende con personas. |
 | Chino desde cero | El principio de la rama: seis lecciones cortas e interactivas para quien nunca ha estudiado chino: qué es un hanzi, de dónde vienen, los trazos y su orden, el pinyin, los tonos y las primeras palabras. |
 | Continuar | Primero, lo que estás por olvidar (caracteres, palabras y frases en una sola sesión); después, el paso que sigue de tu unidad. Terminado el camino, agrega algo nuevo de tu nivel cada día; el ritmo sale de tu meta diaria. |
 | Escribir por nivel | HSK 1 a 6 y 7-9 (lista oficial HSK 3.0). |
@@ -43,7 +45,7 @@ avisarte de versiones nuevas.
 | Leer | Libros graduados por nivel HSK con pinyin encima de cada carácter (se puede ocultar), traducción por párrafo, voz y nombres propios subrayados. Toca un carácter para ver su ficha, practicar su escritura o mandar la palabra completa al repaso de vocabulario. 🎧 lee el capítulo entero en voz alta resaltando lo que suena: con la voz en chino del teléfono si la tiene (de corrido, más natural) o con las grabaciones; con pausa y velocidad de 0.6× a 1.5×. Al final de cada capítulo, tres preguntas de comprensión. Marca los capítulos que terminas. |
 | Mis libros | Agrega tus propios textos: TXT (UTF-8, UTF-16 o GBK), EPUB sin DRM o texto pegado. La app los parte en capítulos, calcula el pinyin y estima su nivel HSK. Se quedan solo en el teléfono (no van en el respaldo). Los caracteres tradicionales se consultan como simplificados. |
 | Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. En oraciones largas usa la voz del teléfono si la tiene. |
-| Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~11,100 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
+| Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~12,100 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
 | Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
 | Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte de oído. |
 | Escribir con teclado | En Repasar. Suena una oración de las unidades que ya empezaste y la escribes en chino con el teclado del teléfono; sin teclado chino, con fichas. |
@@ -108,6 +110,7 @@ que se copia al teléfono la primera vez (por eso la app abre rápido).
 | Tradicional → simplificado | [OpenCC](https://github.com/BYVoid/OpenCC) `TSCharacters.txt` (para consultar libros propios) | — |
 | Libros de «Leer» | Historias clásicas chinas de dominio público, contadas de nuevo para la app (`herramientas_datos/fuentes/libros/`) | Pinyin al día; cada carácter tiene una sílaba válida; los adaptados cumplen la cobertura mínima de su nivel |
 | Vocabulario | Las palabras de la lista oficial HSK 3.0 (hsk30), con su pinyin partido por carácter y significado en español (traducido de CC-CEDICT, todos los niveles) | Cada palabra tiene una sílaba válida por carácter y su significado en español |
+| Textos por temas y guiones | Escritos para Meizi Hanzi con ayuda de IA (`fuentes/temas/` y `fuentes/camino/guiones.txt`) | Dos textos por tema con tres preguntas; cada carácter tiene una sílaba válida; las palabras de los guiones son de su nivel |
 | Preguntas de comprensión | Escritas para Meizi Hanzi en español e inglés (`herramientas_datos/fuentes/libros/preguntas.json`); las opciones se barajan de forma fija al construir la base | 3 por capítulo, con 4 opciones distintas en cada idioma |
 | Pronunciación (audio) | [audio-cmn](https://github.com/hugolpz/audio-cmn): 1,707 sílabas (voz de Chen Wang) y 8,569 palabras HSK (voz de Yue Tan), en `assets/audio/` (Opus, ~23 MB) | `test/audio_test.dart`: cada palabra de la lista tiene su archivo |
 
@@ -136,15 +139,30 @@ en la base (el formato está explicado al principio de ese archivo):
   corta en cada idioma (300, 197, 491, 990, 1,579 y 1,776: las que se escriben
   igual que otra ya enseñada, como 长 zhǎng, las explica la gramática).
 - `escritura.txt`: los 700 caracteres que se piden a mano hasta HSK 6.
+- `guiones.txt`: los doce guiones de «Practica con alguien», dos por nivel.
 
 `validar_db.py` revisa que estén todas las palabras y los 459 puntos de
-gramática, que cada oración use solo palabras ya vistas y que su pinyin cuadre.
+gramática, que cada oración (también las de los guiones) use solo palabras ya
+vistas y que su pinyin cuadre.
 Qué lleva cada nivel sale de las tablas del examen nuevo transcritas en
 [ofou/hsk](https://github.com/ofou/hsk) (MIT), y las palabras y los caracteres
 de estos seis niveles se cotejaron con el PDF oficial (《HSK 考试大纲》,
 chinesetest.cn). El orden, los diálogos, las lecturas, los ejemplos y las
 explicaciones están escritos para Meizi Hanzi, con ayuda de IA, y **falta que
 los revise alguien de lengua materna china**.
+
+### Los textos por temas (HSK 7-9)
+
+`herramientas_datos/fuentes/temas/` tiene los 58 textos, en un archivo por grupo;
+`temas.py` los parte en palabras, les pone el pinyin y busca cuáles son de
+HSK 7-9 (el formato está explicado al principio de ese archivo). No hace falta
+`pypinyin`. Los temas y la lista de palabras (`fuentes/camino/palabras_hsk7.tsv`)
+son los del PDF oficial; 987 de esas palabras no estaban en la lista de 2021 y
+su traducción corta es propia. Los textos están escritos para Meizi Hanzi con
+ayuda de IA, y **falta que los revise alguien de lengua materna china**.
+
+Unos 200 de sus caracteres no están en la fuente recortada de la app: se ven con
+la fuente china del teléfono hasta que se vuelva a recortar (paso 4 de abajo).
 
 ### Los libros de «Leer»
 
@@ -341,7 +359,7 @@ lib/
 └── screens/                      Inicio (las cuatro pestañas), camino, unidad, paso, Chino desde
                                   cero, sesión («Continuar»), selección, radicales, familia,
                                   estudio, estadísticas, ajustes, errores, créditos,
-                                  biblioteca, libro y lectura («Leer»), práctica,
+                                  biblioteca, temas, libro y lectura («Leer»), práctica, guiones para dos,
                                   tonos, tu tono, sonidos parecidos, escucha, vocabulario y pinyin, escribir con
                                   teclado, simulacros (con su parte oral y su párrafo) y ubicación, buscar dibujando, logros y
                                   compartir
@@ -352,7 +370,7 @@ herramientas_datos/               Scripts de Python que arman la base (ver arrib
 herramientas/crear_llave_firma.ps1  Crea la llave de firma de lanzamiento (Windows)
 fastlane/metadata/android/        Ficha de tienda (F-Droid, AppGallery): textos, ícono, capturas
 docs/                             Publicar, privacidad y receta de F-Droid
-test/                             Pruebas: el camino, FSRS, sesión, trazos, caligrafía, base de datos real,
+test/                             Pruebas: el camino, los temas, los guiones, FSRS, sesión, trazos, caligrafía, base de datos real,
                                   historial, respaldo, informe de errores, lector, práctica,
                                   exámenes, reconocedor e idioma (que no falte ningún texto en inglés)
 ```

@@ -27,6 +27,7 @@ Qué fuente aporta qué:
                      libros/*.txt + libros_generado.json → sección «Leer»
                      (ver libros.py; el pinyin lo agrega preparar_libros.py)
                      libros/preguntas.json → preguntas de comprensión
+                     temas/*.txt → «HSK 7-9, por temas» (ver temas.py)
                      frases/frases_esenciales.tsv → Practicar «Frases esenciales»
                      camino/hskN.txt + palabras_hskN.tsv → «El camino»
                      (unidades, gramática y diálogos; ver camino.py)
@@ -50,6 +51,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import camino
+import temas
 from pinyin_util import acentos_a_num, normalizar_num, num_a_acentos, sin_tono  # noqa: E402
 
 # ─── Rutas ────────────────────────────────────────────────────────────────────
@@ -515,11 +517,16 @@ CREATE TABLE libros (
     titulo_pinyin TEXT    NOT NULL,         -- sílabas separadas por espacio
     titulo_es     TEXT    NOT NULL,
     nivel_hsk     INTEGER NOT NULL,         -- 1-6; 7 = niveles 7-9
-    tipo          TEXT    NOT NULL,         -- adaptado | original
+    tipo          TEXT    NOT NULL,         -- adaptado | original | tema (HSK 7-9 por temas, ver temas.py)
     descripcion   TEXT    NOT NULL,
     fuente        TEXT    NOT NULL,         -- de dónde viene y su licencia
     cobertura     REAL    NOT NULL,         -- fracción de caracteres que conoce alguien de ese nivel
-    caracteres    INTEGER NOT NULL          -- caracteres chinos en total
+    caracteres    INTEGER NOT NULL,         -- caracteres chinos en total
+    -- Solo los temas (NULL en los libros):
+    grupo          INTEGER,                 -- 1-5: los cinco grupos de temas del temario
+    caracter       TEXT,                    -- el que lo representa en el camino
+    titulo_en      TEXT,
+    descripcion_en TEXT
 );
 
 CREATE TABLE capitulos (
@@ -530,7 +537,8 @@ CREATE TABLE capitulos (
     titulo_pinyin TEXT    NOT NULL,
     titulo_es     TEXT    NOT NULL,
     origen        TEXT    NOT NULL,         -- de qué obra o época viene la historia
-    palabras      TEXT    NOT NULL          -- JSON: [{"chino", "pinyin", "espanol"}] vocabulario del capítulo
+    palabras      TEXT    NOT NULL,         -- JSON: [{"chino", "pinyin", "espanol"}] vocabulario del capítulo ("ingles", en los temas)
+    titulo_en     TEXT                      -- solo los temas
 );
 CREATE INDEX idx_capitulos_libro ON capitulos (libro_id, orden);
 
@@ -541,7 +549,8 @@ CREATE TABLE parrafos (
     chino         TEXT    NOT NULL,
     pinyin        TEXT    NOT NULL,         -- JSON: una sílaba por carácter de `chino` ("" si no es chino)
     nombres       TEXT    NOT NULL,         -- JSON: [[inicio, fin], …] nombres propios (se subrayan)
-    espanol       TEXT    NOT NULL
+    espanol       TEXT    NOT NULL,
+    ingles        TEXT                      -- solo los temas
 );
 CREATE INDEX idx_parrafos_capitulo ON parrafos (capitulo_id, orden);
 
@@ -576,7 +585,8 @@ CREATE TABLE decodificacion (
     tabla  TEXT NOT NULL
 );
 
--- Vocabulario HSK 3.0 (las ~11,000 palabras de la lista oficial). De aquí
+-- Vocabulario HSK 3.0 (las ~11,000 palabras de la lista oficial, más las que
+-- agrega el temario de 2025). De aquí
 -- salen el repaso de palabras, la escucha y el ejercicio de pinyin.
 CREATE TABLE palabras (
     id             INTEGER PRIMARY KEY,
@@ -590,7 +600,7 @@ CREATE TABLE palabras (
     significado_en TEXT    NOT NULL,
     audio          INTEGER NOT NULL,         -- 1 si hay grabación en assets/audio/palabras
     orden          INTEGER NOT NULL,         -- posición en la lista oficial
-    nivel_examen   INTEGER,                  -- nivel en el temario de 2025; NULL si el camino aún no llega ahí
+    nivel_examen   INTEGER,                  -- nivel en el temario de 2025 (7 = 7-9); NULL si ya no viene
     breve_es       TEXT,                     -- glosa corta para el camino; NULL si no la hay
     breve_en       TEXT
 );
@@ -691,6 +701,32 @@ CREATE TABLE preguntas_lectura (
     opciones_en TEXT    NOT NULL
 );
 CREATE INDEX idx_preguntas_lectura ON preguntas_lectura (unidad_id, orden);
+
+-- Guiones para practicar con otra persona (fuentes/camino/guiones.txt).
+CREATE TABLE guiones (
+    id        INTEGER PRIMARY KEY,
+    nivel     INTEGER NOT NULL,
+    orden     INTEGER NOT NULL,
+    caracter  TEXT    NOT NULL,
+    titulo_es TEXT    NOT NULL,
+    titulo_en TEXT    NOT NULL,
+    escena_es TEXT    NOT NULL,
+    escena_en TEXT    NOT NULL,
+    papeles   TEXT    NOT NULL           -- JSON: dos {"quien_es", "quien_en", "metas_es": [], "metas_en": []}
+);
+CREATE TABLE guion_frases (
+    id       INTEGER PRIMARY KEY,
+    guion_id INTEGER NOT NULL REFERENCES guiones (id),
+    papel    INTEGER NOT NULL,           -- 0 o 1
+    orden    INTEGER NOT NULL,
+    chino    TEXT    NOT NULL,
+    pinyin   TEXT    NOT NULL,
+    silabas  TEXT    NOT NULL,           -- JSON, como en `frases`
+    palabras TEXT    NOT NULL,           -- JSON, como en `frases`
+    espanol  TEXT    NOT NULL,
+    ingles   TEXT    NOT NULL
+);
+CREATE INDEX idx_guion_frases ON guion_frases (guion_id, papel, orden);
 
 -- La curva del tono de las palabras grabadas de una o dos sílabas
 -- (fuentes/curvas_tono.tsv): 20 puntos, un byte cada uno (décimas de semitono
@@ -930,9 +966,15 @@ def filas_de_palabras(caracteres, validas):
 
     # Temario de 2025: glosas cortas para el camino y las palabras que no
     # estaban en la lista de 2021 (这个, 你好…), que van al final.
-    for nivel_examen in camino.NIVELES:
+    for nivel_examen in (*camino.NIVELES, temas.NIVEL):
         for fila in leer_tsv_simple(camino.ruta_palabras(nivel_examen), ["palabra", "es", "en", "pinyin"]):
             palabra, py = fila["palabra"].strip(), (fila["pinyin"] or "").strip()
+            if nivel_examen == temas.NIVEL and palabra in indice:
+                # De HSK 7-9 solo se escriben las glosas que faltan; y lo que
+                # el camino ya enseñó con el mismo texto se queda en su nivel.
+                if not salida[indice[palabra]]["nivel_examen"]:
+                    salida[indice[palabra]]["nivel_examen"] = nivel_examen
+                continue
             silabas = partir_pinyin(py, len(palabra), validas) if py else None
             if py and not silabas:
                 problemas.append(f"palabra {palabra}: no se pudo partir el pinyin {py!r}")
@@ -1164,6 +1206,7 @@ def construir():
     insertar("parrafos", filas_parrafos)
     filas_preguntas = filas_de_preguntas(filas_libros, filas_capitulos)
     insertar("preguntas", filas_preguntas)
+    # (Los temas van más abajo: necesitan las palabras.)
     filas_trad = leer_tradicional()
     insertar("tradicional", filas_trad)
     # Para partir el pinyin de las palabras solo valen sílabas reales: CC-CEDICT
@@ -1173,6 +1216,14 @@ def construir():
     filas_palabras, problemas_palabras = filas_de_palabras(filas, validas_palabras)
     problemas += problemas_palabras
     insertar("palabras", filas_palabras)
+    lector = temas.Lector(
+        filas_palabras, filas, leer_cedict_palabras(), temas.leer_temas()[1],
+        lambda py: [num_a_acentos(s) for s in silabas_de_pinyin(py, validas_palabras) or []])
+    tablas_temas, problemas_temas = temas.filas_de_temas(
+        lector, *(len(f) + 1 for f in (filas_libros, filas_capitulos, filas_parrafos, filas_preguntas)))
+    problemas += problemas_temas
+    for tabla, registros in tablas_temas.items():
+        insertar(tabla, registros)
     filas_frases, problemas_frases = filas_de_frases(
         {f["caracter"]: f["nivel_hsk"] for f in filas}, validas_palabras)
     problemas += problemas_frases
@@ -1198,6 +1249,7 @@ def construir():
                              ("unidades", "id"), ("unidad_palabras", "unidad_id, orden"),
                              ("unidad_caracteres", "unidad_id, orden"),
                              ("gramatica", "id"), ("oraciones", "id"), ("preguntas_lectura", "id"),
+                             ("guiones", "id"), ("guion_frases", "id"),
                              ("curvas", "palabra_id")):
         for fila in con.execute(f"SELECT * FROM {tabla} ORDER BY {orden_sql}"):
             huella.update(repr(fila).encode("utf-8"))
@@ -1235,6 +1287,7 @@ def construir():
     print(f"  radicales: {len(filas_radicales)}  | ejemplos: {len(filas_ejemplos)}")
     print(f"  libros: {len(filas_libros)}  | capítulos: {len(filas_capitulos)}  | párrafos: {len(filas_parrafos)}"
           f"  | preguntas: {len(filas_preguntas)}")
+    print(f"  temas de HSK 7-9: {len(tablas_temas['libros'])}  | textos: {len(tablas_temas['capitulos'])}")
     print(f"  tradicional → simplificado: {len(filas_trad)} caracteres")
     con_es = sum(1 for f in filas_palabras if f["significado_es"])
     print(f"  palabras: {len(filas_palabras)}  | con español: {con_es}  | con grabación: "

@@ -3,12 +3,14 @@
 //
 // Se agregan al Repositorio como extensión. Tablas:
 //   c.unidades, c.unidad_palabras, c.unidad_caracteres, c.gramatica,
-//   c.oraciones y c.preguntas_lectura → el contenido (solo lectura; ver
-//   herramientas_datos/camino.py)
+//   c.oraciones, c.preguntas_lectura, c.guiones y c.guion_frases → el
+//   contenido (solo lectura; ver herramientas_datos/camino.py)
 //   progreso_unidades → qué pasos hiciste y cuáles terminaste
 // Las palabras y los caracteres que se aprenden aquí van a las tablas de
 // repaso de siempre: no hay dos calendarios.
 // ─────────────────────────────────────────────────────────────────────────────
+
+import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
 
@@ -216,6 +218,49 @@ extension CaminoRepositorio on Repositorio {
     }
     return porTexto.values.toList();
   }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // Guiones para practicar con otra persona
+  // ═══════════════════════════════════════════════════════════════════════
+
+  static const _claveGuiones = 'guiones_practicados';
+
+  /// Todos, o los de un [nivel].
+  Future<List<Guion>> guiones([int? nivel]) async {
+    final hechos = await _guionesPracticados();
+    final frases = <(int, int), List<OracionCamino>>{};
+    for (final f in await _bd.rawQuery('SELECT * FROM c.guion_frases ORDER BY guion_id, papel, orden')) {
+      (frases[(f['guion_id'] as int, f['papel'] as int)] ??= []).add(OracionCamino.desdeFila(f));
+    }
+    final idioma = Idioma.ingles ? 'en' : 'es';
+    return [
+      for (final f in await _bd.rawQuery('SELECT * FROM c.guiones ORDER BY id'))
+        if (nivel == null || f['nivel'] == nivel)
+          Guion(
+            id: f['id'] as int,
+            nivel: f['nivel'] as int,
+            caracter: f['caracter'] as String,
+            titulo: f['titulo_$idioma'] as String,
+            escena: f['escena_$idioma'] as String,
+            practicado: hechos.contains(f['id']),
+            papeles: [
+              for (final (i, p) in (jsonDecode(f['papeles'] as String) as List).cast<Map<String, Object?>>().indexed)
+                PapelGuion(
+                  quien: p['quien_$idioma'] as String,
+                  metas: (p['metas_$idioma'] as List).cast<String>(),
+                  frases: frases[(f['id'] as int, i)] ?? const [],
+                ),
+            ],
+          ),
+    ];
+  }
+
+  Future<Set<int>> _guionesPracticados() async => {
+        for (final x in (await base.leerAjuste(_claveGuiones) ?? '').split(',')) ?int.tryParse(x),
+      };
+
+  Future<void> marcarGuion(int id) async =>
+      base.guardarAjuste(_claveGuiones, ({...await _guionesPracticados(), id}.toList()..sort()).join(','));
 
   // ═══════════════════════════════════════════════════════════════════════
   // Tu avance

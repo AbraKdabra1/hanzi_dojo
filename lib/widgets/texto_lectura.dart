@@ -167,11 +167,11 @@ class ParrafoLectura extends StatelessWidget {
         AnimatedSize(
           duration: const Duration(milliseconds: 200),
           alignment: Alignment.topCenter,
-          child: mostrarTraduccion && p.espanol.isNotEmpty
+          child: mostrarTraduccion && p.traduccion.isNotEmpty
               ? Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    p.espanol,
+                    p.traduccion,
                     style: TextStyle(fontSize: 14, color: colores.suave, height: 1.35),
                   ),
                 )
@@ -193,7 +193,7 @@ class ParrafoLectura extends StatelessWidget {
                   color: leyendo ? colores.acento : colores.icono,
                 ),
               ),
-            if (p.espanol.isNotEmpty)
+            if (p.traduccion.isNotEmpty)
               IconButton(
                 visualDensity: VisualDensity.compact,
                 tooltip: mostrarTraduccion ? tr('Ocultar traducción') : tr('Ver traducción'),

@@ -4,9 +4,10 @@
 // Arriba, lo que llevas de tu meta y tu racha. En medio, la rama: primero las
 // seis lecciones de «Chino desde cero» y luego una flor por unidad (botón
 // cerrado, el que toca con su anillo de avance, flor abierta y, si se te está
-// olvidando, un pétalo caído). Se puede tocar cualquiera, y con el botón de la
-// orilla se va de un nivel a otro. Abajo, al alcance del pulgar, «Continuar»:
-// los repasos de hoy y después el paso que sigue.
+// olvidando, un pétalo caído). Después de HSK 6, los temas de HSK 7-9, para
+// elegir. Se puede tocar cualquiera, y con el botón de la orilla se va de un
+// nivel a otro. Abajo, al alcance del pulgar, «Continuar»: los repasos de hoy y
+// después el paso que sigue.
 //
 // El dibujo está en painters/rama_camino.dart; qué unidad sigue, en
 // datos/camino.dart.
@@ -19,6 +20,7 @@ import 'package:flutter/material.dart';
 import '../datos/camino.dart';
 import '../datos/datos_app.dart';
 import '../datos/desde_cero.dart';
+import '../datos/modelos.dart';
 import '../datos/repositorio_camino.dart';
 import '../datos/repositorio_diario.dart';
 import '../datos/repositorio_habito.dart';
@@ -31,6 +33,8 @@ import '../widgets/boton_continuar.dart';
 import '../widgets/fondo_tinta.dart';
 import 'pantalla_desde_cero.dart';
 import 'pantalla_examen.dart';
+import 'pantalla_guiones.dart';
+import 'pantalla_libro.dart';
 import 'pantalla_paso.dart';
 import 'pantalla_sesion.dart';
 import 'pantalla_unidad.dart';
@@ -55,6 +59,8 @@ typedef _Datos = ({
   RutaDesdeCero ruta,
   Set<int> lecciones,
   Map<int, int> simulacros,
+  List<Guion> guiones,
+  List<Libro> temas,
   int hoy,
   int meta,
   int racha,
@@ -100,6 +106,8 @@ class _PestanaCaminoState extends State<PestanaCamino> {
       ruta: await repo.rutaDesdeCero(),
       lecciones: await repo.leccionesTerminadas(),
       simulacros: await repo.mejoresSimulacros(),
+      guiones: await repo.guiones(),
+      temas: await repo.temas(),
       hoy: await repo.actividadHoy(),
       meta: await repo.metaDiaria(),
       racha: racha.actual,
@@ -206,7 +214,31 @@ class _PestanaCaminoState extends State<PestanaCamino> {
           detalle: d.simulacros[nivel] == null ? null : tr('Tu mejor: {0}', [d.simulacros[nivel]!]),
           onTap: () => _ir<void>(PantallaExamen.simulacro(nivel: nivel)),
         ),
+        _Punto(
+          titulo: tr('Practica con alguien'),
+          flor: d.guiones.where((g) => g.nivel == nivel).every((g) => g.practicado)
+              ? EstadoFlor.abierta
+              : EstadoFlor.cerrada,
+          detalle: 'HSK $nivel',
+          onTap: () => _ir<void>(PantallaGuiones(nivel: nivel)),
+        ),
       ],
+      _Punto.tramo(
+        tr('HSK 7-9, por temas'),
+        tr('{0} de {1}', [d.temas.where((t) => t.terminado).length, d.temas.length]),
+      ),
+      for (final t in d.temas)
+        _Punto(
+          titulo: t.traducido,
+          flor: t.terminado
+              ? EstadoFlor.abierta
+              : (t.capitulosLeidos > 0 ? EstadoFlor.boton : EstadoFlor.cerrada),
+          avance: t.terminado ? null : t.avance,
+          detalle: t.terminado || t.capitulosLeidos == 0
+              ? null
+              : tr('{0} de {1} textos', [t.capitulosLeidos, t.capitulos]),
+          onTap: () => _ir<void>(PantallaLibro(libro: t)),
+        ),
     ];
   }
 

@@ -66,6 +66,11 @@ class PantallaCreditos extends StatelessWidget {
       tr('MIT (textos clásicos)'),
     ),
     (
+      tr('Textos por temas (HSK 7-9)'),
+      tr('Escritos para Meizi Hanzi con ayuda de IA, un tema por cada uno de los 29 del temario oficial. Falta que los revise un hablante nativo.'),
+      tr('Obra propia'),
+    ),
+    (
       tr('Tradicional → simplificado'),
       tr('OpenCC (github.com/BYVoid/OpenCC): para consultar los caracteres de libros propios escritos en caracteres tradicionales.'),
       tr('Apache 2.0'),

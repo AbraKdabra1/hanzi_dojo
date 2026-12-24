@@ -113,6 +113,7 @@ class FilaLista extends StatelessWidget {
     this.dato,
     this.hecho = false,
     this.avance,
+    this.renglones = 1,
   });
 
   final String hanzi;
@@ -129,6 +130,9 @@ class FilaLista extends StatelessWidget {
   final String? dato;
   final bool hecho;
   final double? avance;
+
+  /// Cuántos puede ocupar [detalle].
+  final int renglones;
 
   /// Dónde empieza el texto (para alinear los divisores de la lista).
   static const sangria = 74.0;
@@ -154,7 +158,7 @@ class FilaLista extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       detalle,
-                      maxLines: 1,
+                      maxLines: renglones,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 13, color: c.suave, height: 1.3),
                     ),

@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // pantalla_libro.dart — Un libro: de qué trata, qué tan difícil es y sus
 // capítulos (con palomita los que ya leíste). Sirve igual para los libros de la
-// app y para los que agregaste tú (nivel estimado a partir de sus caracteres).
+// app, para los temas de HSK 7-9 (sus capítulos son textos cortos) y para los
+// que agregaste tú (nivel estimado a partir de sus caracteres).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
@@ -60,7 +61,7 @@ class _PantallaLibroState extends State<PantallaLibro> {
     return FondoTintaChina(
       child: Scaffold(
         appBar: BarraSuperior(
-          titulo: libro.propio ? libro.titulo : libro.tituloEs,
+          titulo: libro.propio ? libro.titulo : libro.traducido,
           subtitulo: libro.propio ? tr('Mis libros') : nombreDeNivel(libro.nivelHsk),
         ),
         body: ListView(
@@ -104,7 +105,10 @@ class _PantallaLibroState extends State<PantallaLibro> {
                     style: TextStyle(fontSize: 12.5, color: context.colores.suave, height: 1.35),
                   ),
                   const SizedBox(height: 8),
-                  Text(libro.fuente,
+                  Text(
+                      libro.esTema
+                          ? tr('Textos escritos para Meizi Hanzi con ayuda de IA. Falta que los revise un hablante nativo.')
+                          : libro.fuente,
                       style: TextStyle(fontSize: 12, color: context.colores.tenue, fontStyle: FontStyle.italic, height: 1.35)),
                 ],
               ),
@@ -124,7 +128,9 @@ class _PantallaLibroState extends State<PantallaLibro> {
                     icon: const Icon(Icons.menu_book_rounded),
                     label: Text(siguiente <= 0
                         ? (siguiente == 0 ? tr('Empezar a leer') : tr('Leer otra vez'))
-                        : tr('Seguir: capítulo {0}', [siguiente + 1])),
+                        : libro.esTema
+                            ? tr('Seguir: texto {0}', [siguiente + 1])
+                            : tr('Seguir: capítulo {0}', [siguiente + 1])),
                     onPressed: () => _leer(siguiente < 0 ? 0 : siguiente),
                   ),
                 ),
@@ -153,7 +159,7 @@ class _PantallaLibroState extends State<PantallaLibro> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(cap.titulo, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
-                            Text(cap.tituloEs, style: TextStyle(fontSize: 13, color: context.colores.suave)),
+                            Text(cap.traducido, style: TextStyle(fontSize: 13, color: context.colores.suave)),
                           ],
                         ),
                       ),
@@ -171,8 +177,9 @@ class _PantallaLibroState extends State<PantallaLibro> {
   }
 }
 
-/// "Adaptado", "Texto original", "EPUB", "TXT", "Texto pegado".
+/// "Adaptado", "Texto original", "Por temas", "EPUB", "TXT", "Texto pegado".
 String tipoDeLibro(Libro libro) {
+  if (libro.esTema) return tr('Por temas');
   if (!libro.propio) return libro.adaptado ? tr('Adaptado') : tr('Texto original');
   return switch (libro.formato) {
     'epub' => 'EPUB',
@@ -184,6 +191,9 @@ String tipoDeLibro(Libro libro) {
 /// Qué tan difícil es el libro, en palabras.
 String explicacionDificultad(Libro libro) {
   final porciento = (libro.cobertura * 100).round();
+  if (libro.esTema) {
+    return tr('Cada texto trae sus palabras de HSK 7-9, su traducción y tres preguntas. Se pueden leer en cualquier orden.');
+  }
   if (!libro.propio) {
     return tr('Si dominas {0}, ya conoces el {1} % de sus {2} caracteres (contando las palabras que se explican en cada capítulo).', [nombreDeNivel(libro.nivelHsk), porciento, libro.caracteres]);
   }

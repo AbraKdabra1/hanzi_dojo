@@ -359,8 +359,26 @@ class Repositorio {
 
   /// Todos los libros, del nivel más bajo al más alto, con cuánto llevas.
   Future<List<Libro>> libros() async {
-    final filas = await _db.rawQuery('$_consultaLibros ORDER BY l.nivel_hsk, l.id');
+    final filas = await _db.rawQuery("$_consultaLibros WHERE l.tipo != 'tema' ORDER BY l.nivel_hsk, l.id");
     return filas.map(Libro.desdeFila).toList();
+  }
+
+  /// «HSK 7-9, por temas»: textos cortos para elegir, en el orden del temario.
+  Future<List<Libro>> temas() async {
+    final filas = await _db.rawQuery("$_consultaLibros WHERE l.tipo = 'tema' ORDER BY l.id");
+    return filas.map(Libro.desdeFila).toList();
+  }
+
+  /// De las palabras de un texto, los id de las que aún no has practicado.
+  Future<List<int>> palabrasSinPracticar(CapituloLibro texto) async {
+    final palabras = [for (final p in texto.palabras) p.chino];
+    final filas = await _db.rawQuery('''
+      SELECT w.id, w.palabra FROM c.palabras w
+      WHERE w.palabra IN (${List.filled(palabras.length, '?').join(', ')})
+        AND NOT EXISTS (SELECT 1 FROM progreso_palabras p WHERE p.palabra = w.palabra)
+    ''', palabras);
+    final id = {for (final f in filas) f['palabra'] as String: f['id'] as int};
+    return [for (final p in palabras) ?id[p]];
   }
 
   Future<Libro?> libro(int id) async {
@@ -374,7 +392,8 @@ class Repositorio {
     final filas = await _db.rawQuery('SELECT libro, capitulo FROM lectura ORDER BY momento DESC LIMIT 1');
     if (filas.isEmpty) return null;
     final clave = filas.first['libro'] as String;
-    final libros = clave.startsWith('propio-') ? await misLibros() : await this.libros();
+    final libros =
+        clave.startsWith('propio-') ? await misLibros() : [...await this.libros(), ...await temas()];
     final libro = libros.where((l) => l.clave == clave).firstOrNull;
     return libro == null ? null : (libro, filas.first['capitulo'] as int);
   }
@@ -403,7 +422,7 @@ class Repositorio {
         propio
             ? "SELECT chino, pinyin, '[]' AS nombres, '' AS espanol FROM mis_parrafos "
                 'WHERE capitulo_id = ? ORDER BY orden'
-            : 'SELECT chino, pinyin, nombres, espanol FROM c.parrafos WHERE capitulo_id = ? ORDER BY orden',
+            : 'SELECT chino, pinyin, nombres, espanol, ingles FROM c.parrafos WHERE capitulo_id = ? ORDER BY orden',
         [capituloId]);
     return filas.map(ParrafoLibro.desdeFila).toList();
   }

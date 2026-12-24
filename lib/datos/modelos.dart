@@ -385,7 +385,8 @@ class DetallePractica {
 // ─── Sección «Leer» ──────────────────────────────────────────────────────────
 
 /// Un libro de «Leer» y cuánto llevas leído: uno de la app (tabla
-/// c.libros) o uno que agregaste tú (tabla mis_libros, [propio]).
+/// c.libros), un tema de HSK 7-9 (la misma tabla, [esTema]) o uno que
+/// agregaste tú (tabla mis_libros, [propio]).
 class Libro {
   const Libro({
     required this.id,
@@ -395,7 +396,7 @@ class Libro {
     required this.tituloEs,
     required this.nivelHsk,
     required this.adaptado,
-    required this.descripcion,
+    required String descripcion,
     required this.fuente,
     required this.cobertura,
     required this.caracteres,
@@ -403,9 +404,21 @@ class Libro {
     required this.capitulosLeidos,
     this.propio = false,
     this.formato = '',
-  });
+    this.grupo = 0,
+    this.caracter = '',
+    this.tituloEn = '',
+    this.descripcionEn = '',
+  }) : _descripcion = descripcion;
 
   final int id;
+
+  /// Los temas de HSK 7-9 van en cinco grupos (1-5); 0 en los libros.
+  final int grupo;
+  bool get esTema => grupo > 0;
+
+  /// El carácter que representa a un tema ('' en los libros: la portada lleva
+  /// el primero de su título).
+  final String caracter;
 
   /// true si lo agregaste tú (TXT, EPUB o texto pegado).
   final bool propio;
@@ -419,13 +432,19 @@ class Libro {
   final String tituloPinyin;
   final String tituloEs;
 
+  /// Solo los temas están en inglés; los libros siguen en español.
+  final String tituloEn;
+  final String descripcionEn;
+  String get traducido => Idioma.ingles && tituloEn.isNotEmpty ? tituloEn : tituloEs;
+
   /// 1-6, o 7 = HSK 7-9.
   final int nivelHsk;
 
   /// true: historia clásica contada de nuevo para la app con vocabulario de
   /// su nivel. false: texto clásico original.
   final bool adaptado;
-  final String descripcion;
+  final String _descripcion;
+  String get descripcion => Idioma.ingles && descripcionEn.isNotEmpty ? descripcionEn : _descripcion;
 
   /// De dónde viene la historia o el texto, y su licencia.
   final String fuente;
@@ -437,6 +456,7 @@ class Libro {
   final int capitulosLeidos;
 
   double get avance => capitulos == 0 ? 0 : capitulosLeidos / capitulos;
+  bool get terminado => capitulos > 0 && capitulosLeidos >= capitulos;
 
   /// Clave con la que se guarda lo leído de un libro propio.
   static String clavePropia(int id) => 'propio-$id';
@@ -478,15 +498,22 @@ class Libro {
         caracteres: f['caracteres'] as int? ?? 0,
         capitulos: f['num_capitulos'] as int? ?? 0,
         capitulosLeidos: f['leidos'] as int? ?? 0,
+        grupo: f['grupo'] as int? ?? 0,
+        caracter: f['caracter'] as String? ?? '',
+        tituloEn: f['titulo_en'] as String? ?? '',
+        descripcionEn: f['descripcion_en'] as String? ?? '',
       );
 }
 
 /// Una palabra del vocabulario que se explica al empezar un capítulo.
 class PalabraVocabulario {
-  const PalabraVocabulario({required this.chino, required this.pinyin, required this.espanol});
+  const PalabraVocabulario({required this.chino, required this.pinyin, required this.espanol, this.ingles = ''});
   final String chino;
   final String pinyin;
   final String espanol;
+  final String ingles;
+
+  String get significado => Idioma.ingles && ingles.isNotEmpty ? ingles : espanol;
 }
 
 /// Un capítulo de un libro.
@@ -500,6 +527,7 @@ class CapituloLibro {
     required this.origen,
     required this.palabras,
     required this.leido,
+    this.tituloEn = '',
   });
 
   final int id;
@@ -509,6 +537,8 @@ class CapituloLibro {
   final String titulo;
   final String tituloPinyin;
   final String tituloEs;
+  final String tituloEn;
+  String get traducido => Idioma.ingles && tituloEn.isNotEmpty ? tituloEn : tituloEs;
 
   /// De qué obra o época viene la historia.
   final String origen;
@@ -533,6 +563,7 @@ class CapituloLibro {
         titulo: f['titulo'] as String,
         tituloPinyin: f['titulo_pinyin'] as String? ?? '',
         tituloEs: f['titulo_es'] as String? ?? '',
+        tituloEn: f['titulo_en'] as String? ?? '',
         origen: f['origen'] as String? ?? '',
         palabras: [
           for (final p in jsonDecode(f['palabras'] as String? ?? '[]') as List)
@@ -540,6 +571,7 @@ class CapituloLibro {
               chino: p['chino'] as String,
               pinyin: p['pinyin'] as String? ?? '',
               espanol: p['espanol'] as String? ?? '',
+              ingles: p['ingles'] as String? ?? '',
             ),
         ],
         leido: (f['leido'] as int? ?? 0) == 1,
@@ -589,6 +621,7 @@ class ParrafoLibro {
     required this.pinyin,
     required this.nombres,
     required this.espanol,
+    this.ingles = '',
   });
 
   final String chino;
@@ -603,6 +636,9 @@ class ParrafoLibro {
   /// Rangos [inicio, fin) de nombres propios, en posiciones de [caracteres].
   final List<(int, int)> nombres;
   final String espanol;
+  final String ingles;
+
+  String get traduccion => Idioma.ingles && ingles.isNotEmpty ? ingles : espanol;
 
   bool esNombre(int indice) => nombres.any((n) => indice >= n.$1 && indice < n.$2);
 
@@ -620,6 +656,7 @@ class ParrafoLibro {
           ((n as List)[0] as int, n[1] as int),
       ],
       espanol: f['espanol'] as String? ?? '',
+      ingles: f['ingles'] as String? ?? '',
     );
   }
 }

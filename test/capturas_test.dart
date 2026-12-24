@@ -50,6 +50,7 @@ import 'package:hanzi_dojo/screens/pantalla_estudio.dart';
 import 'package:hanzi_dojo/screens/pantalla_examen.dart';
 import 'package:hanzi_dojo/screens/pantalla_familia_radical.dart';
 import 'package:hanzi_dojo/screens/pantalla_frases.dart';
+import 'package:hanzi_dojo/screens/pantalla_guiones.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
 import 'package:hanzi_dojo/screens/pantalla_lectura.dart';
 import 'package:hanzi_dojo/screens/pantalla_libro.dart';
@@ -64,6 +65,7 @@ import 'package:hanzi_dojo/screens/pantalla_resumen_beta.dart';
 import 'package:hanzi_dojo/screens/pantalla_seleccion.dart';
 import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
 import 'package:hanzi_dojo/screens/pantalla_teclado.dart';
+import 'package:hanzi_dojo/screens/pantalla_temas.dart';
 import 'package:hanzi_dojo/screens/pantalla_tonos.dart';
 import 'package:hanzi_dojo/screens/pantalla_tu_tono.dart';
 import 'package:hanzi_dojo/screens/pantalla_unidad.dart';
@@ -257,12 +259,12 @@ void main() {
     });
 
     // Datos que necesitan algunas pantallas.
-    final (libro, capitulos, idHao) = (await tester.runAsync(() async {
+    final (libro, capitulos, idHao, temas, guion) = (await tester.runAsync(() async {
       final libros = await repo.libros();
       final libro = libros.first;
       final capitulos = await repo.capitulos(libro);
       final hao = await repo.caracterPorTexto('好');
-      return (libro, capitulos, hao!.id);
+      return (libro, capitulos, hao!.id, await repo.temas(), (await repo.guiones(2)).first);
     }))!;
 
     // El tutorial de la primera vez: la portada y la última pantalla.
@@ -395,6 +397,19 @@ void main() {
       await t.tap(find.byTooltip('Ir a otro nivel'));
       await t.pump(const Duration(milliseconds: 400));
     });
+    // El final del camino: los temas de HSK 7-9 (uno terminado y otro a medias).
+    await tester.runAsync(() async {
+      await repo.marcarCapitulo(temas[0].clave, 1);
+      await repo.marcarCapitulo(temas[0].clave, 2);
+      await repo.marcarCapitulo(temas[2].clave, 1);
+    });
+    await capturar(tester, '06e_temas_camino', const PantallaInicio(), accion: (t) async {
+      await t.tap(find.byTooltip('Ir a otro nivel'));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.widgetWithText(PopupMenuItem<int>, tr('HSK 7-9, por temas')));
+      await t.pump(const Duration(milliseconds: 600));
+    });
     await capturar(tester, '01l_teclado', const PantallaTeclado());
     await capturar(tester, '01m_teclado_mal', const PantallaTeclado(), accion: (t) async {
       await t.enterText(find.byType(TextField), '我们不是');
@@ -453,6 +468,28 @@ void main() {
       final opciones = find.descendant(of: find.byType(PreguntasComprension), matching: find.byType(BotonOpcion));
       await t.tap(opciones.at(1), warnIfMissed: false);
       await t.tap(opciones.at(6), warnIfMissed: false);
+    });
+    await capturar(tester, '06f_guiones', const PantallaGuiones(nivel: 2));
+    await capturar(tester, '06g_guion', const PantallaGuiones(nivel: 2), accion: (t) async {
+      await t.tap(find.text(guion.titulo));
+      await t.pump(const Duration(milliseconds: 500));
+      await t.pump(const Duration(milliseconds: 500));
+      await t.tap(find.text(guion.papeles.first.quien));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    await capturar(tester, '06c_temas', const PantallaTemas());
+    await capturar(tester, '06d_tema', PantallaLibro(libro: temas[3]));
+    final textos = (await tester.runAsync(() => repo.capitulos(temas[3])))!;
+    await capturar(tester, '07d_texto', PantallaLectura(libro: temas[3], capitulos: textos, indice: 0),
+        accion: (t) async {
+      await t.tap(find.text(tr('Palabras de este texto: {0}', [textos.first.palabras.length])));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    await capturar(tester, '07e_texto_final', PantallaLectura(libro: temas[3], capitulos: textos, indice: 0),
+        accion: (t) async {
+      await t.scrollUntilVisible(find.text(tr('Terminé este texto')), 500, scrollable: find.byType(Scrollable).first);
+      await t.drag(find.byType(ListView), const Offset(0, -900), warnIfMissed: false);
+      await t.pump(const Duration(milliseconds: 600));
     });
     await capturar(tester, '08_estadisticas', const PantallaEstadisticas());
     // Con una versión nueva: se avisa aquí, no en el inicio.

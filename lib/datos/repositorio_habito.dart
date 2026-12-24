@@ -113,9 +113,10 @@ extension HabitoRepositorio on Repositorio {
     final actividad = await actividadPorDia(ahora: hoy);
     Future<int> contar(String sql, [List<Object?> args = const []]) async =>
         (await _bd.rawQuery(sql, args)).first['n'] as int? ?? 0;
+    // Sin los temas de HSK 7-9: «Biblioteca completa» son los libros.
     final libros = await contar('''
       SELECT count(*) AS n FROM c.libros l
-      WHERE (SELECT count(*) FROM c.capitulos k WHERE k.libro_id = l.id) > 0
+      WHERE l.tipo != 'tema' AND (SELECT count(*) FROM c.capitulos k WHERE k.libro_id = l.id) > 0
         AND (SELECT count(*) FROM lectura r JOIN c.capitulos k ON k.libro_id = l.id AND k.orden = r.capitulo
              WHERE r.libro = l.clave) >= (SELECT count(*) FROM c.capitulos k WHERE k.libro_id = l.id)
     ''');
@@ -128,7 +129,7 @@ extension HabitoRepositorio on Repositorio {
       estudiadosPorNivel: {for (final n in niveles) n.nivel: n.estudiados},
       totalPorNivel: {for (final n in niveles) n.nivel: n.total},
       librosTerminados: libros,
-      totalLibros: await contar('SELECT count(*) AS n FROM c.libros'),
+      totalLibros: await contar("SELECT count(*) AS n FROM c.libros WHERE tipo != 'tema'"),
       mejorSerieTonos: Estadisticas.mejorSerie(tonos.map((f) => (f['resultado'] as int? ?? 0) >= 1)),
       repasos: await totalRepasos() + await contar('SELECT count(*) AS n FROM ejercicios'),
       diasConMeta: actividad.where((d) => d.repasos >= meta).length,

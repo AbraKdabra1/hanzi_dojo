@@ -1,0 +1,139 @@
+@ 码 | 信息科学技术 | Informática y redes | Computing and networks | Máquinas que aprenden y pantallas que nos conocen. | Machines that learn, and screens that know us.
+= 机器会思考吗 | ¿Piensan las máquinas? | Do machines think?
+. 一九五〇年，英国数学家图灵提出了一个问题：机器能思考吗？他设想，如果一个人与屏幕后面的对象交谈，却分辨不出对方是人还是机器，那么就可以认为机器具有智能。七十多年后，这个设想几乎成了日常。
+> En 1950 el matemático inglés Turing planteó una pregunta: ¿pueden pensar las máquinas? Imaginó que, si alguien conversa con quien está detrás de una pantalla y no logra distinguir si es una persona o una máquina, se puede considerar que la máquina es inteligente. Más de setenta años después, aquella idea es casi cosa de todos los días.
+< In 1950 the English mathematician Turing raised a question: can machines think? He imagined that if a person converses with someone behind a screen and cannot tell whether it is a human or a machine, then the machine may be considered intelligent. More than seventy years on, that idea is almost an everyday matter.
+. 今天的人工智能能写文章、画插图、辅助医生识别病灶。它的本领并非来自理解，而是从海量数据中寻找规律，再推算出最有可能的答案。因此它有时会一本正经地胡说八道，引用根本不存在的书籍。
+> La inteligencia artificial de hoy escribe textos, dibuja y ayuda a los médicos a reconocer lesiones. Su habilidad no viene de comprender, sino de buscar patrones en cantidades enormes de datos y calcular la respuesta más probable. Por eso a veces dice disparates con toda seriedad y cita libros que no existen.
+< Today's artificial intelligence can write essays, draw illustrations and help doctors spot lesions. Its ability does not come from understanding, but from finding patterns in vast amounts of data and working out the most probable answer. That is why it sometimes talks utter nonsense with a straight face, citing books that do not exist at all.
+. 有人担忧饭碗不保，有人憧憬从繁琐的劳动中解脱出来。工具本身没有善恶，关键在于谁来使用、谁来监督、出了错由谁负责。也许更值得追问的不是机器会不会思考，而是有了机器之后，人还愿不愿意思考。
+> Unos temen quedarse sin trabajo y otros sueñan con librarse de las tareas pesadas. La herramienta en sí no es buena ni mala: lo importante es quién la usa, quién la vigila y quién responde cuando se equivoca. Quizá la pregunta que más vale hacerse no es si las máquinas piensan, sino si, ahora que las hay, las personas todavía quieren pensar.
+< Some worry about losing their livelihood; others look forward to being freed from tedious labour. The tool itself is neither good nor evil: what matters is who uses it, who supervises it, and who is responsible when it goes wrong. Perhaps the question more worth asking is not whether machines can think, but whether, now that we have them, people still want to.
+? ¿En qué consistía la prueba de Turing? | What was Turing's test? | En no distinguir si habla una persona o una máquina / Not being able to tell a person from a machine | En ganar al ajedrez / Winning at chess | En resolver una suma / Solving a sum | En escribir un libro / Writing a book
+? ¿Por qué se equivoca a veces la IA? | Why does AI sometimes get things wrong? | Calcula lo probable, no comprende / It works out what is likely; it doesn't understand | Está cansada / It is tired | Tiene pocos datos / It has little data | Quiere engañar / It wants to deceive
+? ¿Qué pregunta deja el texto al final? | What question does the text leave at the end? | Si las personas seguirán queriendo pensar / Whether people will still want to think | Cuánto cuesta una máquina / How much a machine costs | Quién inventó la pantalla / Who invented the screen | Cuándo se apagarán / When they will be switched off
+: 饭碗 | (fig.) empleo, sustento | livelihood, job
+: 解脱 | liberarse | to free oneself
+: 一本正经 | con toda seriedad | in all seriousness
+: 胡说八道 | decir disparates | to talk nonsense
+= 它比你更懂你 | Te conoce mejor que tú | It knows you better than you do
+. 睡前打开短视频，本想看五分钟，一抬头已是凌晨一点。你或许责怪自己缺乏自制力，其实屏幕另一端，是一套精密的算法：你在哪个画面停留、反复播放什么、几点最容易疲倦，它都一一记录。
+> Abres los videos cortos antes de dormir para verlos cinco minutos y, cuando levantas la cabeza, es la una de la mañana. Quizá te culpes por falta de voluntad, pero al otro lado de la pantalla hay un algoritmo muy fino: en qué imagen te detienes, qué repites, a qué hora estás más cansado, todo lo va anotando.
+< You open short videos before bed, meaning to watch for five minutes, and when you look up it is one in the morning. You may blame yourself for lacking self-control, but on the other side of the screen is a sophisticated algorithm: which image you linger on, what you replay, what time you are most tired; it records it all.
+. 推荐系统带来了便利，让冷门的爱好者也能找到知音。但它一味迎合你的口味，久而久之，你看到的都是自己赞同的观点，仿佛住进了一间四面都是镜子的屋子，学者称之为“信息茧房”。
+> Los sistemas de recomendación son cómodos: hasta quien tiene una afición rara encuentra a los suyos. Pero no hacen más que darte lo que te gusta y, con el tiempo, solo ves opiniones con las que ya estás de acuerdo, como si vivieras en un cuarto con espejos en las cuatro paredes. Los estudiosos lo llaman «capullo de información».
+< Recommendation systems bring convenience, letting even people with obscure hobbies find kindred spirits. But they do nothing but cater to your tastes, and over time all you see are views you already agree with, as if you had moved into a room with mirrors on all four walls. Scholars call it an "information cocoon".
+. 怎样破茧？不妨关掉个性化推荐，主动搜索相反的意见，或者干脆把手机留在客厅。法律也在完善：在中国，平台必须提供关闭个性化推荐的选项。技术可以揣摩你的喜好，但注意力给谁，终究由你决定。
+> ¿Cómo salir del capullo? Puedes apagar las recomendaciones personalizadas, buscar a propósito la opinión contraria o, sencillamente, dejar el teléfono en la sala. También la ley va mejorando: en China las plataformas están obligadas a ofrecer la opción de desactivarlas. La tecnología puede adivinar tus gustos, pero a quién le das tu atención lo decides, al final, tú.
+< How do you break out of the cocoon? You could turn off personalised recommendations, actively seek out opposing opinions, or simply leave your phone in the living room. The law is improving too: in China, platforms must offer an option to turn personalised recommendations off. Technology can guess at your preferences, but who gets your attention is, in the end, up to you.
+? ¿Qué registra el algoritmo? | What does the algorithm record? | En qué te detienes y qué repites / What you linger on and replay | Tu estatura / Your height | Lo que sueñas / What you dream | El color de tu cuarto / The colour of your room
+? ¿Qué es el «capullo de información»? | What is an "information cocoon"? | Ver solo lo que ya piensas / Seeing only what you already think | Un teléfono nuevo / A new phone | Una biblioteca / A library | No tener internet / Having no internet
+? ¿Qué deben ofrecer las plataformas en China? | What must platforms in China offer? | Una opción para quitar las recomendaciones / An option to turn recommendations off | Videos más cortos / Shorter videos | Música gratis / Free music | Un límite de cinco minutos / A five-minute limit
+: 冷门 | poco popular | niche, unpopular
+: 一味 | ciegamente, sin más | blindly
+: 喜好 | gustos | tastes, preferences
+: 算法 | algoritmo | algorithm
+: 久而久之 | con el paso del tiempo | as time goes by
+: 信息茧房 | burbuja de información | information bubble
+@ 航 | 航空航天科学技术 | Aire y espacio | Aviation and space | Vivir en órbita y construir un avión desde cero. | Living in orbit, and building an aircraft from scratch.
+= 住在天上 | Vivir en el cielo | Living in the sky
+. 在距离地面约四百公里的轨道上，中国的“天宫”空间站以每秒近八公里的速度飞行，大约九十分钟绕地球一圈。也就是说，航天员一天能看到十六次_日出。
+> En una órbita a unos cuatrocientos kilómetros del suelo, la estación espacial china Tiangong, «Palacio Celeste», vuela a casi ocho kilómetros por segundo y da una vuelta a la Tierra cada noventa minutos, más o menos. Es decir, sus astronautas ven dieciséis amaneceres al día.
+< In an orbit about four hundred kilometres above the ground, China's Tiangong ("Heavenly Palace") space station flies at nearly eight kilometres per second and circles the Earth roughly every ninety minutes. In other words, its astronauts can see sixteen sunrises a day.
+. 失重的生活新奇而麻烦。水会凝成圆球四处飘浮，睡觉要钻进固定在墙上的睡袋，刷完牙，泡沫只能咽下去或吐在纸巾里。长期不受重力作用，肌肉会萎缩，骨质也会流失，所以每天必须锻炼两个小时左右。
+> La vida sin peso es curiosa y complicada. El agua se junta en bolas que flotan por todas partes; para dormir hay que meterse en un saco sujeto a la pared; y, después de cepillarse los dientes, la espuma se traga o se escupe en una servilleta. Sin la acción de la gravedad durante mucho tiempo, los músculos se atrofian y los huesos se debilitan, así que hay que hacer unas dos horas de ejercicio al día.
+< Weightless life is novel and troublesome. Water gathers into balls that float around; to sleep you crawl into a bag fixed to the wall; after brushing your teeth, the foam can only be swallowed or spat into a tissue. Without gravity for a long time, muscles waste away and bones lose mass, so about two hours of exercise a day is a must.
+. 空间站首先是实验室。科学家在那里培育水稻、研究火焰、试验新材料，因为许多现象只有摆脱重力才能显现。航天员还给中小学生上过课，几百万个孩子盯着屏幕，看一朵纸花在水膜上缓缓绽放。种子，就这样埋进了心里。
+> La estación es, ante todo, un laboratorio. Los científicos cultivan arroz, estudian las llamas y prueban materiales nuevos, porque muchos fenómenos solo se ven al librarse de la gravedad. Los astronautas también han dado clase a escolares: millones de niños, con los ojos en la pantalla, vieron abrirse despacio una flor de papel sobre una película de agua. Así se siembra una semilla en el corazón.
+< The space station is first and foremost a laboratory. Scientists grow rice there, study flames and test new materials, because many phenomena only appear once free of gravity. Astronauts have also given lessons to schoolchildren: millions of them stared at the screen, watching a paper flower slowly open on a film of water. In this way a seed was planted in their hearts.
+? ¿Por qué ven tantos amaneceres? | Why do they see so many sunrises? | Dan una vuelta a la Tierra cada noventa minutos / They circle the Earth every ninety minutes | Están muy cerca del Sol / They are very near the Sun | No duermen nunca / They never sleep | La estación gira sobre sí misma / The station spins
+? ¿Por qué hacen tanto ejercicio? | Why do they exercise so much? | Para no perder músculo ni hueso / So as not to lose muscle and bone | Para entrar en calor / To keep warm | Por aburrimiento / Out of boredom | Para bajar de peso / To lose weight
+? ¿Qué vieron los niños en la clase? | What did the children see in the lesson? | Una flor de papel que se abría / A paper flower opening | Un cohete / A rocket | Una planta de arroz / A rice plant | Un amanecer / A sunrise
+: 流失 | perderse | to be lost
+: 显现 | hacerse visible | to become visible
+: 膜 | película (de agua) | film
+: 失重 | ingravidez | weightlessness
+= 造一架大飞机 | Construir un gran avión | Building an airliner
+. 二〇二三年五月二十八日，一架从上海起飞的客机降落在北京，迎接它的是象征祝福的“水门”。这是国产大型客机C九一九的首次商业飞行，乘客们在机舱里鼓掌、合影，有人甚至把登机牌珍藏起来。
+> El 28 de mayo de 2023, un avión de pasajeros que había salido de Shanghái aterrizó en Pekín y lo recibieron con un arco de agua, símbolo de buenos deseos. Era el primer vuelo comercial del C919, el gran avión de pasajeros de fabricación china. En la cabina los pasajeros aplaudieron y se tomaron fotos, y hubo quien guardó como un tesoro su pase de abordar.
+< On 28 May 2023, an airliner that had taken off from Shanghai landed in Beijing, greeted by a water arch symbolising good wishes. It was the first commercial flight of the C919, China's home-built large airliner. In the cabin passengers applauded and took photos, and some even kept their boarding pass as a treasure.
+. 一架客机由数百万个零件组成，任何一处疏漏都可能酿成灾难。从立项到载客，C九一九历经十六年，光是试飞就遍及各种极端环境：高温、严寒、侧风、结冰。试飞员的工作，就是主动去寻找危险。
+> Un avión comercial está hecho de millones de piezas, y un descuido en cualquiera puede acabar en desastre. Desde que se aprobó el proyecto hasta que llevó pasajeros, el C919 tardó dieciséis años, y solo los vuelos de prueba pasaron por toda clase de condiciones extremas: calor, frío intenso, viento de costado, hielo. El trabajo de un piloto de pruebas es salir a buscar el peligro.
+< An airliner is made of millions of parts, and an oversight in any of them could lead to disaster. From approval to carrying passengers, the C919 took sixteen years, and the test flights alone covered every kind of extreme condition: high heat, bitter cold, crosswinds, icing. A test pilot's job is to go looking for danger.
+. 目前，它的发动机等关键部件仍依赖进口，要在国际市场上与老牌制造商竞争，还有漫长的路要走。不过，正如一位老工程师所说：“别人的飞机再好，也不能代替自己学会飞。”
+> Por ahora, piezas clave como los motores siguen siendo importadas, y para competir en el mercado internacional con los fabricantes de siempre falta un largo camino. Pero, como dijo un viejo ingeniero: «Por buenos que sean los aviones de otros, no pueden sustituir el aprender a volar uno mismo».
+< For now, key components such as its engines still depend on imports, and there is a long way to go before it can compete with established manufacturers on the international market. But as one old engineer put it: "However good other people's planes are, they can't replace learning to fly yourself."
+? ¿Qué se celebró ese día? | What was celebrated that day? | El primer vuelo comercial del C919 / The C919's first commercial flight | La apertura de un aeropuerto / The opening of an airport | Un récord de velocidad / A speed record | El cumpleaños de un piloto / A pilot's birthday
+? ¿Qué hace un piloto de pruebas? | What does a test pilot do? | Pone el avión en situaciones extremas / Puts the plane through extreme conditions | Enseña a los pasajeros / Teaches passengers | Repara motores / Repairs engines | Diseña la cabina / Designs the cabin
+? ¿Qué parte sigue viniendo de fuera? | Which part still comes from abroad? | Los motores / The engines | Los asientos / The seats | La pintura / The paint | Los pilotos / The pilots
+: 珍藏 | guardar como tesoro | to treasure, to keep
+: 疏漏 | descuido, omisión | slip, oversight
+: 立项 | aprobar un proyecto | to approve a project
+: 试飞员 | piloto de pruebas | test pilot
+: 发动机 | motor | engine
+: 制造商 | fabricante | manufacturer
+@ 基 | 生物科学技术 | Biotecnología | Biotechnology | El arroz que dio de comer a millones y lo que cuentan los genes. | The rice that fed millions, and what genes can tell.
+= 稻田里的科学家 | El científico del arrozal | The scientist in the paddy field
+. 袁隆平年轻时经历过饥荒，亲眼见过饿死的人。身为农校教师，他立志要让水稻增产。当时的主流理论认为，水稻是自花授粉的作物，杂交没有优势。他却在稻田里发现了一株穗大粒多的“怪”稻，由此产生了怀疑。
+> De joven, Yuan Longping vivió la hambruna y vio con sus propios ojos a gente muerta de hambre. Maestro en una escuela agrícola, se propuso que el arroz diera más. La teoría dominante decía que el arroz se poliniza a sí mismo y que cruzarlo no traía ventajas. Pero él encontró en el campo una planta «rara», de espiga grande y mucho grano, y empezó a dudar.
+< When he was young, Yuan Longping lived through famine and saw with his own eyes people who had starved to death. As a teacher at an agricultural school, he resolved to make rice yield more. The mainstream theory at the time held that rice, being self-pollinating, gained nothing from crossing. But in a paddy he found a "strange" plant with large ears and many grains, and he began to doubt.
+. 要实现杂交，必须找到一种雄蕊退化的稻株。他顶着烈日，弯着腰，拿着放大镜，在十几万株稻穗中逐一检查，终于找到了几株。经过近十年的反复试验，一九七三年，杂交水稻终于培育成功，产量提高了约两成。
+> Para lograr el cruce hacía falta una planta cuyos estambres no funcionaran. Bajo un sol de justicia, doblado, con una lupa en la mano, revisó una por una más de cien mil espigas hasta dar con unas pocas. Tras casi diez años de ensayos, en 1973 el arroz híbrido fue por fin un éxito: rendía alrededor de un veinte por ciento más.
+< To achieve crossing, he had to find a rice plant whose stamens were non-functional. Under the blazing sun, bent double with a magnifying glass, he checked well over a hundred thousand ears one by one until he finally found a few. After nearly ten years of repeated trials, hybrid rice was at last successfully bred in 1973, raising yields by about twenty per cent.
+. 这项技术后来推广到亚洲、非洲和美洲的许多国家。成名之后，他依旧皮肤黝黑，裤腿沾泥，自称“泥腿子专家”。他说自己做过一个梦：稻子长得比人还高，他和助手就坐在稻穗下面乘凉。
+> La técnica se extendió después a muchos países de Asia, África y América. Ya famoso, seguía igual de moreno, con lodo en los pantalones, y se llamaba a sí mismo «el experto de las piernas embarradas». Contaba que había tenido un sueño: el arroz crecía más alto que una persona, y él y sus ayudantes se sentaban a tomar el fresco bajo las espigas.
+< The technique later spread to many countries in Asia, Africa and the Americas. Even after he became famous, his skin was still dark from the sun and his trouser legs muddy, and he called himself "the muddy-legged expert". He said he once had a dream: the rice grew taller than a person, and he and his assistants sat in the cool beneath the ears.
+? ¿Qué lo llevó a dedicarse al arroz? | What led him to work on rice? | Haber visto la hambruna / Having seen famine | Heredar un arrozal / Inheriting a paddy | Un premio / A prize | Un viaje a América / A trip to America
+? ¿Qué buscó planta por planta? | What did he look for, plant by plant? | Una con estambres que no funcionaran / One with non-functional stamens | La más pequeña / The smallest one | Una de otro color / One of another colour | Una sin raíces / One without roots
+? ¿Qué soñó? | What did he dream? | Que se sentaba a la sombra del arroz / That he sat in the shade of the rice | Que viajaba a la Luna / That he went to the Moon | Que era rico / That he was rich | Que llovía arroz / That it rained rice
+: 饥荒 | hambruna | famine
+: 稻穗 | espiga de arroz | ear of rice
+= 唾液里的秘密 | Los secretos de la saliva | Secrets in saliva
+. 往小试管里吐一点儿唾液，寄出去，几周后手机上就会收到一份报告：祖先可能来自哪里、喝酒会不会脸红、患某种疾病的风险有多大。基因检测，从实验室走进了普通人的生活。
+> Echas un poco de saliva en un tubito, lo envías y, a las pocas semanas, te llega al teléfono un informe: de dónde pudieron venir tus antepasados, si te pones rojo al beber, qué riesgo tienes de cierta enfermedad. El análisis genético ha salido del laboratorio y ha entrado en la vida de la gente común.
+< Spit a little saliva into a small tube, post it off, and a few weeks later a report arrives on your phone: where your ancestors may have come from, whether drinking makes you flush, how great your risk of a certain disease is. Genetic testing has walked out of the laboratory and into ordinary people's lives.
+. 在医学上，它的价值毋庸置疑：新生儿筛查能及早发现遗传病，癌症患者可以据此选用更精准的药物。但解读结果必须谨慎。基因只提示可能性，饮食、环境和生活习惯同样举足轻重，“风险偏高”绝不等于一定会得病。
+> En medicina su valor es indudable: el análisis a los recién nacidos descubre a tiempo enfermedades hereditarias, y a los enfermos de cáncer les permite usar medicinas más precisas. Pero hay que interpretar los resultados con prudencia. Los genes solo indican posibilidades; la alimentación, el entorno y los hábitos pesan igual, y «riesgo alto» de ninguna manera significa que uno vaya a enfermar.
+< In medicine its value is beyond doubt: newborn screening can detect hereditary diseases early, and cancer patients can use it to choose more precise drugs. But the results must be interpreted with caution. Genes only suggest possibilities; diet, environment and habits carry just as much weight, and "higher risk" by no means equals certain illness.
+. 更棘手的是隐私和伦理。你的基因信息同时也泄露了父母和兄弟姐妹的秘密，一旦被保险公司或雇主获取，会不会引发歧视？科学家已经能够修改基因，可界限该划{huà}在哪里？技术回答“能不能”，社会则必须回答“该不该”。
+> Más espinosos son la privacidad y la ética. Tu información genética revela también secretos de tus padres y hermanos; si la consiguiera una aseguradora o un jefe, ¿no habría discriminación? Los científicos ya pueden modificar genes, pero ¿dónde se pone el límite? La técnica responde a «¿se puede?»; la sociedad tiene que responder a «¿se debe?».
+< Thornier still are privacy and ethics. Your genetic information also gives away the secrets of your parents and siblings; if an insurance company or employer obtained it, would it lead to discrimination? Scientists can already edit genes, but where should the line be drawn? Technology answers "can we?"; society must answer "should we?".
+? ¿Qué puede decir el informe? | What can the report tell you? | De dónde venían tus antepasados / Where your ancestors came from | Cuánto dinero ganarás / How much you will earn | Tu número de la suerte / Your lucky number | Quién será tu pareja / Who your partner will be
+? ¿Qué significa «riesgo alto»? | What does "higher risk" mean? | Una posibilidad, no una certeza / A possibility, not a certainty | Que ya estás enfermo / That you are already ill | Que el análisis falló / That the test failed | Que debes operarte / That you need surgery
+? ¿Por qué el análisis afecta a otras personas? | Why does the test affect other people? | Revela datos de tu familia / It reveals facts about your family | Es contagioso / It is contagious | Lo pagan los hermanos / Siblings pay for it | Se publica en el periódico / It is published in the paper
+: 则 | en cambio, por su parte | whereas, for its part
+: 棘手 | difícil de resolver | thorny, tricky
+: 毋庸置疑 | sin lugar a dudas | beyond doubt
+@ 新 | 其他新兴科学技术 | Otras tecnologías nuevas | Other new technologies | Electricidad que da el desierto y objetos que se imprimen. | Electricity from the desert, and objects you can print.
+= 沙漠里的蓝色海洋 | Un mar azul en el desierto | A blue sea in the desert
+. 从空中俯瞰，西北的戈壁滩上出现了一片片“蓝色海洋”，那是数以百万计的太阳能板。过去，这里只有风沙和烈日，被视为荒凉之地；如今，风和阳光恰恰成了取之不尽的资源。
+> Desde el aire, en los desiertos pedregosos del noroeste se ven «mares azules»: son millones de paneles solares. Antes aquí solo había viento, arena y un sol abrasador, y se tenía por tierra desolada; hoy, justamente el viento y el sol son recursos que no se acaban.
+< Seen from the air, "blue seas" have appeared across the stony deserts of the north-west: millions upon millions of solar panels. In the past there was nothing here but sand, wind and blazing sun, and it was considered a desolate place; today wind and sunshine are precisely its inexhaustible resources.
+. 意想不到的变化随之发生。清洗板面的水渗入地下，太阳能板又遮住了强光，减少了蒸发，板下居然长出了草。草长得太高会挡住阳光，电站便请来附近的牧民放羊，人们开玩笑说，这是“光伏羊”。
+> Con ello vinieron cambios que nadie esperaba. El agua con que se lavan los paneles se filtra en el suelo y, como además dan sombra y se evapora menos, debajo empezó a crecer hierba. Pero, si crece demasiado, tapa el sol, así que la central llamó a los pastores de la zona para que llevaran sus ovejas. La gente, en broma, las llama «ovejas fotovoltaicas».
+< Unexpected changes followed. The water used to wash the panels seeped into the ground, and the panels blocked the harsh light and reduced evaporation, so that grass actually began to grow beneath them. Grass that grows too tall blocks the sun, so the power station invited local herders to graze their sheep there; people jokingly call them "photovoltaic sheep".
+. 难题依然存在：太阳下山、风停下来，电从哪里来？西部发的电，又怎样送到几千公里以外的东部？储能电池和特高压输电线路正是为此而生。能源转型不可能一蹴而就，但方向已经十分明确。
+> Los problemas siguen ahí: cuando se pone el sol y se detiene el viento, ¿de dónde sale la electricidad? Y la que se produce en el oeste, ¿cómo llega al este, a miles de kilómetros? Para eso nacieron las baterías de almacenamiento y las líneas de ultraalta tensión. La transición energética no se hace de un día para otro, pero el rumbo ya está muy claro.
+< Problems remain: when the sun sets and the wind stops, where does the electricity come from? And how is power generated in the west delivered to the east, thousands of kilometres away? Storage batteries and ultra-high-voltage lines were created for exactly this. The energy transition cannot be achieved overnight, but the direction is already very clear.
+? ¿Qué son los «mares azules»? | What are the "blue seas"? | Paneles solares / Solar panels | Lagos nuevos / New lakes | Campos de flores / Fields of flowers | Ríos desviados / Diverted rivers
+? ¿Por qué hay ovejas en la central? | Why are there sheep at the power station? | Para que coman la hierba / To eat the grass | Para vender lana / To sell wool | Para limpiar los paneles / To clean the panels | Para atraer turistas / To attract tourists
+? ¿Para qué sirven las baterías? | What are the batteries for? | Para cuando no hay sol ni viento / For when there is no sun or wind | Para lavar los paneles / For washing the panels | Para mover las ovejas / For moving the sheep | Para dar sombra / For giving shade
+: 光伏 | fotovoltaico | photovoltaic
+: 一蹴而就 | lograrse de un golpe | to be done overnight
+= 打印一只手 | Imprimir una mano | Printing a hand
+. 九岁的豆豆出生时就缺少左手手指。医院定制的假肢价格昂贵，而且孩子长得快，半年就要更换。后来，一位工程师志愿者用三维打印机为他制作了一只蓝色的手，成本不过几百块，还印上了他最喜欢的恐龙。
+> Doudou, de nueve años, nació sin los dedos de la mano izquierda. Las prótesis a la medida del hospital eran caras y, como los niños crecen rápido, había que cambiarlas cada medio año. Hasta que un ingeniero voluntario le hizo con una impresora 3D una mano azul que no costó más que unos cientos de yuanes y que lleva su dinosaurio favorito.
+< Nine-year-old Doudou was born without the fingers of his left hand. Custom-made prostheses from the hospital were expensive, and since children grow fast they had to be replaced every six months. Then a volunteer engineer made him a blue hand with a 3D printer, costing no more than a few hundred yuan, printed with his favourite dinosaur.
+. 传统制造往往是“减法”：从一整块材料上切掉多余的部分。三维打印则是“加法”，按照电脑里的图纸，一层一层往上堆，既节省材料，又能做出极其复杂的形状。塑料、金属、混凝土，甚至巧克力，都可以充当“墨水”。
+> La fabricación tradicional suele ser una «resta»: de un bloque de material se corta lo que sobra. La impresión 3D es una «suma»: siguiendo el plano de la computadora, va poniendo capa sobre capa; ahorra material y logra formas muy complejas. Plástico, metal, concreto y hasta chocolate pueden hacer de «tinta».
+< Traditional manufacturing is often "subtraction": cutting the excess away from a solid block. 3D printing is "addition": following a drawing on a computer, it builds up layer by layer, saving material and producing extremely complex shapes. Plastic, metal, concrete and even chocolate can serve as "ink".
+. 如今，它已用于修复文物、制造火箭零件，科学家还在尝试打印人体组织。当然，速度慢、强度有限等瓶颈尚待{dài}突破。对豆豆来说，这些都不重要。他用新_手握住自行车把手，绕着院子骑了一圈又一圈。
+> Hoy ya se usa para restaurar piezas antiguas y fabricar partes de cohetes, y los científicos intentan imprimir tejidos humanos. Claro que quedan obstáculos por superar, como la lentitud o la resistencia limitada. A Doudou nada de eso le importa. Con su mano nueva agarró el manubrio de la bicicleta y dio vueltas y más vueltas por el patio.
+< Today it is used to restore relics and make rocket parts, and scientists are trying to print human tissue. Of course, bottlenecks such as slow speed and limited strength have yet to be overcome. To Doudou, none of that matters. With his new hand he gripped the handlebars of his bicycle and rode round and round the yard.
+? ¿Por qué no servían bien las prótesis del hospital? | Why weren't the hospital prostheses a good solution? | Eran caras y había que cambiarlas pronto / They were costly and soon needed replacing | Eran feas / They were ugly | Pesaban demasiado / They were too heavy | No las había / There weren't any
+? ¿Por qué se dice que imprimir es «sumar»? | Why is printing called "addition"? | Porque va poniendo capas / Because it adds layers | Porque cuesta más / Because it costs more | Porque usa números / Because it uses numbers | Porque suma dos piezas / Because it joins two parts
+? ¿Qué límite tiene todavía? | What limitation does it still have? | Es lenta / It is slow | Solo usa plástico / It only uses plastic | Hace mucho ruido / It is very noisy | Es peligrosa / It is dangerous
+: 则 | en cambio, por su parte | whereas, for its part
+: 尚 | todavía | still
+: 把手 | manubrio | handlebar
+: 假肢 | prótesis | artificial limb

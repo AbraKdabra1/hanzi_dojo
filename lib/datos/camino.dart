@@ -11,6 +11,7 @@
 //   Camino     → todas, y cuál sigue.
 //   ContenidoUnidad → lo que se aprende en una; armarPaso y armarPrueba lo
 //                vuelven las fichas de cada paso.
+//   Guion      → para practicar con otra persona, al terminar cada nivel.
 //
 // Las unidades se escriben en herramientas_datos/fuentes/camino/ y las arma
 // herramientas_datos/camino.py. Las consultas están en repositorio_camino.dart;
@@ -235,6 +236,45 @@ class PuntoGramatica {
   String get estructura => Idioma.ingles ? estructuraEn : estructuraEs;
   String get titulo => Idioma.ingles ? tituloEn : tituloEs;
   String get explicacion => Idioma.ingles ? explicacionEn : explicacionEs;
+}
+
+/// Una situación para hablar con otra persona. Cada papel sabe algo que el
+/// otro no, para que haya que preguntar de verdad.
+class Guion {
+  const Guion({
+    required this.id,
+    required this.nivel,
+    required this.caracter,
+    required this.titulo,
+    required this.escena,
+    required this.papeles,
+    this.practicado = false,
+  });
+
+  final int id;
+  final int nivel;
+  final String caracter;
+  final String titulo;
+  final String escena;
+
+  /// Son dos.
+  final List<PapelGuion> papeles;
+
+  /// Ya lo hiciste con alguien.
+  final bool practicado;
+}
+
+/// Uno de los dos papeles de un [Guion].
+class PapelGuion {
+  const PapelGuion({required this.quien, required this.metas, required this.frases});
+
+  final String quien;
+
+  /// Lo que tiene que lograr en la plática, con los datos que solo él sabe.
+  final List<String> metas;
+
+  /// Por si se atora.
+  final List<OracionCamino> frases;
 }
 
 /// Lo que se pide escribir al final de una unidad. La app no lo califica: se

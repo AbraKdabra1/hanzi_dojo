@@ -2045,4 +2045,80 @@ const textosEn = <String, String>{
       'Hear, read and write a text',
   'Ir a otro nivel':
       'Go to another level',
+  'Textos por temas':
+      'Texts by topic',
+  '{0} temas con textos cortos de hoy. Elige los que te interesan.':
+      '{0} topics with short, present-day texts. Pick the ones that interest you.',
+  'A este nivel cada quien necesita un chino distinto. Empieza por lo que te interesa: no hay orden.':
+      'At this level everyone needs a different kind of Chinese. Start with what interests you: there is no order.',
+  'HSK 7-9, por temas':
+      'HSK 7-9, by topic',
+  '{0} de {1} textos':
+      '{0} of {1} texts',
+  'La vida de las personas':
+      'People and daily life',
+  'El país y la sociedad':
+      'Country and society',
+  'Cultura y tradiciones':
+      'Culture and traditions',
+  'Naturaleza y medio ambiente':
+      'Nature and the environment',
+  'Ciencia y tecnología':
+      'Science and technology',
+  'Por temas':
+      'By topic',
+  'Terminado':
+      'Finished',
+  'Seguir: texto {0}':
+      'Continue: text {0}',
+  'Cada texto trae sus palabras de HSK 7-9, su traducción y tres preguntas. Se pueden leer en cualquier orden.':
+      'Each text comes with its HSK 7-9 words, a translation and three questions. You can read them in any order.',
+  'Textos escritos para Meizi Hanzi con ayuda de IA. Falta que los revise un hablante nativo.':
+      'Texts written for Meizi Hanzi with the help of AI. A native speaker has yet to review them.',
+  'Textos por temas (HSK 7-9)':
+      'Texts by topic (HSK 7-9)',
+  'Escritos para Meizi Hanzi con ayuda de IA, un tema por cada uno de los 29 del temario oficial. Falta que los revise un hablante nativo.':
+      'Written for Meizi Hanzi with the help of AI, one topic for each of the 29 in the official syllabus. A native speaker has yet to review them.',
+  'Obra propia':
+      'Original work',
+  'Texto {0} de {1}':
+      'Text {0} of {1}',
+  'Texto {0} leído':
+      'Text {0} read',
+  'Texto leído':
+      'Text read',
+  'Terminé este texto':
+      'I finished this text',
+  'Practicar 1 palabra':
+      'Practice 1 word',
+  'Practicar {0} palabras':
+      'Practice {0} words',
+  'Escuchar el texto':
+      'Listen to the text',
+  'Palabras de este texto: {0}':
+      'Words in this text: {0}',
+  'Practica con alguien':
+      'Practice with someone',
+  'Guiones para hablar entre dos':
+      'Scripts for two people',
+  'Ninguna app, tampoco esta, te da soltura para platicar: eso se logra hablando con personas. Busca a un compañero, un maestro o alguien que quiera intercambiar idiomas.':
+      'No app, this one included, will make you fluent in conversation: that comes from talking with people. Find a classmate, a teacher or someone who wants a language exchange.',
+  'Cada quien elige un papel y lee solo el suyo: el otro sabe cosas que tú no.':
+      'Each person picks a role and reads only their own: the other one knows things you don\'t.',
+  'Hablen sin leer. Las frases son por si te atoras, no un diálogo para recitar.':
+      'Talk without reading. The phrases are there in case you get stuck, not a dialogue to recite.',
+  'Al terminar, cambien de papel y háganlo otra vez.':
+      'When you finish, swap roles and do it again.',
+  'Elige tu papel':
+      'Choose your role',
+  'Tu papel':
+      'Your role',
+  'Lo que tienes que hacer':
+      'What you need to do',
+  'Por si te atoras':
+      'In case you get stuck',
+  'Ya lo practicamos':
+      'We practiced it',
+  'Guion: {0} ({1})':
+      'Script: {0} ({1})',
 };

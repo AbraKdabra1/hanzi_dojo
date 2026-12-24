@@ -42,7 +42,7 @@ from seleccionar_ejemplos import _lectura_particula, cargar_pinyin_hsk  # noqa: 
 try:
     from pypinyin import Style, pinyin
 except ImportError:
-    sys.exit("Falta pypinyin:  pip install pypinyin")
+    pinyin = None                        # solo hace falta en main()
 
 DB = os.path.join(L.RAIZ, "assets", "db", "contenido.db")
 
@@ -153,6 +153,16 @@ def pinyin_de(texto, lecturas=None):
                 break
         else:
             i += 1
+    ajustar_lecturas(texto, salida, en_palabra, lecturas)
+    return salida
+
+
+def ajustar_lecturas(texto, salida, en_palabra, lecturas=None):
+    """
+    Los pasos 3 a 5: lo que depende de lo que hay alrededor. Cambia [salida],
+    que ya trae una sílaba por carácter. [en_palabra]: posiciones que son parte
+    de una palabra ya resuelta. También lo usa temas.py.
+    """
     # 3. Partículas 得 / 地 sueltas, y 都 (casi siempre "dōu", no "dū").
     for k, c in enumerate(texto):
         antes = texto[k - 1] if k > 0 else ""
@@ -181,10 +191,11 @@ def pinyin_de(texto, lecturas=None):
     # 5. Correcciones a mano.
     for k, lectura in (lecturas or {}).items():
         salida[int(k)] = lectura
-    return salida
 
 
 def main():
+    if pinyin is None:
+        sys.exit("Falta pypinyin:  pip install pypinyin")
     libros = L.todos_los_libros()
     con = sqlite3.connect(DB)
     nivel_de = dict(con.execute("SELECT caracter, nivel_hsk FROM caracteres"))

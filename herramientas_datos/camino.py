@@ -13,11 +13,14 @@ Lo usa construir_db.py, que llena estas tablas de contenido.db:
                       lectura
     preguntas_lectura las preguntas de cada lectura
     unidad_caracteres qué caracteres se escriben a mano en cada una
+    guiones           los guiones para practicar con otra persona, por nivel
+    guion_frases      las frases que le sirven a cada papel
 
 Archivos en herramientas_datos/fuentes/camino/:
     hskN.txt            las unidades del nivel N (el formato se explica ahí)
     palabras_hskN.tsv   la lista de palabras del examen, con su glosa corta
     escritura.txt       los caracteres que el temario pide escribir a mano
+    guiones.txt         los guiones para dos personas (el formato se explica ahí)
 
 Qué se revisa (lo que falle sale como aviso al construir y como error al
 validar):
@@ -27,6 +30,7 @@ validar):
       para escribir, con palabras que ya se vieron;
     · están todos los puntos de gramática del temario;
     · cada oración usa solo palabras de su unidad o de las anteriores;
+    · cada nivel trae sus guiones, de dos papeles con metas y frases;
     · el pinyin de cada oración cuadra con sus caracteres.
 
 Solo usa la biblioteca estándar de Python.
@@ -56,6 +60,8 @@ MIN_PALABRAS, MAX_PALABRAS = 8, 26
 # A mano, en HSK 1, no más de estos por unidad: los que sobran son los de
 # HSK 2, donde el temario no agrega ninguno.
 A_MANO_AL_EMPEZAR = 3
+
+GUIONES_POR_NIVEL = 2
 _HAN = re.compile("[㐀-鿿]+")
 
 
@@ -72,6 +78,34 @@ def leer_escritura():
     with open(os.path.join(CARPETA, "escritura.txt"), encoding="utf-8") as f:
         lineas = [l.strip().split(" | ") for l in f if l.strip() and not l.startswith("#")]
     return {int(nivel): list(caracteres) for nivel, caracteres in lineas}
+
+
+def leer_guiones():
+    """guiones.txt → [{"nivel", …, "papeles": [{"quien_es", …, "metas_es": [], "frases": [campos]}]}]."""
+    guiones = []
+    ruta = os.path.join(CARPETA, "guiones.txt")
+    with open(ruta, encoding="utf-8") as f:
+        for n, linea in enumerate(f, start=1):
+            marca, resto, donde = linea[:1], linea[1:].strip(), f"guiones.txt:{n}"
+            if not linea.strip() or marca == "#":
+                continue
+            if marca == "@":
+                nivel, *campos = _campos(resto, 6, donde)
+                guiones.append({"nivel": int(nivel), "papeles": [], **dict(zip(
+                    ("caracter", "titulo_es", "titulo_en", "escena_es", "escena_en"), campos))})
+            elif marca == "&":
+                es, en = _campos(resto, 2, donde)
+                guiones[-1]["papeles"].append(
+                    {"quien_es": es, "quien_en": en, "metas_es": [], "metas_en": [], "frases": []})
+            elif marca == "-":
+                es, en = _campos(resto, 2, donde)
+                guiones[-1]["papeles"][-1]["metas_es"].append(es)
+                guiones[-1]["papeles"][-1]["metas_en"].append(en)
+            elif marca == ">":
+                guiones[-1]["papeles"][-1]["frases"].append(_campos(resto, 4, donde))
+            else:
+                raise SystemExit(f"{donde}: no se entiende la marca «{marca}»")
+    return guiones
 
 
 def otras_lecturas():
@@ -198,7 +232,8 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
     Devuelve ({tabla: filas}, problemas).
     """
     tablas = {"unidades": [], "unidad_palabras": [], "gramatica": [], "oraciones": [], "preguntas_lectura": [],
-              "unidad_caracteres": []}
+              "unidad_caracteres": [], "guiones": [], "guion_frases": []}
+    guiones = leer_guiones()
     problemas, conocidas = [], set()
     # A mano: los del temario, en la primera unidad cuyas palabras los usan o,
     # para que a todas las de un nivel les toque lo mismo, en las que siguen.
@@ -206,7 +241,8 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
     escritura, por_escribir, en_espera = leer_escritura(), set(), []
     enseñados = []                       # los caracteres de las palabras vistas, en orden
 
-    def oracion(unidad_id, gramatica_id, orden, quien, quien_pinyin, campos, donde, lectura=0):
+    def frase(campos, donde):
+        """Lo que comparten las oraciones del curso y las de los guiones."""
         chino, pinyin, es, en = campos
         falta = se_puede_leer(chino, conocidas)
         if falta:
@@ -214,15 +250,18 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
         partida = partir(chino, pinyin)
         if not partida:
             problemas.append(f"{donde}: el pinyin «{pinyin}» no cuadra con «{chino}»")
-            return
+            return None
         silabas, trozos = partida
-        tablas["oraciones"].append({
-            "id": len(tablas["oraciones"]) + 1, "unidad_id": unidad_id, "gramatica_id": gramatica_id,
-            "lectura": lectura,
-            "orden": orden, "quien": quien, "quien_pinyin": quien_pinyin, "chino": chino, "pinyin": pinyin,
-            "silabas": json.dumps(silabas, ensure_ascii=False),
-            "palabras": json.dumps(trozos, ensure_ascii=False),
-            "espanol": es, "ingles": en})
+        return {"chino": chino, "pinyin": pinyin,
+                "silabas": json.dumps(silabas, ensure_ascii=False),
+                "palabras": json.dumps(trozos, ensure_ascii=False),
+                "espanol": es, "ingles": en}
+
+    def oracion(unidad_id, gramatica_id, orden, quien, quien_pinyin, campos, donde, lectura=0):
+        if fila := frase(campos, donde):
+            tablas["oraciones"].append({
+                "id": len(tablas["oraciones"]) + 1, "unidad_id": unidad_id, "gramatica_id": gramatica_id,
+                "lectura": lectura, "orden": orden, "quien": quien, "quien_pinyin": quien_pinyin, **fila})
 
     for nivel in NIVELES:
         curso = leer_unidades(nivel)
@@ -307,6 +346,26 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
                     "pregunta_es": p["pregunta_es"], "pregunta_en": p["pregunta_en"],
                     "opciones_es": json.dumps(p["opciones_es"], ensure_ascii=False),
                     "opciones_en": json.dumps(p["opciones_en"], ensure_ascii=False)})
+
+        suyos = [g for g in guiones if g["nivel"] == nivel]
+        if len(suyos) != GUIONES_POR_NIVEL:
+            problemas.append(f"camino HSK {nivel}: tiene {len(suyos)} guiones")
+        for orden, g in enumerate(suyos, start=1):
+            donde = f"guion HSK {nivel} «{g['titulo_es']}»"
+            guion_id = nivel * 10 + orden        # así se guarda cuáles ya se practicaron
+            if len(g["papeles"]) != 2 or any(len(p["metas_es"]) != 3 or len(p["frases"]) != 4 for p in g["papeles"]):
+                problemas.append(f"{donde}: debe tener dos papeles, con tres metas y cuatro frases cada uno")
+            tablas["guiones"].append({
+                "id": guion_id, "orden": orden,
+                **{k: g[k] for k in ("nivel", "caracter", "titulo_es", "titulo_en", "escena_es", "escena_en")},
+                "papeles": json.dumps([{k: p[k] for k in p if k != "frases"} for p in g["papeles"]],
+                                      ensure_ascii=False)})
+            for papel, p in enumerate(g["papeles"]):
+                for f_orden, campos in enumerate(p["frases"], start=1):
+                    if fila := frase(campos, donde):
+                        tablas["guion_frases"].append({
+                            "id": len(tablas["guion_frases"]) + 1, "guion_id": guion_id, "papel": papel,
+                            "orden": f_orden, **fila})
 
         if sorted(vistas) != sorted(lista):
             problemas.append(f"camino HSK {nivel}: faltan {sorted(set(lista) - set(vistas))}, sobran "

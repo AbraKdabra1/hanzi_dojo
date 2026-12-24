@@ -8,6 +8,10 @@
 // Abajo: tres preguntas de comprensión (fase 7), "Terminé este capítulo"
 // (queda marcado como leído) y el siguiente.
 //
+// En los temas de HSK 7-9 cada capítulo es un texto suelto: su lista de
+// palabras viene cerrada (son muchas; se abre con un toque) y al final se
+// pueden practicar, que así entran a los repasos de siempre.
+//
 // Botones de la barra (se recuerdan para la próxima vez):
 //   拼  pinyin encima de los caracteres
 //   🌐  traducción de todos los párrafos
@@ -18,6 +22,8 @@
 //       El 🔊 de cada párrafo lee solo ese párrafo, igual, resaltando.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 
@@ -26,6 +32,7 @@ import '../datos/modelos.dart';
 import '../datos/practica.dart';
 import '../datos/repositorio.dart';
 import '../datos/repositorio_practica.dart';
+import '../datos/sesion_diaria.dart';
 import '../helpers/sensaciones.dart';
 import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
@@ -35,6 +42,7 @@ import '../widgets/tarjeta_vidrio.dart';
 import '../widgets/texto_lectura.dart';
 import '../tema.dart';
 import '../idioma.dart';
+import 'pantalla_sesion.dart';
 
 class PantallaLectura extends StatefulWidget {
   const PantallaLectura({super.key, required this.libro, required this.capitulos, required this.indice});
@@ -85,6 +93,14 @@ class _PantallaLecturaState extends State<PantallaLectura> {
   /// (pregunta → opción).
   List<PreguntaComprension> _preguntas = const [];
   final Map<int, int> _respuestas = {};
+
+  /// En los temas: si la lista de palabras está abierta y los id de las que
+  /// aún no practicas.
+  bool _palabrasAbiertas = false;
+  List<int> _sinPracticar = const [];
+
+  /// Palabras de un texto que se practican de una vez.
+  static const _tanda = 10;
 
   CapituloLibro get _capitulo => widget.capitulos[_indice];
   bool get _leido => _capitulo.leido || _leidosAhora.contains(_capitulo.orden);
@@ -220,17 +236,34 @@ class _PantallaLecturaState extends State<PantallaLectura> {
       _claves.clear();
       _preguntas = const [];
       _respuestas.clear();
+      _palabrasAbiertas = false;
+      _sinPracticar = const [];
     });
     final repo = DatosApp.de(context);
     final parrafos = await repo.parrafos(_capitulo.id, propio: widget.libro.propio);
     // Los libros propios no traen preguntas.
     final preguntas = widget.libro.propio ? const <PreguntaComprension>[] : await repo.preguntasDeCapitulo(_capitulo.id);
+    final sinPracticar = widget.libro.esTema ? await repo.palabrasSinPracticar(_capitulo) : const <int>[];
     if (!mounted) return;
     setState(() {
       _parrafos = parrafos;
       _preguntas = preguntas;
+      _sinPracticar = sinPracticar;
     });
     if (_desplazamiento.hasClients) _desplazamiento.jumpTo(0);
+  }
+
+  Future<void> _practicarPalabras() async {
+    if (_leyendo) await _detenerLectura();
+    if (!mounted) return;
+    final repo = DatosApp.de(context);
+    final plan = PlanDiario(
+      repasos: const [],
+      nuevos: [for (final id in _sinPracticar.take(_tanda)) Elemento(Habilidad.reconocer, id)],
+    );
+    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => PantallaSesion(plan: plan)));
+    final quedan = await repo.palabrasSinPracticar(_capitulo);
+    if (mounted) setState(() => _sinPracticar = quedan);
   }
 
   void _cambiarAjustes(AjustesLectura nuevos) {
@@ -268,7 +301,11 @@ class _PantallaLecturaState extends State<PantallaLectura> {
     if (!mounted) return;
     setState(() => _leidosAhora.add(_capitulo.orden));
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(tr('Capítulo {0} leído', [_capitulo.orden]))),
+      SnackBar(
+        content: Text(widget.libro.esTema
+            ? tr('Texto {0} leído', [_capitulo.orden])
+            : tr('Capítulo {0} leído', [_capitulo.orden])),
+      ),
     );
   }
 
@@ -293,6 +330,8 @@ class _PantallaLecturaState extends State<PantallaLectura> {
 
   /// "Terminé este capítulo" y el botón al siguiente.
   Widget _pie(bool hayMas) {
+    final esTema = widget.libro.esTema;
+    final practicar = math.min(_tanda, _sinPracticar.length);
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(
@@ -309,7 +348,7 @@ class _PantallaLecturaState extends State<PantallaLectura> {
               ? Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.check_circle, color: context.colores.suave),
                   const SizedBox(width: 6),
-                  Text(tr('Capítulo leído'), style: TextStyle(fontWeight: FontWeight.w600)),
+                  Text(esTema ? tr('Texto leído') : tr('Capítulo leído'), style: TextStyle(fontWeight: FontWeight.w600)),
                 ])
               : FilledButton.icon(
                   style: FilledButton.styleFrom(
@@ -318,9 +357,17 @@ class _PantallaLecturaState extends State<PantallaLectura> {
                     padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
                   ),
                   icon: const Icon(Icons.check),
-                  label: Text(tr('Terminé este capítulo')),
+                  label: Text(esTema ? tr('Terminé este texto') : tr('Terminé este capítulo')),
                   onPressed: _terminar,
                 ),
+          if (practicar > 0) ...[
+            const SizedBox(height: 14),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.style_outlined),
+              label: Text(practicar == 1 ? tr('Practicar 1 palabra') : tr('Practicar {0} palabras', [practicar])),
+              onPressed: _practicarPalabras,
+            ),
+          ],
           if (hayMas) ...[
             const SizedBox(height: 14),
             OutlinedButton.icon(
@@ -344,7 +391,9 @@ class _PantallaLecturaState extends State<PantallaLectura> {
       child: Scaffold(
         appBar: BarraSuperior(
           titulo: widget.libro.titulo,
-          subtitulo: tr('Capítulo {0} de {1}', [cap.orden, widget.capitulos.length]),
+          subtitulo: widget.libro.esTema
+              ? tr('Texto {0} de {1}', [cap.orden, widget.capitulos.length])
+              : tr('Capítulo {0} de {1}', [cap.orden, widget.capitulos.length]),
           acciones: [
             _BotonAjuste(
               activo: _ajustes.pinyin,
@@ -365,7 +414,11 @@ class _PantallaLecturaState extends State<PantallaLectura> {
               ),
             _BotonAjuste(
               activo: _leyendo,
-              tooltip: _leyendo ? tr('Detener la lectura') : tr('Escuchar el capítulo'),
+              tooltip: _leyendo
+                  ? tr('Detener la lectura')
+                  : widget.libro.esTema
+                      ? tr('Escuchar el texto')
+                      : tr('Escuchar el capítulo'),
               onTap: _leerCapitulo,
               child: Icon(_leyendo ? Icons.stop_rounded : Icons.headphones_rounded, size: 20),
             ),
@@ -392,7 +445,14 @@ class _PantallaLecturaState extends State<PantallaLectura> {
                   if (k == 0) {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: _Encabezado(capitulo: cap, tamano: _ajustes.tamano),
+                      child: _Encabezado(
+                        capitulo: cap,
+                        tamano: _ajustes.tamano,
+                        palabrasAbiertas: !widget.libro.esTema || _palabrasAbiertas,
+                        alAlternarPalabras: widget.libro.esTema
+                            ? () => setState(() => _palabrasAbiertas = !_palabrasAbiertas)
+                            : null,
+                      ),
                     );
                   }
                   if (k == parrafos.length + 1) return _pie(hayMas);
@@ -542,13 +602,23 @@ class _BarraLectura extends StatelessWidget {
 
 /// Título del capítulo, su origen y las palabras nuevas.
 class _Encabezado extends StatelessWidget {
-  const _Encabezado({required this.capitulo, required this.tamano});
+  const _Encabezado({
+    required this.capitulo,
+    required this.tamano,
+    required this.palabrasAbiertas,
+    this.alAlternarPalabras,
+  });
 
   final CapituloLibro capitulo;
   final double tamano;
+  final bool palabrasAbiertas;
+
+  /// Abre y cierra la lista de palabras. null: siempre abierta.
+  final VoidCallback? alAlternarPalabras;
 
   @override
   Widget build(BuildContext context) {
+    final cuantas = capitulo.palabras.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -558,9 +628,9 @@ class _Encabezado extends StatelessWidget {
         Text(capitulo.titulo,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: tamano + 6, fontWeight: FontWeight.w600, letterSpacing: 2)),
-        if (capitulo.tituloEs.isNotEmpty) ...[
+        if (capitulo.traducido.isNotEmpty) ...[
           const SizedBox(height: 2),
-          Text(capitulo.tituloEs,
+          Text(capitulo.traducido,
               textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
         ],
         if (capitulo.origen.isNotEmpty) ...[
@@ -573,26 +643,36 @@ class _Encabezado extends StatelessWidget {
           const SizedBox(height: 14),
           TarjetaVidrio(
             relleno: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            onTap: alAlternarPalabras,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(tr('Palabras de este capítulo'),
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: context.colores.suave)),
-                const SizedBox(height: 6),
-                for (final p in capitulo.palabras)
+                if (alAlternarPalabras == null)
+                  Text(tr('Palabras de este capítulo'),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: context.colores.suave))
+                else
+                  Semantics(
+                    expanded: palabrasAbiertas,
+                    child: Row(children: [
+                      Expanded(
+                        child: Text(tr('Palabras de este texto: {0}', [cuantas]),
+                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                      ),
+                      Icon(palabrasAbiertas ? Icons.expand_less : Icons.expand_more, color: context.colores.icono),
+                    ]),
+                  ),
+                if (palabrasAbiertas) const SizedBox(height: 6),
+                for (final p in palabrasAbiertas ? capitulo.palabras : const <PalabraVocabulario>[])
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(p.chino, style: const TextStyle(fontSize: 20)),
-                        const SizedBox(width: 8),
-                        Text(p.pinyin, style: TextStyle(fontSize: 13, color: context.colores.tenue)),
-                        const SizedBox(width: 8),
-                        Expanded(child: Text(p.espanol, style: const TextStyle(fontSize: 14))),
-                      ],
-                    ),
+                    // Todo en un texto: con letra grande, lo largo pasa al
+                    // renglón de abajo.
+                    child: Text.rich(TextSpan(children: [
+                      TextSpan(text: p.chino, style: const TextStyle(fontSize: 20)),
+                      TextSpan(
+                          text: '  ${p.pinyin}  ', style: TextStyle(fontSize: 13, color: context.colores.tenue)),
+                      TextSpan(text: p.significado, style: const TextStyle(fontSize: 14)),
+                    ])),
                   ),
               ],
             ),

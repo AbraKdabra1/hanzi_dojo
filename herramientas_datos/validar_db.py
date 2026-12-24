@@ -24,7 +24,8 @@ Qué comprueba:
     9. Libros de «Leer»: el pinyin está al día (preparar_libros.py), cada
        carácter chino tiene una sílaba válida, los caracteres se pueden
        consultar en la app y los libros ADAPTADOS cumplen la cobertura
-       mínima de su nivel (libros.COBERTURA_MINIMA).
+       mínima de su nivel (libros.COBERTURA_MINIMA). Los temas de HSK 7-9
+       (temas.py) están completos y en los dos idiomas.
    10. Vocabulario: ~10,900 palabras con su pinyin alineado.
    11. Frases esenciales: todas las del archivo están en la base, cada
        situación tiene al menos 4 (las opciones de los ejercicios), cada
@@ -45,6 +46,7 @@ import sys
 from collections import Counter, defaultdict
 
 import camino
+import temas
 from construir_db import (FRASES, LISTA_SILABAS, SITUACIONES, leer_cedict, leer_tsv_simple,
                           repartir_pinyin, silabas_validas)
 from pinyin_util import acentos_a_num, normalizar_num
@@ -206,8 +208,27 @@ def main():
             error(f"El pinyin de {libro['archivo']} no está al día: corre preparar_libros.py")
     en_db_libros = {clave: (nivel, tipo, cob) for clave, nivel, tipo, cob in
                     q("SELECT clave, nivel_hsk, tipo, cobertura FROM libros")}
-    if set(en_db_libros) != set(fuentes_libros):
+    fuentes_temas = temas.leer_temas()[0]
+    if set(en_db_libros) != set(fuentes_libros) | {f"tema-{t['titulo']}" for t in fuentes_temas}:
         error("Los libros de la base no coinciden con las fuentes (vuelve a correr construir_db.py)")
+    if Counter(t["grupo"] for t in fuentes_temas) != temas.TEMAS_POR_GRUPO:
+        error(f"Temas de HSK 7-9: el temario tiene {temas.TEMAS_POR_GRUPO} por grupo")
+    repetidos = [c for c, n in Counter(t["caracter"] for t in fuentes_temas).items() if n > 1]
+    if repetidos:
+        error(f"Temas de HSK 7-9 que comparten carácter en el camino: {''.join(repetidos)}")
+    for clave, textos in q("SELECT l.clave, count(*) FROM libros l JOIN capitulos c ON c.libro_id = l.id "
+                           "WHERE l.tipo = 'tema' GROUP BY l.id HAVING count(*) < 2"):
+        error(f"{clave}: solo tiene {textos} texto(s)")
+    for (clave,) in q("SELECT DISTINCT l.clave FROM libros l JOIN capitulos c ON c.libro_id = l.id "
+                      "JOIN parrafos p ON p.capitulo_id = c.id WHERE l.tipo = 'tema' AND '' IN "
+                      "(coalesce(l.titulo_en, ''), coalesce(l.descripcion_en, ''), coalesce(c.titulo_en, ''), "
+                      "coalesce(p.ingles, ''), p.espanol, c.titulo_es, l.titulo_es)"):
+        error(f"{clave}: le falta algo en inglés o en español")
+    for clave, titulo, palabras in q("SELECT l.clave, c.titulo, c.palabras FROM capitulos c "
+                                     "JOIN libros l ON l.id = c.libro_id WHERE l.tipo = 'tema'"):
+        malas = [p["chino"] for p in json.loads(palabras) if not all(p.values())]
+        if malas:
+            error(f"{clave}, «{titulo}»: palabras sin pinyin o sin glosa: {malas}")
     for clave, (nivel, tipo, cob) in en_db_libros.items():
         if tipo == "adaptado" and cob < L.COBERTURA_MINIMA:
             error(f"Libro {clave} (HSK {nivel}): cobertura {cob:.1%} < {L.COBERTURA_MINIMA:.0%}")
@@ -354,19 +375,23 @@ def main():
         if q(f"SELECT COUNT(*) FROM {tabla}")[0][0] != len(filas):
             error(f"La tabla {tabla} no coincide con sus archivos: vuelve a construir la base")
     fuera_de_hsk.clear()
-    pinyin_de = dict(q("SELECT palabra, pinyin FROM palabras WHERE nivel_examen IS NOT NULL"))
+    pinyin_de = dict(q("SELECT palabra, pinyin FROM palabras WHERE nivel_examen < 7"))
     otras = camino.otras_lecturas()
-    for oid, unidad, *resto in q("SELECT id, unidad_id, chino, silabas, palabras, espanol, ingles FROM oraciones"):
-        revisar_oracion(f"Oración {oid} (unidad {unidad})", *resto)
+    dichas = [(f"Oración {oid} (unidad {unidad})", resto) for oid, unidad, *resto in
+              q("SELECT id, unidad_id, chino, silabas, palabras, espanol, ingles FROM oraciones")]
+    dichas += [(f"Frase {fid} del guion {guion}", resto) for fid, guion, *resto in
+               q("SELECT id, guion_id, chino, silabas, palabras, espanol, ingles FROM guion_frases")]
+    for donde, resto in dichas:
+        revisar_oracion(donde, *resto)
         for p in json.loads(resto[2]):
             oficial_py = pinyin_de.get(p["chino"])
             if (oficial_py and oficial_py.lower().replace(" ", "") != p["pinyin"].lower()
                     and (p["chino"], p["pinyin"]) not in otras):
-                error(f"Oración {oid} (unidad {unidad}): «{p['chino']}» dice «{p['pinyin']}» "
+                error(f"{donde}: «{p['chino']}» dice «{p['pinyin']}» "
                       f"y en la lista es «{oficial_py}»")
     if fuera_de_hsk:
         aviso(f"El camino usa caracteres fuera de HSK: {''.join(sorted(fuera_de_hsk))}")
-    sin_glosa = q("SELECT palabra FROM palabras WHERE nivel_examen IS NOT NULL AND "
+    sin_glosa = q("SELECT palabra FROM palabras WHERE nivel_examen < 7 AND "
                   "(COALESCE(breve_es, '') = '' OR COALESCE(breve_en, '') = '')")
     if sin_glosa:
         error(f"Palabras del camino sin glosa corta: {[p for (p,) in sin_glosa][:10]}")
