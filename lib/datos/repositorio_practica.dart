@@ -17,8 +17,8 @@ import 'repaso.dart';
 import 'repositorio.dart';
 import 'srs.dart';
 
-const _columnasPalabra = 'w.id, w.palabra, w.forma, w.pinyin, w.pinyin_num, w.clase, w.nivel_hsk, '
-    'w.significado_es, w.significado_en, w.audio';
+const columnasPalabra = 'w.id, w.palabra, w.forma, w.pinyin, w.pinyin_num, w.clase, w.nivel_hsk, '
+    'w.significado_es, w.significado_en, w.audio, w.breve_es, w.breve_en';
 
 const _progresoPalabra = Progreso.columnas;
 
@@ -70,7 +70,7 @@ extension PracticaRepositorio on Repositorio {
     }
     if (sinErhua) condiciones.add("instr(w.pinyin_num, '_') = 0");
     final filas = await _bd.rawQuery(
-      'SELECT $_columnasPalabra, $_progresoPalabra $_desdePalabras '
+      'SELECT $columnasPalabra, $_progresoPalabra $_desdePalabras '
       'WHERE ${condiciones.join(' AND ')} ORDER BY random() LIMIT ?',
       [...args, cantidad],
     );
@@ -80,7 +80,7 @@ extension PracticaRepositorio on Repositorio {
   /// Una palabra por su texto (para consultarla desde otras pantallas).
   Future<Palabra?> palabraPorTexto(String texto) async {
     final filas = await _bd.rawQuery(
-        'SELECT $_columnasPalabra, $_progresoPalabra $_desdePalabras WHERE w.palabra = ?', [texto]);
+        'SELECT $columnasPalabra, $_progresoPalabra $_desdePalabras WHERE w.palabra = ?', [texto]);
     return filas.isEmpty ? null : Palabra.desdeFila(filas.first);
   }
 
@@ -91,7 +91,7 @@ extension PracticaRepositorio on Repositorio {
     if (lista.isEmpty) return const [];
     final marcas = List.filled(lista.length, '?').join(', ');
     final filas = await _bd.rawQuery(
-        'SELECT $_columnasPalabra, $_progresoPalabra $_desdePalabras WHERE w.palabra IN ($marcas)', lista);
+        'SELECT $columnasPalabra, $_progresoPalabra $_desdePalabras WHERE w.palabra IN ($marcas)', lista);
     return filas.map(Palabra.desdeFila).toList();
   }
 
@@ -131,7 +131,7 @@ extension PracticaRepositorio on Repositorio {
 
   Future<Palabra?> palabra(int id) async {
     final filas =
-        await _bd.rawQuery('SELECT $_columnasPalabra, $_progresoPalabra $_desdePalabras WHERE w.id = ?', [id]);
+        await _bd.rawQuery('SELECT $columnasPalabra, $_progresoPalabra $_desdePalabras WHERE w.id = ?', [id]);
     return filas.isEmpty ? null : Palabra.desdeFila(filas.first);
   }
 

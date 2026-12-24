@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// pantalla_frases.dart — Frases esenciales (Practicar)
+// pantalla_frases.dart — Frases esenciales (Repasar)
 //
 // Lo que hay que saber decir en chino sí o sí, por situación:
 //   · Arriba se elige la situación (saludos, compras…) o todas.

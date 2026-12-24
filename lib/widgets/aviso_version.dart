@@ -4,8 +4,7 @@
 //   preguntarAvisoVersiones  la única vez que se pregunta si quieres el aviso
 //                            (después se cambia en Ajustes).
 //   TarjetaVersionNueva      el aviso, arriba en Ajustes: «Descargar» o «Ahora
-//                            no». En el inicio solo hay un punto sobre el
-//                            engrane.
+//                            no». En el inicio solo hay un punto sobre «Yo».
 //
 // La consulta y sus reglas están en helpers/actualizaciones.dart.
 // ─────────────────────────────────────────────────────────────────────────────

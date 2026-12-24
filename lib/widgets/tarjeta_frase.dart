@@ -8,8 +8,9 @@
 //   · Armar la frase    → ves qué quiere decir y tocas las fichas en orden;
 //                         sobran dos. Al comprobar suena la frase.
 //
-// La usan pantalla_ejercicio_frases.dart (rondas de una situación) y
-// pantalla_sesion.dart. Cada tarjeta lleva su propia Key.
+// La usan pantalla_ejercicio_frases.dart (rondas de una situación),
+// pantalla_sesion.dart y los pasos del camino (pantalla_paso.dart, con las
+// oraciones de la unidad). Cada tarjeta lleva su propia Key.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'dart:math';
@@ -35,10 +36,10 @@ class TarjetaFrase extends StatefulWidget {
     this.textoSiguiente,
   });
 
-  final Frase frase;
+  final Oracion frase;
 
-  /// Todas las frases: de aquí salen los distractores y las fichas de más.
-  final List<Frase> todas;
+  /// De aquí salen los distractores y las fichas de más.
+  final List<Oracion> todas;
   final ModoFrase modo;
 
   /// Contestaste (al conocerla no se llama).
@@ -154,7 +155,7 @@ class _TarjetaFraseState extends State<TarjetaFrase> {
     return Column(
       children: [
         const SizedBox(height: 28),
-        Text(f.situacion.nombre, style: TextStyle(fontSize: 13, color: c.suave)),
+        if (f.tema case final tema?) Text(tema, style: TextStyle(fontSize: 13, color: c.suave)),
         const SizedBox(height: 18),
         Text(f.chino, textAlign: TextAlign.center, style: const TextStyle(fontSize: 34, height: 1.3)),
         const SizedBox(height: 6),
@@ -294,7 +295,7 @@ class _TarjetaFraseState extends State<TarjetaFrase> {
 class _Solucion extends StatelessWidget {
   const _Solucion({super.key, required this.frase});
 
-  final Frase frase;
+  final Oracion frase;
 
   @override
   Widget build(BuildContext context) {

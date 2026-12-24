@@ -2,9 +2,11 @@
 // fondo_tinta.dart — Fondo de papel de arroz con manchas de tinta y una rama
 // de ciruelo en flor (梅花), detrás de las pantallas principales.
 //
-// · Pantalla de inicio (ramaAnimada: true): la rama se mece con el viento y
-//   suelta pétalos (painters/rama_ciruelo.dart).
+// · Al abrirse una flor del camino (ramaAnimada: true): la rama se mece con el
+//   viento y suelta pétalos (painters/rama_ciruelo.dart).
 // · Demás pantallas: la misma rama, tenue y quieta, para no distraer.
+// · En la pestaña Camino (conRama: false), solo el papel: ahí la rama es el
+//   propio camino (painters/rama_camino.dart).
 //
 // Fluidez: con el motor gráfico de Flutter (Impeller) el fondo se vuelve a
 // dibujar en cada cuadro del scroll, así que aquí nada usa desenfoque (antes
@@ -12,10 +14,10 @@
 // las pantallas). La rama quieta se dibuja una sola vez en una imagen y luego
 // solo se copia.
 //
-// Batería, en la pantalla de inicio:
+// Batería, con la rama animada:
 //   · ~30 cuadros por segundo (no 120): el movimiento es lento y se ve igual.
 //   · La brisa dura 30 s; luego se calma y la animación se APAGA (cero
-//     consumo). Al tocar la pantalla o al volver al inicio vuelve a soplar.
+//     consumo). Al tocar la pantalla o al volver a ella vuelve a soplar.
 //   · Se pausa si otra pantalla la tapa, si la app pasa a segundo plano, si
 //     el teléfono tiene activado "quitar animaciones" (accesibilidad) o el
 //     ahorro de batería (helpers/energia.dart).
@@ -33,12 +35,15 @@ import '../tema.dart';
 
 /// Envuelve una pantalla con el fondo de papel y tinta.
 class FondoTintaChina extends StatelessWidget {
-  const FondoTintaChina({super.key, required this.child, this.ramaAnimada = false});
+  const FondoTintaChina({super.key, required this.child, this.ramaAnimada = false, this.conRama = true});
 
   final Widget child;
 
-  /// true: rama grande que se mece y suelta pétalos (pantalla de inicio).
+  /// true: rama grande que se mece y suelta pétalos (al abrirse una flor).
   final bool ramaAnimada;
+
+  /// false: solo el papel (en el camino, que ya es una rama).
+  final bool conRama;
 
   /// Ancho máximo del contenido. En tabletas (o un teléfono girado) la
   /// pantalla se centra en una columna de este ancho y el papel sigue
@@ -75,12 +80,13 @@ class FondoTintaChina extends StatelessWidget {
         else ...[
           // Debajo de la barra de estado / la isla del iPhone, como el resto
           // de la pantalla (si no, la rama tapa los botones de arriba).
-          Padding(
-            padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
-            child: RepaintBoundary(
-              child: CustomPaint(painter: _PintorRamaQuieta(MediaQuery.devicePixelRatioOf(context), c.oscuro)),
+          if (conRama)
+            Padding(
+              padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
+              child: RepaintBoundary(
+                child: CustomPaint(painter: _PintorRamaQuieta(MediaQuery.devicePixelRatioOf(context), c.oscuro)),
+              ),
             ),
-          ),
           contenido,
         ],
       ],

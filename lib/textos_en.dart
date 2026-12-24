@@ -32,7 +32,7 @@ const textosEn = <String, String>{
   'Texto que pegaste.':
       'Text you pasted.',
   'Agregado por ti desde «{0}».':
-      'Added by you from “{0}”.',
+      'Added by you from "{0}".',
   'Tonos (sílabas)':
       'Tones (syllables)',
   'Tonos (palabras)':
@@ -112,7 +112,7 @@ const textosEn = <String, String>{
   'Apariencia':
       'Appearance',
   'El modo oscuro «tinta» descansa la vista de noche y, en pantallas OLED, gasta bastante menos batería.':
-      'The dark “ink” mode is easier on the eyes at night and, on OLED screens, uses much less battery.',
+      'The dark "ink" mode is easier on the eyes at night and, on OLED screens, uses much less battery.',
   'Automática':
       'Automatic',
   'Clara':
@@ -183,12 +183,8 @@ const textosEn = <String, String>{
       'Always at maximum',
   '120 Hz todo el tiempo. Gasta más.':
       '120 Hz all the time. Uses more battery.',
-  'Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama del inicio no se mueve.':
-      'Your phone\'s battery saver is on: the app doesn\'t ask for 120 Hz and the branch on the home screen stays still.',
   'Qué hace la app para ahorrar':
       'What the app does to save battery',
-  '• 120 Hz solo cuando hace falta (modo automático).\n• La rama del inicio se anima a 30 cuadros por segundo, 30 segundos, y se apaga sola.\n• Nada se anima ni corre con otra pantalla encima o con la app en segundo plano.\n• Al escribir, la cuadrícula y la silueta se dibujan una sola vez.\n• El sonido suelta el reproductor al terminar.':
-      '• 120 Hz only when needed (automatic mode).\n• The home screen branch animates at 30 frames per second for 30 seconds, then stops on its own.\n• Nothing animates or runs while another screen is on top or the app is in the background.\n• When writing, the grid and the outline are drawn only once.\n• Sound releases the player when it finishes.',
   'Batería':
       'Battery',
   'Corriente':
@@ -276,7 +272,7 @@ const textosEn = <String, String>{
   '¿Borrar este libro?':
       'Delete this book?',
   '«{0}» se borrará del teléfono, con lo que llevas leído. Tu archivo original no se toca.':
-      '“{0}” will be deleted from the phone, along with your reading progress. Your original file isn\'t touched.',
+      '"{0}" will be deleted from the phone, along with your reading progress. Your original file isn\'t touched.',
   'Borrar':
       'Delete',
   'Leer':
@@ -350,7 +346,7 @@ const textosEn = <String, String>{
   'Tatoeba (tatoeba.org), vía github.com/krmanik/chinese-example-sentences. Traducción al español generada con ayuda de IA a partir del chino.':
       'Tatoeba (tatoeba.org), via github.com/krmanik/chinese-example-sentences. English translations from Tatoeba; Spanish translations made from the Chinese with AI help.',
   'Libros de «Leer»':
-      '“Read” books',
+      '"Read" books',
   'Historias clásicas chinas de dominio público, contadas de nuevo para Meizi Hanzi (HSK 1 a 5). Textos originales del Zengguang Xianwen y poemas Tang tomados de github.com/chinese-poetry/chinese-poetry. Traducciones al español escritas para la app.':
       'Public-domain classic Chinese stories, retold for Meizi Hanzi (HSK 1 to 5). Original texts of the Zengguang Xianwen and Tang poems taken from github.com/chinese-poetry/chinese-poetry. Spanish translations written for the app.',
   'MIT (textos clásicos)':
@@ -544,7 +540,7 @@ const textosEn = <String, String>{
   'Hoy: {0} de {1}':
       'Today: {0} of {1}',
   'Libro «{0}», capítulo {1} · párrafo «{2}»':
-      'Book “{0}”, chapter {1} · paragraph “{2}”',
+      'Book "{0}", chapter {1} · paragraph "{2}"',
   'Capítulo {0} leído':
       'Chapter {0} read',
   'Capítulo leído':
@@ -848,11 +844,11 @@ const textosEn = <String, String>{
   'Primer libro':
       'First book',
   'Termina un libro de «Leer»':
-      'Finish a “Read” book',
+      'Finish a "Read" book',
   'Biblioteca completa':
       'Whole library',
   'Termina los libros de «Leer»':
-      'Finish all the “Read” books',
+      'Finish all the "Read" books',
   'Mil repasos':
       'A thousand reviews',
   'Haz 1,000 repasos y ejercicios':
@@ -878,7 +874,7 @@ const textosEn = <String, String>{
   'OpenCC (tradicional → simplificado)':
       'OpenCC (traditional → simplified)',
   'chinese-poetry (textos clásicos de «Leer»)':
-      'chinese-poetry (classic texts in “Read”)',
+      'chinese-poetry (classic texts in "Read")',
   'audio-cmn (grabaciones de pronunciación)':
       'audio-cmn (pronunciation recordings)',
   'progreso':
@@ -1452,8 +1448,6 @@ const textosEn = <String, String>{
       'The mark over the vowel draws the melody. Tap each one:',
   '¿Qué tono oíste?':
       'Which tone did you hear?',
-  'Al principio cuesta: es lo más difícil para quien habla español, y mejora rápido con práctica. En Practicar → Tonos hay un entrenador completo.':
-      'It\'s hard at first (it\'s the trickiest part for most learners) and it improves quickly with practice. Practice → Tones has a full trainer.',
   'Un truco para después':
       'A tip for later',
   'Cuando van dos terceros tonos seguidos, el primero se dice como segundo: 你好 se escribe nǐ hǎo, pero suena «ní hǎo». No hace falta memorizarlo: escucha e imita.':
@@ -1490,8 +1484,6 @@ const textosEn = <String, String>{
       'You have the basics!',
   'Chino desde cero':
       'Chinese from zero',
-  '¿Nunca has estudiado chino? Empieza aquí: seis lecciones cortas, de unos minutos cada una, para entender lo básico antes de escribir.':
-      'Never studied Chinese? Start here: six short lessons, a few minutes each, to understand the basics before you write.',
   'Paso {0} de {1}':
       'Step {0} of {1}',
   'Atrás':
@@ -1527,16 +1519,6 @@ const textosEn = <String, String>{
       'From scratch: {0} · lessons: {1} of {2}',
   'lo eligió':
       'chosen',
-  'Primero, «Chino desde cero»':
-      'First, “Chinese from zero”',
-  'Seguir con las lecciones':
-      'Continue the lessons',
-  'Ya sé lo básico: desbloquear todo':
-      'I know the basics: unlock everything',
-  'Listo: todo desbloqueado. Las lecciones quedan al final de Ajustes.':
-      'Done: everything is unlocked. The lessons stay at the end of Settings.',
-  'Se abre al terminar «Chino desde cero»':
-      'Unlocks when you finish “Chinese from zero”',
   '¿Nunca has estudiado chino?':
       'Never studied Chinese before?',
   'Empieza desde cero: {0} lecciones cortas (unos {1} minutos en total) te explican lo básico antes de escribir.':
@@ -1544,13 +1526,9 @@ const textosEn = <String, String>{
   'Empezar desde cero':
       'Start from scratch',
   '¡Terminaste «Chino desde cero»!':
-      'You finished “Chinese from zero”!',
+      'You finished "Chinese from zero"!',
   'Después':
       'Later',
-  'Repasa las seis lecciones cuando quieras':
-      'Review the six lessons whenever you like',
-  'Qué es un hanzi, el pinyin y los tonos, para quien empieza':
-      'What a hanzi is, pinyin and tones, for beginners',
   // Inicio en lista (cristal)
   '1 nuevo':
       '1 new',
@@ -1558,10 +1536,6 @@ const textosEn = <String, String>{
       '{0} new',
   'Todo al día por hoy':
       'All caught up for today',
-  'Terminaste {0}: elige otro':
-      'You finished {0}: pick another',
-  '{0} · capítulo {1}':
-      '{0} · chapter {1}',
   'Hoy llevas {0} de {1}. Racha de {2} días.':
       'Today: {0} of {1}. {2}-day streak.',
   'Frases esenciales':
@@ -1636,8 +1610,6 @@ const textosEn = <String, String>{
   '{0} · pregunta {1}: {2} ({3})':
       '{0} · question {1}: {2} ({3})',
   // Fase 1, «Calma»: una línea por renglón
-  'Cuentos y leyendas con audio':
-      'Tales and legends with audio',
   'Racha: 1 día':
       'Streak: 1 day',
   'Racha: {0} días':
@@ -1654,8 +1626,6 @@ const textosEn = <String, String>{
       'The words of this level',
   'Escribe cómo se lee':
       'Type how it\'s read',
-  '30 preguntas en 12 minutos':
-      '30 questions in 12 minutes',
   'Mejor: {0}':
       'Best: {0}',
   'Para saber por dónde empezar':
@@ -1686,31 +1656,23 @@ const textosEn = <String, String>{
   'Intensa':
       'Intense',
   'Al practicar por nivel, la sesión te ofrece parar al llegar a este número. También es el tope de «Continuar».':
-      'When you practice by level, the session offers to stop at this number. It also caps “Continue”.',
-  'Al terminarlas se abre todo lo demás.':
-      'Finish them to unlock everything else.',
+      'When you practice by level, the session offers to stop at this number. It also caps "Continue".',
   'Aprender algo más':
       'Learn something more',
   'Avance de la ronda':
       'Round progress',
-  'Chino desde cero · {0} de {1}':
-      'Chinese from scratch · {0} of {1}',
   'Con silueta: {0}':
       'With outline: {0}',
   'Continuar':
       'Continue',
   'De memoria: {0}':
       'From memory: {0}',
-  'Desde ahora toca «Continuar»: cada día la app te enseña algo nuevo y te repasa lo que estás por olvidar. En Practicar entrenas los tonos y en Leer hay cuentos cortos con audio.':
-      'From now on, tap “Continue”: every day the app teaches you something new and reviews what you are about to forget. Practice trains your tones, and Read has short stories with audio.',
   'Desde hoy, lo nuevo de «Continuar» y la práctica salen de este nivel. Se cambia en Ajustes.':
-      'From today, new items in “Continue” and practice come from this level. You can change it in Settings.',
+      'From today, new items in "Continue" and practice come from this level. You can change it in Settings.',
   'Escribir':
       'Write',
   'Escribir por nivel':
       'Write by level',
-  'Escribir, tonos, escucha y más':
-      'Writing, tones and listening',
   'Escríbelo de memoria':
       'Write it from memory',
   'Frase':
@@ -1721,8 +1683,6 @@ const textosEn = <String, String>{
       'The app checks every stroke: shape, order and direction. At first you see the outline; once you get it right, you write from memory.',
   'Listo por hoy':
       'Done for today',
-  'Lo demás se abre al terminarlas. ¿Ya sabes algo de chino? Omítelo: las lecciones quedan al final de Ajustes.':
-      'Finish them to unlock the rest. Already know some Chinese? Skip them: the lessons stay at the end of Settings.',
   'Lo nuevo es de este nivel (al terminarlo, sigue el otro):':
       'New items come from this level (then from the next one):',
   'Lo que viste hoy vuelve cuando estés por olvidarlo.':
@@ -1730,35 +1690,25 @@ const textosEn = <String, String>{
   'Los 3,000 del HSK, y buscar':
       '3,000 characters, and search',
   'Meta diaria: cuántas tarjetas quieres hacer al día. También marca cuánto te da de nuevo «Continuar».':
-      'Daily goal: how many cards you want to do a day. It also sets how much new material “Continue” gives you.',
+      'Daily goal: how many cards you want to do a day. It also sets how much new material "Continue" gives you.',
   'No lo recuerdo: ver la silueta':
-      'I don’t remember: show the outline',
+      'I don\'t remember: show the outline',
   'Nuevo':
       'New',
   'Nuevo: escríbelo sobre la silueta':
       'New: write it over the outline',
   'Palabra':
       'Word',
-  'Quedan unos {0} min para hoy. Puedes seguir o volver más tarde.':
-      'About {0} min left for today. Keep going, or come back later.',
   'Repaso':
       'Review',
   'Ronda terminada':
       'Round finished',
   'Seguir':
       'Keep going',
-  'Te falta 1 lección (unos {0} minutos). Al terminarla se abre todo lo demás.':
-      '1 lesson left (about {0} minutes). Finish it to unlock everything else.',
-  'Te faltan {0} de {1} lecciones (unos {2} minutos). Al terminarlas se abre todo lo demás.':
-      '{0} of {1} lessons left (about {2} minutes). Finish them to unlock everything else.',
-  'Ya se abrió todo. Desde ahora, «Continuar» te da lo que toca cada día. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.':
-      'Everything is unlocked. From now on, “Continue” gives you what’s due each day. The lessons stay at the end of Settings, in case you want to review them.',
   'en {0} años':
       'in {0} years',
   'unos {0} min':
       'about {0} min',
-  '¡Terminaste las seis! Ya sabes qué es un hanzi, cómo se escribe y cómo suena. Ahora toca «Continuar»: la app te va dando lo que sigue.':
-      'You finished all six! You know what a hanzi is, how it’s written and how it sounds. Now tap “Continue”: the app gives you what comes next.',
   'Sin errores: {0} · con silueta: {1}':
       'No mistakes: {0} · with outline: {1}',
   'con silueta':
@@ -1769,4 +1719,134 @@ const textosEn = <String, String>{
       'Review schedule',
   'FSRS-6, de Open Spaced Repetition (github.com/open-spaced-repetition): fórmulas y parámetros publicados, escritos de nuevo para la app.':
       'FSRS-6, by Open Spaced Repetition (github.com/open-spaced-repetition): published formulas and parameters, rewritten for the app.',
+  'Ahora empiezan las unidades: cada día, «Continuar» te repasa lo que estás por olvidar y te lleva al paso que sigue. En Repasar entrenas los tonos y en Leer hay cuentos cortos con audio.':
+      'Now the units begin: each day, "Continue" reviews what you\'re about to forget and takes you to the next step. In Review you train tones, and in Read there are short stories with audio.',
+  'Al terminar podrás:':
+      'When you finish, you\'ll be able to:',
+  'Algunos caracteres, a mano':
+      'A few characters, by hand',
+  'Armar':
+      'Build',
+  'Camino':
+      'Path',
+  'Camino · HSK {0}, unidad {1} «{2}» · {3}: {4}':
+      'Path · HSK {0}, unit {1} "{2}" · {3}: {4}',
+  'Chino desde cero, lección {0}':
+      'Chinese from scratch, lesson {0}',
+  'Con {0} se abre la flor. Esto es lo que falló:':
+      '{0} opens the flower. This is what went wrong:',
+  'Decir':
+      'Say',
+  'Di cada línea en voz alta':
+      'Say each line out loud',
+  'Diez preguntas para abrir la flor':
+      'Ten questions to open the flower',
+  'El diálogo en voz alta':
+      'The dialogue, out loud',
+  'Es cierto':
+      'True',
+  'Gramática':
+      'Grammar',
+  'Gramática y oraciones':
+      'Grammar and sentences',
+  'HSK {0} · unidad {1}':
+      'HSK {0} · unit {1}',
+  'Hablas tú por {0} ({1})':
+      'You speak for {0} ({1})',
+  'Hecho':
+      'Done',
+  'Palabras nuevas, poco a poco':
+      'New words, a few at a time',
+  'Lo que sigue es la primera unidad: saludar. Las lecciones quedan al principio de la rama, por si quieres repasarlas.':
+      'Next is the first unit: greetings. The lessons stay at the start of the branch, in case you want to review them.',
+  'Lo que ya viste vuelve cuando estés por olvidarlo':
+      'What you\'ve seen comes back when you\'re about to forget it',
+  'No es cierto':
+      'False',
+  'Oír':
+      'Listen',
+  'Prueba':
+      'Test',
+  'Quedan unos {0} min. Puedes seguir o volver más tarde.':
+      'About {0} min left. Keep going, or come back later.',
+  'Repasar':
+      'Review',
+  'Repasar sus palabras':
+      'Review its words',
+  'Repetir la prueba':
+      'Retake the test',
+  'Repásala':
+      'Review it',
+  'Se abrió la flor':
+      'The flower opened',
+  'Se le cayó un pétalo: las estás olvidando':
+      'It dropped a petal: you\'re forgetting them',
+  'Sigue la unidad {0}: {1}.':
+      'Next is unit {0}: {1}.',
+  'Sigue «{0}». Puedes parar aquí: no se pierde nada.':
+      'Next: "{0}". You can stop here; nothing is lost.',
+  'Simulacro HSK {0}':
+      'HSK {0} mock test',
+  'Sin repasos por hoy':
+      'No reviews today',
+  'Sí, seguir':
+      'Yes, go on',
+  'Te toca: dila en voz alta':
+      'Your turn: say it out loud',
+  'Terminada':
+      'Finished',
+  'Terminada, conviene repasarla':
+      'Finished; worth reviewing',
+  'Tu mejor: {0}':
+      'Your best: {0}',
+  'Un diálogo corto y de qué hablan':
+      'A short dialogue and what they talk about',
+  'Unidad {0}':
+      'Unit {0}',
+  'Unidad {0} · {1}':
+      'Unit {0} · {1}',
+  'Unidad {0}: {1}':
+      'Unit {0}: {1}',
+  'Ya la dije: comparar':
+      'I said it: compare',
+  'Ya puedes: {0}.':
+      'Now you can: {0}.',
+  'Yo':
+      'Me',
+  'camino':
+      'path',
+  'el diálogo':
+      'the dialogue',
+  '{0} de {1} pasos':
+      '{0} of {1} steps',
+  '{0} preguntas en {1} minutos':
+      '{0} questions in {1} minutes',
+  '{0} y luego la unidad {1}':
+      '{0}, then unit {1}',
+  '{0}: hay una versión nueva':
+      '{0}: there\'s a new version',
+  '{0}: listo':
+      '{0}: done',
+  '¿Es lo que escuchas?':
+      'Is this what you hear?',
+  '¿Qué palabra falta?':
+      'Which word is missing?',
+  '¿Sonó parecido?':
+      'Did it sound similar?',
+  '¿Ya lo sabes? Haz la prueba y salta la unidad':
+      'Already know it? Take the test and skip the unit',
+  '¿Ya sabes algo de chino? Omítelas. En Repasar, el examen de ubicación decide en qué unidad empiezas.':
+      'Already know some Chinese? Skip them. In Review, the placement test decides which unit you start with.',
+  'Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama no se mueve.':
+      'Your phone\'s battery saver is on: the app doesn\'t ask for 120 Hz and the branch stays still.',
+  'Al principio cuesta: es lo más difícil para quien habla español, y mejora rápido con práctica. En Repasar → Tonos hay un entrenador completo.':
+      'It\'s hard at first (it\'s the trickiest part for most learners) and it improves quickly with practice. Review → Tones has a full trainer.',
+  'Unidades cortas para entender, hablar, leer y escribir. Una flor por cada una.':
+      'Short units to understand, speak, read and write. One flower for each.',
+  'El camino (examen nuevo)':
+      'The path (new exam)',
+  'Qué palabras y qué gramática lleva cada nivel del examen nuevo: tablas de github.com/ofou/hsk, © 2021 Shawky. Los diálogos, los ejemplos y las explicaciones están escritos para la app, con ayuda de IA.':
+      'Which words and grammar belong to each level of the new exam: tables from github.com/ofou/hsk, © 2021 Shawky. The dialogues, examples and explanations were written for the app, with the help of AI.',
+  '• 120 Hz solo cuando hace falta (modo automático).\n• La rama solo se anima al abrirse una flor: a 30 cuadros por segundo, 30 segundos, y se apaga sola.\n• Nada se anima ni corre con otra pantalla encima o con la app en segundo plano.\n• Al escribir, la cuadrícula y la silueta se dibujan una sola vez.\n• El sonido suelta el reproductor al terminar.':
+      '• 120 Hz only when needed (automatic mode).\n• The branch only animates when a flower opens: at 30 frames per second, for 30 seconds, then it stops on its own.\n• Nothing animates or runs while another screen is on top or the app is in the background.\n• When writing, the grid and the outline are drawn only once.\n• Sound releases the player when it finishes.',
 };

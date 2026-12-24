@@ -68,6 +68,7 @@ class DatosRespaldo {
     this.lectura = const [],
     this.progresoPalabras = const [],
     this.progresoFrases = const [],
+    this.unidades = const [],
     this.ejercicios = const [],
     this.logros = const [],
     this.protecciones = const [],
@@ -87,6 +88,9 @@ class DatosRespaldo {
 
   /// Repaso de las frases esenciales.
   final List<Map<String, Object?>> progresoFrases;
+
+  /// Las unidades del camino.
+  final List<Map<String, Object?>> unidades;
 
   /// Logros desbloqueados y días cubiertos por el protector de racha.
   final List<Map<String, Object?>> logros;
@@ -198,6 +202,14 @@ class Respaldo {
     'momento': _Tipo.entero,
   };
 
+  static const _columnasUnidades = {
+    'unidad': _Tipo.entero,
+    'pasos': _Tipo.entero,
+    'terminada': _Tipo.entero,
+    'saltada': _Tipo.entero,
+    'ultima_vez': _Tipo.entero,
+  };
+
   static const _columnasLectura = {
     'libro': _Tipo.texto,
     'capitulo': _Tipo.entero,
@@ -226,6 +238,8 @@ class Respaldo {
         'SELECT ${_columnasProgresoPalabras.keys.join(', ')} FROM progreso_palabras ORDER BY palabra');
     final progresoFrases = await db.rawQuery(
         'SELECT ${_columnasProgresoFrases.keys.join(', ')} FROM progreso_frases ORDER BY frase');
+    final unidades = await db.rawQuery(
+        'SELECT ${_columnasUnidades.keys.join(', ')} FROM progreso_unidades ORDER BY unidad');
     final ejercicios = await db.rawQuery(
         'SELECT ${_columnasEjercicios.keys.join(', ')} FROM ejercicios ORDER BY momento, id');
     final logros = await db.rawQuery('SELECT clave, momento FROM logros ORDER BY momento, clave');
@@ -240,6 +254,7 @@ class Respaldo {
       'lectura': lectura,
       'progreso_palabras': progresoPalabras,
       'progreso_frases': progresoFrases,
+      'unidades': unidades,
       'ejercicios': ejercicios,
       'logros': logros,
       'protecciones': protecciones,
@@ -298,6 +313,7 @@ class Respaldo {
           _filas(json['progreso_palabras'] ?? const [], _columnasProgresoPalabras, 'vocabulario'),
       progresoFrases:
           _filas(json['progreso_frases'] ?? const [], _columnasProgresoFrases, 'frases esenciales'),
+      unidades: _filas(json['unidades'] ?? const [], _columnasUnidades, 'camino'),
       ejercicios: _filas(json['ejercicios'] ?? const [], _columnasEjercicios, 'ejercicios'),
       logros: _filas(json['logros'] ?? const [], _columnasLogros, 'logros'),
       protecciones: _filas(json['protecciones'] ?? const [], _columnasProtecciones, 'protecciones'),
@@ -360,6 +376,7 @@ class Respaldo {
       await txn.delete('lectura');
       await txn.delete('progreso_palabras');
       await txn.delete('progreso_frases');
+      await txn.delete('progreso_unidades');
       await txn.delete('ejercicios');
       await txn.delete('logros');
       await txn.delete('protecciones');
@@ -381,6 +398,9 @@ class Respaldo {
       }
       for (final fila in datos.progresoFrases) {
         lote.insert('progreso_frases', fila, conflictAlgorithm: ConflictAlgorithm.replace);
+      }
+      for (final fila in datos.unidades) {
+        lote.insert('progreso_unidades', fila, conflictAlgorithm: ConflictAlgorithm.replace);
       }
       for (final fila in datos.ejercicios) {
         lote.insert('ejercicios', fila);

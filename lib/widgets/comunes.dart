@@ -10,7 +10,8 @@ import '../tema.dart';
 import '../idioma.dart';
 import 'simbolo.dart';
 
-/// Barra superior transparente con flecha para regresar.
+/// Barra superior transparente con flecha para regresar (sin ella en las
+/// pestañas del inicio, que no tienen a dónde).
 class BarraSuperior extends StatelessWidget implements PreferredSizeWidget {
   const BarraSuperior({super.key, required this.titulo, this.subtitulo, this.acciones});
 
@@ -24,12 +25,16 @@ class BarraSuperior extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
+    final esLaPrimera = ModalRoute.of(context)?.isFirst ?? false;
     return AppBar(
-      leading: IconButton(
-        icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-        tooltip: tr('Regresar'),
-        onPressed: () => Navigator.maybePop(context),
-      ),
+      automaticallyImplyLeading: false,
+      leading: esLaPrimera
+          ? null
+          : IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new, size: 20),
+              tooltip: tr('Regresar'),
+              onPressed: () => Navigator.maybePop(context),
+            ),
       title: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

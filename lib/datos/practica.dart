@@ -74,6 +74,8 @@ class Palabra {
     required this.significadoEs,
     required this.significadoEn,
     required this.audio,
+    this.breveEs,
+    this.breveEn,
     this.progreso,
   });
 
@@ -100,6 +102,10 @@ class Palabra {
   final String? significadoEs;
   final String significadoEn;
 
+  /// Glosa corta, si está en el camino (ver [breve]).
+  final String? breveEs;
+  final String? breveEn;
+
   /// ¿Hay grabación de la palabra completa?
   final bool audio;
 
@@ -117,6 +123,8 @@ class Palabra {
         significadoEs: f['significado_es'] as String?,
         significadoEn: f['significado_en'] as String? ?? '',
         audio: (f['audio'] as int? ?? 0) == 1,
+        breveEs: f['breve_es'] as String?,
+        breveEn: f['breve_en'] as String?,
         progreso: Progreso.desdeFila(f),
       );
 
@@ -144,6 +152,14 @@ class Palabra {
   /// si no, español si existe y si no, inglés.
   String get significado =>
       (Idioma.ingles && significadoEn.isNotEmpty) || !tieneEspanol ? significadoEn : significadoEs!;
+
+  /// Lo que hay que saber de ella al empezar, en dos o tres palabras. Solo la
+  /// tienen las del camino; las demás, el significado completo.
+  String get breve => (Idioma.ingles ? breveEn : breveEs) ?? significado;
+
+  /// Una partícula o un clasificador (吗, 个): su glosa explica para qué sirve
+  /// («(pregunta)»), no qué significa, así que no se pregunta con opciones.
+  bool get esParticula => breveEs?.startsWith('(') ?? false;
 
   /// ¿El significado está en el idioma de la interfaz? (Si no, se marca "EN".)
   bool get significadoEnIdioma => Idioma.ingles || tieneEspanol;

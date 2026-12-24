@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // pantalla_examen.dart — Simulacro HSK y examen de ubicación (fase 7)
 //
-// Simulacro: 30 preguntas (escucha, lectura y caracteres) del nivel elegido,
-// 12 minutos, sin ver si acertaste hasta el final. Al terminar: calificación
-// de 0 a 100 (se aprueba con 60), aciertos por sección y las palabras que
-// fallaste para repasarlas.
+// Simulacro del nivel elegido (cuántas preguntas y minutos, en
+// datos/examen.dart), sin ver si acertaste hasta el final. Al terminar:
+// calificación de 0 a 100 (se aprueba con 60), aciertos por sección y lo que
+// fallaste, para repasarlo.
 //
 // Ubicación: empieza en HSK 1 y sube mientras aciertes 4 de 5. Al final te
 // dice en qué nivel empezar y lo deja elegido para la práctica con audio.
@@ -22,6 +22,7 @@ import '../datos/audio.dart';
 import '../datos/datos_app.dart';
 import '../datos/examen.dart';
 import '../datos/modelos.dart';
+import '../datos/repositorio_camino.dart';
 import '../datos/repositorio_diario.dart';
 import '../datos/repositorio_practica.dart';
 import '../idioma.dart';
@@ -95,10 +96,16 @@ class _PantallaExamenState extends State<PantallaExamen> {
       await _agregarNivel(1);
     } else {
       final nivel = widget.nivel!;
-      final conAudio = await repo.palabrasAlAzar(nivel: nivel, conAudio: true, cantidad: 40);
-      final todas = await repo.palabrasAlAzar(nivel: nivel, cantidad: 200);
       _mejorAnterior = (await repo.mejoresSimulacros())[nivel];
-      _preguntas.addAll(Examen.simulacro(conAudio, todas, _azar));
+      if (Examen.formatosNuevos[nivel] case final formato?) {
+        final palabras = await repo.palabrasDeUnidades(nivel * 100, nivel * 100 + 99);
+        final oraciones = await repo.oracionesDelCamino(nivel);
+        _preguntas.addAll(Examen.simulacroNuevo(formato, palabras, oraciones, _azar));
+      } else {
+        final conAudio = await repo.palabrasAlAzar(nivel: nivel, conAudio: true, cantidad: 40);
+        final todas = await repo.palabrasAlAzar(nivel: nivel, cantidad: 200);
+        _preguntas.addAll(Examen.simulacro(conAudio, todas, _azar));
+      }
       _respuestas.addAll(List.filled(_preguntas.length, null));
     }
     if (!mounted) return;
@@ -108,13 +115,15 @@ class _PantallaExamenState extends State<PantallaExamen> {
     _tic?.cancel();
     _tic = Timer.periodic(const Duration(seconds: 1), (_) {
       _segundos.value = _reloj.elapsed.inSeconds;
-      if (!widget.esUbicacion && _reloj.elapsed.inMinutes >= Examen.minutosSimulacro && !_terminado) {
+      if (!widget.esUbicacion && _reloj.elapsed.inMinutes >= _minutos && !_terminado) {
         _terminar();
       }
     });
     setState(() => _cargando = false);
     _alMostrar();
   }
+
+  int get _minutos => Examen.minutosDe(widget.nivel ?? 1);
 
   Future<void> _agregarNivel(int nivel) async {
     final repo = DatosApp.de(context);
@@ -127,13 +136,18 @@ class _PantallaExamenState extends State<PantallaExamen> {
   }
 
   void _alMostrar() {
-    if (_indice < _preguntas.length && _preguntas[_indice].seccion == SeccionExamen.escucha) _escuchar();
+    if (_indice < _preguntas.length && _preguntas[_indice].suena) _escuchar();
   }
 
   Future<void> _escuchar({bool lento = false}) async {
-    final palabra = _preguntas[_indice].pregunta.objetivo.palabra;
+    final q = _preguntas[_indice];
+    final rapidez = lento ? Voz.velocidadLenta : null;
     setState(() => _sonando = true);
-    await Voz.tocar([Clip.palabra(Audio.nombrePalabra(palabra))], rapidez: lento ? Voz.velocidadLenta : null);
+    if (q.clase == ClasePregunta.palabra) {
+      await Voz.tocar([Clip.palabra(Audio.nombrePalabra(q.chino))], rapidez: rapidez);
+    } else {
+      await Voz.decir(q.chino, pinyin: q.silabas, rapidez: rapidez);
+    }
     if (mounted) setState(() => _sonando = false);
   }
 
@@ -147,7 +161,7 @@ class _PantallaExamenState extends State<PantallaExamen> {
       final desde = siguiente - Examen.preguntasUbicacion;
       var aciertos = 0;
       for (var k = desde; k < siguiente; k++) {
-        if (_respuestas[k] == _preguntas[k].pregunta.correcta) aciertos++;
+        if (_respuestas[k] == _preguntas[k].correcta) aciertos++;
       }
       _aciertosPorNivel.add(aciertos);
       if (aciertos >= Examen.aciertosParaPasar && _nivelActual < 7) {
@@ -175,7 +189,7 @@ class _PantallaExamenState extends State<PantallaExamen> {
   int get _aciertos {
     var n = 0;
     for (var k = 0; k < _preguntas.length; k++) {
-      if (_respuestas[k] == _preguntas[k].pregunta.correcta) n++;
+      if (_respuestas[k] == _preguntas[k].correcta) n++;
     }
     return n;
   }
@@ -214,7 +228,7 @@ class _PantallaExamenState extends State<PantallaExamen> {
                   child: ValueListenableBuilder<int>(
                     valueListenable: _segundos,
                     builder: (context, s, _) {
-                      final restan = max(0, Examen.minutosSimulacro * 60 - s);
+                      final restan = max(0, _minutos * 60 - s);
                       return Text(
                         '${restan ~/ 60}:${(restan % 60).toString().padLeft(2, '0')}',
                         style: TextStyle(
@@ -230,8 +244,8 @@ class _PantallaExamenState extends State<PantallaExamen> {
             BotonReportar(donde: () {
               final titulo = widget.esUbicacion ? tr('Examen de ubicación') : tr('Simulacro {0}', [nombreDeNivel(widget.nivel!)]);
               if (_indice >= _preguntas.length) return titulo;
-              final p = _preguntas[_indice].pregunta.objetivo;
-              return tr('{0} · pregunta {1}: {2} ({3})', [titulo, _indice + 1, p.palabra, p.pinyin]);
+              final q = _preguntas[_indice];
+              return tr('{0} · pregunta {1}: {2} ({3})', [titulo, _indice + 1, q.chino, q.pinyin]);
             }),
           ],
         ),
@@ -249,7 +263,6 @@ class _PantallaExamenState extends State<PantallaExamen> {
 
     final c = context.colores;
     final q = _preguntas[_indice];
-    final p = q.pregunta;
     final total = _preguntas.length;
     return Column(
       children: [
@@ -287,15 +300,18 @@ class _PantallaExamenState extends State<PantallaExamen> {
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
             child: Column(
               children: [
-                SizedBox(height: 150, child: Center(child: _enunciado(context, q))),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 150),
+                  child: Center(child: _enunciado(context, q)),
+                ),
                 const SizedBox(height: 12),
-                if (q.opcionesSonSignificados)
-                  for (var i = 0; i < p.opciones.length; i++) ...[
+                if (!q.clase.enChino)
+                  for (var i = 0; i < q.opciones.length; i++) ...[
                     BotonOpcion(
                       alto: 54,
                       estado: EstadoOpcion.normal,
                       onTap: () => _responder(i),
-                      child: Text(p.opciones[i].significado,
+                      child: Text(q.opciones[i],
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -309,15 +325,14 @@ class _PantallaExamenState extends State<PantallaExamen> {
                     runSpacing: 12,
                     alignment: WrapAlignment.center,
                     children: [
-                      for (var i = 0; i < p.opciones.length; i++)
+                      for (var i = 0; i < q.opciones.length; i++)
                         SizedBox(
                           width: 140,
                           child: BotonOpcion(
                             alto: 80,
                             estado: EstadoOpcion.normal,
                             onTap: () => _responder(i),
-                            child: Text(p.opciones[i].palabra,
-                                style: TextStyle(fontSize: p.opciones[i].palabra.length > 2 ? 26 : 32)),
+                            child: Text(q.opciones[i], style: TextStyle(fontSize: q.opciones[i].length > 2 ? 26 : 32)),
                           ),
                         ),
                     ],
@@ -336,42 +351,51 @@ class _PantallaExamenState extends State<PantallaExamen> {
 
   Widget _enunciado(BuildContext context, PreguntaExamen q) {
     final c = context.colores;
-    final p = q.pregunta.objetivo;
-    switch (q.seccion) {
-      case SeccionExamen.escucha:
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            BotonEscuchar(onEscuchar: _escuchar, onLento: () => _escuchar(lento: true), sonando: _sonando, tamano: 80),
-            const SizedBox(height: 10),
-            Text(tr('¿Qué significa lo que escuchas?'), style: TextStyle(fontSize: 14, color: c.suave)),
-          ],
-        );
-      case SeccionExamen.lectura:
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(p.palabra, style: TextStyle(fontSize: p.palabra.length > 3 ? 44 : 60)),
-            const SizedBox(height: 6),
-            Text(tr('¿Qué significa?'), style: TextStyle(fontSize: 14, color: c.suave)),
-          ],
-        );
-      case SeccionExamen.caracteres:
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            PinyinPorTonos(silabas: p.silabas, tamano: 30),
-            const SizedBox(height: 6),
-            Text(p.significado,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 15, color: c.tinta)),
-            const SizedBox(height: 6),
-            Text(tr('¿Cómo se escribe?'), style: TextStyle(fontSize: 14, color: c.suave)),
-          ],
-        );
-    }
+    final esOracion = q.clase == ClasePregunta.frase || q.clase == ClasePregunta.verdad;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ...switch (q.clase) {
+          _ when q.suena => [
+              BotonEscuchar(onEscuchar: _escuchar, onLento: () => _escuchar(lento: true), sonando: _sonando, tamano: 80),
+              if (q.clase == ClasePregunta.verdad) ...[
+                const SizedBox(height: 12),
+                Text(q.enunciado,
+                    textAlign: TextAlign.center, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600)),
+              ],
+            ],
+          ClasePregunta.escritura => [
+              PinyinPorTonos(silabas: q.silabas, tamano: 30),
+              const SizedBox(height: 6),
+              Text(q.significado,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 15, color: c.tinta)),
+            ],
+          ClasePregunta.hueco => [
+              Text(q.enunciado, textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, height: 1.4)),
+              const SizedBox(height: 6),
+              Text(q.significado, textAlign: TextAlign.center, style: const TextStyle(fontSize: 15)),
+            ],
+          _ => [
+              Text(q.chino,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: esOracion ? 28 : (q.chino.length > 3 ? 44 : 60), height: 1.3)),
+            ],
+        },
+        const SizedBox(height: 8),
+        Text(
+          switch (q.clase) {
+            ClasePregunta.verdad => tr('¿Es lo que escuchas?'),
+            ClasePregunta.escritura => tr('¿Cómo se escribe?'),
+            ClasePregunta.hueco => tr('¿Qué palabra falta?'),
+            _ => q.suena ? tr('¿Qué significa lo que escuchas?') : tr('¿Qué significa?'),
+          },
+          style: TextStyle(fontSize: 14, color: c.suave),
+        ),
+      ],
+    );
   }
 
   Widget _resultadoSimulacro(BuildContext context) {
@@ -382,8 +406,14 @@ class _PantallaExamenState extends State<PantallaExamen> {
     final segundos = _reloj.elapsed.inSeconds % 60;
     final errores = [
       for (var k = 0; k < _preguntas.length; k++)
-        if (_respuestas[k] != _preguntas[k].pregunta.correcta) (_preguntas[k], _respuestas[k]),
+        if (_respuestas[k] != _preguntas[k].correcta) (_preguntas[k], _respuestas[k]),
     ];
+    Text elegiste(PreguntaExamen q, int? r) => Text(
+          r == null ? tr('No respondiste') : tr('Elegiste: {0}', [q.opciones[r]]),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 12, color: ColoresRespuesta.mal(context)),
+        );
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
@@ -419,34 +449,33 @@ class _PantallaExamenState extends State<PantallaExamen> {
                 for (final (q, r) in errores)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 5),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(width: 70, child: Text(q.pregunta.objetivo.palabra, style: const TextStyle(fontSize: 22))),
-                        Expanded(
-                          child: Column(
+                    child: q.clave.startsWith('palabra:')
+                        ? Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              PinyinPorTonos(silabas: q.pregunta.objetivo.silabas, tamano: 14),
-                              Text(q.pregunta.objetivo.significado,
-                                  maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13)),
-                              Text(
-                                r == null
-                                    ? tr('No respondiste')
-                                    : tr('Elegiste: {0}', [
-                                        q.opcionesSonSignificados
-                                            ? q.pregunta.opciones[r].significado
-                                            : q.pregunta.opciones[r].palabra
-                                      ]),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 12, color: ColoresRespuesta.mal(context)),
+                              SizedBox(width: 70, child: Text(q.chino, style: const TextStyle(fontSize: 22))),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    PinyinPorTonos(silabas: q.silabas, tamano: 14),
+                                    Text(q.significado,
+                                        maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13)),
+                                    elegiste(q, r),
+                                  ],
+                                ),
                               ),
                             ],
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(q.chino, style: const TextStyle(fontSize: 19)),
+                              Text(q.pinyin, style: TextStyle(fontSize: 13, color: c.suave)),
+                              Text(q.significado, style: const TextStyle(fontSize: 13)),
+                              elegiste(q, r),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
                   ),
               ],
             ),
@@ -476,7 +505,7 @@ class _PantallaExamenState extends State<PantallaExamen> {
     for (var k = 0; k < _preguntas.length; k++) {
       if (_preguntas[k].seccion != s) continue;
       total++;
-      if (_respuestas[k] == _preguntas[k].pregunta.correcta) bien++;
+      if (_respuestas[k] == _preguntas[k].correcta) bien++;
     }
     if (total == 0) return const SizedBox.shrink();
     return Padding(

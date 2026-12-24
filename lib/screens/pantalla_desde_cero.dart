@@ -9,11 +9,11 @@
 // Las piezas interactivas están en widgets/piezas_desde_cero.dart; qué
 // lecciones terminaste, en datos/desde_cero.dart.
 //
-// La primera vez, al terminar el tutorial, PantallaComenzarDesdeCero pregunta
-// «¿Nunca has estudiado chino?». Si eliges empezar desde cero, las lecciones
-// son lo que toca en «Continuar» y Leer y Practicar tienen candado hasta que las
-// termines (festejarDesbloqueo); si lo omites, quedan al final de Ajustes.
-// Qué elegiste y qué terminaste: datos/desde_cero.dart.
+// Son el primer tramo de la rama (screens/pestana_camino.dart). La primera vez,
+// al terminar el tutorial, PantallaComenzarDesdeCero pregunta «¿Nunca has
+// estudiado chino?»: si eliges empezar desde cero, son lo que toca en
+// «Continuar» hasta que las termines (festejarDesdeCero). Qué elegiste y qué
+// terminaste: datos/desde_cero.dart.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
@@ -29,7 +29,6 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/piezas_desde_cero.dart';
 import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
-import 'pantalla_sesion.dart';
 
 /// Un paso de una lección: título, explicación y algo que hacer.
 class PasoLeccion {
@@ -288,7 +287,7 @@ List<Leccion> leccionesDesdeCero() => [
           ),
           PasoLeccion(
             titulo: tr('¿Qué tono oíste?'),
-            texto: tr('Al principio cuesta: es lo más difícil para quien habla español, y mejora rápido con práctica. En Practicar → Tonos hay un entrenador completo.'),
+            texto: tr('Al principio cuesta: es lo más difícil para quien habla español, y mejora rápido con práctica. En Repasar → Tonos hay un entrenador completo.'),
             contenido: const AdivinaTono(),
           ),
           PasoLeccion(
@@ -334,14 +333,14 @@ List<Leccion> leccionesDesdeCero() => [
           ),
           PasoLeccion(
             titulo: tr('¡Ya tienes las bases!'),
-            texto: tr('Desde ahora toca «Continuar»: cada día la app te enseña algo nuevo y te repasa lo que estás por olvidar. En Practicar entrenas los tonos y en Leer hay cuentos cortos con audio.'),
+            texto: tr('Ahora empiezan las unidades: cada día, «Continuar» te repasa lo que estás por olvidar y te lleva al paso que sigue. En Repasar entrenas los tonos y en Leer hay cuentos cortos con audio.'),
             contenido: Wrap(
               alignment: WrapAlignment.center,
               spacing: 10,
               runSpacing: 10,
               children: [
-                _Pastilla(hanzi: '习', texto: tr('Continuar')),
-                _Pastilla(hanzi: '练', texto: tr('Practicar')),
+                _Pastilla(hanzi: '路', texto: tr('Camino')),
+                _Pastilla(hanzi: '习', texto: tr('Repasar')),
                 _Pastilla(hanzi: '读', texto: tr('Leer')),
               ],
             ),
@@ -446,18 +445,10 @@ class PantallaComenzarDesdeCero extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 14),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Icon(Icons.lock_outline_rounded, size: 17, color: c.suave),
-                                  const SizedBox(width: 6),
-                                  Expanded(
-                                    child: Text(
-                                      tr('Lo demás se abre al terminarlas. ¿Ya sabes algo de chino? Omítelo: las lecciones quedan al final de Ajustes.'),
-                                      style: TextStyle(fontSize: 13.5, color: c.suave, height: 1.4),
-                                    ),
-                                  ),
-                                ],
+                              Text(
+                                tr('¿Ya sabes algo de chino? Omítelas. En Repasar, el examen de ubicación decide en qué unidad empiezas.'),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(fontSize: 13.5, color: c.suave, height: 1.4),
                               ),
                               const SizedBox(height: 16),
                             ],
@@ -505,15 +496,15 @@ class PantallaComenzarDesdeCero extends StatelessWidget {
   }
 }
 
-/// «¡Terminaste Chino desde cero!»: ya se abrió todo. true = empezar la sesión.
-Future<bool> festejarDesbloqueo(BuildContext context) async {
+/// «¡Terminaste Chino desde cero!». true = empezar la primera unidad.
+Future<bool> festejarDesdeCero(BuildContext context) async {
   final c = context.colores;
   final ir = await showDialog<bool>(
     context: context,
     builder: (contexto) => AlertDialog(
       title: Text(tr('¡Terminaste «Chino desde cero»!')),
       content: Text(
-        tr('Ya se abrió todo. Desde ahora, «Continuar» te da lo que toca cada día. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.'),
+        tr('Lo que sigue es la primera unidad: saludar. Las lecciones quedan al principio de la rama, por si quieres repasarlas.'),
         style: TextStyle(fontSize: 15, color: c.suave, height: 1.4),
       ),
       actions: [
@@ -523,166 +514,6 @@ Future<bool> festejarDesbloqueo(BuildContext context) async {
     ),
   );
   return ir ?? false;
-}
-
-/// La lista de lecciones, con las que ya terminaste.
-class PantallaDesdeCero extends StatefulWidget {
-  const PantallaDesdeCero({super.key});
-
-  @override
-  State<PantallaDesdeCero> createState() => _PantallaDesdeCeroState();
-}
-
-class _PantallaDesdeCeroState extends State<PantallaDesdeCero> {
-  Set<int>? _hechas;
-  RutaDesdeCero? _ruta;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _cargar());
-  }
-
-  Future<void> _cargar() async {
-    final repo = DatosApp.de(context);
-    final hechas = await repo.leccionesTerminadas();
-    // ¿Acabas de terminar la última? Se abre todo (y se festeja aquí mismo).
-    final desbloqueado = await repo.desbloquearSiTerminaste();
-    final ruta = await repo.rutaDesdeCero();
-    if (!mounted) return;
-    setState(() {
-      _hechas = hechas;
-      _ruta = ruta;
-    });
-    if (!desbloqueado) return;
-    final estudiar = await festejarDesbloqueo(context);
-    if (!mounted || !estudiar) return;
-    Navigator.pushReplacement(context, MaterialPageRoute<void>(builder: (_) => const PantallaSesion()));
-  }
-
-  Future<void> _abrir(int i) async {
-    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => PantallaLeccion(indice: i)));
-    await _cargar();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colores;
-    final hechas = _hechas;
-    final lecciones = leccionesDesdeCero();
-    final todas = hechas != null && hechas.length >= lecciones.length;
-    // La que sigue: la primera sin terminar.
-    final siguiente = hechas == null ? 0 : List.generate(lecciones.length, (i) => i).firstWhere((i) => !hechas.contains(i), orElse: () => -1);
-    return FondoTintaChina(
-      child: Scaffold(
-        appBar: BarraSuperior(titulo: tr('Chino desde cero')),
-        body: hechas == null
-            ? Center(child: CircularProgressIndicator(color: c.icono))
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                children: [
-                  TarjetaVidrio(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          todas
-                              ? tr('¡Terminaste las seis! Ya sabes qué es un hanzi, cómo se escribe y cómo suena. Ahora toca «Continuar»: la app te va dando lo que sigue.')
-                              : tr('¿Nunca has estudiado chino? Empieza aquí: seis lecciones cortas, de unos minutos cada una, para entender lo básico antes de escribir.'),
-                          style: TextStyle(fontSize: 14, color: c.suave, height: 1.4),
-                        ),
-                        if (_ruta?.bloquea ?? false) ...[
-                          const SizedBox(height: 8),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Icon(Icons.lock_outline_rounded, size: 17, color: c.tinta),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  tr('Al terminarlas se abre todo lo demás.'),
-                                  style: TextStyle(fontSize: 14, color: c.tinta, fontWeight: FontWeight.w600, height: 1.35),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  if (todas) ...[
-                    const SizedBox(height: 10),
-                    FilledButton.icon(
-                      onPressed: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute<void>(builder: (_) => const PantallaSesion()),
-                      ),
-                      icon: const Icon(Icons.play_arrow_rounded),
-                      label: Text(tr('Continuar')),
-                    ),
-                  ],
-                  const SizedBox(height: 12),
-                  for (var i = 0; i < lecciones.length; i++) ...[
-                    _FilaLeccion(
-                      numero: i + 1,
-                      leccion: lecciones[i],
-                      hecha: hechas.contains(i),
-                      siguiente: i == siguiente,
-                      onTap: () => _abrir(i),
-                    ),
-                    const SizedBox(height: 10),
-                  ],
-                ],
-              ),
-      ),
-    );
-  }
-}
-
-class _FilaLeccion extends StatelessWidget {
-  const _FilaLeccion({
-    required this.numero,
-    required this.leccion,
-    required this.hecha,
-    required this.siguiente,
-    required this.onTap,
-  });
-
-  final int numero;
-  final Leccion leccion;
-  final bool hecha;
-  final bool siguiente;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colores;
-    return TarjetaVidrio(
-      onTap: onTap,
-      child: Row(
-        children: [
-          Simbolo(leccion.hanzi, sigue: siguiente),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('$numero. ${leccion.titulo}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 2),
-                Text(leccion.resumen, style: TextStyle(fontSize: 13, color: c.suave, height: 1.3)),
-                const SizedBox(height: 4),
-                Text(tr('{0} min', [leccion.minutos]), style: TextStyle(fontSize: 12, color: c.tenue)),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          hecha
-              ? Icon(Icons.check_rounded, color: c.suave)
-              : Icon(Icons.arrow_forward_ios, size: 14, color: c.tenue),
-        ],
-      ),
-    );
-  }
 }
 
 /// Una lección: sus pasos, uno tras otro (con botones; deslizar no cambia de

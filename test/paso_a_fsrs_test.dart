@@ -46,6 +46,7 @@ void main() {
       await db.execute('ALTER TABLE $t DROP COLUMN estabilidad');
       await db.execute('ALTER TABLE $t DROP COLUMN dificultad');
     }
+    await db.execute('DROP TABLE progreso_unidades');
     await db.execute('PRAGMA user_version = 7');
 
     // 好: con todo su historial (4 repasos en 20 días).

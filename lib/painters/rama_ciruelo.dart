@@ -139,9 +139,11 @@ final _geo = _Geometria();
 
 /// Imagen con los dibujos de flores y pétalos, para estamparlos rápido.
 /// Celdas: 0 abierta, 1 ladeada, 2 botón, 3-7 pétalo girando (de frente a
-/// de canto).
+/// de canto), 8 abierta con un pétalo menos.
 class SpritesCiruelo {
   SpritesCiruelo._();
+
+  static const abierta = 0, boton = 2, petalo = 3, deshojada = 8;
 
   static const double celda = 128;
   static ui.Image? _imagen;
@@ -212,11 +214,15 @@ class SpritesCiruelo {
       c.restore();
     }
 
-    return grabadora.endRecording().toImage((k * 8).round(), k.round());
+    // 8: la abierta, sin el pétalo de abajo a la derecha
+    _florAbierta(c, const Offset(k * 8.5, k * 0.5), k * 0.48, 0, sin: 2);
+
+    return grabadora.endRecording().toImage((k * 9).round(), k.round());
   }
 
-  static void _florAbierta(Canvas c, Offset centro, double r, double giro) {
+  static void _florAbierta(Canvas c, Offset centro, double r, double giro, {int? sin}) {
     for (var i = 0; i < 5; i++) {
+      if (i == sin) continue;
       final a = i / 5 * math.pi * 2 - math.pi / 2 + giro;
       _petalo(c, centro + Offset(math.cos(a), math.sin(a)) * (r * 0.48), a + math.pi / 2, r * 0.52);
     }

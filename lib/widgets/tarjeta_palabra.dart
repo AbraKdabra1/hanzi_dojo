@@ -2,8 +2,8 @@
 // tarjeta_palabra.dart — Una tarjeta para reconocer una palabra
 //
 //   1. Ves la palabra y tratas de recordar cómo se lee y qué significa.
-//   2. «Mostrar» → pinyin por tonos, significado, la grabación y de qué
-//      caracteres está hecha.
+//   2. «Mostrar» → pinyin por tonos, significado (el corto delante, si está en
+//      el camino), la grabación y de qué caracteres está hecha.
 //   3. Te calificas: Difícil / Medio / Fácil (debajo de cada botón, cuándo
 //      volverá a salir).
 // La primera vez que la ves no hay nada que recordar: sale ya con todo a la
@@ -101,7 +101,8 @@ class _TarjetaPalabraState extends State<TarjetaPalabra> {
               onTap: _revelada ? null : _mostrar,
               child: Column(
                 children: [
-                  EtiquetaNivel(nivel: p.nivelHsk),
+                  // Las del camino ya van por unidades.
+                  if (p.breveEs == null) EtiquetaNivel(nivel: p.nivelHsk),
                   const SizedBox(height: 16),
                   Text(p.palabra,
                       textAlign: TextAlign.center, style: TextStyle(fontSize: p.palabra.length > 3 ? 48 : 64)),
@@ -167,15 +168,23 @@ class _TarjetaPalabraState extends State<TarjetaPalabra> {
           ],
         ),
         const SizedBox(height: 12),
-        Text.rich(
-          TextSpan(children: [
-            if (!p.significadoEnIdioma)
-              TextSpan(text: 'EN  ', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: c.tenue)),
-            TextSpan(text: p.significado),
-          ]),
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 17, height: 1.35, color: c.tinta),
-        ),
+        if (p.breveEs != null) ...[
+          Text(p.breve,
+              textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w600, height: 1.3)),
+          const SizedBox(height: 6),
+        ],
+        if (p.breve != p.significado || p.breveEs == null)
+          Text.rich(
+            TextSpan(children: [
+              if (!p.significadoEnIdioma)
+                TextSpan(text: 'EN  ', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: c.tenue)),
+              TextSpan(text: p.significado),
+            ]),
+            textAlign: TextAlign.center,
+            style: p.breveEs == null
+                ? TextStyle(fontSize: 17, height: 1.35, color: c.tinta)
+                : TextStyle(fontSize: 14, height: 1.35, color: c.suave),
+          ),
         if (p.forma != p.palabra) ...[
           const SizedBox(height: 6),
           Text(tr('En la lista oficial: {0}', [p.forma.replaceAll('|', ' / ')]),

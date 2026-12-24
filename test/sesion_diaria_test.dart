@@ -26,6 +26,8 @@ import 'package:hanzi_dojo/widgets/tarjeta_frase.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_palabra.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'ayudas.dart';
+
 Future<ByteData> _leerContenido() async =>
     ByteData.sublistView(await File('assets/db/contenido.db').readAsBytes());
 
@@ -112,6 +114,8 @@ void main() {
       carpeta = await Directory.systemTemp.createTemp('meizi_diario');
       base = await BaseDatos.abrir(carpeta: carpeta.path, cargarContenido: _leerContenido);
       repo = Repositorio(base);
+      // Con el camino pendiente, lo nuevo sale de las unidades (camino_test).
+      await terminarCamino(base);
     });
     tearDown(() async {
       await base.cerrar();

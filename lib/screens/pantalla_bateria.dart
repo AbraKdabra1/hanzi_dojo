@@ -111,7 +111,7 @@ class _PantallaBateriaState extends State<PantallaBateria> {
                         ? Padding(
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(
-                              tr('Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama del inicio no se mueve.'),
+                              tr('Tu teléfono tiene activado el ahorro de batería: la app no pide 120 Hz y la rama no se mueve.'),
                               style: suave,
                             ),
                           )
@@ -132,7 +132,7 @@ class _PantallaBateriaState extends State<PantallaBateria> {
                   Text(tr('Qué hace la app para ahorrar'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 6),
                   Text(
-                    tr('• 120 Hz solo cuando hace falta (modo automático).\n• La rama del inicio se anima a 30 cuadros por segundo, 30 segundos, y se apaga sola.\n• Nada se anima ni corre con otra pantalla encima o con la app en segundo plano.\n• Al escribir, la cuadrícula y la silueta se dibujan una sola vez.\n• El sonido suelta el reproductor al terminar.'),
+                    tr('• 120 Hz solo cuando hace falta (modo automático).\n• La rama solo se anima al abrirse una flor: a 30 cuadros por segundo, 30 segundos, y se apaga sola.\n• Nada se anima ni corre con otra pantalla encima o con la app en segundo plano.\n• Al escribir, la cuadrícula y la silueta se dibujan una sola vez.\n• El sonido suelta el reproductor al terminar.'),
                     style: suave,
                   ),
                 ],

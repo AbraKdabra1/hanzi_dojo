@@ -27,6 +27,8 @@
 //   8  + estabilidad y dificultad en las tres tablas de repaso: el calendario
 //        pasó de SM-2 a FSRS (ver srs.dart). Se calculan de tu historial al
 //        abrir la app, con un respaldo antes (ver _pasarAFsrs)
+//   9  + progreso_unidades (el camino: qué pasos hiciste de cada unidad y
+//        cuándo la terminaste; por el número fijo de la unidad)
 //
 // Se abre una sola conexión a progreso.db y se "adjunta" contenido.db con el
 // alias `c`. Así una misma consulta puede unir ambas:
@@ -76,7 +78,7 @@ class BaseDatos {
 
   static const _archivoContenido = 'contenido.db';
   static const _archivoProgreso = 'progreso.db';
-  static const _versionEsquemaProgreso = 8;
+  static const _versionEsquemaProgreso = 9;
 
   /// Tu progreso tal como estaba antes de pasar a FSRS.
   static const archivoAntesFsrs = 'respaldo_antes_fsrs.${Respaldo.extension}';
@@ -191,6 +193,7 @@ class BaseDatos {
     await _crearPractica(db);
     await _crearHabito(db);
     await _crearFrases(db);
+    await _crearCamino(db);
   }
 
   /// Quien ya tenía la app: se agregan las tablas nuevas sin tocar su avance.
@@ -207,7 +210,19 @@ class BaseDatos {
         await _agregarColumna(db, t.tabla, 'dificultad');
       }
     }
+    if (anterior < 9) await _crearCamino(db);
   }
+
+  /// El camino (ver camino.dart): una fila por unidad empezada.
+  static Future<void> _crearCamino(Database db) => db.execute('''
+      CREATE TABLE progreso_unidades (
+        unidad     INTEGER PRIMARY KEY,          -- c.unidades.id
+        pasos      INTEGER NOT NULL DEFAULT 0,   -- los terminados, un bit cada uno
+        terminada  INTEGER NOT NULL DEFAULT 0,   -- segundos Unix; 0 = aún no
+        saltada    INTEGER NOT NULL DEFAULT 0,   -- 1 = aprobaste su prueba sin cursarla
+        ultima_vez INTEGER NOT NULL
+      )
+    ''');
 
   /// Agrega una columna REAL si la tabla no la tiene (las que se acaban de
   /// crear en esta misma actualización ya la traen).

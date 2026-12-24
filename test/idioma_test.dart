@@ -105,7 +105,7 @@ void main() {
       ...queEstaMalOpciones,
       // Secciones del respaldo (mensaje «El respaldo está dañado (…)»).
       ...['progreso', 'historial', 'lectura', 'vocabulario', 'frases esenciales', 'ejercicios', 'logros',
-        'protecciones'],
+        'protecciones', 'camino'],
     ];
     expect([for (final d in dinamicos) if (!textosEn.containsKey(d)) d], isEmpty);
     Idioma.actual.value = Lengua.ingles;

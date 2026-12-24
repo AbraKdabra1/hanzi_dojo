@@ -3,6 +3,19 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 3.0.0
+
+**El camino.** Meizi Hanzi ya enseña chino completo, no solo a escribirlo. Empieza con HSK 1.
+
+- **Una rama con una flor por unidad.** HSK 1 son 25 unidades con las 300 palabras y los 70 puntos de gramática del examen nuevo, y un diálogo en cada una. Al terminar una unidad se abre su flor. Si después la estás olvidando, se le cae un pétalo: se repasa y vuelve. Sin vidas, sin ligas y sin castigos.
+- **Seis pasos cortos por unidad**: oír un diálogo, aprender las palabras, armar oraciones con su gramática, escribir algunos caracteres, decir el diálogo en voz alta y una prueba de diez preguntas. Se puede parar entre uno y otro. Lo que fallas vuelve a salir.
+- **Nada tiene candado.** Se puede abrir cualquier unidad, y si ya la sabes basta con aprobar su prueba (8 de 10). El examen de ubicación da por sabidas las de los niveles de abajo. «Chino desde cero» es ahora el principio de la rama.
+- **Cuatro pestañas abajo**: Camino, Repasar, Leer y Yo. «Continuar» queda al alcance del pulgar: primero lo que estás por olvidar y luego el paso que sigue. En Repasar está la sesión de repasos y toda la práctica libre; en Yo, tu avance, los logros y los ajustes.
+- **Mientras sigues el camino, lo nuevo sale de tus unidades**; al terminarlo, «Continuar» vuelve a darte algo nuevo de tu nivel cada día.
+- **Simulacro de HSK 1 con el tamaño del examen nuevo**: 20 preguntas de escucha y 20 de lectura en 32 minutos, con palabras y oraciones del camino.
+- **Armar la frase** acepta también el tiempo antes o después del sujeto (今天我… y 我今天…), que las dos son correctas.
+- El respaldo guarda también tu avance en el camino.
+
 ## 2.3.0
 
 **Una sola sesión.** Abres la app, tocas «Continuar» y ya no hay que elegir nada.

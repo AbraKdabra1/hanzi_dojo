@@ -39,7 +39,7 @@ reciente (*Pre-release*) → **Assets** → `Meizi_Hanzi_…_arm64.apk` (el
 
 **Versiones nuevas.** Desde la beta 2, la app te pregunta si quieres que te
 avise cuando salga una nueva (lo cambias en Ajustes → Versiones nuevas). Si
-aceptas, en el inicio aparece «Hay una versión nueva» con un botón para
+aceptas, aparece un punto en la pestaña «Yo» y, en Ajustes, un botón para
 descargarla; ábrela al terminar y se instala encima. Si tienes la beta 1,
 instala la beta 2 a mano una última vez (pasos de arriba).
 
@@ -63,13 +63,17 @@ El mismo enlace en Chrome, Edge o Safari. Se puede escribir con el mouse.
 ## Qué probar (unos 10 minutos al día)
 
 - [ ] **El tutorial** del principio: ¿se entiende qué hace la app?
-- [ ] Si nunca has estudiado chino: **Chino desde cero** (en el inicio). ¿Se
-      entiende qué es el pinyin y qué son los tonos? ¿Algo sobra o falta?
-- [ ] **Continuar**: una ronda completa. ¿Se entiende qué hacer en cada
-      tarjeta? ¿Te pareció larga o corta? ¿Te marcó bien cada trazo? Si uno
-      que hiciste bien salió mal (o al revés), dinos qué carácter y qué trazo.
+- [ ] Si nunca has estudiado chino: **Chino desde cero** (el principio de la
+      rama). ¿Se entiende qué es el pinyin y qué son los tonos? ¿Algo sobra o
+      falta?
+- [ ] **Una unidad del camino**, los seis pasos. ¿Se entiende qué hacer en cada
+      uno? ¿Te pareció larga o corta? ¿La prueba fue fácil o difícil? ¿Te marcó
+      bien cada trazo? Si uno que hiciste bien salió mal (o al revés), dinos qué
+      carácter y qué trazo.
+- [ ] **Si hablas chino**: los diálogos y las explicaciones de gramática. ¿Algo
+      suena raro? Toca la bandera 🚩 de esa pantalla.
 - [ ] **Al día siguiente**, los repasos que te pida.
-- [ ] **Practicar**: un ejercicio de tonos y uno de escucha.
+- [ ] **Repasar**: un ejercicio de tonos y uno de escucha.
 - [ ] **Leer**: un capítulo con 🎧 y cambia la velocidad en la barra de abajo.
       ¿Suena fluido? Prueba también con Ajustes › Práctica con audio › «Leer
       con la voz del teléfono» apagado y dinos cuál te gusta más.

@@ -82,8 +82,8 @@ class Voz {
   /// computadora no hay reproductor de audio).
   static bool desactivada = false;
 
-  /// Velocidad a la que quedó configurada la voz del teléfono.
-  static double _velocidadTts = 1.0;
+  /// Velocidad y tono a los que quedó configurada la voz del teléfono.
+  static double _velocidadTts = 1.0, _tonoTts = 1.0;
 
   /// Leer en voz alta con la voz del teléfono cuando tenga chino (Ajustes ›
   /// Práctica con audio). Si es false, o si no tiene, con las grabaciones.
@@ -227,7 +227,11 @@ class Voz {
     }
   }
 
-  static Future<void> _velocidadTelefono(double rapidez) async {
+  static Future<void> _velocidadTelefono(double rapidez, [double tono = 1]) async {
+    if (_tonoTts != tono) {
+      await _tts.setPitch(tono);
+      _tonoTts = tono;
+    }
     if (_velocidadTts == rapidez) return;
     await _tts.setSpeechRate(_tasaTts * rapidez);
     _velocidadTts = rapidez;
@@ -238,18 +242,22 @@ class Voz {
   /// Con la voz del teléfono si la hay y está activa (ver
   /// [leerConVozDelTelefono]); si no, con las grabaciones. Devuelve false si
   /// se interrumpió (otro sonido, detener()).
+  ///
+  /// [tono]: más grave (menos de 1) o más agudo, para distinguir a quienes
+  /// hablan en un diálogo; solo con la voz del teléfono.
   static Future<bool> leerResaltando(
     String texto, {
     List<String>? pinyin,
     required void Function(int inicio, int fin) alSonar,
     double? rapidez,
+    double tono = 1,
   }) async {
     if (desactivada) return false;
     final turno = ++_turno;
     await _detenerSonido();
     try {
       if (leerConVozDelTelefono && !_lecturaSinAvisos && await _hayVozChina() && turno == _turno) {
-        final leido = await _leerConTelefono(texto, turno, rapidez ?? velocidad, alSonar);
+        final leido = await _leerConTelefono(texto, turno, rapidez ?? velocidad, alSonar, tono);
         if (leido != null) return leido;
         // No arrancó: con las grabaciones.
       }
@@ -275,7 +283,7 @@ class Voz {
   /// detiene y reanudar vuelve a empezar desde la palabra que iba. Igual al
   /// cambiar la velocidad.
   static Future<bool?> _leerConTelefono(
-      String texto, int turno, double rapidez, void Function(int, int) alSonar) async {
+      String texto, int turno, double rapidez, void Function(int, int) alSonar, double tono) async {
     // Posición en UTF-16 (como la informa el motor) → posición en runas.
     final runaDe = <int>[];
     var runa = 0;
@@ -303,7 +311,7 @@ class Voz {
     try {
       var primera = true;
       while (turno == _turno) {
-        await _velocidadTelefono(_rapidezLectura);
+        await _velocidadTelefono(_rapidezLectura, tono);
         final resto = texto.substring(desde);
         if (resto.trim().isEmpty) return true;
         final fin = _finFrase = Completer<void>();

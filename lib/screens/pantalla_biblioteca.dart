@@ -26,7 +26,10 @@ import 'pantalla_libro.dart';
 import '../idioma.dart';
 
 class PantallaBiblioteca extends StatefulWidget {
-  const PantallaBiblioteca({super.key});
+  const PantallaBiblioteca({super.key, this.visita = 0});
+
+  /// Cambia cada vez que se vuelve a la pestaña: se recarga.
+  final int visita;
 
   @override
   State<PantallaBiblioteca> createState() => _PantallaBibliotecaState();
@@ -40,6 +43,12 @@ class _PantallaBibliotecaState extends State<PantallaBiblioteca> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _cargar());
+  }
+
+  @override
+  void didUpdateWidget(PantallaBiblioteca antes) {
+    super.didUpdateWidget(antes);
+    if (antes.visita != widget.visita) _cargar();
   }
 
   Future<void> _cargar() async {

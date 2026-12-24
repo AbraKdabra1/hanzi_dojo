@@ -214,7 +214,7 @@ void main() {
         expect(pregunta.opciones.where((o) => o == f), hasLength(1));
         expect(pregunta.opciones[pregunta.correcta], f);
         expect(pregunta.opciones.map((o) => o.traduccion).toSet(), hasLength(4), reason: f.chino);
-        expect(pregunta.opciones.every((o) => o.situacion == f.situacion), isTrue, reason: f.chino);
+        expect(pregunta.opciones.every((o) => (o as Frase).situacion == f.situacion), isTrue, reason: f.chino);
       }
     });
 

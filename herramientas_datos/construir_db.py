@@ -28,6 +28,8 @@ Qué fuente aporta qué:
                      (ver libros.py; el pinyin lo agrega preparar_libros.py)
                      libros/preguntas.json → preguntas de comprensión
                      frases/frases_esenciales.tsv → Practicar «Frases esenciales»
+                     camino/hskN.txt + palabras_hskN.tsv → «El camino»
+                     (unidades, gramática y diálogos; ver camino.py)
     OpenCC          TSCharacters.txt → tradicional → simplificado (para
                                        consultar caracteres de libros propios)
     Python (stdlib)  códec gb18030    → tabla para leer archivos TXT en GBK
@@ -45,6 +47,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import camino
 from pinyin_util import acentos_a_num, normalizar_num, num_a_acentos, sin_tono  # noqa: E402
 
 # ─── Rutas ────────────────────────────────────────────────────────────────────
@@ -583,7 +586,10 @@ CREATE TABLE palabras (
     significado_es TEXT,                     -- NULL si aún no hay traducción
     significado_en TEXT    NOT NULL,
     audio          INTEGER NOT NULL,         -- 1 si hay grabación en assets/audio/palabras
-    orden          INTEGER NOT NULL          -- posición en la lista oficial
+    orden          INTEGER NOT NULL,         -- posición en la lista oficial
+    nivel_examen   INTEGER,                  -- nivel en el temario de 2025; NULL si el camino aún no llega ahí
+    breve_es       TEXT,                     -- glosa corta para el camino; NULL si no la hay
+    breve_en       TEXT
 );
 CREATE INDEX idx_palabras_nivel ON palabras (nivel_hsk, orden);
 
@@ -603,6 +609,66 @@ CREATE TABLE frases (
     nivel_hsk  INTEGER NOT NULL          -- el nivel más alto de sus caracteres
 );
 CREATE INDEX idx_frases_situacion ON frases (situacion, orden);
+
+-- «El camino»: el curso por unidades (fuentes/camino/, ver camino.py).
+CREATE TABLE unidades (
+    id         INTEGER PRIMARY KEY,      -- nivel × 100 + número: 101 … 125; es fijo (el progreso lo usa)
+    nivel      INTEGER NOT NULL,
+    numero     INTEGER NOT NULL,         -- 1, 2, 3… dentro de su nivel
+    caracter   TEXT    NOT NULL,         -- el que se ve en su flor
+    titulo_es  TEXT    NOT NULL,
+    titulo_en  TEXT    NOT NULL,
+    meta_es    TEXT    NOT NULL,         -- lo que se puede hacer al terminarla
+    meta_en    TEXT    NOT NULL,
+    dialogo_es TEXT    NOT NULL,         -- título del diálogo
+    dialogo_en TEXT    NOT NULL
+);
+
+CREATE TABLE unidad_palabras (
+    unidad_id  INTEGER NOT NULL REFERENCES unidades (id),
+    orden      INTEGER NOT NULL,
+    palabra_id INTEGER NOT NULL REFERENCES palabras (id),
+    PRIMARY KEY (unidad_id, orden)
+);
+
+-- Los que se escriben a mano en cada unidad (de la lista de escritura del temario).
+CREATE TABLE unidad_caracteres (
+    unidad_id   INTEGER NOT NULL REFERENCES unidades (id),
+    orden       INTEGER NOT NULL,
+    caracter_id INTEGER NOT NULL REFERENCES caracteres (id),
+    PRIMARY KEY (unidad_id, orden)
+);
+
+CREATE TABLE gramatica (
+    id             INTEGER PRIMARY KEY,
+    unidad_id      INTEGER NOT NULL REFERENCES unidades (id),
+    orden          INTEGER NOT NULL,
+    puntos         TEXT    NOT NULL,     -- números del temario que cubre, separados por espacio
+    estructura_es  TEXT    NOT NULL,     -- "número + 个 + persona o cosa"
+    estructura_en  TEXT    NOT NULL,
+    titulo_es      TEXT    NOT NULL,
+    titulo_en      TEXT    NOT NULL,
+    explicacion_es TEXT    NOT NULL,
+    explicacion_en TEXT    NOT NULL
+);
+CREATE INDEX idx_gramatica_unidad ON gramatica (unidad_id, orden);
+
+-- Ejemplos de la gramática (gramatica_id) y líneas del diálogo (gramatica_id NULL).
+CREATE TABLE oraciones (
+    id           INTEGER PRIMARY KEY,
+    unidad_id    INTEGER NOT NULL REFERENCES unidades (id),
+    gramatica_id INTEGER REFERENCES gramatica (id),
+    orden        INTEGER NOT NULL,
+    quien        TEXT    NOT NULL,       -- quién habla en el diálogo; '' en los ejemplos
+    quien_pinyin TEXT    NOT NULL,
+    chino        TEXT    NOT NULL,
+    pinyin       TEXT    NOT NULL,       -- por palabras, como en `frases`
+    silabas      TEXT    NOT NULL,       -- JSON, como en `frases`
+    palabras     TEXT    NOT NULL,       -- JSON, como en `frases`
+    espanol      TEXT    NOT NULL,
+    ingles       TEXT    NOT NULL
+);
+CREATE INDEX idx_oraciones_unidad ON oraciones (unidad_id, gramatica_id, orden);
 """
 
 
@@ -814,18 +880,62 @@ def filas_de_palabras(caracteres, validas):
             "significado_en": ingles or "",
             "audio": 1 if palabra in con_audio else 0,
             "orden": len(salida) + 1,
+            "nivel_examen": None, "breve_es": None, "breve_en": None,
         })
+
+    # Temario de 2025: glosas cortas para el camino y las palabras que no
+    # estaban en la lista de 2021 (这个, 你好…), que van al final.
+    for nivel_examen in camino.NIVELES:
+        for fila in leer_tsv_simple(camino.ruta_palabras(nivel_examen), ["palabra", "es", "en", "pinyin"]):
+            palabra, py = fila["palabra"].strip(), (fila["pinyin"] or "").strip()
+            silabas = partir_pinyin(py, len(palabra), validas) if py else None
+            if py and not silabas:
+                problemas.append(f"palabra {palabra}: no se pudo partir el pinyin {py!r}")
+                continue
+            if palabra not in indice:
+                if not py:
+                    problemas.append(f"palabra {palabra}: no está en hsk30.csv y le falta el pinyin")
+                    continue
+                indice[palabra] = len(salida)
+                salida.append({
+                    "id": len(salida) + 1, "palabra": palabra, "forma": palabra,
+                    "pinyin": py, "pinyin_num": " ".join(silabas), "clase": "", "nivel_hsk": nivel_examen,
+                    "significado_es": fila["es"].strip(), "significado_en": fila["en"].strip(),
+                    "audio": 1 if palabra in con_audio else 0, "orden": len(salida) + 1})
+            elif py:
+                # El camino enseña otra lectura (只 zhī, no zhǐ): la grabación no sirve.
+                salida[indice[palabra]].update(pinyin=py, pinyin_num=" ".join(silabas), audio=0)
+            salida[indice[palabra]].update(
+                nivel_examen=nivel_examen, breve_es=fila["es"].strip(), breve_en=fila["en"].strip())
     return salida, problemas
+
+
+def repartir_pinyin(chino, pinyin, validas):
+    """
+    Reparte un pinyin escrito por palabras ("zhège duōshao qián?") entre los
+    caracteres de [chino]. Devuelve (sílabas, palabras): una sílaba por
+    carácter ("" si no es chino) para leer la frase con las grabaciones, y las
+    palabras en orden, que son las fichas de los ejercicios de armar. None si
+    no cuadran.
+    """
+    han = [i for i, c in enumerate(chino) if "㐀" <= c <= "鿿"]
+    silabas, palabras = [""] * len(chino), []
+    siguiente = 0                         # posición en `han` del próximo carácter sin sílaba
+    for trozo in re.findall(r"[^\s,.?!;:，。？！；：]+", pinyin):
+        sils = silabas_de_pinyin(trozo, validas)
+        if not sils or siguiente + len(sils) > len(han):
+            return None
+        posiciones = han[siguiente:siguiente + len(sils)]
+        for i, s in zip(posiciones, sils):
+            silabas[i] = num_a_acentos(s)
+        palabras.append({"chino": "".join(chino[i] for i in posiciones), "pinyin": trozo})
+        siguiente += len(sils)
+    return (silabas, palabras) if siguiente == len(han) else None
 
 
 def filas_de_frases(nivel_de, validas):
     """
     Frases esenciales → filas de la tabla `frases`.
-
-    El pinyin viene escrito por palabras ("zhège duōshao qián?"): cada palabra
-    se parte en sílabas y se reparte entre los caracteres chinos, en orden. Así
-    salen la sílaba de cada carácter (para leer la frase con las grabaciones)
-    y las palabras de la frase (las fichas del ejercicio de ordenar).
 
     [nivel_de]: carácter → nivel HSK (0 = fuera de HSK).
     """
@@ -840,24 +950,11 @@ def filas_de_frases(nivel_de, validas):
             problemas.append(f"frase {id_}: situación desconocida «{situacion}»")
             continue
 
-        han = [i for i, c in enumerate(chino) if "㐀" <= c <= "鿿"]
-        silabas = [""] * len(chino)
-        palabras = []
-        siguiente = 0                     # posición en `han` del próximo carácter sin sílaba
-        cuadra = True
-        for trozo in re.findall(r"[^\s,.?!;:，。？！；：]+", pinyin):
-            sils = silabas_de_pinyin(trozo, validas)
-            if not sils or siguiente + len(sils) > len(han):
-                cuadra = False
-                break
-            posiciones = han[siguiente:siguiente + len(sils)]
-            for i, s in zip(posiciones, sils):
-                silabas[i] = num_a_acentos(s)
-            palabras.append({"chino": "".join(chino[i] for i in posiciones), "pinyin": trozo})
-            siguiente += len(sils)
-        if not cuadra or siguiente != len(han):
+        partida = repartir_pinyin(chino, pinyin, validas)
+        if not partida:
             problemas.append(f"frase {id_}: el pinyin «{pinyin}» no cuadra con «{chino}»")
             continue
+        silabas, palabras = partida
 
         orden_en[situacion] += 1
         nota = (fila["nota"] or "").strip()
@@ -868,7 +965,7 @@ def filas_de_frases(nivel_de, validas):
             "palabras": json.dumps(palabras, ensure_ascii=False),
             "espanol": fila["espanol"].strip(), "ingles": fila["ingles"].strip(),
             "nota": nota or None,
-            "nivel_hsk": max((nivel_de.get(chino[i], 0) for i in han), default=0),
+            "nivel_hsk": max((nivel_de.get(c, 0) for c in chino if "㐀" <= c <= "鿿"), default=0),
         })
     return salida, problemas
 
@@ -1035,6 +1132,12 @@ def construir():
         {f["caracter"]: f["nivel_hsk"] for f in filas}, validas_palabras)
     problemas += problemas_frases
     insertar("frases", filas_frases)
+    tablas_camino, problemas_camino = camino.filas_del_camino(
+        {f["palabra"]: f["id"] for f in filas_palabras}, {f["caracter"]: f["id"] for f in filas},
+        lambda chino, pinyin: repartir_pinyin(chino, pinyin, validas_palabras), leer_tsv_simple)
+    problemas += problemas_camino
+    for tabla, registros in tablas_camino.items():
+        insertar(tabla, registros)
     insertar("decodificacion", [{"nombre": "gbk", "tabla": tabla_gbk()}])
 
     # Versión = huella del contenido: si cambia cualquier dato, cambia la
@@ -1044,13 +1147,16 @@ def construir():
                              ("libros", "id"), ("capitulos", "id"), ("parrafos", "id"),
                              ("preguntas", "id"),
                              ("tradicional", "trad"), ("decodificacion", "nombre"),
-                             ("palabras", "id"), ("frases", "id")):
+                             ("palabras", "id"), ("frases", "id"),
+                             ("unidades", "id"), ("unidad_palabras", "unidad_id, orden"),
+                             ("unidad_caracteres", "unidad_id, orden"),
+                             ("gramatica", "id"), ("oraciones", "id")):
         for fila in con.execute(f"SELECT * FROM {tabla} ORDER BY {orden_sql}"):
             huella.update(repr(fila).encode("utf-8"))
     version = huella.hexdigest()[:12]
     insertar("meta", [
         {"clave": "version", "valor": version},
-        {"clave": "fuentes", "valor": "make-me-a-hanzi, CC-CEDICT, HSK 3.0 (GF 0025-2021), Unihan 12.1"},
+        {"clave": "fuentes", "valor": "make-me-a-hanzi, CC-CEDICT, HSK 3.0 (GF 0025-2021), Unihan 12.1, ofou/hsk"},
     ])
     con.commit()
     con.execute("VACUUM")
@@ -1086,6 +1192,7 @@ def construir():
     print(f"  palabras: {len(filas_palabras)}  | con español: {con_es}  | con grabación: "
           f"{sum(f['audio'] for f in filas_palabras)}")
     print(f"  frases esenciales: {len(filas_frases)}")
+    print("  camino: " + ", ".join(f"{len(r)} {t.replace('_', ' ')}" for t, r in tablas_camino.items()))
     if problemas:
         print(f"  avisos ({len(problemas)}):")
         for p in problemas[:30]:

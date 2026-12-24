@@ -38,7 +38,16 @@ import '../idioma.dart';
 String _fecha(DateTime d) => '${diasCortos[d.weekday - 1]} ${d.day} ${mesesCortos[d.month - 1]}';
 
 class PantallaEstadisticas extends StatefulWidget {
-  const PantallaEstadisticas({super.key});
+  const PantallaEstadisticas({super.key, this.visita = 0, this.onAjustes, this.hayVersionNueva = false});
+
+  /// Cambia cada vez que se vuelve a la pestaña: se recarga.
+  final int visita;
+
+  /// Abre los ajustes (null: sin el engrane).
+  final VoidCallback? onAjustes;
+
+  /// El engrane lleva un punto: en Ajustes se ofrece.
+  final bool hayVersionNueva;
 
   @override
   State<PantallaEstadisticas> createState() => _PantallaEstadisticasState();
@@ -62,6 +71,12 @@ class _PantallaEstadisticasState extends State<PantallaEstadisticas> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _cargar());
+  }
+
+  @override
+  void didUpdateWidget(PantallaEstadisticas antes) {
+    super.didUpdateWidget(antes);
+    if (antes.visita != widget.visita) _cargar();
   }
 
   Future<void> _cargar() async {
@@ -126,6 +141,17 @@ class _PantallaEstadisticasState extends State<PantallaEstadisticas> {
                 MaterialPageRoute<void>(builder: (_) => const PantallaLogros()),
               ),
             ),
+            if (widget.onAjustes != null)
+              IconButton(
+                icon: Badge(
+                  isLabelVisible: widget.hayVersionNueva,
+                  smallSize: 9,
+                  backgroundColor: context.colores.acento,
+                  child: Icon(Icons.settings_outlined, color: context.colores.icono),
+                ),
+                tooltip: widget.hayVersionNueva ? tr('Ajustes: hay una versión nueva') : tr('Ajustes y créditos'),
+                onPressed: widget.onAjustes,
+              ),
           ],
         ),
         body: niveles == null

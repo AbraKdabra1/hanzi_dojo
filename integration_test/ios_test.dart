@@ -7,7 +7,7 @@
 //   2. Una sílaba y una palabra se reempacan a CAF y el reproductor de iOS
 //      las puede cargar (el iPhone no lee Opus en Ogg); una oración suena de
 //      corrido, palabra por palabra (lista de reproducción).
-//   3. Capturas del inicio, la elección de modo, los niveles y el estudio.
+//   3. Capturas del inicio, un paso del camino, los niveles y el estudio.
 //
 // Cada captura se guarda en la carpeta temporal de la app (en el simulador es
 // una carpeta de la Mac) y se escribe su ruta ("CAPTURA: …"); el flujo las
@@ -27,8 +27,8 @@ import 'package:hanzi_dojo/widgets/boton_voz.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:just_audio/just_audio.dart';
 
-/// Deja correr la app [segundos] (sin pumpAndSettle: la rama del inicio se
-/// mece varios segundos).
+/// Deja correr la app [segundos] (sin pumpAndSettle: hay cosas que se animan
+/// varios segundos).
 Future<void> _esperar(WidgetTester t, [double segundos = 2]) async {
   for (var i = 0; i < segundos * 10; i++) {
     await t.pump(const Duration(milliseconds: 100));
@@ -102,16 +102,16 @@ void main() {
     await _esperar(tester, 3);
     await captura('01_inicio');
 
-    // La sesión de hoy: la primera tarjeta enseña algo nuevo.
+    // El primer paso de la primera unidad: oír el diálogo.
     await tester.tap(_texto('Continuar', 'Continue'));
     await _esperar(tester, 3);
-    await captura('02_sesion');
-    expect(_texto('Nuevo', 'New'), findsOneWidget);
+    await captura('02_paso');
+    expect(_texto('Oír', 'Listen'), findsOneWidget);
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await _esperar(tester, 2);
 
-    // Practicar → niveles.
-    await tester.tap(_texto('Practicar', 'Practice'));
+    // Repasar → niveles.
+    await tester.tap(_texto('Repasar', 'Review'));
     await _esperar(tester, 2);
     await tester.tap(_texto('Escribir por nivel', 'Write by level'));
     await _esperar(tester, 3);

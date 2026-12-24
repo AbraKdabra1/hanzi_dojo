@@ -9,10 +9,11 @@
 //
 // Al terminar el tutorial, la primera vez, la app pregunta si quieres empezar
 // desde cero (ajuste 'desde_cero_ruta'):
-//   · 'si'    → las lecciones van en el inicio y Estudiar, Leer y Practicar
-//               esperan con candado hasta terminarlas (o desbloquearlas ya).
-//   · 'hecho' → las terminaste: todo abierto; las lecciones, al final de Ajustes.
-//   · 'no'    → lo omitiste: todo abierto; las lecciones, al final de Ajustes.
+//   · 'si'    → «Continuar» te lleva a la lección que sigue.
+//   · 'hecho' → las terminaste: lo que sigue es la primera unidad.
+//   · 'no'    → las omitiste: «Continuar» va directo a las unidades.
+// Nada tiene candado, y las lecciones están siempre al principio de la rama
+// (screens/pestana_camino.dart).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'repositorio.dart';
@@ -22,28 +23,24 @@ enum RutaDesdeCero {
   /// Todavía no se pregunta (recién instalada: se pregunta tras el tutorial).
   sinElegir,
 
-  /// Elegiste empezar desde cero y te faltan lecciones: van en el inicio y
-  /// lo demás tiene candado.
+  /// Elegiste empezar desde cero y te faltan lecciones.
   enCurso,
 
-  /// Lo omitiste (o desbloqueaste todo antes de terminar).
+  /// Las omitiste.
   omitida,
 
   /// Terminaste las seis.
   terminada;
 
-  /// Leer y Practicar con candado.
-  bool get bloquea => this == enCurso;
-
-  /// Las lecciones se ven en el inicio (si no, al final de Ajustes).
-  bool get enInicio => this == enCurso;
+  /// Las lecciones son lo que toca.
+  bool get enCamino => this == enCurso;
 }
 
 extension DesdeCeroRepositorio on Repositorio {
   static const totalLecciones = 6;
 
   /// Con cuántos repasos de escritura ya no se pregunta: quien venía de una
-  /// versión anterior y ya estudia no lo necesita (sigue en Ajustes).
+  /// versión anterior y ya estudia no lo necesita.
   static const repasosParaOcultar = 100;
 
   Future<Set<int>> leccionesTerminadas() async {
@@ -76,12 +73,12 @@ extension DesdeCeroRepositorio on Repositorio {
     return RutaDesdeCero.sinElegir;
   }
 
-  /// La respuesta a «¿Nunca has estudiado chino?» (o «desbloquear ya»: false).
+  /// La respuesta a «¿Nunca has estudiado chino?».
   Future<void> elegirDesdeCero(bool empezar) => base.guardarAjuste('desde_cero_ruta', empezar ? 'si' : 'no');
 
-  /// Si ibas desde cero y ya terminaste las seis, se abre todo. true solo la
-  /// vez que se desbloquea (para festejarlo una vez).
-  Future<bool> desbloquearSiTerminaste() async {
+  /// Si ibas desde cero y ya terminaste las seis, lo que sigue es la primera
+  /// unidad. true solo esa vez (para festejarlo).
+  Future<bool> cerrarDesdeCero() async {
     if (await base.leerAjuste('desde_cero_ruta') != 'si') return false;
     if ((await leccionesTerminadas()).length < totalLecciones) return false;
     await base.guardarAjuste('desde_cero_ruta', 'hecho');

@@ -1,7 +1,7 @@
-// El inicio: «Continuar» dice cuánto toca hoy y lleva a la sesión; la lista de
-// cristal, cada renglón a su pantalla; el resumen del día lleva a «Mi progreso» y el engrane avisa si
-// hay una versión nueva. (La pregunta de «Chino desde cero» y los candados están en
-// desde_cero_test.dart.)
+// El inicio: las cuatro pestañas, qué dice y qué abre «Continuar» (lecciones,
+// repasos, el paso de la unidad que toca), la rama, y el punto de «Yo» cuando
+// hay una versión nueva. (La pregunta de «Chino desde cero», en
+// desde_cero_test.dart; los pasos de una unidad, en camino_test.dart.)
 //   flutter test test/inicio_test.dart
 
 import 'dart:io';
@@ -10,27 +10,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hanzi_dojo/datos/base_datos.dart';
+import 'package:hanzi_dojo/datos/camino.dart';
 import 'package:hanzi_dojo/datos/datos_app.dart';
 import 'package:hanzi_dojo/datos/desde_cero.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
+import 'package:hanzi_dojo/datos/repositorio_camino.dart';
 import 'package:hanzi_dojo/datos/repositorio_diario.dart';
 import 'package:hanzi_dojo/datos/repositorio_frases.dart';
 import 'package:hanzi_dojo/datos/repositorio_habito.dart';
 import 'package:hanzi_dojo/datos/repositorio_practica.dart';
 import 'package:hanzi_dojo/datos/srs.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
-import 'package:hanzi_dojo/helpers/energia.dart';
 import 'package:hanzi_dojo/helpers/sensaciones.dart';
 import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
 import 'package:hanzi_dojo/screens/pantalla_biblioteca.dart';
-import 'package:hanzi_dojo/screens/pantalla_estadisticas.dart';
 import 'package:hanzi_dojo/screens/pantalla_desde_cero.dart';
+import 'package:hanzi_dojo/screens/pantalla_estadisticas.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
+import 'package:hanzi_dojo/screens/pantalla_paso.dart';
+import 'package:hanzi_dojo/screens/pantalla_practica.dart';
 import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
+import 'package:hanzi_dojo/screens/pantalla_unidad.dart';
+import 'package:hanzi_dojo/screens/pestana_camino.dart';
 import 'package:hanzi_dojo/widgets/aviso_version.dart';
+import 'package:hanzi_dojo/widgets/boton_continuar.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
-import 'package:hanzi_dojo/widgets/simbolo.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'ayudas.dart';
 
 Future<ByteData> _leerContenido() async =>
     ByteData.sublistView(await File('assets/db/contenido.db').readAsBytes());
@@ -58,70 +65,148 @@ void main() {
   });
 
   tearDown(() async {
-    Energia.ahorro.value = false;
     await base.cerrar();
     await carpeta.delete(recursive: true);
   });
 
   Future<void> esperar(WidgetTester tester) async {
-    for (var i = 0; i < 12; i++) {
+    for (var i = 0; i < 14; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
       await tester.pump(const Duration(milliseconds: 150));
     }
   }
 
-  Future<void> mostrarInicio(WidgetTester tester) async {
+  Future<void> mostrarInicio(WidgetTester tester, {double letra = 1}) async {
     // Un teléfono chico (360 × 640 dp): nada debe salirse.
     tester.view.physicalSize = const Size(1080, 1920);
     tester.view.devicePixelRatio = 3;
+    tester.platformDispatcher.textScaleFactorTestValue = letra;
     addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (llamada) async => null);
     await tester.pumpWidget(DatosApp(repo: repo, child: const MaterialApp(home: PantallaInicio())));
     await esperar(tester);
   }
 
   Future<void> cerrar(WidgetTester tester) async {
-    await tester.pumpWidget(const SizedBox()); // apaga los relojes del inicio
+    await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 5));
   }
 
-  /// Los renglones marcados con el acento.
-  List<String> marcados(WidgetTester tester) =>
-      [for (final f in tester.widgetList<FilaLista>(find.byType(FilaLista))) if (f.sigue) f.titulo];
+  Future<void> pestana(WidgetTester tester, String nombre) async {
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(nombre)));
+    await esperar(tester);
+  }
 
-  testWidgets('«Continuar» dice cuánto toca y abre la sesión; Leer, por dónde ibas', (tester) async {
-    final (libro, plan) = (await tester.runAsync(() async {
-      final libro = (await repo.libros()).firstWhere((l) => l.capitulos > 1);
-      await base.db.insert('lectura', {'libro': libro.clave, 'capitulo': 1, 'momento': 1790000000});
-      return (libro, await repo.planDelDia());
+  void volver(WidgetTester tester) => tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+
+  BotonContinuar continuar(WidgetTester tester) => tester.widget(find.byType(BotonContinuar));
+
+  testWidgets('la primera vez, «Continuar» es el primer paso de la unidad 1', (tester) async {
+    await mostrarInicio(tester);
+    expect(continuar(tester).detalle, 'Unidad 1: Oír');
+    expect(continuar(tester).pendiente, isTrue);
+    // Más arriba, el primer tramo: las lecciones, sin candado.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1500));
+    await esperar(tester);
+    expect(find.text('Chino desde cero'), findsOneWidget);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
+
+    await tester.tap(find.text('Continuar'));
+    await esperar(tester);
+    final paso = tester.widget<PantallaPaso>(find.byType(PantallaPaso));
+    expect((paso.unidad.id, paso.paso), (101, PasoUnidad.oir));
+    await cerrar(tester);
+  });
+
+  testWidgets('las pestañas: cada una su pantalla, y atrás vuelve al camino', (tester) async {
+    await mostrarInicio(tester);
+    expect(find.byType(PantallaPractica), findsNothing); // no se arman hasta abrirlas
+    await pestana(tester, 'Repasar');
+    expect(find.byType(PantallaPractica), findsOneWidget);
+    expect(find.text('Sin repasos por hoy'), findsOneWidget);
+    expect(find.byIcon(Icons.arrow_back_rounded), findsNothing);
+    await pestana(tester, 'Leer');
+    expect(find.byType(PantallaBiblioteca), findsOneWidget);
+    await pestana(tester, 'Yo');
+    expect(find.byType(PantallaEstadisticas), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await esperar(tester);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 0);
+    // El resumen del día, arriba, lleva a tu progreso.
+    await tester.tap(find.textContaining('Hoy: 0 de'));
+    await esperar(tester);
+    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex, 3);
+    await cerrar(tester);
+  });
+
+  testWidgets('con repasos, primero los repasos y después la unidad', (tester) async {
+    await tester.runAsync(() async {
+      final p = (await repo.palabraPorTexto('朋友'))!;
+      await repo.registrarPalabra(p, Calificacion.medio, ahora: DateTime.now().subtract(const Duration(days: 20)));
+      await terminarCamino(base, hasta: 102);
+    });
+    await mostrarInicio(tester);
+    expect(continuar(tester).detalle, '1 repaso y luego la unidad 3');
+    await tester.tap(find.text('Continuar'));
+    await esperar(tester);
+    expect(find.byType(PantallaSesion), findsOneWidget);
+    await tester.tap(find.text('Mostrar'));
+    await tester.pump();
+    await tester.tap(find.text('Medio'));
+    await esperar(tester);
+    // Al terminar se ofrece seguir con la unidad.
+    await tester.tap(find.widgetWithText(FilledButton, 'Unidad 3'));
+    await esperar(tester);
+    expect(tester.widget<PantallaPaso>(find.byType(PantallaPaso)).unidad.id, 103);
+    volver(tester);
+    await esperar(tester);
+    expect(continuar(tester).detalle, 'Unidad 3: Oír');
+    await cerrar(tester);
+  });
+
+  testWidgets('la rama: se lleva a la vista lo que toca y se abre cualquier unidad', (tester) async {
+    await tester.runAsync(() => terminarCamino(base, hasta: 110));
+    await mostrarInicio(tester);
+    final camino = (await tester.runAsync(repo.camino))!;
+    final u11 = camino.actual!;
+    expect(u11.id, 111);
+    expect(find.text('11. ${u11.titulo}'), findsOneWidget);
+    expect(find.text('0 de 6 pasos'), findsOneWidget);
+    // Una que aún no toca también se abre.
+    await tester.tap(find.textContaining('12. '));
+    await esperar(tester);
+    expect(tester.widget<PantallaUnidad>(find.byType(PantallaUnidad)).unidad.id, 112);
+    volver(tester);
+    await esperar(tester);
+    await cerrar(tester);
+  });
+
+  testWidgets('cabe con la letra del teléfono al doble', (tester) async {
+    await mostrarInicio(tester, letra: 2);
+    expect(find.text('Continuar'), findsOneWidget);
+    for (final p in ['Repasar', 'Leer', 'Yo']) {
+      await pestana(tester, p);
+    }
+    await cerrar(tester);
+  });
+
+  testWidgets('terminado el camino, «Continuar» sigue con lo nuevo de tu nivel', (tester) async {
+    final plan = (await tester.runAsync(() async {
+      await terminarCamino(base);
+      return repo.planDelDia();
     }))!;
     await mostrarInicio(tester);
-
-    expect(find.text('Continuar'), findsOneWidget);
-    // Aún sin repasos pendientes.
-    expect(find.text('${plan.nuevos.length} nuevos · unos ${plan.minutos} min'), findsOneWidget);
-    expect(find.text('Escribir, tonos, escucha y más'), findsOneWidget);
-    expect(find.text('${libro.titulo} · capítulo 2'), findsOneWidget);
-    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(3)); // con el resumen del día
-    expect(marcados(tester), isEmpty); // el acento es de «Continuar»
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-    expect(find.text('Chino desde cero'), findsNothing); // lo omitió: está en Ajustes
-    // Cristal de verdad: el fondo se desenfoca detrás del resumen y la lista.
-    expect(find.byType(BackdropFilter), findsNWidgets(2));
-
-    await tester.tap(find.text('Leer'));
-    await esperar(tester);
-    expect(find.byType(PantallaBiblioteca), findsOneWidget);
-    tester.state<NavigatorState>(find.byType(Navigator)).pop();
-    await esperar(tester);
+    expect(continuar(tester).detalle, '${plan.nuevos.length} nuevos · unos ${plan.minutos} min');
     await tester.tap(find.text('Continuar'));
     await esperar(tester);
     expect(find.byType(PantallaSesion), findsOneWidget);
     await cerrar(tester);
   });
 
-  testWidgets('con todo al día, lo que sigue es leer', (tester) async {
+  testWidgets('con todo al día, lo dice y suelta el acento', (tester) async {
     await tester.runAsync(() async {
+      await terminarCamino(base);
       await repo.guardarLimiteNuevosPorDia(0);
       await repo.guardarLimitePalabrasPorDia(0);
       // Las frases de hoy ya las viste.
@@ -131,20 +216,12 @@ void main() {
       }
     });
     await mostrarInicio(tester);
-    expect(find.text('Todo al día por hoy'), findsOneWidget);
-    expect(marcados(tester), ['Leer']);
+    expect(continuar(tester).detalle, 'Todo al día por hoy');
+    expect(continuar(tester).pendiente, isFalse);
     await cerrar(tester);
   });
 
-  testWidgets('el resumen del día lleva a Mi progreso', (tester) async {
-    await mostrarInicio(tester);
-    await tester.tap(find.textContaining('Hoy: 0 de'));
-    await esperar(tester);
-    expect(find.byType(PantallaEstadisticas), findsOneWidget);
-    await cerrar(tester);
-  });
-
-  testWidgets('una versión nueva: un punto en el engrane y el aviso en Ajustes', (tester) async {
+  testWidgets('una versión nueva: un punto en «Yo» y el aviso en Ajustes', (tester) async {
     final antes = Actualizaciones.consultar;
     addTearDown(() => Actualizaciones.consultar = antes);
     Actualizaciones.consultar = (_) async => '[{"tag_name": "v9.0.0", "assets": []}]';
@@ -155,10 +232,10 @@ void main() {
     await tester.runAsync(() => repo.guardarAvisarVersiones(true));
     await mostrarInicio(tester);
 
-    final engrane = find.byTooltip('Ajustes: hay una versión nueva');
-    expect(engrane, findsOneWidget);
+    expect(find.byTooltip('Yo: hay una versión nueva'), findsOneWidget);
     expect(find.byType(TarjetaVersionNueva), findsNothing); // en el inicio no estorba
-    await tester.tap(engrane);
+    await pestana(tester, 'Yo');
+    await tester.tap(find.byTooltip('Ajustes: hay una versión nueva'));
     await esperar(tester);
     expect(find.byType(PantallaAjustes), findsOneWidget);
     expect(find.byType(TarjetaVersionNueva), findsOneWidget);
@@ -168,34 +245,25 @@ void main() {
     await esperar(tester);
     expect(find.byType(TarjetaVersionNueva), findsNothing);
     expect(await tester.runAsync(repo.versionDescartada), '9.0.0');
-    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    volver(tester);
     await esperar(tester);
     expect(find.byTooltip('Ajustes y créditos'), findsOneWidget);
+    expect(find.byTooltip('Yo: hay una versión nueva'), findsNothing);
     await cerrar(tester);
   });
 
-  testWidgets('con el ahorro de batería, el cristal no desenfoca', (tester) async {
-    Energia.ahorro.value = true;
-    await mostrarInicio(tester);
-    expect(find.text('Continuar'), findsOneWidget);
-    expect(find.byType(BackdropFilter), findsNothing);
-    await cerrar(tester);
-  });
-
-  testWidgets('desde cero: «Continuar» son las lecciones', (tester) async {
+  testWidgets('desde cero: «Continuar» es la lección que sigue', (tester) async {
     await tester.runAsync(() async {
       await repo.elegirDesdeCero(true);
       await repo.terminarLeccion(0);
       await repo.terminarLeccion(1);
     });
     await mostrarInicio(tester);
-    expect(find.text('Chino desde cero · 2 de 6'), findsOneWidget);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNWidgets(2));
-    expect(marcados(tester), isEmpty);
-    expect(find.textContaining('nuevos'), findsNothing);
+    expect(continuar(tester).detalle, 'Chino desde cero, lección 3');
+    expect(find.byType(PestanaCamino), findsOneWidget);
     await tester.tap(find.text('Continuar'));
     await esperar(tester);
-    expect(find.byType(PantallaDesdeCero), findsOneWidget);
+    expect(tester.widget<PantallaLeccion>(find.byType(PantallaLeccion)).indice, 2);
     await cerrar(tester);
   });
 }

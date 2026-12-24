@@ -31,6 +31,11 @@ class PantallaCreditos extends StatelessWidget {
       'MIT',
     ),
     (
+      tr('El camino (examen nuevo)'),
+      tr('Qué palabras y qué gramática lleva cada nivel del examen nuevo: tablas de github.com/ofou/hsk, © 2021 Shawky. Los diálogos, los ejemplos y las explicaciones están escritos para la app, con ayuda de IA.'),
+      'MIT',
+    ),
+    (
       tr('Trazos y orden de trazos'),
       tr('Make Me a Hanzi (github.com/skishore/makemeahanzi), derivado de las fuentes Arphic PL KaitiM GB y UKai.'),
       tr('Arphic Public License'),

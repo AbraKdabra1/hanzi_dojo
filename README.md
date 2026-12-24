@@ -4,10 +4,12 @@
 rama que se dibuja en la app, que florece en pleno invierno; y 字, el carácter
 que escribes. Suena casi como 美字 (měizì), "letra bonita".
 
-App (Flutter) para **aprender a escribir caracteres chinos** trazo por
-trazo, en Android, iPhone/iPad y el navegador. Revisa cada trazo mientras escribes, programa los repasos con repetición
-espaciada (FSRS) y cada día te da ya decidido qué sigue: se abre, se toca
-**Continuar** y listo. También se puede practicar **por nivel HSK** o **por radical**.
+App (Flutter) para **aprender chino desde cero**, y a escribirlo trazo por
+trazo, en Android, iPhone/iPad y el navegador. Un camino de unidades cortas
+(por ahora, HSK 1 completo) enseña a oír, leer, armar oraciones, escribir y
+hablar; los repasos se programan con repetición espaciada (FSRS). Se abre, se
+toca **Continuar** y listo. También se puede practicar **por nivel HSK** o
+**por radical**.
 
 Es **software libre** (GPL-3.0): gratis, sin anuncios, sin cuentas y sin
 rastreo. Funciona sin internet; solo se conecta, si tú lo aceptas, para
@@ -22,8 +24,11 @@ avisarte de versiones nuevas.
 
 | Función | Detalle |
 |---|---|
-| Chino desde cero | Seis lecciones cortas e interactivas para quien nunca ha estudiado chino: qué es un hanzi, de dónde vienen, los trazos y su orden, el pinyin, los tonos y las primeras palabras. |
-| Continuar | Una sola sesión que mezcla caracteres para escribir, palabras para reconocer y frases: lo que estás por olvidar y algo nuevo de cada cosa. Lo nuevo primero se enseña y unas tarjetas después se pregunta. El inicio dice cuánto es y cuánto tardarás; el ritmo sale de tu meta diaria. |
+| Cuatro pestañas | 路 **Camino** (lo que toca), 习 **Repasar** (los repasos de hoy y la práctica libre), 读 **Leer** y 我 **Yo** (tu avance, los logros y los ajustes). |
+| El camino | Una rama de ciruelo con una flor por unidad: botón cerrado, flor abierta y, si la estás olvidando, un pétalo caído. Sin candados: se puede entrar a cualquiera. HSK 1 son 25 unidades con las 300 palabras y los 70 puntos de gramática del examen nuevo, y un diálogo en cada una. |
+| Una unidad | Seis pasos cortos: **Oír** un diálogo, **Palabras** nuevas, **Armar** oraciones con su gramática, **Escribir** algunos caracteres, **Decir** el diálogo en voz alta y la **Prueba**, que abre la flor con 8 de 10. Quien ya la sabe hace la prueba y la salta. Lo que fallas vuelve a salir. |
+| Chino desde cero | El principio de la rama: seis lecciones cortas e interactivas para quien nunca ha estudiado chino: qué es un hanzi, de dónde vienen, los trazos y su orden, el pinyin, los tonos y las primeras palabras. |
+| Continuar | Primero, lo que estás por olvidar (caracteres, palabras y frases en una sola sesión); después, el paso que sigue de tu unidad. Terminado el camino, agrega algo nuevo de tu nivel cada día; el ritmo sale de tu meta diaria. |
 | Escribir por nivel | HSK 1 a 6 y 7-9 (lista oficial HSK 3.0). |
 | Estudio por radical | Los 214 radicales Kangxi; cada uno muestra su familia de caracteres agrupada por nivel. |
 | Búsqueda | Por carácter, pinyin sin tonos (`hao`, `nv`) o significado en español/inglés. |
@@ -38,21 +43,21 @@ avisarte de versiones nuevas.
 | Leer | Libros graduados por nivel HSK con pinyin encima de cada carácter (se puede ocultar), traducción por párrafo, voz y nombres propios subrayados. Toca un carácter para ver su ficha, practicar su escritura o mandar la palabra completa al repaso de vocabulario. 🎧 lee el capítulo entero en voz alta resaltando lo que suena: con la voz en chino del teléfono si la tiene (de corrido, más natural) o con las grabaciones; con pausa y velocidad de 0.6× a 1.5×. Al final de cada capítulo, tres preguntas de comprensión. Marca los capítulos que terminas. |
 | Mis libros | Agrega tus propios textos: TXT (UTF-8, UTF-16 o GBK), EPUB sin DRM o texto pegado. La app los parte en capítulos, calcula el pinyin y estima su nivel HSK. Se quedan solo en el teléfono (no van en el respaldo). Los caracteres tradicionales se consultan como simplificados. |
 | Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. En oraciones largas usa la voz del teléfono si la tiene. |
-| Practicar con audio | Inicio → Practicar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~10,900 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
-| Simulacro HSK | Practicar → Simulacro HSK. Como el examen: 30 preguntas en 12 minutos en tres secciones (escucha, lectura y caracteres), sin saber si acertaste hasta el final. Se aprueba con 60; la app recuerda tu mejor calificación por nivel. |
-| Examen de ubicación | Practicar → Examen de ubicación. Cinco preguntas por nivel, de HSK 1 hacia arriba, hasta encontrar el nivel por el que te conviene empezar. |
-| Meta diaria | Ajustes → Tu hábito: 10, 20, 40 o 60 repasos y ejercicios al día. En el inicio se ve como un anillo que se llena; al cumplirla, la app lo celebra. |
+| Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~10,900 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
+| Simulacro HSK | Al final de la rama y en Repasar. El de HSK 1 tiene el tamaño del examen nuevo: 20 preguntas de escucha y 20 de lectura en 32 minutos (los tipos de pregunta son de la app, no los oficiales). Los demás niveles, 30 preguntas en 12 minutos. No dice si acertaste hasta el final; se aprueba con 60 y se recuerda tu mejor calificación. |
+| Examen de ubicación | En Repasar. Cinco preguntas por nivel, de HSK 1 hacia arriba, hasta encontrar el nivel por el que te conviene empezar: las unidades de los niveles de abajo se dan por sabidas. |
+| Meta diaria | Ajustes → Tu hábito: 10, 20, 40 o 60 repasos y ejercicios al día. Arriba del camino se ve como un anillo que se llena; al cumplirla, la app lo celebra. |
 | Recordatorio | Ajustes → Tu hábito: un aviso al día a la hora que elijas, solo si todavía no cumples tu meta. Lo programa Android (sin servicios de Google: funciona en Huawei) y sobrevive a reinicios. |
-| Racha y protector | Los días seguidos practicando (escritura o audio). Un protector por semana cubre un día sin práctica para que la racha no se rompa (un escudo en el inicio y un borde en el calendario). |
-| Logros | Mi progreso → trofeo. Rachas de 7, 30 y 100 días, cada nivel HSK completo, 100 a 3,000 caracteres, palabras, «Oído fino» (10 tonos seguidos), libros terminados… Se desbloquean solos y se pueden compartir. |
+| Racha y protector | Los días seguidos practicando (escritura o audio). Un protector por semana cubre un día sin práctica para que la racha no se rompa (un escudo arriba del camino y un borde en el calendario). |
+| Logros | Yo → trofeo. Rachas de 7, 30 y 100 días, cada nivel HSK completo, 100 a 3,000 caracteres, palabras, «Oído fino» (10 tonos seguidos), libros terminados… Se desbloquean solos y se pueden compartir. |
 | Tarjeta para compartir | Una imagen 1080 × 1350 con tu racha o un logro, tus cifras y el avance por nivel, para enviarla por WhatsApp, Instagram, etc. o guardarla. |
 | Widget | En la pantalla de inicio del teléfono: carácter del día (de los que ya estudiaste), repasos pendientes y avance de hoy. Se actualiza al salir de la app y cada 3 horas. |
-| Mi progreso | Al tocar el resumen del día en el inicio. Caracteres estudiados, dominados, repasos para hoy, avance por nivel (caracteres y vocabulario), aciertos de cada ejercicio con audio y los tonos que más confundes. |
+| Mi progreso | En la pestaña Yo. Caracteres estudiados, dominados, repasos para hoy, avance por nivel (caracteres y vocabulario), aciertos de cada ejercicio con audio y los tonos que más confundes. |
 | Historial | Cada repaso queda registrado: cuánto tardaste, qué trazos fallaste (y si fue al revés), en qué modo y con qué calificación. Es la base de las estadísticas que vienen. |
 | Apoyar el proyecto | Ajustes → Apoyar el proyecto (también al final de Créditos): un donativo voluntario con PayPal. No desbloquea nada; la app es igual para todos. Se sugiere una sola vez, después de un logro, y no vuelve a aparecer. La versión para Google Play se compila sin este botón. |
 | Exportar / importar | Ajustes → Tus datos. Guarda tu progreso en un archivo `.meizi` (los `.hanzidojo` de antes también se importan) y recupéralo en otro teléfono. Antes de importar se guarda una copia para poder deshacerlo. |
 | Informe de errores | Ajustes → Informe de errores. Si algo falla, los detalles se guardan en el teléfono (los últimos 50) para copiarlos al reportar un problema. No se envía nada solo. |
-| Modo oscuro «tinta» | Ajustes → Apariencia: Automática (la del teléfono), Clara u Oscura. En pantallas OLED la oscura gasta bastante menos batería. La rama del inicio se vuelve «ciruelo bajo la luna». |
+| Modo oscuro «tinta» | Ajustes → Apariencia: Automática (la del teléfono), Clara u Oscura. En pantallas OLED la oscura gasta bastante menos batería. La rama se vuelve «ciruelo bajo la luna». |
 | Idioma | Ajustes → Idioma · Language: español, inglés o el del teléfono. En inglés, los significados vienen de CC-CEDICT y los ejemplos de Tatoeba en inglés; el recordatorio y el widget también cambian. |
 | Tabletas y horizontal | En pantallas anchas el contenido se centra a una columna cómoda; en horizontal el estudio pone el lienzo junto a la información del carácter. |
 | Vibración y sonido | Una vibración suave con cada trazo correcto (otra al fallar) y, si quieres, un sonido de pincel. Se eligen en Ajustes, junto al ajuste caligráfico. |
@@ -102,6 +107,24 @@ que se copia al teléfono la primera vez (por eso la app abre rápido).
 | Vocabulario | Las palabras de la lista oficial HSK 3.0 (hsk30), con su pinyin partido por carácter y significado en español (traducido de CC-CEDICT, todos los niveles) | Cada palabra tiene una sílaba válida por carácter y su significado en español |
 | Preguntas de comprensión | Escritas para Meizi Hanzi en español e inglés (`herramientas_datos/fuentes/libros/preguntas.json`); las opciones se barajan de forma fija al construir la base | 3 por capítulo, con 4 opciones distintas en cada idioma |
 | Pronunciación (audio) | [audio-cmn](https://github.com/hugolpz/audio-cmn): 1,707 sílabas (voz de Chen Wang) y 8,569 palabras HSK (voz de Yue Tan), en `assets/audio/` (Opus, ~23 MB) | `test/audio_test.dart`: cada palabra de la lista tiene su archivo |
+
+### El camino
+
+`herramientas_datos/fuentes/camino/` es lo que se edita, y `camino.py` lo mete
+en la base (el formato está explicado al principio de ese archivo):
+
+- `hsk1.txt`: las 25 unidades: sus palabras, la gramática con sus ejemplos y el
+  diálogo, en español e inglés.
+- `palabras_hsk1.tsv`: las 300 palabras con una traducción corta en cada idioma.
+- `escritura.txt`: los 100 caracteres que se piden a mano en HSK 1 y 2 (en el
+  camino entran 95: 3 a 5 por unidad).
+
+`validar_db.py` revisa que estén las 300 palabras y los 70 puntos de gramática,
+que cada oración use solo palabras ya vistas y que su pinyin cuadre. Qué palabras
+y qué puntos lleva cada nivel sale de las tablas del examen nuevo transcritas en
+[ofou/hsk](https://github.com/ofou/hsk) (MIT). El orden, los diálogos, los
+ejemplos y las explicaciones están escritos para Meizi Hanzi, con ayuda de IA, y
+**falta que los revise alguien de lengua materna china**.
 
 ### Los libros de «Leer»
 
@@ -238,6 +261,9 @@ lib/
 │   ├── logros.dart               Los logros y cuánto llevas de cada uno
 │   ├── practica.dart             Palabra, preguntas, entrenador de tonos y sesión de vocabulario
 │   ├── examen.dart               Simulacros HSK y examen de ubicación (armar y calificar)
+│   ├── camino.dart               El camino: unidades, sus seis pasos y qué sale en cada uno
+│   ├── repositorio_camino.dart   Consultas del camino y tu avance
+│   ├── desde_cero.dart           Qué lecciones de «Chino desde cero» terminaste
 │   ├── sesion_diaria.dart        «Continuar»: qué entra en el día, cómo se mezcla y cómo avanza la ronda
 │   ├── repositorio_diario.dart   Consultas de «Continuar»: repasos vencidos y lo nuevo de hoy
 │   ├── sesion_repaso.dart        Orden de las tarjetas al practicar un solo tema (repasos, nuevos, "Difícil")
@@ -265,6 +291,7 @@ lib/
 │   └── pinyin_helper.dart        Colores por tono
 ├── painters/                     Dibujo del lienzo (cuadrícula, silueta, tinta, pistas)
 │   ├── rama_ciruelo.dart         Rama de ciruelo en flor del fondo (viento y pétalos)
+│   ├── rama_camino.dart          La rama del camino, un renglón por unidad
 │   └── capa_fija.dart            Dibuja una vez en imagen lo que no cambia (cuadrícula, silueta)
 ├── widgets/
 │   ├── simbolo.dart              Caracteres en lugar de emojis: símbolo, sello y renglón de lista
@@ -273,13 +300,16 @@ lib/
 │   │                             Las tarjetas de estudio (en «Continuar» y en la práctica)
 │   ├── texto_lectura.dart        Párrafo con pinyin encima y ficha del carácter tocado
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
-│   ├── fondo_tinta.dart          Fondo de papel; en el inicio la rama se mece ~30 s y se apaga
+│   ├── tarjeta_dialogo.dart, tarjeta_gramatica.dart, tarjeta_pregunta.dart
+│   │                             Las de una unidad del camino
+│   ├── fondo_tinta.dart          Fondo de papel; al abrirse una flor la rama se mece ~30 s y se apaga
 │   ├── ejercicio.dart            Piezas de los ejercicios (opciones, curva de cada tono, resumen)
 │   ├── animacion_trazos.dart     Orden de trazos animado
 │   ├── preguntas_comprension.dart Preguntas al final de cada capítulo de «Leer»
 │   ├── apoyo.dart                Apoyar el proyecto (donativo voluntario; oculto en Google Play)
 │   └── comunes.dart, …           Piezas de interfaz reutilizables
-└── screens/                      Inicio, sesión («Continuar»), selección, radicales, familia,
+└── screens/                      Inicio (las cuatro pestañas), camino, unidad, paso, Chino desde
+                                  cero, sesión («Continuar»), selección, radicales, familia,
                                   estudio, estadísticas, ajustes, errores, créditos,
                                   biblioteca, libro y lectura («Leer»), práctica,
                                   tonos, escucha, vocabulario y pinyin, simulacros y
@@ -290,7 +320,7 @@ herramientas_datos/               Scripts de Python que arman la base (ver arrib
 herramientas/crear_llave_firma.ps1  Crea la llave de firma de lanzamiento (Windows)
 fastlane/metadata/android/        Ficha de tienda (F-Droid, AppGallery): textos, ícono, capturas
 docs/                             Publicar, privacidad y receta de F-Droid
-test/                             Pruebas: FSRS, sesión, trazos, caligrafía, base de datos real,
+test/                             Pruebas: el camino, FSRS, sesión, trazos, caligrafía, base de datos real,
                                   historial, respaldo, informe de errores, lector, práctica,
                                   exámenes, reconocedor e idioma (que no falte ningún texto en inglés)
 ```

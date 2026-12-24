@@ -30,6 +30,8 @@ Qué comprueba:
        situación tiene al menos 4 (las opciones de los ejercicios), cada
        carácter se lee con una lectura suya (o en tono neutro; 一 y 不 cambian
        de tono al hablar), está en la base y su sílaba tiene grabación.
+   12. El camino: las unidades cubren la lista del examen y el temario de
+       gramática, y cada oración usa solo lo ya enseñado (ver camino.py).
 """
 
 import csv
@@ -40,8 +42,9 @@ import sqlite3
 import sys
 from collections import Counter, defaultdict
 
+import camino
 from construir_db import (FRASES, LISTA_SILABAS, SITUACIONES, leer_cedict, leer_tsv_simple,
-                          silabas_validas)
+                          repartir_pinyin, silabas_validas)
 from pinyin_util import acentos_a_num, normalizar_num
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -299,21 +302,21 @@ def main():
         return re.sub(r"\d", "", x)
 
     fuera_de_hsk = set()
-    for fid, situacion, chino, silabas_json, palabras_json, es, en in frases:
+
+    def revisar_oracion(nombre, chino, silabas_json, palabras_json, es, en):
+        """Traducciones, una sílaba por carácter, lecturas reales y con grabación."""
         silabas, palabras = json.loads(silabas_json), json.loads(palabras_json)
-        if situacion not in SITUACIONES:
-            error(f"Frase {fid}: situación desconocida «{situacion}»")
         if not es.strip() or not en.strip():
-            error(f"Frase {fid}: falta la traducción al español o al inglés")
+            error(f"{nombre}: falta la traducción al español o al inglés")
         if (len(silabas) != len(chino)
                 or "".join(p["chino"] for p in palabras) != "".join(han.findall(chino))):
-            error(f"Frase {fid}: sílabas o palabras desalineadas con «{chino}»")
-            continue
+            error(f"{nombre}: sílabas o palabras desalineadas con «{chino}»")
+            return
         for c, sil in zip(chino, silabas):
             if not han.match(c):
                 continue
             if c not in existentes:
-                error(f"Frase {fid}: «{c}» no está en la base (no tiene trazos)")
+                error(f"{nombre}: «{c}» no está en la base (no tiene trazos)")
             elif c not in en_db:
                 fuera_de_hsk.add(c)
             if c == "儿" and sil == "r":       # erhua: va con la sílaba de antes
@@ -322,12 +325,46 @@ def main():
             propias = lecturas.get(c, set())
             cambia = num.endswith("5") or c in "一不"
             if not num or not (num in propias or (cambia and sin_num(num) in {sin_num(x) for x in propias})):
-                error(f"Frase {fid}: «{c}» se lee «{sil}», que no es una lectura suya "
+                error(f"{nombre}: «{c}» se lee «{sil}», que no es una lectura suya "
                       f"({' '.join(sorted(propias))})")
             elif not con_grabacion(num):
-                error(f"Frase {fid}: no hay grabación para «{sil}» ({c})")
+                error(f"{nombre}: no hay grabación para «{sil}» ({c})")
+
+    for fid, situacion, *resto in frases:
+        if situacion not in SITUACIONES:
+            error(f"Frase {fid}: situación desconocida «{situacion}»")
+        revisar_oracion(f"Frase {fid}", *resto)
     if fuera_de_hsk:
         aviso(f"Frases con caracteres fuera de HSK: {''.join(sorted(fuera_de_hsk))}")
+
+    # 7 bis. El camino: unidades, gramática y diálogos ─────────────────────
+    palabras_id = dict(q("SELECT palabra, id FROM palabras"))
+    # Mismas sílabas que usa construir_db.py para partir el pinyin.
+    reales = {re.sub(r"[\d_]", "", s) for s in grabadas}
+    validas = {s for s in silabas_validas(cedict) if s in reales} | {"r", "er", "n", "ng", "m"}
+    tablas, problemas = camino.filas_del_camino(
+        palabras_id, dict(q("SELECT caracter, id FROM caracteres")),
+        lambda c, p: repartir_pinyin(c, p, validas), leer_tsv_simple)
+    for p in problemas:
+        error(p)
+    for tabla, filas in tablas.items():
+        if q(f"SELECT COUNT(*) FROM {tabla}")[0][0] != len(filas):
+            error(f"La tabla {tabla} no coincide con sus archivos: vuelve a construir la base")
+    fuera_de_hsk.clear()
+    pinyin_de = dict(q("SELECT palabra, pinyin FROM palabras WHERE nivel_examen IS NOT NULL"))
+    for oid, unidad, *resto in q("SELECT id, unidad_id, chino, silabas, palabras, espanol, ingles FROM oraciones"):
+        revisar_oracion(f"Oración {oid} (unidad {unidad})", *resto)
+        for p in json.loads(resto[2]):
+            oficial_py = pinyin_de.get(p["chino"])
+            if oficial_py and oficial_py.lower().replace(" ", "") != p["pinyin"].lower():
+                error(f"Oración {oid} (unidad {unidad}): «{p['chino']}» dice «{p['pinyin']}» "
+                      f"y en la lista es «{oficial_py}»")
+    if fuera_de_hsk:
+        aviso(f"El camino usa caracteres fuera de HSK: {''.join(sorted(fuera_de_hsk))}")
+    sin_glosa = q("SELECT palabra FROM palabras WHERE nivel_examen IS NOT NULL AND "
+                  "(COALESCE(breve_es, '') = '' OR COALESCE(breve_en, '') = '')")
+    if sin_glosa:
+        error(f"Palabras del camino sin glosa corta: {[p for (p,) in sin_glosa][:10]}")
 
     # 8. Versión ──────────────────────────────────────────────────────────
     version_db = q("SELECT valor FROM meta WHERE clave = 'version'")[0][0]
@@ -340,7 +377,8 @@ def main():
     print(f"contenido.db versión {version_db}: {total} caracteres, "
           f"{len(en_db)} HSK, {con_ejemplo} con ejemplos, {3000 - len(sin_es)} con español, "
           f"{len(en_db_libros)} libros ({total_parrafos} párrafos, {total_preguntas} preguntas), "
-          f"{total_palabras} palabras, {len(frases)} frases esenciales")
+          f"{total_palabras} palabras, {len(frases)} frases esenciales, "
+          f"{len(tablas['unidades'])} unidades con {len(tablas['oraciones'])} oraciones")
     for a in avisos:
         print("  AVISO:", a)
     for e in errores:

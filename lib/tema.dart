@@ -55,10 +55,6 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
     required this.mal,
     required this.burbuja,
     required this.bordeBurbuja,
-    required this.cristal,
-    required this.cristalOpaco,
-    required this.brilloCristal,
-    required this.sombraCristal,
     required this.rampa,
   });
 
@@ -104,11 +100,6 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
   /// El círculo de los símbolos (widgets/simbolo.dart) y su borde.
   final Color burbuja, bordeBurbuja;
 
-  /// PanelCristal: el degradado con desenfoque y sin él (ahorro de batería),
-  /// el brillo de la orilla y la sombra.
-  final List<Color> cristal, cristalOpaco;
-  final Color brilloCristal, sombraCristal;
-
   /// Tinta de poco a mucho, para el calendario (el primero es «sin nada»).
   final List<Color> rampa;
 
@@ -151,10 +142,6 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
     mal: Color(0xFFC62828),
     burbuja: Color(0x99FFFFFF),
     bordeBurbuja: Color(0x1A000000),
-    cristal: [Color(0xA6FFFFFF), Color(0x59FFFFFF)],
-    cristalOpaco: [Color(0xD9FFFFFF), Color(0xBFFFFFFF)],
-    brilloCristal: Color(0xE6FFFFFF),
-    sombraCristal: Color(0x12000000),
     rampa: [Color(0x12000000), Color(0xFFD6CEC4), Color(0xFFA89D91), Color(0xFF6F655B), Color(0xFF2B2520)],
   );
 
@@ -188,10 +175,6 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
     mal: Color(0xFFE57373),
     burbuja: Color(0x1AFFFFFF),
     bordeBurbuja: Color(0x1FFFFFFF),
-    cristal: [Color(0x33FFFFFF), Color(0x14FFFFFF)],
-    cristalOpaco: [Color(0xD92A2622), Color(0xCC1F1C19)],
-    brilloCristal: Color(0x2EFFFFFF),
-    sombraCristal: Color(0x59000000),
     rampa: [Color(0x1AFFFFFF), Color(0xFF4A433B), Color(0xFF7A7065), Color(0xFFB0A598), Color(0xFFEDE6DB)],
   );
 
@@ -231,10 +214,6 @@ class ColoresTinta extends ThemeExtension<ColoresTinta> {
       mal: c(mal, otro.mal),
       burbuja: c(burbuja, otro.burbuja),
       bordeBurbuja: c(bordeBurbuja, otro.bordeBurbuja),
-      cristal: cs(cristal, otro.cristal),
-      cristalOpaco: cs(cristalOpaco, otro.cristalOpaco),
-      brilloCristal: c(brilloCristal, otro.brilloCristal),
-      sombraCristal: c(sombraCristal, otro.sombraCristal),
       rampa: cs(rampa, otro.rampa),
     );
   }

@@ -1,6 +1,6 @@
 // «Chino desde cero»: qué lecciones se guardan como terminadas, la pregunta
-// de la primera vez (empezar desde cero u omitir), los candados del inicio y
-// su desbloqueo, dónde aparece en Ajustes, y que cada lección se recorre
+// de la primera vez (empezar desde cero u omitir), qué toca en el
+// inicio mientras lo cursas y al terminar, y que cada lección se recorre
 // completa (en pantalla chica y sin errores), con sonidos que la app sí trae:
 // todo carácter que se ve en una tarjeta suena con las grabaciones, en su tono.
 // La bandera de la barra abre el reporte con la lección y el paso ya puestos.
@@ -20,12 +20,11 @@ import 'package:hanzi_dojo/datos/repositorio.dart';
 import 'package:hanzi_dojo/datos/repositorio_habito.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
 import 'package:hanzi_dojo/helpers/sensaciones.dart';
-import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
-import 'package:hanzi_dojo/screens/pantalla_biblioteca.dart';
 import 'package:hanzi_dojo/screens/pantalla_desde_cero.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
-import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
+import 'package:hanzi_dojo/screens/pantalla_paso.dart';
 import 'package:hanzi_dojo/screens/pantalla_reporte.dart';
+import 'package:hanzi_dojo/widgets/boton_continuar.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
 import 'package:hanzi_dojo/widgets/lienzo_escritura.dart';
 import 'package:hanzi_dojo/widgets/piezas_desde_cero.dart';
@@ -93,32 +92,30 @@ void main() {
     }
   }
 
-  test('empezar desde cero bloquea hasta terminar las seis, y se desbloquea una sola vez', () async {
+  test('empezar desde cero: las lecciones son lo que toca hasta terminar las seis', () async {
     expect(await repo.rutaDesdeCero(), RutaDesdeCero.sinElegir);
     await repo.elegirDesdeCero(true);
     expect(await repo.rutaDesdeCero(), RutaDesdeCero.enCurso);
-    expect(RutaDesdeCero.enCurso.bloquea, isTrue);
-    expect(RutaDesdeCero.enCurso.enInicio, isTrue);
+    expect(RutaDesdeCero.enCurso.enCamino, isTrue);
 
     await repo.terminarLeccion(0);
-    expect(await repo.desbloquearSiTerminaste(), isFalse);
+    expect(await repo.cerrarDesdeCero(), isFalse);
     expect(await repo.rutaDesdeCero(), RutaDesdeCero.enCurso);
 
     await terminarTodas();
-    expect(await repo.desbloquearSiTerminaste(), isTrue);
+    expect(await repo.cerrarDesdeCero(), isTrue);
     expect(await repo.rutaDesdeCero(), RutaDesdeCero.terminada);
-    expect(await repo.desbloquearSiTerminaste(), isFalse); // el festejo, una vez
-    expect(RutaDesdeCero.terminada.bloquea, isFalse);
-    expect(RutaDesdeCero.terminada.enInicio, isFalse);
+    expect(await repo.cerrarDesdeCero(), isFalse); // el festejo, una vez
+    expect(RutaDesdeCero.terminada.enCamino, isFalse);
   });
 
-  test('omitirlo no bloquea nada, aunque luego termines las lecciones', () async {
+  test('omitirlo, aunque luego termines las lecciones', () async {
     await repo.elegirDesdeCero(false);
     expect(await repo.rutaDesdeCero(), RutaDesdeCero.omitida);
     await terminarTodas();
-    expect(await repo.desbloquearSiTerminaste(), isFalse);
+    expect(await repo.cerrarDesdeCero(), isFalse);
     expect(await repo.rutaDesdeCero(), RutaDesdeCero.omitida);
-    expect(RutaDesdeCero.omitida.bloquea, isFalse);
+    expect(RutaDesdeCero.omitida.enCamino, isFalse);
   });
 
   test('a quien ya estudia (venía de una versión anterior) no se le pregunta', () async {
@@ -230,22 +227,6 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  testWidgets('la lista marca las terminadas y ofrece Continuar al acabar', (tester) async {
-    await tester.runAsync(() async {
-      for (var i = 0; i < DesdeCeroRepositorio.totalLecciones - 1; i++) {
-        await repo.terminarLeccion(i);
-      }
-    });
-    // Alta, para que quepan las seis (la lista solo arma lo que se ve).
-    await mostrar(tester, const PantallaDesdeCero(), alto: 1600);
-    expect(find.byIcon(Icons.check_rounded), findsNWidgets(DesdeCeroRepositorio.totalLecciones - 1));
-    expect(find.text('Continuar'), findsNothing);
-
-    await tester.runAsync(() => repo.terminarLeccion(DesdeCeroRepositorio.totalLecciones - 1));
-    await mostrar(tester, const PantallaDesdeCero(key: ValueKey(2)), alto: 1600);
-    expect(find.text('Continuar'), findsOneWidget);
-  });
-
   /// El inicio hace muchas consultas (y pasa de pantalla en pantalla).
   Future<void> esperarInicio(WidgetTester tester) async {
     for (var i = 0; i < 12; i++) {
@@ -259,7 +240,9 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   }
 
-  testWidgets('tras el tutorial pregunta; desde cero pone candados que se pueden quitar', (tester) async {
+  String continuar(WidgetTester tester) => tester.widget<BotonContinuar>(find.byType(BotonContinuar)).detalle;
+
+  testWidgets('tras el tutorial pregunta; desde cero, «Continuar» son las lecciones', (tester) async {
     await tester.runAsync(repo.marcarTutorialVisto);
     await mostrar(tester, const PantallaInicio(), alto: 800);
     await esperarInicio(tester);
@@ -267,44 +250,32 @@ void main() {
 
     await tester.tap(find.text('Empezar desde cero'));
     await esperarInicio(tester);
-    // Va directo a las lecciones.
-    expect(find.byType(PantallaDesdeCero), findsOneWidget);
-    expect(find.text('Al terminarlas se abre todo lo demás.'), findsOneWidget);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.enCurso);
-
-    Navigator.of(tester.element(find.byType(PantallaDesdeCero))).pop();
+    expect(continuar(tester), 'Chino desde cero, lección 1');
+    await tester.tap(find.text('Continuar'));
     await esperarInicio(tester);
-    expect(find.text('Chino desde cero · 0 de 6'), findsOneWidget);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNWidgets(2)); // Practicar y Leer
-
-    // Con candado no se abre: explica por qué.
-    await tester.tap(find.text('Leer'));
-    await esperarInicio(tester);
-    expect(find.text('Primero, «Chino desde cero»'), findsOneWidget);
-    expect(find.byType(PantallaBiblioteca), findsNothing);
-
-    await tester.tap(find.text('Ya sé lo básico: desbloquear todo'));
-    await esperarInicio(tester);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-    expect(find.textContaining('Chino desde cero'), findsNothing);
-    expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.omitida);
+    expect(tester.widget<PantallaLeccion>(find.byType(PantallaLeccion)).indice, 0);
     await cerrar(tester);
   });
 
-  testWidgets('omitir la pregunta deja todo abierto y sin lecciones en el inicio', (tester) async {
+  testWidgets('omitir la pregunta: «Continuar» va a la primera unidad y las lecciones siguen ahí', (tester) async {
     await tester.runAsync(repo.marcarTutorialVisto);
     await mostrar(tester, const PantallaInicio(), alto: 800);
     await esperarInicio(tester);
     await tester.tap(find.text('Omitir'));
     await esperarInicio(tester);
-    expect(find.text('Continuar'), findsOneWidget);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-    expect(find.textContaining('Chino desde cero'), findsNothing);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.omitida);
+    expect(continuar(tester), 'Unidad 1: Oír');
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await esperarInicio(tester);
+    expect(find.text('Chino desde cero'), findsOneWidget);
+    await tester.tap(find.text(leccionesDesdeCero().first.titulo));
+    await esperarInicio(tester);
+    expect(find.byType(PantallaLeccion), findsOneWidget);
     await cerrar(tester);
   });
 
-  testWidgets('al terminar las seis, el inicio lo festeja y abre todo', (tester) async {
+  testWidgets('al terminar las seis, el inicio lo festeja y ofrece la primera unidad', (tester) async {
     await tester.runAsync(() async {
       await repo.marcarTutorialVisto();
       await repo.guardarAvisarVersiones(false); // sin la pregunta de versiones nuevas
@@ -314,52 +285,10 @@ void main() {
     await mostrar(tester, const PantallaInicio(), alto: 800);
     await esperarInicio(tester);
     expect(find.text('¡Terminaste «Chino desde cero»!'), findsOneWidget);
-    await tester.tap(find.text('Después'));
-    await esperarInicio(tester);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-    expect(find.textContaining('Chino desde cero'), findsNothing);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.terminada);
-    await cerrar(tester);
-  });
-
-  testWidgets('la lista festeja la última lección y lleva a la sesión de hoy', (tester) async {
-    await tester.runAsync(() async {
-      await repo.elegirDesdeCero(true);
-      await terminarTodas();
-    });
-    await mostrar(tester, const PantallaDesdeCero(), alto: 1600);
-    await esperarInicio(tester);
-    expect(find.text('¡Terminaste «Chino desde cero»!'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, 'Continuar').last);
     await esperarInicio(tester);
-    expect(find.byType(PantallaSesion), findsOneWidget);
-    expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.terminada);
-    await cerrar(tester);
-  });
-
-  Future<double?> alturaEnAjustes(WidgetTester tester, String texto) async {
-    final scroll = find.byType(Scrollable).first;
-    await tester.scrollUntilVisible(find.text('Créditos y licencias'), 400, scrollable: scroll);
-    await tester.drag(scroll, const Offset(0, -600));
-    await tester.pump(const Duration(milliseconds: 300));
-    final f = find.text(texto);
-    return f.evaluate().isEmpty ? null : tester.getTopLeft(f).dy;
-  }
-
-  testWidgets('en Ajustes va al final de la lista, salvo mientras lo cursas', (tester) async {
-    await tester.runAsync(() => repo.elegirDesdeCero(true));
-    await mostrar(tester, const PantallaAjustes(), alto: 1600);
-    await esperarInicio(tester);
-    expect(await alturaEnAjustes(tester, 'Chino desde cero'), isNull);
-    await cerrar(tester);
-
-    await tester.runAsync(() => repo.elegirDesdeCero(false));
-    await mostrar(tester, const PantallaAjustes(key: ValueKey(2)), alto: 1600);
-    await esperarInicio(tester);
-    final desdeCero = await alturaEnAjustes(tester, 'Chino desde cero');
-    final creditos = await alturaEnAjustes(tester, 'Créditos y licencias');
-    expect(desdeCero, isNotNull);
-    expect(desdeCero!, greaterThan(creditos!));
+    expect(tester.widget<PantallaPaso>(find.byType(PantallaPaso)).unidad.id, 101);
     await cerrar(tester);
   });
 

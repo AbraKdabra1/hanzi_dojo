@@ -11,8 +11,9 @@
 //   Sello     el carácter en un cuadro rojo, como el sello de un calígrafo:
 //             solo para los logros. Sin ganar, queda en contorno.
 //   FilaLista un renglón tocable: símbolo, nombre, una línea que dice lo que
-//             toca y, a la derecha, un número, un candado o ›. Lo usan el
-//             inicio, Practicar y Estudiar (dentro de TarjetaFilas).
+//             toca y, a la derecha, un número y › (o una palomita si ya está).
+//             Lo usan los pasos de una unidad, Repasar y Estudiar (dentro de
+//             TarjetaFilas).
 //
 // Cada carácter usado aquí debe existir en la fuente recortada de la app
 // (NotoSansSC): lo revisa test/calma_test.dart.
@@ -20,6 +21,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../idioma.dart';
 import '../tema.dart';
 import 'tarjeta_vidrio.dart';
 
@@ -98,8 +100,8 @@ class _Caracter extends StatelessWidget {
       );
 }
 
-/// Un renglón de lista. Con [bloqueado] se ve apagado; [avance] dibuja una
-/// barrita bajo el texto.
+/// Un renglón de lista. [avance] dibuja una barrita bajo el texto; [hecho]
+/// cambia la flecha por una palomita.
 class FilaLista extends StatelessWidget {
   const FilaLista({
     super.key,
@@ -109,8 +111,7 @@ class FilaLista extends StatelessWidget {
     required this.onTap,
     this.sigue = false,
     this.dato,
-    this.bloqueado = false,
-    this.pista,
+    this.hecho = false,
     this.avance,
   });
 
@@ -126,10 +127,7 @@ class FilaLista extends StatelessWidget {
 
   /// Algo corto a la derecha («12 / 88»).
   final String? dato;
-  final bool bloqueado;
-
-  /// Lo que dice además el lector de pantalla (por qué tiene candado).
-  final String? pista;
+  final bool hecho;
   final double? avance;
 
   /// Dónde empieza el texto (para alinear los divisores de la lista).
@@ -140,41 +138,37 @@ class FilaLista extends StatelessWidget {
     final c = context.colores;
     return Semantics(
       button: true,
-      hint: pista,
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 13, 14, 13),
           child: Row(
             children: [
-              Opacity(opacity: bloqueado ? 0.55 : 1, child: Simbolo(hanzi, sigue: sigue)),
+              Simbolo(hanzi, sigue: sigue),
               const SizedBox(width: 14),
               Expanded(
-                child: Opacity(
-                  opacity: bloqueado ? 0.7 : 1,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(titulo, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.tinta)),
-                      const SizedBox(height: 2),
-                      Text(
-                        detalle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 13, color: c.suave, height: 1.3),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(titulo, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.tinta)),
+                    const SizedBox(height: 2),
+                    Text(
+                      detalle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 13, color: c.suave, height: 1.3),
+                    ),
+                    if (avance case final a?) ...[
+                      const SizedBox(height: 7),
+                      LinearProgressIndicator(
+                        value: a,
+                        minHeight: 4,
+                        borderRadius: BorderRadius.circular(3),
+                        backgroundColor: c.separador,
+                        color: c.tinta,
                       ),
-                      if (avance case final a?) ...[
-                        const SizedBox(height: 7),
-                        LinearProgressIndicator(
-                          value: a,
-                          minHeight: 4,
-                          borderRadius: BorderRadius.circular(3),
-                          backgroundColor: c.separador,
-                          color: c.tinta,
-                        ),
-                      ],
                     ],
-                  ),
+                  ],
                 ),
               ),
               if (dato case final d?) ...[
@@ -183,9 +177,10 @@ class FilaLista extends StatelessWidget {
               ],
               const SizedBox(width: 8),
               Icon(
-                bloqueado ? Icons.lock_outline_rounded : Icons.chevron_right_rounded,
-                size: bloqueado ? 20 : 24,
-                color: c.tenue,
+                hecho ? Icons.check_rounded : Icons.chevron_right_rounded,
+                semanticLabel: hecho ? tr('Hecho') : null,
+                size: 24,
+                color: hecho ? c.tinta : c.tenue,
               ),
             ],
           ),

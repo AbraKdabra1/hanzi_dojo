@@ -6,7 +6,7 @@
 //   2. Escribir: la app revisa cada trazo (el 永 se dibuja solo: los ocho
 //      trazos básicos de la caligrafía viven en ese carácter).
 //   3. Un poco cada día: repasos, meta diaria y racha.
-//   4. Más allá de escribir: Practicar y Leer.
+//   4. Más allá de escribir: el camino, Repasar y Leer.
 //   5. Escribe tu primer carácter (人) en el lienzo de verdad.
 //
 // Sale sola la primera vez que se abre la app (PantallaInicio). A quien ya
@@ -183,8 +183,14 @@ class _PantallaBienvenidaState extends State<PantallaBienvenida> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           _Tarjeta(
-                            hanzi: '练',
-                            titulo: tr('Practicar'),
+                            hanzi: '路',
+                            titulo: tr('Camino'),
+                            texto: tr('Unidades cortas para entender, hablar, leer y escribir. Una flor por cada una.'),
+                          ),
+                          const SizedBox(height: 10),
+                          _Tarjeta(
+                            hanzi: '习',
+                            titulo: tr('Repasar'),
                             texto: tr('Tonos, escucha, vocabulario, pinyin y simulacros del examen HSK.'),
                           ),
                           const SizedBox(height: 10),

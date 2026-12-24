@@ -19,14 +19,17 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hanzi_dojo/datos/base_datos.dart';
+import 'package:hanzi_dojo/datos/camino.dart';
 import 'package:hanzi_dojo/datos/datos_app.dart';
 import 'package:hanzi_dojo/datos/desde_cero.dart';
 import 'package:hanzi_dojo/datos/logros.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
+import 'package:hanzi_dojo/datos/repositorio_camino.dart';
 import 'package:hanzi_dojo/datos/repositorio_habito.dart';
+import 'package:hanzi_dojo/datos/repositorio_practica.dart';
 import 'package:hanzi_dojo/datos/resumen_beta.dart';
+import 'package:hanzi_dojo/datos/srs.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
-import 'package:hanzi_dojo/helpers/energia.dart';
 import 'package:hanzi_dojo/painters/geometria.dart';
 import 'package:hanzi_dojo/painters/rama_ciruelo.dart';
 import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
@@ -48,6 +51,7 @@ import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
 import 'package:hanzi_dojo/screens/pantalla_lectura.dart';
 import 'package:hanzi_dojo/screens/pantalla_libro.dart';
 import 'package:hanzi_dojo/screens/pantalla_logros.dart';
+import 'package:hanzi_dojo/screens/pantalla_paso.dart';
 import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
 import 'package:hanzi_dojo/screens/pantalla_pinyin.dart';
 import 'package:hanzi_dojo/screens/pantalla_practica.dart';
@@ -55,6 +59,7 @@ import 'package:hanzi_dojo/screens/pantalla_radicales.dart';
 import 'package:hanzi_dojo/screens/pantalla_resumen_beta.dart';
 import 'package:hanzi_dojo/screens/pantalla_seleccion.dart';
 import 'package:hanzi_dojo/screens/pantalla_tonos.dart';
+import 'package:hanzi_dojo/screens/pantalla_unidad.dart';
 import 'package:hanzi_dojo/screens/pantalla_vocabulario.dart';
 import 'package:hanzi_dojo/idioma.dart';
 import 'package:hanzi_dojo/tema.dart';
@@ -66,7 +71,10 @@ import 'package:hanzi_dojo/widgets/logro_dialogo.dart';
 import 'package:hanzi_dojo/widgets/preguntas_comprension.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_escribir.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_frase.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_pregunta.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'ayudas.dart';
 
 final _pedidas = Platform.environment.containsKey('CAPTURAS');
 
@@ -120,7 +128,8 @@ Future<void> _trazar(WidgetTester t, int cual, {bool alReves = false}) async {
   await t.pump(const Duration(milliseconds: 400));
 }
 
-/// En «Continuar»: pasa tarjetas (enseñadas o contestadas) hasta una [tipo].
+/// En una sesión o un paso: pasa tarjetas (enseñadas o contestadas) hasta una
+/// [tipo].
 Future<void> _avanzarHasta(WidgetTester t, Type tipo) async {
   Future<void> esperar() async {
     for (var i = 0; i < 6; i++) {
@@ -308,12 +317,36 @@ void main() {
           'capitulo': 1,
           'momento': DateTime.now().millisecondsSinceEpoch ~/ 1000 - 86400,
         }));
+    // El camino recién empezado y, después, por la unidad 9, con una que se
+    // está olvidando.
     await capturar(tester, '01_inicio', const PantallaInicio());
-    // Con el ahorro de batería: el cristal sin desenfoque.
-    Energia.ahorro.value = true;
-    await capturar(tester, '01b_inicio_ahorro', const PantallaInicio());
-    Energia.ahorro.value = false;
-    // «Continuar»: lo nuevo se enseña (una palabra), y luego se pregunta.
+    late final Camino camino;
+    await tester.runAsync(() async {
+      await terminarCamino(base, hasta: 108);
+      final hace = DateTime.now().subtract(const Duration(days: 40));
+      for (final p in (await repo.contenidoDeUnidad(107)).palabras) {
+        await repo.registrarPalabra(p, Calificacion.medio, ahora: hace);
+      }
+      await repo.terminarPaso(109, PasoUnidad.oir);
+      await repo.terminarPaso(109, PasoUnidad.palabras);
+      camino = await repo.camino();
+    });
+    final unidad = camino.unidades.firstWhere((u) => u.id == 109);
+    await capturar(tester, '01b_camino', const PantallaInicio());
+    await capturar(tester, '01c_unidad', PantallaUnidad(unidad: unidad));
+    await capturar(tester, '01d_unidad_olvidada', PantallaUnidad(unidad: camino.unidades.firstWhere((u) => u.id == 107)));
+    PantallaPaso paso(PasoUnidad p) => PantallaPaso(unidad: unidad, paso: p);
+    await capturar(tester, '01e_paso_oir', paso(PasoUnidad.oir));
+    await capturar(tester, '01f_paso_palabras', paso(PasoUnidad.palabras), accion: (t) => _avanzarHasta(t, TarjetaPregunta));
+    await capturar(tester, '01g_paso_armar', paso(PasoUnidad.armar));
+    await capturar(tester, '01h_paso_decir', paso(PasoUnidad.decir));
+    await tester.runAsync(() async {
+      await base.db.delete('progreso_palabras');
+      await base.db.delete('progreso_unidades');
+      await terminarCamino(base);
+    });
+    // Terminado el camino, «Continuar» sigue con lo nuevo de tu nivel: se
+    // enseña (una palabra), y luego se pregunta.
     await capturar(tester, '02_sesion', const PantallaSesion());
     await capturar(tester, '02b_sesion_escribir', const PantallaSesion(), accion: (t) => _avanzarHasta(t, TarjetaEscribir));
     await capturar(tester, '02c_sesion_frase', const PantallaSesion(), accion: (t) => _avanzarHasta(t, TarjetaFrase));
@@ -431,18 +464,14 @@ void main() {
       }
     }
 
-    // Eligió empezar desde cero y lleva una: el inicio con candados.
+    // Eligió empezar desde cero y lleva una.
     await tester.runAsync(() async {
+      await base.db.delete('progreso_unidades');
       await repo.elegirDesdeCero(true);
       await repo.terminarLeccion(0);
+      await repo.revisarLogros(); // que no salga su aviso encima
     });
-    await capturar(tester, '24_desde_cero', const PantallaDesdeCero());
-    await capturar(tester, '24g_inicio_candados', const PantallaInicio());
-    await capturar(tester, '24h_candado', const PantallaInicio(), accion: (t) async {
-      await t.tap(find.text('Practicar'), warnIfMissed: false);
-      await t.pump(const Duration(milliseconds: 400));
-      await t.pump(const Duration(milliseconds: 400));
-    });
+    await capturar(tester, '24_desde_cero', const PantallaInicio());
     await capturar(tester, '24b_leccion_origen', const PantallaLeccion(indice: 1), accion: (t) async {
       await avanzar(t, 1);
       await t.tap(find.text('?').first);
@@ -451,19 +480,14 @@ void main() {
     await capturar(tester, '24d_leccion_pinyin', const PantallaLeccion(indice: 3), accion: (t) => avanzar(t, 3));
     await capturar(tester, '24e_leccion_tonos', const PantallaLeccion(indice: 4), accion: (t) => avanzar(t, 1));
     await capturar(tester, '24f_leccion_escribir', const PantallaLeccion(indice: 5), accion: (t) => avanzar(t, 1));
-    // Terminó las seis: el festejo y la entrada al final de Ajustes.
+    // Terminó las seis: el festejo, y lo que sigue es la primera unidad.
     await tester.runAsync(() async {
       for (var i = 0; i < DesdeCeroRepositorio.totalLecciones; i++) {
         await repo.terminarLeccion(i);
       }
-      await repo.desbloquearSiTerminaste();
+      await repo.cerrarDesdeCero();
     });
     await capturar(tester, '24i_desbloqueado', const _ConFestejo());
-    await capturar(tester, '24j_ajustes_final', const PantallaAjustes(), accion: (t) async {
-      await t.scrollUntilVisible(find.text('Créditos y licencias'), 400, scrollable: find.byType(Scrollable).first);
-      await t.drag(find.byType(Scrollable).first, const Offset(0, -600), warnIfMissed: false);
-      await t.pump(const Duration(milliseconds: 400));
-    });
 
     // La interfaz en inglés (Ajustes › Idioma).
     Idioma.actual.value = Lengua.ingles;
@@ -497,8 +521,8 @@ void main() {
   }, skip: !_pedidas);
 }
 
-/// La lista de lecciones con el festejo de haberlas terminado encima (en la
-/// app sale una sola vez; aquí, en cada vuelta de la captura).
+/// El inicio con el festejo de haber terminado las lecciones encima (en la app
+/// sale una sola vez; aquí, en cada vuelta de la captura).
 class _ConFestejo extends StatefulWidget {
   const _ConFestejo();
 
@@ -510,9 +534,9 @@ class _ConFestejoState extends State<_ConFestejo> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => festejarDesbloqueo(context));
+    WidgetsBinding.instance.addPostFrameCallback((_) => festejarDesdeCero(context));
   }
 
   @override
-  Widget build(BuildContext context) => const PantallaDesdeCero();
+  Widget build(BuildContext context) => const PantallaInicio();
 }

@@ -3,7 +3,8 @@
 //
 // Una ronda mezcla caracteres para escribir, palabras para reconocer y frases:
 // los repasos vencidos y algo nuevo de cada cosa (datos/sesion_diaria.dart
-// decide qué y en qué orden). Las tarjetas son las mismas de la práctica libre
+// decide qué y en qué orden). Mientras sigues el camino solo trae repasos: lo
+// nuevo sale de las unidades. Las tarjetas son las mismas de la práctica libre
 // (widgets/tarjeta_escribir.dart, tarjeta_palabra.dart y tarjeta_frase.dart).
 //
 // Cada respuesta se guarda en cuanto la das: se puede salir en cualquier
@@ -36,7 +37,15 @@ import '../widgets/tarjeta_palabra.dart';
 import 'pantalla_reporte.dart';
 
 class PantallaSesion extends StatefulWidget {
-  const PantallaSesion({super.key});
+  const PantallaSesion({super.key, this.plan, this.despues});
+
+  /// Solo esto (los repasos del día, o las palabras de una unidad). null: lo
+  /// que toca hoy.
+  final PlanDiario? plan;
+
+  /// Lo que sigue al terminar («Unidad 3»): se ofrece al final y, si lo
+  /// eliges, la pantalla regresa true.
+  final String? despues;
 
   @override
   State<PantallaSesion> createState() => _PantallaSesionState();
@@ -86,6 +95,7 @@ class _PantallaSesionState extends State<PantallaSesion> {
 
   /// Había algo que hacer al abrir (si no, se dice que todo está al día).
   bool _huboRonda = false;
+  final Set<Elemento> _vistos = {};
   List<Frase> _frases = const [];
   bool _ajusteCaligrafico = true;
   bool _avanzando = false;
@@ -96,8 +106,16 @@ class _PantallaSesionState extends State<PantallaSesion> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       _ajusteCaligrafico = await _repo.ajusteCaligrafico();
       _frases = await _repo.frases();
-      await _empezar(await _repo.planDelDia());
+      await _empezar(widget.plan ?? await _repo.planDelDia());
     });
+  }
+
+  /// Lo que falta: de [PantallaSesion.plan] lo que no cupo en la ronda, o lo
+  /// que quede de hoy.
+  Future<PlanDiario> _loQueQueda() async {
+    final plan = widget.plan;
+    if (plan == null) return _repo.planDelDia();
+    return PlanDiario(repasos: [for (final e in plan.repasos) if (!_vistos.contains(e)) e], nuevos: const []);
   }
 
   @override
@@ -121,10 +139,11 @@ class _PantallaSesionState extends State<PantallaSesion> {
     while (vista == null) {
       final t = sesion.actual;
       if (t == null) break;
+      _vistos.add(t.elemento);
       vista = await _cargar(t);
       if (vista == null) sesion.saltar();
     }
-    final queda = vista == null ? await _repo.planDelDia() : null;
+    final queda = vista == null ? await _loQueQueda() : null;
     if (!mounted) return;
     setState(() {
       _vista = vista;
@@ -292,7 +311,7 @@ class _PantallaSesionState extends State<PantallaSesion> {
       return MensajeCentrado(
         simbolo: '好',
         titulo: tr('Ronda terminada'),
-        texto: '$hechas\n\n${tr('Quedan unos {0} min para hoy. Puedes seguir o volver más tarde.', [queda.minutos])}',
+        texto: '$hechas\n\n${tr('Quedan unos {0} min. Puedes seguir o volver más tarde.', [queda.minutos])}',
         acciones: [
           OutlinedButton(onPressed: terminar, child: Text(tr('Terminar'))),
           FilledButton(onPressed: () => _empezar(queda), child: Text(tr('Seguir'))),
@@ -307,11 +326,17 @@ class _PantallaSesionState extends State<PantallaSesion> {
         tr('Lo que viste hoy vuelve cuando estés por olvidarlo.'),
       ].join('\n\n'),
       acciones: [
-        OutlinedButton(
-          onPressed: () async => _empezar(await _repo.planDelDia(deMas: true)),
-          child: Text(tr('Aprender algo más')),
-        ),
-        FilledButton(onPressed: terminar, child: Text(tr('Terminar'))),
+        if (widget.despues case final despues?) ...[
+          OutlinedButton(onPressed: terminar, child: Text(tr('Terminar'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(despues)),
+        ] else ...[
+          if (widget.plan == null)
+            OutlinedButton(
+              onPressed: () async => _empezar(await _repo.planDelDia(deMas: true)),
+              child: Text(tr('Aprender algo más')),
+            ),
+          FilledButton(onPressed: terminar, child: Text(tr('Terminar'))),
+        ],
       ],
     );
   }

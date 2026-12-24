@@ -4,6 +4,10 @@
 // Se agrega al Repositorio como extensión. Las reglas están explicadas en
 // sesion_diaria.dart; aquí se leen de la base los repasos vencidos y se
 // escoge qué entra de nuevo.
+//
+// Mientras te queden unidades del camino, lo nuevo sale de ahí y el plan solo
+// trae repasos. Si tu nivel está más adelante (o ya las terminaste), lo nuevo
+// sale de la lista de tu nivel, como siempre.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'dart:math' as math;
@@ -12,6 +16,7 @@ import 'package:sqflite/sqflite.dart';
 
 import 'practica.dart';
 import 'repositorio.dart';
+import 'repositorio_camino.dart';
 import 'repositorio_frases.dart';
 import 'repositorio_habito.dart';
 import 'repositorio_practica.dart';
@@ -28,7 +33,9 @@ extension DiarioRepositorio on Repositorio {
     final t = ahora ?? DateTime.now();
     final meta = await metaDiaria();
     final repasos = await _vencidos(t);
-    if (repasos.length > Ritmo.topeRepasos(meta)) return PlanDiario(repasos: repasos, nuevos: const []);
+    if (repasos.length > Ritmo.topeRepasos(meta) || await unidadActual(ahora: t) != null) {
+      return PlanDiario(repasos: repasos, nuevos: const []);
+    }
 
     final ritmo = Ritmo.deMeta(meta);
     // Los topes de Ajustes solo cuentan si los pusiste tú.
