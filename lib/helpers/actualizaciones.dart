@@ -5,7 +5,8 @@
 // Si el usuario lo acepta (se pregunta una vez; se cambia en Ajustes), la
 // app consulta una vez al día la lista de versiones del repositorio en
 // GitHub y, si hay una más nueva, la ofrece en Ajustes (en el inicio, un
-// punto sobre «Yo») con un botón que descarga el APK de su procesador.
+// punto sobre «Yo») con un botón que baja el APK de su procesador y abre el
+// instalador de Android (helpers/instalador.dart).
 // La consulta no lleva nada del usuario: es la misma página pública que
 // cualquiera puede abrir.
 //
@@ -82,7 +83,7 @@ class Version implements Comparable<Version> {
 /// Una versión más nueva que la instalada.
 @immutable
 class VersionNueva {
-  const VersionNueva({required this.version, required this.pagina, required this.descarga});
+  const VersionNueva({required this.version, required this.pagina, required this.descarga, this.tamano, this.sha256});
 
   /// "2.1.0-beta.3"
   final String version;
@@ -93,13 +94,25 @@ class VersionNueva {
   /// APK para este procesador (o la página, si no hay APK que elegir).
   final Uri descarga;
 
-  Map<String, String> aJson() => {'v': version, 'p': '$pagina', 'd': '$descarga'};
+  /// Lo que mide el APK, en bytes, y su huella SHA-256, como los publica
+  /// GitHub. Sin ellos no se puede comprobar el archivo.
+  final int? tamano;
+  final String? sha256;
+
+  /// ¿La app puede bajarla e instalarla? Si no, se abre [descarga] en el
+  /// navegador.
+  bool get instalable => tamano != null && sha256 != null && descarga.path.endsWith('.apk');
+
+  Map<String, Object?> aJson() =>
+      {'v': version, 'p': '$pagina', 'd': '$descarga', 't': tamano, 'h': sha256};
 
   static VersionNueva? desdeJson(Object? j) {
     if (j is! Map<String, Object?>) return null;
     final v = j['v'], p = Uri.tryParse('${j['p']}'), d = Uri.tryParse('${j['d']}');
     if (v is! String || p == null || d == null) return null;
-    return VersionNueva(version: v, pagina: p, descarga: d);
+    final t = j['t'], h = j['h'];
+    return VersionNueva(
+        version: v, pagina: p, descarga: d, tamano: t is int ? t : null, sha256: h is String ? h : null);
   }
 }
 
@@ -145,22 +158,33 @@ VersionNueva? elegirVersionNueva(
   final pagina = Uri.parse(
       url is String && url.startsWith('https://') ? url : 'https://github.com/AbraKdabra1/hanzi_dojo/releases');
   var descarga = pagina;
+  int? tamano;
+  String? sha256;
   if (android) {
     final assets = mejor['assets'];
     final archivos = [
       for (final a in assets is List ? assets : const [])
-        if (a is Map) ('${a['name'] ?? ''}', '${a['browser_download_url'] ?? ''}'),
+        if (a is Map)
+          (
+            nombre: '${a['name'] ?? ''}',
+            enlace: '${a['browser_download_url'] ?? ''}',
+            tamano: a['size'],
+            huella: RegExp(r'^sha256:([0-9a-f]{64})$').firstMatch('${a['digest'] ?? ''}')?.group(1),
+          ),
     ];
     for (final sufijo in [sufijoApk(abis), '_universal.apk']) {
-      final hallado = archivos.where((a) => a.$1.endsWith(sufijo) && a.$2.isNotEmpty);
-      final enlace = hallado.isEmpty ? null : Uri.tryParse(hallado.first.$2);
+      final hallado = archivos.where((a) => a.nombre.endsWith(sufijo) && a.enlace.isNotEmpty);
+      final enlace = hallado.isEmpty ? null : Uri.tryParse(hallado.first.enlace);
       if (enlace != null && enlace.scheme == 'https') {
         descarga = enlace;
+        if (hallado.first.tamano case final int t when t > 0) tamano = t;
+        sha256 = hallado.first.huella;
         break;
       }
     }
   }
-  return VersionNueva(version: '$mejorVersion', pagina: pagina, descarga: descarga);
+  return VersionNueva(
+      version: '$mejorVersion', pagina: pagina, descarga: descarga, tamano: tamano, sha256: sha256);
 }
 
 enum EstadoRevision { alDia, nueva, sinConexion, noDisponible }

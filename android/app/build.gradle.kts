@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -18,6 +19,14 @@ val archivoLlave = rootProject.file("key.properties")
 if (archivoLlave.exists()) {
     FileInputStream(archivoLlave).use { propiedadesLlave.load(it) }
 }
+
+// ¿Es para una tienda? (--dart-define=TIENDA=play, fdroid o appgallery; Flutter
+// pasa cada valor en base64, separados por comas).
+val paraTienda = (project.findProperty("dart-defines") as String?).orEmpty()
+    .split(",")
+    .filter { it.isNotEmpty() }
+    .map { String(Base64.getDecoder().decode(it)) }
+    .any { it.startsWith("TIENDA=") && it != "TIENDA=" }
 
 android {
     namespace = "com.abrakdabra.hanzidojo"
@@ -50,6 +59,11 @@ android {
                 keyPassword = propiedadesLlave.getProperty("keyPassword")
             }
         }
+    }
+
+    // Las tiendas actualizan ellas: sin el permiso de instalar apps.
+    if (paraTienda) {
+        sourceSets.getByName("release").manifest.srcFile("src/tienda/AndroidManifest.xml")
     }
 
     buildTypes {

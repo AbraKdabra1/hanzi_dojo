@@ -91,6 +91,15 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
   bool _buscandoVersion = false;
   late VersionNueva? _versionNueva = widget.versionNueva;
 
+  /// Para subir al aviso cuando «Buscar ahora» encuentra una versión.
+  final _lista = ScrollController();
+
+  @override
+  void dispose() {
+    _lista.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -156,18 +165,18 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
     final resultado = await Actualizaciones.revisar(repo, forzar: true);
     if (!mounted) return;
     setState(() => _buscandoVersion = false);
-    final nueva = resultado.nueva;
+    if (resultado.nueva case final nueva?) {
+      // El aviso sale arriba, con su botón para actualizar.
+      setState(() => _versionNueva = nueva);
+      _lista.animateTo(0, duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
+      return;
+    }
     aviso.showSnackBar(SnackBar(
-      duration: Duration(seconds: nueva == null ? 4 : 10),
       content: Text(switch (resultado.estado) {
-        EstadoRevision.nueva => tr('Hay una versión nueva: {0}', [nueva?.version ?? '']),
         EstadoRevision.alDia => tr('Ya tienes la versión más reciente.'),
-        EstadoRevision.sinConexion => tr('No se pudo revisar. ¿Tienes internet?'),
         EstadoRevision.noDisponible => tr('No se pudo saber qué versión tienes.'),
+        _ => tr('No se pudo revisar. ¿Tienes internet?'),
       }),
-      action: nueva == null
-          ? null
-          : SnackBarAction(label: tr('Descargar'), onPressed: () => descargarVersion(context, nueva)),
     ));
   }
 
@@ -325,6 +334,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
       child: Scaffold(
         appBar: BarraSuperior(titulo: tr('Ajustes')),
         body: ListView(
+          controller: _lista,
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
             if (_versionNueva case final nueva?) ...[

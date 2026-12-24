@@ -28,6 +28,8 @@ Map<String, Object?> _version(String etiqueta, {bool previa = false, bool borrad
           {
             'name': 'Meizi_Hanzi_${etiqueta.substring(1)}_$abi.apk',
             'browser_download_url': 'https://github.com/descarga/$etiqueta/$abi.apk',
+            'size': 65000000,
+            'digest': 'sha256:${'0f' * 32}',
           },
       ],
     };
@@ -77,6 +79,32 @@ void main() {
       expect(nueva.version, '2.1.0-beta.3');
       expect('${nueva.descarga}', 'https://github.com/descarga/v2.1.0-beta.3/arm64.apk');
       expect('${nueva.pagina}', 'https://github.com/AbraKdabra1/hanzi_dojo/releases/tag/v2.1.0-beta.3');
+    });
+
+    test('trae lo que mide y su huella, y se guarda completa', () {
+      final nueva = elegirVersionNueva(_lista, _v('2.1.0-beta.1'), abis: ['arm64-v8a'])!;
+      expect(nueva.tamano, 65000000);
+      expect(nueva.sha256, '0f' * 32);
+      expect(nueva.instalable, isTrue);
+      final otra = VersionNueva.desdeJson(jsonDecode(jsonEncode(nueva.aJson())))!;
+      expect(otra.aJson(), nueva.aJson());
+      expect(otra.instalable, isTrue);
+    });
+
+    test('sin huella (o una rara) no se instala desde la app', () {
+      for (final huella in [null, '', 'md5:123', 'sha256:corta', 7]) {
+        final j = _version('v3.0.0');
+        for (final a in j['assets']! as List<Map<String, Object>>) {
+          a.remove('digest');
+          if (huella != null) a['digest'] = huella;
+        }
+        final nueva = elegirVersionNueva([j], _v('2.0.0'), abis: ['arm64-v8a'])!;
+        expect(nueva.instalable, isFalse);
+        expect('${nueva.descarga}', endsWith('arm64.apk'));
+      }
+      // Lo que guardó una versión anterior de la app no traía ninguna de las dos.
+      final vieja = VersionNueva.desdeJson({'v': '3.0.0', 'p': 'https://a.b/c', 'd': 'https://a.b/d.apk'})!;
+      expect(vieja.instalable, isFalse);
     });
 
     test('con la más reciente instalada no hay nada', () {

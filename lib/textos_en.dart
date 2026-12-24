@@ -1120,8 +1120,6 @@ const textosEn = <String, String>{
       'Copy',
   'Lo que se comparte':
       'What gets shared',
-  'Hay una versión nueva: {0}':
-      'A new version is available: {0}',
   'Versión nueva: {0}':
       'New version: {0}',
   'Ya tienes la versión más reciente.':
@@ -2121,4 +2119,32 @@ const textosEn = <String, String>{
       'We practiced it',
   'Guion: {0} ({1})':
       'Script: {0} ({1})',
+  'Falta un permiso':
+      'One permission needed',
+  'Android necesita tu permiso para que Meizi Hanzi instale sus versiones nuevas. En la pantalla que sigue, actívalo y regresa. Solo se hace una vez.\n\nSi la app se cierra, ábrela y vuelve a Ajustes: lo que ya bajó sigue aquí.':
+      'Android needs your permission for Meizi Hanzi to install its new versions. On the next screen, turn it on and come back. You only do this once.\n\nIf the app closes, open it and go back to Settings: what was downloaded is still here.',
+  'Son {0} MB. Se instala encima, sin perder tu progreso.':
+      '{0} MB. It installs over the current one, without losing your progress.',
+  'Bajando: {0} de {1} MB':
+      'Downloading: {0} of {1} MB',
+  'Comprobando que sea el archivo oficial…':
+      'Checking that it is the official file…',
+  'Ya bajó. Android te pedirá confirmar la instalación.':
+      'Downloaded. Android will ask you to confirm the installation.',
+  'Se cortó la conexión. Si lo intentas otra vez, sigue desde donde se quedó.':
+      'The connection dropped. If you try again, it continues where it left off.',
+  'No hay espacio en el teléfono. Libera unos {0} MB e inténtalo otra vez.':
+      'There is no space on the phone. Free up about {0} MB and try again.',
+  'El archivo llegó dañado o no era el oficial, así que lo borré.':
+      'The file was damaged or was not the official one, so I deleted it.',
+  'Android no dejó instalarla desde aquí. Puedes bajarla con el navegador.':
+      'Android did not allow installing it from here. You can download it with the browser.',
+  'Con el navegador':
+      'With the browser',
+  'Actualizar':
+      'Update',
+  'Instalar':
+      'Install',
+  'Reintentar':
+      'Try again',
 };

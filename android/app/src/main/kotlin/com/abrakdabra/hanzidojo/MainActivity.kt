@@ -54,6 +54,10 @@ import java.io.File
  *     lib/plataforma/microfono.dart y Microfono.kt): grabar tu voz para
  *     compararla con la nativa. El permiso se pide la primera vez que tocas
  *     el botón de grabar; sin él, todo lo demás funciona igual.
+ *
+ *  5. Instalar (canal "hanzi_dojo/instalar", ver lib/helpers/instalador.dart
+ *     e Instalador.kt): comprobar la versión nueva que se bajó y abrir el
+ *     instalador de Android. Solo en el APK de GitHub.
  */
 class MainActivity : FlutterActivity() {
 
@@ -64,6 +68,8 @@ class MainActivity : FlutterActivity() {
         const val CANAL_ENERGIA = "hanzi_dojo/energia"
         const val CANAL_HABITO = "hanzi_dojo/habito"
         const val CANAL_MICROFONO = "hanzi_dojo/microfono"
+        const val CANAL_INSTALAR = "hanzi_dojo/instalar"
+        const val PEDIR_INSTALAR = 4105
         const val PEDIR_MICROFONO = 4104
         const val PEDIR_NOTIFICACIONES = 4103
         const val PEDIR_GUARDAR = 4101
@@ -90,6 +96,8 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { llamada, resultado -> atenderHabito(llamada, resultado) }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_MICROFONO)
             .setMethodCallHandler { llamada, resultado -> atenderMicrofono(llamada, resultado) }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_INSTALAR)
+            .setMethodCallHandler { llamada, resultado -> atenderInstalar(llamada, resultado) }
     }
 
     // ── Micrófono ───────────────────────────────────────────────────────────
@@ -146,6 +154,54 @@ class MainActivity : FlutterActivity() {
     override fun onStop() {
         microfono.cerrar()
         super.onStop()
+    }
+
+    // ── Instalar la versión nueva ───────────────────────────────────────────
+
+    /** Respuesta pendiente mientras está abierto el ajuste del permiso. */
+    private var pendienteInstalar: MethodChannel.Result? = null
+
+    private fun atenderInstalar(llamada: MethodCall, resultado: MethodChannel.Result) {
+        val archivo = llamada.argument<String>("archivo")
+        try {
+            when (llamada.method) {
+                "preparar" -> resultado.success(Instalador.preparar(this, archivo))
+                "comprobar" -> {
+                    val sha256 = llamada.argument<String>("sha256")
+                    // Leer el APK completo tarda: fuera del hilo de la interfaz.
+                    Thread {
+                        try {
+                            val bien = Instalador.comprobar(applicationContext, archivo, sha256)
+                            runOnUiThread { resultado.success(bien) }
+                        } catch (e: Exception) {
+                            runOnUiThread { resultado.error("instalar", e.message, null) }
+                        }
+                    }.start()
+                }
+                "permiso" -> when {
+                    Instalador.tienePermiso(this) || Build.VERSION.SDK_INT < Build.VERSION_CODES.O ->
+                        resultado.success(true)
+                    pendienteInstalar != null -> resultado.success(false) // ya está abierto
+                    else -> {
+                        pendienteInstalar = resultado
+                        try {
+                            startActivityForResult(
+                                Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.fromParts("package", packageName, null)),
+                                PEDIR_INSTALAR,
+                            )
+                        } catch (e: Exception) {
+                            pendienteInstalar = null
+                            throw e
+                        }
+                    }
+                }
+                "instalar" -> resultado.success(Instalador.instalar(this, archivo))
+                "borrar" -> resultado.success(Instalador.borrar(this))
+                else -> resultado.notImplemented()
+            }
+        } catch (e: Exception) {
+            resultado.error("instalar", e.message, null)
+        }
     }
 
     // ── Hábito ──────────────────────────────────────────────────────────────
@@ -377,6 +433,12 @@ class MainActivity : FlutterActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == PEDIR_INSTALAR) {
+            val espera = pendienteInstalar ?: return
+            pendienteInstalar = null
+            espera.success(Instalador.tienePermiso(this))
+            return
+        }
         if (requestCode != PEDIR_GUARDAR && requestCode != PEDIR_ABRIR) return
         val resultado = pendiente ?: return
         pendiente = null

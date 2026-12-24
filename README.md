@@ -266,7 +266,8 @@ Las versiones firmadas están en la pestaña **Releases** del repositorio
 sabes cuál). Cómo se publican (llave de firma, F-Droid, AppGallery):
 [`docs/publicar.md`](docs/publicar.md). Novedades: [`CHANGELOG.md`](CHANGELOG.md).
 Privacidad: [`docs/privacidad.md`](docs/privacidad.md) — no recopila datos; el
-único uso de internet es el aviso de versión nueva, y solo si lo aceptas.
+único uso de internet es avisar de una versión nueva, si lo aceptas, y bajarla
+cuando lo pides.
 
 - **iPhone y iPad**, sin computadora: la versión web,
   https://abrakdabra1.github.io/hanzi_dojo/ → Safari → Compartir →

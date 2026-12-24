@@ -277,6 +277,8 @@ class ReceptorArranque : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         Recordatorios.reprogramar(context)
         CaracterDiario.reprogramar(context)
+        // Ya se instaló la versión nueva: su APK sobra.
+        if (intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) Instalador.borrar(context)
     }
 }
 
@@ -328,16 +330,23 @@ class WidgetHanzi : AppWidgetProvider() {
 
 /**
  * Entrega a otras apps los archivos de cache/compartir (la imagen de
- * progreso). Solo lectura y solo para quien recibió el permiso al compartir.
+ * progreso) y, al instalador de Android, el APK de cache/actualizacion
+ * (Instalador.kt). Solo lectura y solo para quien recibió el permiso.
  */
 class ProveedorArchivos : ContentProvider() {
     override fun onCreate(): Boolean = true
 
     private fun archivo(uri: Uri): File? {
-        val nombre = uri.lastPathSegment ?: return null
+        val partes = uri.pathSegments
+        val carpeta = when {
+            partes.size == 1 -> "compartir"
+            partes.size == 2 && partes[0] == Instalador.CARPETA -> Instalador.CARPETA
+            else -> return null
+        }
+        val nombre = partes.last()
         if (nombre.contains('/') || nombre.contains("..")) return null
         val contexto = context ?: return null
-        val f = File(File(contexto.cacheDir, "compartir"), nombre)
+        val f = File(File(contexto.cacheDir, carpeta), nombre)
         return if (f.exists()) f else null
     }
 
@@ -368,8 +377,11 @@ class ProveedorArchivos : ContentProvider() {
         return cursor
     }
 
-    override fun getType(uri: Uri): String =
-        if (uri.lastPathSegment?.endsWith(".png") == true) "image/png" else "application/octet-stream"
+    override fun getType(uri: Uri): String = when (uri.lastPathSegment?.substringAfterLast('.')) {
+        "png" -> "image/png"
+        "apk" -> "application/vnd.android.package-archive"
+        else -> "application/octet-stream"
+    }
 
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
 

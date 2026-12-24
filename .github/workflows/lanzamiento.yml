@@ -153,11 +153,11 @@ jobs:
             | grep -E 'SHA-256' | head -1 | sed -E 's/.*SHA-256 digest: //' > huella.txt
           cat SHA256SUMS.txt huella.txt
           # Permisos del APK final: avisa si aparece alguno que no esperamos
-          # (internet es solo para el aviso de versión nueva y el micrófono,
-          # para «Tu tono» y «Decir»: docs/privacidad.md).
+          # (internet e instalar apps son solo para las versiones nuevas y el
+          # micrófono, para «Tu tono» y «Decir»: docs/privacidad.md).
           AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$AAPT2" dump permissions "Meizi_Hanzi_${VERSION}_universal.apk" | tee permisos.txt
-          ESPERADOS='INTERNET|RECORD_AUDIO|ACCESS_NETWORK_STATE|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+          ESPERADOS='INTERNET|REQUEST_INSTALL_PACKAGES|RECORD_AUDIO|ACCESS_NETWORK_STATE|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
           OTROS=$(grep -oE "name='[^']+'" permisos.txt | sed -E "s/name='(.*)'/\1/" | grep -vE "$ESPERADOS" || true)
           if [ -n "$OTROS" ]; then
             echo "::warning::El APK pide permisos que no esperábamos: $OTROS"
@@ -220,6 +220,12 @@ jobs:
           flutter build apk --release --dart-define=TIENDA=appgallery
           mkdir -p appgallery
           cp build/app/outputs/flutter-apk/app-release.apk "appgallery/Meizi_Hanzi_${VERSION}_appgallery.apk"
+          # A la tienda no puede ir con permiso para instalar apps.
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          if "$AAPT2" dump permissions "appgallery/Meizi_Hanzi_${VERSION}_appgallery.apk" | grep REQUEST_INSTALL_PACKAGES; then
+            echo "::error::El APK de AppGallery pide instalar apps (ver android/app/src/tienda)"
+            exit 1
+          fi
           ls -la appgallery
 
       - name: Guardar APK de AppGallery

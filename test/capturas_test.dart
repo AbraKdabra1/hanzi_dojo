@@ -31,10 +31,12 @@ import 'package:hanzi_dojo/datos/repositorio_practica.dart';
 import 'package:hanzi_dojo/datos/resumen_beta.dart';
 import 'package:hanzi_dojo/datos/srs.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
+import 'package:hanzi_dojo/helpers/instalador.dart';
 import 'package:hanzi_dojo/idioma.dart';
 import 'package:hanzi_dojo/painters/geometria.dart';
 import 'package:hanzi_dojo/painters/rama_ciruelo.dart';
 import 'package:hanzi_dojo/plataforma/microfono.dart';
+import 'package:hanzi_dojo/plataforma/red.dart';
 import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
 import 'package:hanzi_dojo/screens/pantalla_bateria.dart';
 import 'package:hanzi_dojo/screens/pantalla_biblioteca.dart';
@@ -306,7 +308,14 @@ void main() {
             'prerelease': true,
             'draft': false,
             'html_url': 'https://github.com/AbraKdabra1/hanzi_dojo/releases/tag/v2.1.0-beta.3',
-            'assets': <Object>[],
+            'assets': [
+              {
+                'name': 'Meizi_Hanzi_2.1.0-beta.3_arm64.apk',
+                'browser_download_url': 'https://github.com/descarga/arm64.apk',
+                'size': 67731702,
+                'digest': 'sha256:${'0f' * 32}',
+              },
+            ],
           },
         ]);
     await tester.runAsync(() async {
@@ -493,16 +502,52 @@ void main() {
     });
     await capturar(tester, '08_estadisticas', const PantallaEstadisticas());
     // Con una versión nueva: se avisa aquí, no en el inicio.
-    await capturar(
-        tester,
-        '09_ajustes',
-        PantallaAjustes(
-          versionNueva: VersionNueva(
-            version: '2.1.0-beta.3',
-            pagina: Uri.parse('https://github.com/AbraKdabra1/hanzi_dojo/releases'),
-            descarga: Uri.parse('https://github.com/AbraKdabra1/hanzi_dojo/releases'),
-          ),
-        ));
+    final conVersionNueva = PantallaAjustes(
+      versionNueva: VersionNueva(
+        version: '2.1.0-beta.3',
+        pagina: Uri.parse('https://github.com/AbraKdabra1/hanzi_dojo/releases'),
+        descarga: Uri.parse('https://github.com/descarga/arm64.apk'),
+        tamano: 67731702,
+        sha256: '0f' * 32,
+      ),
+    );
+    await capturar(tester, '09_ajustes', conVersionNueva);
+    // Bajando, sin conexión y pidiendo el permiso (Android es de mentira).
+    var lista = false;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('hanzi_dojo/instalar'),
+        (llamada) async => switch (llamada.method) {
+              'preparar' => {'ruta': 'app.apk.parte', 'lista': lista},
+              'instalar' => 'sinPermiso',
+              _ => null,
+            });
+    Instalador.pausa = Duration.zero;
+    Instalador.descargar = (url, destino,
+        {required tamano, required control, required avance, espera = Duration.zero}) {
+      avance(tamano * 2 ~/ 5);
+      return Completer<ResultadoDescarga>().future;
+    };
+    Future<void> tocar(WidgetTester t, String boton) => t.tap(find.text(boton).first);
+    await capturar(tester, '09d_actualizar_bajando', conVersionNueva, accion: (t) async {
+      Instalador.unico.reiniciar();
+      await t.pump();
+      await tocar(t, 'Actualizar');
+    });
+    Instalador.descargar = (url, destino,
+            {required tamano, required control, required avance, espera = Duration.zero}) async =>
+        ResultadoDescarga.sinConexion;
+    await capturar(tester, '09e_actualizar_falla', conVersionNueva, soloClaro: true, accion: (t) async {
+      Instalador.unico.reiniciar();
+      await t.pump();
+      await tocar(t, 'Actualizar');
+    });
+    lista = true;
+    await capturar(tester, '09f_actualizar_permiso', conVersionNueva, soloClaro: true, accion: (t) async {
+      Instalador.unico.reiniciar();
+      await t.pump();
+      await tocar(t, 'Actualizar');
+    });
+    Instalador.unico.reiniciar();
     await capturar(tester, '09b_ajustes_versiones', const PantallaAjustes(), accion: (t) async {
       await t.scrollUntilVisible(find.text('Enviar mi opinión'), 300, scrollable: find.byType(Scrollable).first);
     });

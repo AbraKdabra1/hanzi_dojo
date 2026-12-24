@@ -120,8 +120,9 @@ empresa china, registro ICP y certificado de software).
    `meizi-hanzi-X.Y.Z-appgallery` (`Meizi_Hanzi_X.Y.Z_appgallery.apk`). Es el
    APK universal firmado con **la misma llave** que el de GitHub, compilado con
    `--dart-define=TIENDA=appgallery`: sin el aviso de versión nueva de GitHub
-   (la regla 3.9 de AppGallery pide que las actualizaciones lleguen solo por
-   la tienda). Quien lo instale desde AppGallery puede pasar al de GitHub y al
+   ni el permiso para instalar apps, que quita
+   `android/app/src/tienda/AndroidManifest.xml` (la regla 3.9 de AppGallery
+   pide que las actualizaciones lleguen solo por la tienda). Quien lo instale desde AppGallery puede pasar al de GitHub y al
    revés sin desinstalar.
 2. *Versión* → **Paquete de software** → sube ese APK.
 3. Ficha (*Información de la app*), en español y en inglés:
@@ -145,7 +146,8 @@ una prueba cerrada con un grupo de personas durante unas semanas antes de
 publicar (revisa las reglas vigentes en la Play Console, cambian seguido). Play solo permite
 enlaces de donativos dentro de la app a organizaciones sin fines de lucro, así
 que esa versión se compila sin el botón de «Apoyar el proyecto» (el enlace queda
-solo en la ficha de la tienda) y sin el aviso de versión nueva de GitHub (las
+solo en la ficha de la tienda), sin el aviso de versión nueva de GitHub y sin el
+permiso para instalar apps, que Play no acepta en una app como esta (las
 actualizaciones las da Play). Al configurar la firma en la Play Console, elige
 **usar tu propia llave** (la de la sección 1): así el APK de GitHub y el de
 Play son intercambiables y nadie tiene que desinstalar para cambiar de uno a

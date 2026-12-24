@@ -39,9 +39,11 @@ reciente (*Pre-release*) → **Assets** → `Meizi_Hanzi_…_arm64.apk` (el
 
 **Versiones nuevas.** Desde la beta 2, la app te pregunta si quieres que te
 avise cuando salga una nueva (lo cambias en Ajustes → Versiones nuevas). Si
-aceptas, aparece un punto en la pestaña «Yo» y, en Ajustes, un botón para
-descargarla; ábrela al terminar y se instala encima. Si tienes la beta 1,
-instala la beta 2 a mano una última vez (pasos de arriba).
+aceptas, aparece un punto en la pestaña «Yo» y, en Ajustes, el botón
+**Actualizar**: la baja ahí mismo y abre el instalador de Android, sin pasar
+por el navegador. La primera vez, Android pide permiso para que Meizi Hanzi
+instale sus versiones nuevas. Este botón existe desde la 4.0.0-beta.2: si
+tienes una anterior, instala esa a mano una última vez (pasos de arriba).
 
 ¿Prefieres que se actualice sola? Instala
 [Obtainium](https://github.com/ImranR98/Obtainium) (gratis y de código

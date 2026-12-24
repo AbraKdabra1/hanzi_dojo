@@ -277,6 +277,38 @@ void main() {
     await cerrar(tester);
   });
 
+  testWidgets('«Buscar ahora» sube al aviso con su botón para actualizar', (tester) async {
+    final antes = Actualizaciones.consultar;
+    addTearDown(() => Actualizaciones.consultar = antes);
+    Actualizaciones.consultar = (_) async => '[{"tag_name": "v9.0.0", "assets": [{"name": "Meizi_Hanzi_9.0.0_universal.apk", '
+        '"browser_download_url": "https://github.com/x/Meizi_Hanzi_9.0.0_universal.apk", "size": 68000000, '
+        '"digest": "sha256:${'0f' * 32}"}]}]';
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('hanzi_dojo/archivos'),
+        (llamada) async => {
+              'version': '2.1.0',
+              'compilacion': '1',
+              'modelo': 'Prueba',
+              'android': '14 (API 34)',
+            });
+    addTearDown(() => tester.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('hanzi_dojo/archivos'), null));
+    await tester.runAsync(() => repo.guardarAvisarVersiones(false)); // aunque el aviso esté apagado
+    await mostrarInicio(tester);
+    await pestana(tester, 'Yo');
+    await tester.tap(find.byTooltip('Ajustes y créditos'));
+    await esperar(tester);
+    expect(find.byType(TarjetaVersionNueva), findsNothing);
+    await tester.scrollUntilVisible(find.text('Buscar ahora'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.pump();
+    await tester.tap(find.text('Buscar ahora'));
+    await esperar(tester);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(TarjetaVersionNueva).hitTestable(), findsOneWidget);
+    expect(find.text('Actualizar').hitTestable(), findsOneWidget);
+    await cerrar(tester);
+  });
+
   testWidgets('desde cero: «Continuar» es la lección que sigue', (tester) async {
     await tester.runAsync(() async {
       await repo.elegirDesdeCero(true);
