@@ -1,0 +1,207 @@
+@ 宇 | 宇宙环境 | El universo | The universe | La luz que tarda en llegar y la otra cara de la Luna. | Light that takes its time, and the far side of the Moon.
+= 看见过去 | Ver el pasado | Seeing the past
+. 晴朗的夜晚，抬头望见的星光，其实是一封迟到的信。光每秒大约能跑三十万公里，从太阳到地球仍需八分多钟；而离太阳系最近的恒星，它的光要走四年多才能抵达我们的眼睛。
+> En una noche despejada, la luz de las estrellas que ves al levantar la cabeza es, en realidad, una carta que llega tarde. La luz recorre unos trescientos mil kilómetros por segundo y, aun así, tarda más de ocho minutos del Sol a la Tierra; la de la estrella más cercana al sistema solar tiene que viajar más de cuatro años para alcanzar nuestros ojos.
+< On a clear night, the starlight you see when you look up is really a letter that arrives late. Light covers about three hundred thousand kilometres a second, yet still needs over eight minutes to get from the Sun to the Earth; the light of the star nearest the solar system must travel more than four years to reach our eyes.
+. 银河系的直径约为{wéi}十万光年，里面有上千亿颗恒星，而这样的星系，宇宙中还有不计其数。天文学家推测，宇宙诞生于约一百三十八亿年前的一次大爆炸，至今仍在膨胀。
+> La Vía Láctea mide unos cien mil años luz de diámetro y tiene más de cien mil millones de estrellas; y galaxias como esa hay en el universo tantas que no se pueden contar. Los astrónomos calculan que el universo nació hace unos trece mil ochocientos millones de años, en una gran explosión, y que hoy se sigue expandiendo.
+< The Milky Way is about a hundred thousand light-years across and holds more than a hundred billion stars, and the universe contains countless galaxies like it. Astronomers infer that the universe was born some 13.8 billion years ago in a Big Bang, and that it is still expanding today.
+. 因此，望远镜越强大，看到的就越古老。有的光出发时，地球尚未形成。面对如此浩瀚的时空，有人感到自身渺小，有人却感到庆幸：在一颗不起眼的行星上，竟然有生命能够仰望并追问这一切。
+> Por eso, cuanto más potente es un telescopio, más antiguo es lo que ve. Cuando cierta luz emprendió el viaje, la Tierra aún no se había formado. Ante semejante inmensidad de espacio y tiempo, hay quien se siente insignificante y quien se siente afortunado: que en un planeta cualquiera haya vida capaz de mirar hacia arriba y preguntarse por todo eso.
+< So the more powerful the telescope, the more ancient what it sees. When some of that light set out, the Earth had not yet formed. Faced with such vast space and time, some feel tiny, while others feel lucky: that on one unremarkable planet there should be life able to look up and ask about it all.
+? ¿Por qué la luz de una estrella es «una carta que llega tarde»? | Why is starlight "a letter that arrives late"? | Porque salió de allí hace años / Because it left years ago | Porque solo se ve de noche / Because it is only seen at night | Porque se apaga pronto / Because it soon goes out | Porque la trae el viento / Because the wind brings it
+? ¿Qué hace hoy el universo? | What is the universe doing today? | Se sigue expandiendo / It is still expanding | Se está apagando / It is going out | Se encoge / It is shrinking | No cambia / It does not change
+? ¿Qué se ve con un telescopio más potente? | What do you see with a more powerful telescope? | Cosas más antiguas / Older things | Cosas más jóvenes / Younger things | Solo planetas / Only planets | El futuro / The future
+: 追问 | seguir preguntando | to keep asking
+: 光年 | año luz | light year
+: 不计其数 | incontable | countless
+= 月球背面 | La cara oculta de la Luna | The far side of the Moon
+. 从古到今，人们看到的始终是月球的同一面。这是因为月球自转一圈的时间，恰好等于它绕地球一圈的时间。至于背面，直到一九五九年，才由苏联的探测器第一次拍下照片。
+> Desde siempre, la humanidad ha visto la misma cara de la Luna. Es porque el tiempo que tarda en dar una vuelta sobre sí misma es exactamente el que tarda en dar una vuelta alrededor de la Tierra. De la otra cara no hubo fotos hasta 1959, cuando la fotografió por primera vez una sonda soviética.
+< From ancient times until today, people have always seen the same side of the Moon. That is because the time it takes to turn once on its axis is exactly the time it takes to go once around the Earth. The far side was not photographed until 1959, when a Soviet probe took the first pictures.
+. 在背面着陆难度极大：月球本身会挡住无线电信号，探测器一旦落下去，就与地球失去联络。中国的办法是先发射一颗中继卫星，让它在远处“搭桥”传递信号。二〇一九年一月，嫦娥四号成功着陆，这在人类历史上尚属首次。
+> Posarse allí es dificilísimo: la propia Luna tapa las señales de radio y, en cuanto la sonda baja, pierde el contacto con la Tierra. La solución china fue lanzar antes un satélite repetidor que hiciera de «puente» a lo lejos. En enero de 2019 la sonda Chang'e 4 alunizó con éxito: era la primera vez en la historia.
+< Landing there is extremely difficult: the Moon itself blocks radio signals, and once a probe descends it loses contact with the Earth. China's solution was first to launch a relay satellite to act as a "bridge" from afar. In January 2019 Chang'e 4 landed successfully, the first time in human history.
+. 五年后，嫦娥六号又从背面带回了将近两公斤土壤。科学家希望借助这些样本，弄清月球两面为何差异悬殊：正面平原辽阔，背面却布满密密麻麻的陨石坑。古人想象月亮上住着嫦娥和玉兔，今天，神话成了探测器的名字。
+> Cinco años después, la Chang'e 6 trajo de la cara oculta casi dos kilos de suelo. Con esas muestras los científicos esperan aclarar por qué las dos caras son tan distintas: la visible tiene grandes llanuras y la otra está cubierta de cráteres apretadísimos. Los antiguos imaginaban que en la Luna vivían Chang'e y el Conejo de Jade; hoy el mito da nombre a las sondas.
+< Five years later, Chang'e 6 brought back nearly two kilograms of soil from the far side. With these samples scientists hope to find out why the two sides are so different: the near side has broad plains, while the far side is densely covered with craters. The ancients imagined Chang'e and the Jade Rabbit living on the Moon; today the myth has become the name of a probe.
+? ¿Por qué vemos siempre la misma cara? | Why do we always see the same side? | Porque gira sobre sí misma al ritmo de su órbita / Because it spins in step with its orbit | Porque no gira / Because it does not spin | Porque la otra no tiene luz / Because the other gets no light | Por las nubes / Because of the clouds
+? ¿Para qué se lanzó antes un satélite? | Why was a satellite launched first? | Para pasar las señales / To relay signals | Para llevar astronautas / To carry astronauts | Para iluminar la Luna / To light up the Moon | Para medir la temperatura / To measure the temperature
+? ¿Qué trajo la Chang'e 6? | What did Chang'e 6 bring back? | Suelo de la cara oculta / Soil from the far side | Agua / Water | Fotografías antiguas / Old photographs | Un conejo / A rabbit
+: 悬殊 | enorme (diferencia) | vast (difference)
+: 尚 | todavía | still
+: 着陆 | aterrizar, alunizar | to land
+: 探测器 | sonda (espacial) | (space) probe
+: 陨石坑 | cráter | crater
+@ 地 | 地质环境 | La tierra que pisamos | The ground beneath us | Lo que se mueve bajo los pies y montañas hechas por el agua. | What moves under our feet, and mountains made by water.
+= 脚下的地球 | La Tierra bajo los pies | The Earth beneath our feet
+. 我们习惯说“稳如大地”，其实大地从未静止。地球表面由若干块巨大的板块拼合而成，它们漂浮在炽热而缓慢流动的岩石之上，每年移动几厘米，差不多和指甲生长的速度一样。
+> Solemos decir «firme como la tierra», pero la tierra nunca ha estado quieta. La superficie del planeta está hecha de varias placas enormes que encajan entre sí y descansan sobre roca muy caliente que fluye despacio. Se mueven unos centímetros al año, más o menos lo que crecen las uñas.
+< We are used to saying "as steady as the ground", but the ground has never been still. The Earth's surface is made up of a number of huge plates fitted together, resting on scorching rock that flows slowly. They move a few centimetres a year, about as fast as fingernails grow.
+. 板块相互碰撞、挤压，造就了高山。约五千万年前，印度板块撞上欧亚大陆，喜马拉雅山从此隆起，至今仍在缓缓升高。在那里的岩石中，人们竟然找到了海洋生物的化石：世界屋脊曾经是一片海底。
+> Al chocar y apretarse entre sí, las placas levantan montañas. Hace unos cincuenta millones de años la placa india chocó con Eurasia; desde entonces se eleva el Himalaya, que todavía hoy sigue creciendo poco a poco. En sus rocas se han encontrado, quién lo diría, fósiles de animales marinos: el techo del mundo fue una vez el fondo del mar.
+< As plates collide and press against each other, they create mountains. About fifty million years ago the Indian plate struck Eurasia, and the Himalayas have been rising ever since, still slowly gaining height today. In the rocks there, people have even found fossils of sea creatures: the roof of the world was once a seabed.
+. 能量长期积累，一旦突然释放，便会引发地震。目前人类还无法准确预报地震，但可以把房子盖得更牢固，并利用电波比地震波跑得快的特点，提前几秒到几十秒发出预警。几秒钟，也许就足以躲到桌子底下。
+> Cuando la energía acumulada durante mucho tiempo se libera de golpe, se produce un terremoto. Hoy todavía no podemos predecirlos con exactitud, pero sí construir casas más sólidas y aprovechar que las ondas de radio corren más que las sísmicas para dar la alarma con unos segundos, o decenas de segundos, de ventaja. Unos segundos quizá basten para meterse debajo de una mesa.
+< When energy built up over a long time is suddenly released, it triggers an earthquake. At present humans still cannot predict earthquakes accurately, but we can build sturdier houses and, since radio waves travel faster than seismic waves, give warning a few seconds to tens of seconds in advance. A few seconds may be enough to get under a table.
+? ¿A qué velocidad se mueven las placas? | How fast do the plates move? | Como crecen las uñas / As fast as nails grow | Como camina una persona / At walking pace | Un kilómetro al año / A kilometre a year | No se mueven / They do not move
+? ¿Qué prueba que allí hubo mar? | What proves there was once sea there? | Los fósiles marinos en las rocas / Sea fossils in the rocks | El sabor de la nieve / The taste of the snow | Los barcos antiguos / Old ships | Los mapas chinos / Chinese maps
+? ¿En qué se basa la alarma temprana? | What is the early warning based on? | En que la radio es más rápida que el temblor / Radio being faster than the tremor | En el comportamiento de los animales / Animal behaviour | En el calendario / The calendar | En los volcanes / Volcanoes
+: 稳 | firme, estable | steady
+: 造就 | formar, crear | to create
+= 桂林山水 | Las montañas de Guilin | The hills of Guilin
+. 乘船沿漓江而下，两岸山峰拔地而起，像一排排竹笋，倒映在碧绿的江水中。人民币二十元的背面，印的正是这里的景色。然而，雕刻出这幅山水画的，不是斧头，而是雨水。
+> Bajando en barco por el río Li, a ambos lados se alzan de golpe los picos, como hileras de brotes de bambú reflejados en el agua verde. El reverso del billete de veinte yuanes lleva justo este paisaje. Pero quien talló este cuadro no fue el hacha, sino la lluvia.
+< Drifting down the Li River by boat, peaks rise straight up on both banks like rows of bamboo shoots, reflected in the emerald water. The back of the twenty-yuan note shows this very scene. Yet what carved this landscape painting was not an axe but rain.
+. 桂林一带的岩石以石灰岩为主，是远古海洋里的贝壳等沉积而成的。雨水吸收了空气中的二氧化碳，略带酸性，日积月累，把石头一点点溶解。地表留下陡峭的石峰，地下则形成了曲折的溶洞和暗河。
+> La roca de la zona de Guilin es sobre todo caliza, formada por conchas y otros restos que se depositaron en un mar antiquísimo. El agua de lluvia absorbe el dióxido de carbono del aire, se vuelve ligeramente ácida y, con el paso de los días y los años, va disolviendo la piedra. En la superficie quedan picos escarpados; bajo tierra, cuevas retorcidas y ríos ocultos.
+< The rock around Guilin is mainly limestone, laid down from shells and other remains in an ancient sea. Rainwater absorbs carbon dioxide from the air and becomes slightly acidic, and over the ages it dissolves the stone bit by bit. On the surface steep stone peaks remain; underground, winding caves and hidden rivers take shape.
+. 洞顶滴下的水留下微量矿物质，慢慢“长{zhǎng}”成倒挂的钟乳石，往往上百年才增长一厘米左右。有的游客忍不住伸手去摸，手上的油脂却会使它停止生长。大自然耗费万年的作品，经不起一时的好奇。
+> El agua que gotea del techo deja un rastro de minerales y poco a poco «crecen» las estalactitas, que cuelgan hacia abajo y a menudo tardan unos cien años en aumentar un centímetro. Hay visitantes que no resisten la tentación de tocarlas, pero la grasa de la mano hace que dejen de crecer. Una obra que a la naturaleza le llevó diez mil años no aguanta la curiosidad de un momento.
+< Water dripping from the cave roof leaves traces of minerals that slowly "grow" into hanging stalactites, often taking about a hundred years to add a centimetre. Some visitors can't resist reaching out to touch, but the oil on their hands makes them stop growing. A work that took nature ten thousand years cannot withstand a moment's curiosity.
+? ¿Qué dio forma a las montañas de Guilin? | What shaped the hills of Guilin? | El agua de lluvia / Rainwater | Los volcanes / Volcanoes | Los campesinos / Farmers | El viento del desierto / Desert wind
+? ¿De qué se formó la roca? | What was the rock formed from? | De restos marinos / From remains in the sea | De arena del desierto / From desert sand | De hielo / From ice | De madera / From wood
+? ¿Por qué no hay que tocar las estalactitas? | Why shouldn't you touch stalactites? | Porque dejan de crecer / Because they stop growing | Porque queman / Because they burn | Porque se caen / Because they fall | Porque son venenosas / Because they are poisonous
+: 则 | en cambio, por su parte | whereas, for its part
+: 曲折 | sinuoso, con vueltas | winding
+: 拔地而起 | alzarse desde el suelo | to rise straight from the ground
+: 溶洞 | cueva de piedra caliza | limestone cave
+: 日积月累 | acumularse con los días y los meses | to build up over time
+@ 气 | 大气环境 | El aire y el clima | Air and climate | La lluvia que dura semanas y el regreso del cielo azul. | Rain that lasts for weeks, and the return of blue skies.
+= 梅雨 | La lluvia de las ciruelas | The plum rains
+. 每年六月中旬，长江中下游便进入梅雨季节。天空灰蒙蒙的，雨时断时续，一下就是二十来天。衣服晾不干，墙壁渗出水珠，书柜里的书也散发出一股霉味，因此有人戏称它为{wéi}“霉雨”。
+> Cada año, a mediados de junio, el curso medio y bajo del Yangtsé entra en la temporada de las «lluvias de la ciruela». El cielo está gris y la lluvia va y viene durante unos veinte días. La ropa no se seca, las paredes sudan gotitas y hasta los libros del estante huelen a moho; por eso hay quien la llama en broma «lluvia del moho», que en chino suena igual.
+< Every year in mid-June the middle and lower Yangtze enters the "plum rain" season. The sky is grey and the rain comes and goes for twenty days or so. Clothes won't dry, beads of water seep from the walls and even the books on the shelf smell musty, so some jokingly call it "mould rain", which sounds the same in Chinese.
+. 梅雨的成因并不复杂：来自海洋的暖湿气流北上，与北方南下的冷空气相遇，双方势均力敌，僵持不下，便在江淮上空形成一条长长的雨带。等到暖空气占了上风，雨带继续北移，炎热的盛夏也就来临了。
+> La causa no es complicada: el aire cálido y húmedo que sube del mar se encuentra con el frío que baja del norte; las dos fuerzas están parejas, ninguna cede y sobre la cuenca del Yangtsé y del Huai se forma una larga franja de lluvia. Cuando el aire cálido por fin gana, la franja sigue hacia el norte y llega el pleno verano, con todo su calor.
+< The cause is not complicated: warm, moist air moving north from the sea meets cold air coming down from the north; the two are evenly matched and locked in stalemate, so a long belt of rain forms over the Yangtze and Huai basins. Once the warm air gets the upper hand, the belt moves on northward and the scorching height of summer arrives.
+. 雨下得恰到好处，稻田喜获丰收；下得过多，便酿成洪涝；某些年份几乎不下，又会造成干旱。近年来，极端天气愈发频繁，气象部门不得不更加密切地监测。古人盼雨又怕雨的心情，我们依然能够体会。
+> Si llueve en su justa medida, el arrozal da una gran cosecha; si llueve de más, hay inundaciones; y algunos años casi no llueve y llega la sequía. En los últimos tiempos los fenómenos extremos son cada vez más frecuentes, y los servicios meteorológicos tienen que vigilar todavía más de cerca. Esa mezcla de esperar la lluvia y temerla que sentían los antiguos aún la podemos entender.
+< When the rain is just right, the rice fields yield a bumper harvest; too much, and it brings floods; in some years hardly any falls, causing drought. In recent years extreme weather has become ever more frequent, and the meteorological services have to monitor it more closely. We can still understand how the ancients both longed for the rain and feared it.
+? ¿Por qué se le llama también «lluvia del moho»? | Why is it also called "mould rain"? | Porque suena igual y todo se enmohece / It sounds the same and everything goes mouldy | Porque es verde / Because it is green | Porque cae sobre los ciruelos / Because it falls on plum trees | Porque la nombró un médico / Because a doctor named it
+? ¿Cómo se forma la franja de lluvia? | How does the rain belt form? | Chocan aire cálido y aire frío / Warm and cold air meet | Se derrite la nieve / Snow melts | Sube el nivel del río / The river rises | Se detiene el viento / The wind stops
+? ¿Cuándo empieza el calor fuerte? | When does the real heat begin? | Cuando la lluvia se va al norte / When the rain moves north | Cuando empieza la lluvia / When the rain starts | En mayo / In May | Cuando gana el aire frío / When the cold air wins
+: 股 | (clasif.) corriente, ráfaga | (measure) for air currents
+: 盼 | desear que llegue | to long for
+: 不下 | (僵持不下) sin que nadie ceda | (after a verb) unable to settle
+: 上空 | el cielo sobre un lugar | the sky above
+: 势均力敌 | con fuerzas parejas | evenly matched
+= 等风来 | Esperar al viento | Waiting for the wind
+. 十几年前的冬天，北京人出门前习惯先查空气质量。遇到严重的雾霾，对面的楼房若隐若现，中小学停课，口罩一度脱销。人们无奈地自嘲：治理雾霾靠什么？靠风。
+> Hace diez o quince inviernos, los pekineses miraban la calidad del aire antes de salir de casa. Con la contaminación fuerte, el edificio de enfrente apenas se adivinaba, las escuelas suspendían clases y llegaron a agotarse los cubrebocas. La gente bromeaba con resignación: ¿con qué se combate esta niebla? Con el viento.
+< In winters a decade or more ago, Beijingers would check the air quality before going out. In heavy smog the building opposite came and went in the haze, schools were closed and masks at one point sold out. People joked helplessly: what do we rely on to deal with the smog? The wind.
+. 雾霾的来源错综复杂，既有燃煤取暖和工厂排放，也有汽车尾气，还有沙尘。此后，北京和周边地区联手行动：居民用天然气和电取代煤炉，高污染企业关停或搬迁，公交车陆续换成电动的。
+> Su origen era enredado: el carbón de la calefacción y las emisiones de las fábricas, el humo de los coches y también el polvo. Desde entonces Pekín y su entorno actuaron juntos: los vecinos cambiaron las estufas de carbón por gas natural y electricidad, las empresas más contaminantes cerraron o se fueron, y los autobuses se fueron cambiando por eléctricos.
+< Its sources were tangled: coal burned for heating and factory emissions, car exhaust, and dust too. After that, Beijing and the surrounding region acted together: residents replaced coal stoves with natural gas and electricity, heavily polluting companies were shut down or relocated, and buses were gradually switched to electric ones.
+. 十年过去，细颗粒物的浓度大幅下降，蓝天不再是稀罕事。这个过程付出了代价：有的工人失业，有的村庄冬天取暖费用上涨。环境治理从来不是一句口号，而是反复权衡、共同分担的结果。
+> Al cabo de diez años la concentración de partículas finas ha bajado muchísimo y un cielo azul ya no es una rareza. El proceso tuvo un costo: hubo obreros sin trabajo y pueblos donde calentarse en invierno salía más caro. Cuidar el ambiente nunca ha sido un lema, sino el resultado de sopesar una y otra vez y de repartir la carga entre todos.
+< Ten years on, the concentration of fine particles has fallen sharply and blue skies are no longer a rarity. The process came at a price: some workers lost their jobs, and in some villages winter heating became more expensive. Environmental management has never been a slogan, but the result of weighing things up again and again and sharing the burden.
+? ¿Qué broma hacía la gente? | What joke did people make? | Que solo el viento limpiaba el aire / That only the wind cleaned the air | Que el humo era gratis / That the smoke was free | Que la niebla era bonita / That the fog was pretty | Que vivían en las nubes / That they lived in the clouds
+? ¿Qué se hizo para mejorar el aire? | What was done to improve the air? | Cambiar carbón por gas y electricidad / Replacing coal with gas and electricity | Prohibir salir de casa / Forbidding people to go out | Plantar arroz / Planting rice | Construir más fábricas / Building more factories
+? ¿Qué costo tuvo? | What did it cost? | Empleos perdidos y calefacción más cara / Lost jobs and dearer heating | Menos árboles / Fewer trees | Más ruido / More noise | Ninguno / Nothing
+: 一度 | durante un tiempo | for a time
+: 稀罕 | raro, poco común | rare
+: 雾霾 | esmog | smog
+@ 水 | 水环境 | El agua | Water | Una obra de hace dos mil años y los riñones de la Tierra. | A two-thousand-year-old waterworks, and the kidneys of the Earth.
+= 都江堰 | Dujiangyan, la presa sin presa | Dujiangyan, the dam without a dam
+. 两千多年前，四川的岷江脾气暴躁：雨季洪水泛滥，旱季又滴水不进田。公元前三世纪，蜀郡太守李冰带领百姓修建了都江堰。令人称奇的是，这项工程没有筑起高高的大坝，而是顺着水势，巧妙地把江水一分为二。
+> Hace más de dos mil años el río Min, en Sichuan, tenía muy mal genio: en la época de lluvias se desbordaba y en la seca no llegaba ni una gota a los campos. En el siglo III antes de nuestra era, Li Bing, gobernador de la zona, construyó Dujiangyan con la gente del pueblo. Lo asombroso es que no levantaron un gran dique, sino que, siguiendo la corriente, dividieron el río en dos con mucho ingenio.
+< Over two thousand years ago, the Min River in Sichuan had a violent temper: it flooded in the rainy season, and in the dry season not a drop reached the fields. In the third century BC, Li Bing, governor of the region, led the people in building Dujiangyan. The marvel is that the project raised no towering dam, but followed the current and cleverly split the river in two.
+. 江心有一道形似鱼嘴的分水堤：枯水时，大部分水流进内江灌溉农田；洪水时，多余的水自动从外江排走。工匠们还凿开一座山，用火烧石头，再浇冷水，使岩石开裂。那时，火药尚未问世。
+> En medio del río hay un dique en forma de boca de pez: cuando baja poca agua, la mayor parte entra por el canal interior y riega los campos; cuando hay crecida, la que sobra se va sola por el exterior. Los obreros también abrieron una montaña: calentaban la piedra con fuego y le echaban agua fría para que se agrietara. La pólvora aún no existía.
+< In midstream is a dividing dyke shaped like a fish's mouth: when the water is low, most of it flows into the inner channel and irrigates the fields; in flood, the excess drains away by itself down the outer channel. The craftsmen also cut through a mountain, heating the stone with fire and then dousing it with cold water to crack it. Gunpowder had not yet been invented.
+. 都江堰使成都平原变成了富饶的“天府之国”，直到今天仍在发挥作用。每年清明前后，当地都会举行放水仪式。与自然较量，未必非要征服它；读懂它的脾气，因势利导，或许更加长久。
+> Dujiangyan convirtió la llanura de Chengdu en una tierra de abundancia, «el país del cielo», y todavía hoy sigue funcionando. Cada año, cerca de Qingming, se celebra allí la ceremonia de soltar el agua. Medirse con la naturaleza no siempre obliga a conquistarla: entender su carácter y guiar su fuerza quizá dure más.
+< Dujiangyan turned the Chengdu Plain into a rich "Land of Abundance", and it is still at work today. Every year around Qingming a water-releasing ceremony is held there. Contending with nature need not mean conquering it; understanding its temper and guiding its force may last longer.
+? ¿Qué tiene de asombroso esta obra? | What is remarkable about this project? | Que divide el río sin un gran dique / It divides the river without a high dam | Que es la más alta / It is the tallest | Que se hizo en un año / It was built in one year | Que usa electricidad / It uses electricity
+? ¿Cómo rompían la roca? | How did they break the rock? | Con fuego y agua fría / With fire and cold water | Con pólvora / With gunpowder | Con máquinas / With machines | Con hielo / With ice
+? ¿Qué enseñanza saca el texto? | What lesson does the text draw? | Dura más entender la naturaleza que vencerla / Understanding nature outlasts conquering it | Hay que construir más presas / More dams should be built | El agua no se puede controlar / Water cannot be managed | Lo antiguo ya no sirve / Old things no longer work
+: 凿 | cincelar, excavar en roca | to chisel
+: 问世 | inventarse, aparecer | to come into being
+: 因势利导 | aprovechar el curso de las cosas | to make the best of the situation
+= 地球之肾 | Los riñones de la Tierra | The kidneys of the Earth
+. 森林被称为“地球之肺”，湿地则有“地球之肾”的美誉。沼泽、滩涂、浅湖，这些看上去泥泞而无用的地方，能过滤污水、储存洪水、吸收二氧化碳，还为无数鸟类提供栖息地。
+> A los bosques se les llama «los pulmones de la Tierra»; a los humedales, «los riñones». Pantanos, marismas, lagunas poco profundas: esos lugares llenos de lodo que parecen inútiles filtran el agua sucia, guardan la de las crecidas, absorben dióxido de carbono y dan refugio a un sinfín de aves.
+< Forests are called "the lungs of the Earth"; wetlands enjoy the name "the kidneys of the Earth". Marshes, mudflats, shallow lakes: these seemingly muddy and useless places filter dirty water, store floodwater, absorb carbon dioxide and provide a habitat for countless birds.
+. 可惜，人们曾长期误解它们。为了扩大耕地和城市，大片湿地被填平，结果候鸟失去了中途歇脚的地方，暴雨过后城市内涝频发。教训惨痛，一些地方开始退耕还湿，拆掉围墙，让水重新流淌。
+> Por desgracia, durante mucho tiempo no se les entendió. Para ganar tierras de cultivo y ciudad se rellenaron humedales enormes; las aves migratorias se quedaron sin dónde descansar a mitad del viaje y, tras cada aguacero, las ciudades se inundaban. La lección fue dura, y en algunos lugares han empezado a devolver campos al humedal, a quitar cercas y a dejar que el agua corra de nuevo.
+< Sadly, people long misunderstood them. To expand farmland and cities, large areas of wetland were filled in; migratory birds lost their resting places along the way, and after heavy rain cities flooded again and again. The lesson was painful, and some places have begun returning farmland to wetland, removing enclosures and letting the water flow once more.
+. 在江苏盐城的黄海湿地，每年有数百万只候鸟经过，有的从西伯利亚一直飞到澳大利亚。二〇一九年，这里被列入世界自然遗产。清晨，成群的鸟掠过水面，摄影爱好者屏住呼吸：原来“无用”之地，竟如此热闹。
+> Por los humedales del mar Amarillo, en Yancheng, Jiangsu, pasan cada año millones de aves migratorias; algunas vuelan desde Siberia hasta Australia. En 2019 el lugar entró en la lista del Patrimonio Natural de la Humanidad. Al amanecer las bandadas rozan el agua y los aficionados a la fotografía contienen la respiración: quién iba a decir que un lugar «inútil» tuviera tanta vida.
+< Millions of migratory birds pass through the Yellow Sea wetlands in Yancheng, Jiangsu, every year, some flying all the way from Siberia to Australia. In 2019 the site was added to the World Natural Heritage list. At dawn flocks skim the water and photographers hold their breath: so this "useless" place is, after all, bustling with life.
+? ¿Por qué se comparan con los riñones? | Why are they compared to kidneys? | Porque filtran el agua / Because they filter water | Por su forma / Because of their shape | Porque son pequeños / Because they are small | Porque son rojos / Because they are red
+? ¿Qué pasó al rellenarlos? | What happened when they were filled in? | Hubo inundaciones y las aves perdieron refugio / Floods came and birds lost their refuge | Bajó el precio de la tierra / Land prices fell | Llovió menos / It rained less | Llegaron más aves / More birds came
+? ¿Qué hay de especial en Yancheng? | What is special about Yancheng? | Paran allí millones de aves / Millions of birds stop there | Tiene la montaña más alta / It has the highest mountain | Nunca llueve / It never rains | Se cultiva té / Tea is grown there
+: 则 | en cambio, por su parte | whereas, for its part
+: 竟 | quién lo diría, incluso | unexpectedly
+: 候鸟 | ave migratoria | migratory bird
+: 栖息地 | hábitat | habitat
+@ 土 | 土地环境 | La tierra | The land | Escaleras de arroz y un bosque plantado a mano. | Staircases of rice, and a forest planted by hand.
+= 云上的梯田 | Terrazas sobre las nubes | Terraces above the clouds
+. 云南哀牢山的山坡上，成千上万块水田层层叠叠，从山脚一直伸向云端。春天灌满水，像无数面镜子；秋天稻谷成熟，又换上一身金黄。这是哈尼族人用一千三百多年的时间，一锄头一锄头开垦出来的。
+> En las laderas de los montes Ailao, en Yunnan, miles y miles de arrozales se superponen capa sobre capa, desde el pie de la montaña hasta las nubes. En primavera, llenos de agua, parecen infinitos espejos; en otoño, con el arroz maduro, se visten de dorado. Los abrió el pueblo hani a lo largo de más de mil trescientos años, golpe a golpe de azadón.
+< On the slopes of the Ailao Mountains in Yunnan, thousands upon thousands of paddies are stacked layer upon layer, from the foot of the mountain up into the clouds. Filled with water in spring, they are like countless mirrors; when the rice ripens in autumn, they change into gold. The Hani people opened them up over more than thirteen hundred years, one stroke of the hoe at a time.
+. 山高坡陡，水从哪里来？奥秘在山顶的森林。树木截留雾气和雨水，泉水沿着水渠流经村寨，再逐级灌溉梯田，最后汇入谷底的河流，蒸发后又化作云雾。森林、村寨、梯田、水系，构成了一个完整的循环。
+> Con montañas tan altas y empinadas, ¿de dónde sale el agua? El secreto está en el bosque de la cima. Los árboles retienen la niebla y la lluvia; el agua de los manantiales baja por canales, pasa por las aldeas, riega las terrazas escalón por escalón, llega al río del fondo del valle y, al evaporarse, vuelve a ser nube. Bosque, aldea, terrazas y agua forman un ciclo completo.
+< With mountains so high and slopes so steep, where does the water come from? The secret is the forest at the top. Trees trap mist and rain; spring water runs along channels through the villages, irrigates the terraces step by step, finally joins the river on the valley floor, evaporates and turns into cloud again. Forest, village, terrace and water form a complete cycle.
+. 哈尼人懂得，砍掉山顶的树，就等于切断自己的饭碗，因此世代立有护林的规矩。如今的难题是劳动力：种稻辛苦，收益微薄，年轻人更愿意外出打工。有的村子在稻田里养鱼养鸭，发展旅游，总算留住了一部分人。
+> Los hani saben que talar los árboles de la cima es romper su propio plato de arroz, y por eso desde hace generaciones tienen normas para proteger el bosque. El problema de hoy es la mano de obra: el arroz da mucho trabajo y poca ganancia, y los jóvenes prefieren irse a trabajar fuera. Algunas aldeas crían peces y patos en los arrozales y fomentan el turismo, y así han logrado que una parte se quede.
+< The Hani know that cutting down the trees on the summit is the same as smashing their own rice bowl, so for generations they have had rules protecting the forest. Today's problem is labour: growing rice is hard work for a meagre return, and the young would rather go away to work. Some villages raise fish and ducks in the paddies and develop tourism, and have at last managed to keep some people.
+? ¿De dónde viene el agua de las terrazas? | Where does the terraces' water come from? | Del bosque de la cima / From the forest at the top | De un lago artificial / From an artificial lake | De bombas eléctricas / From electric pumps | Del mar / From the sea
+? ¿Por qué protegen los árboles? | Why do they protect the trees? | Porque de ellos depende el arroz / Because the rice depends on them | Porque venden la madera / Because they sell the timber | Porque dan fruta / Because they bear fruit | Porque se lo exige la policía / Because the police demand it
+? ¿Qué problema hay ahora? | What is the problem now? | Los jóvenes se van / Young people leave | Falta agua / There is no water | Hay demasiados peces / There are too many fish | La tierra está contaminada / The soil is polluted
+: 饭碗 | tazón de arroz | rice bowl
+: 梯田 | terraza de cultivo | terraced field
+= 荒原变林海 | Del páramo al mar de árboles | From wasteland to a sea of trees
+. 河北北部的塞罕坝，曾是皇家猎场，后来因过度砍伐和战乱，退化成风沙肆虐的荒原。一九六二年，三百多名平均年龄不到二十四岁的年轻人来到这里，任务只有一个：种树，挡住吹向北京的风沙。
+> Saihanba, en el norte de Hebei, fue coto de caza imperial; después, por la tala excesiva y las guerras, se degradó hasta ser un páramo castigado por la arena. En 1962 llegaron más de trescientos jóvenes, de menos de veinticuatro años en promedio, con una sola tarea: plantar árboles para frenar la arena que el viento llevaba hacia Pekín.
+< Saihanba, in northern Hebei, was once an imperial hunting ground; later, through excessive logging and war, it degenerated into a wasteland ravaged by wind and sand. In 1962 more than three hundred young people, averaging under twenty-four years of age, arrived with a single task: to plant trees and stop the sand blowing towards Beijing.
+. 冬天气温低至零下四十摄氏度，他们住地窖、喝雪水。头两年种下的树苗，成活率不足百分之八，许多人打起了退堂鼓。后来，他们改进育苗方法，自己培育适应高寒的树苗，春天再一棵一棵地栽下去，才终于站稳了脚跟。
+> En invierno el termómetro bajaba a cuarenta grados bajo cero; vivían en refugios excavados en la tierra y bebían nieve derretida. De los árboles plantados los dos primeros años no prendió ni el ocho por ciento, y muchos pensaron en rendirse. Luego mejoraron el vivero, criaron ellos mismos brotes capaces de resistir el frío de altura y, en primavera, los plantaron uno a uno: así, por fin, echaron raíces.
+< In winter the temperature fell to forty below zero; they lived in dugouts and drank melted snow. Of the saplings planted in the first two years, fewer than eight per cent survived, and many thought of giving up. Then they improved their nursery methods, raised saplings of their own that could cope with the high-altitude cold, and planted them one by one in spring. At last they had found their footing.
+. 三代人接力，换来了一片面积超过七万公顷的人工林。二〇一七年，联合国环境规划署授予他们“地球卫士奖”。当年的年轻人如今已白发苍苍，他们常去看自己种下的第一批树，说：“它们比我们精神多了。”
+> Tres generaciones, una tras otra, han dado lugar a un bosque plantado de más de setenta mil hectáreas. En 2017 el Programa de la ONU para el Medio Ambiente les concedió el premio Campeones de la Tierra. Los jóvenes de entonces tienen ya el pelo blanco; van a menudo a ver los primeros árboles que plantaron y dicen: «Se ven mucho mejor que nosotros».
+< Three generations in relay have produced a planted forest of over seventy thousand hectares. In 2017 the UN Environment Programme gave them its Champions of the Earth award. The young people of those days are now white-haired; they often go to see the first trees they planted and say, "They look a lot livelier than we do."
+? ¿Para qué se plantó el bosque? | Why was the forest planted? | Para detener la arena / To stop the sand | Para vender madera / To sell timber | Para cazar / For hunting | Para hacer un parque de diversiones / To build an amusement park
+? ¿Qué pasó los dos primeros años? | What happened in the first two years? | Casi todos los árboles murieron / Almost all the trees died | Llovió demasiado / It rained too much | Llegaron turistas / Tourists came | Plantaron un millón de árboles / They planted a million trees
+? ¿Cómo lo resolvieron? | How did they solve it? | Criando brotes resistentes al frío / By raising cold-resistant saplings | Plantando en verano / By planting in summer | Yéndose a otro lugar / By going elsewhere | Trayendo agua de Pekín / By bringing water from Beijing
+: 接力 | relevarse, pasar la estafeta | to relay
+: 肆虐 | hacer estragos | to wreak havoc
+: 地窖 | cueva excavada, sótano | cellar, dugout
+: 成活率 | tasa de supervivencia | survival rate
+: 退堂鼓 | (打退堂鼓) echarse atrás | (打退堂鼓) to back out
+@ 生 | 生物环境 | Los seres vivos | Living things | Un oso que come bambú y un río que descansa. | A bear that eats bamboo, and a river taking a rest.
+= 大熊猫的烦恼 | Los problemas del panda | The panda's troubles
+. 圆脸、黑眼圈、走路摇摇晃晃，大熊猫凭借憨态可掬的模样征服了全世界。但它的生活方式实在令人费解：明明长{zhǎng}着食肉动物的消化系统，却偏偏以竹子为生。竹子营养贫乏，它只好每天花十几个小时不停地吃。
+> Cara redonda, ojeras negras, andar tambaleante: con su aire de bonachón, el panda gigante ha conquistado el mundo. Pero su modo de vida no hay quien lo entienda: tiene el aparato digestivo de un carnívoro y, sin embargo, vive de bambú. Como el bambú alimenta poco, no le queda más remedio que pasarse más de diez horas al día comiendo sin parar.
+< Round face, black eye patches, a swaying walk: with its adorably clumsy looks the giant panda has conquered the world. But its way of life is truly baffling: it clearly has the digestive system of a carnivore, yet it insists on living on bamboo. Bamboo is poor in nutrients, so it has to spend over ten hours a day eating non-stop.
+. 熊猫繁殖也很困难，雌性一年只有短短几天能够受孕，刚出生的幼崽只有一百多克，不及妈妈体重的千分之一。上世纪八十年代，野生大熊猫仅剩一千一百多只，处境岌岌可危。
+> Reproducirse también le cuesta: la hembra solo puede quedar preñada unos pocos días al año, y la cría recién nacida pesa poco más de cien gramos, ni la milésima parte que su madre. En los años ochenta quedaban en libertad apenas mil cien: su situación era crítica.
+< Breeding is hard for pandas too: a female can conceive on only a few days a year, and a newborn cub weighs just over a hundred grams, less than a thousandth of its mother's weight. In the 1980s only about eleven hundred giant pandas remained in the wild, a perilous situation.
+. 此后，中国建立了数十个自然保护区，恢复竹林，并修建“生态走廊”，把被公路隔断的栖息地重新连接起来。如今野外的数量已回升到近一千九百只，保护等级也由“濒危”下调为{wéi}“易危”。保护熊猫的同时，山林里许多不出名的动物，也悄悄受了益。
+> Desde entonces China ha creado decenas de reservas, ha recuperado bosques de bambú y ha construido «corredores ecológicos» que vuelven a unir los territorios cortados por las carreteras. Hoy en libertad son ya casi mil novecientos, y su categoría bajó de «en peligro» a «vulnerable». Al proteger al panda, muchos otros animales del monte, sin fama alguna, han salido ganando sin que nadie lo note.
+< Since then China has set up dozens of nature reserves, restored bamboo forests and built "ecological corridors" to reconnect habitats cut off by roads. Numbers in the wild have now recovered to nearly nineteen hundred, and its status has been lowered from "endangered" to "vulnerable". And in protecting the panda, many little-known animals of the mountain forests have quietly benefited too.
+? ¿Qué tiene de raro su alimentación? | What is odd about its diet? | Come bambú con un cuerpo de carnívoro / It eats bamboo with a carnivore's body | Come una vez por semana / It eats once a week | Solo come de noche / It only eats at night | Come frutas dulces / It eats sweet fruit
+? ¿Qué son los «corredores ecológicos»? | What are "ecological corridors"? | Pasos que unen territorios separados / Links joining separated habitats | Jaulas grandes / Large cages | Carreteras nuevas / New roads | Ríos artificiales / Artificial rivers
+? ¿Quién más salió ganando? | Who else benefited? | Otros animales del monte / Other animals of the forest | Los cazadores / Hunters | Las fábricas / Factories | Los dueños de los hoteles / Hotel owners
+: 偏偏 | (llevar la contraria) justo eso | stubbornly, of all things
+: 摇摇晃晃 | tambaleándose | swaying
+: 憨态可掬 | graciosamente torpe | charmingly clumsy
+: 岌岌可危 | en peligro inminente | in grave danger
+= 长江歇一歇 | Que descanse el Yangtsé | Letting the Yangtze rest
+. 渔民老吴在长江上漂了大半辈子。他记得小时候，一网下去沉甸甸的；后来船越来越大，网眼越来越密，捕上来的鱼却越来越小。有一种白色的淡水豚，曾经被称为“长江女神”，再也没有人见过。
+> El pescador Lao Wu ha pasado más de media vida sobre el Yangtsé. Recuerda que, de niño, la red salía pesadísima; después los barcos fueron cada vez más grandes y las mallas cada vez más cerradas, pero los peces, cada vez más pequeños. Y a cierto delfín blanco de agua dulce, al que llamaban «la diosa del Yangtsé», nadie lo ha vuelto a ver.
+< The fisherman Lao Wu has spent more than half his life afloat on the Yangtze. He remembers that when he was small the net came up heavy; later the boats grew bigger and the mesh finer, but the fish caught grew smaller and smaller. And a certain white freshwater dolphin, once called "the goddess of the Yangtze", has never been seen again.
+. 二〇二一年起，长江重点水域开始为期十年的全面禁渔，二十多万渔民告别了渔船。老吴上岸那天，望着被拆解的船，半天说不出话来。政府给了补偿和培训，但五十多岁重新找工作谈何容易。
+> Desde 2021 rige en las principales aguas del Yangtsé una veda total de diez años, y más de doscientos mil pescadores se despidieron de sus barcos. El día que Lao Wu bajó a tierra se quedó mirando cómo desarmaban el suyo, sin poder decir palabra. El gobierno dio compensaciones y formación, pero encontrar trabajo otra vez con más de cincuenta años no es nada fácil.
+< From 2021 a full ten-year fishing ban came into force in the key waters of the Yangtze, and more than two hundred thousand fishermen said goodbye to their boats. The day Lao Wu came ashore, he watched his boat being dismantled and could not say a word for a long while. The government provided compensation and training, but finding new work at over fifty is easier said than done.
+. 后来他加入了巡护队，驾着小艇制止偷捕，也清理江面的垃圾。去年春天，他亲眼看见三头江豚跃出水面，背脊在阳光下闪闪发亮。“从前我向长江要饭吃，”他说，“现在轮到我还债了。”
+> Después entró en la patrulla de vigilancia: en su lanchita impide la pesca furtiva y recoge la basura del río. La primavera pasada vio con sus propios ojos cómo tres marsopas saltaban fuera del agua, con el lomo brillando al sol. «Antes le pedía de comer al Yangtsé —dice—. Ahora me toca pagarle la deuda.»
+< Later he joined the patrol team, steering a small boat to stop poaching and clearing rubbish from the river. Last spring he saw with his own eyes three finless porpoises leap from the water, their backs glistening in the sun. "I used to ask the Yangtze for my food," he says. "Now it's my turn to pay it back."
+? ¿Qué notó Lao Wu con los años? | What did Lao Wu notice over the years? | Que los peces eran cada vez más pequeños / That the fish were smaller and smaller | Que había más delfines / That there were more dolphins | Que el río se secaba / That the river was drying up | Que la red pesaba más / That the net grew heavier
+? ¿Qué pasa desde 2021? | What has been the case since 2021? | Está prohibido pescar durante diez años / Fishing is banned for ten years | Solo se pesca de noche / Fishing is only at night | Se venden barcos nuevos / New boats are sold | Se cierran los puertos / Harbours are closed
+? ¿A qué se dedica ahora? | What does he do now? | Vigila y limpia el río / He patrols and cleans the river | Vende barcos / He sells boats | Es cocinero / He is a cook | Está de vacaciones / He is on holiday
+: 沉甸甸 | muy pesado | heavy
+: 护 | proteger | to protect
+: 谈何容易 | es más fácil decirlo que hacerlo | easier said than done
+: 江豚 | marsopa del Yangtsé | finless porpoise

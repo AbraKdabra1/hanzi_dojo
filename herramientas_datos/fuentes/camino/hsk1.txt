@@ -1,0 +1,661 @@
+# El camino, HSK 1: 25 unidades con las 300 palabras y los 70 puntos de gramática del temario de noviembre de 2025.
+# Escrito para Meizi Hanzi; se publica con la licencia del proyecto (GPL-3.0 o posterior).
+#
+# POR REVISAR: el chino de este archivo aún no lo ha leído una persona nativa o un profesor.
+#
+# Cómo se lee (campos separados por « | »; en español y luego en inglés):
+#   ~  quién habla          hanzi | pinyin
+#   *  nombres propios      palabra | pinyin   (se pueden usar en cualquier unidad)
+#   %  glosario de las estructuras   español | inglés
+#   @  unidad               número | carácter del nodo | título | title | qué podrás hacer | what you'll be able to do
+#   +  sus palabras, en el orden en que se enseñan
+#   &  lo que enseña la gramática sin ser palabra de la lista   carácter | pinyin
+#   #  punto de gramática   números del temario | estructura | título | title | explicación | explanation
+#   -  su ejemplo           chino | pinyin | español | inglés
+#   =  diálogo              título | title
+#   >  una línea            quién | chino | pinyin | español | inglés
+#
+# El pinyin va por palabras y con los tonos del diccionario, como en frases_esenciales.tsv (一 = yī, 不 = bù).
+# camino.py revisa que cada oración use solo palabras de su unidad o de las anteriores.
+
+~ 李老师 | Lǐ lǎoshī
+~ 安安 | Ān'ān
+~ 小高 | Xiǎo Gāo
+~ 小王 | Xiǎo Wáng
+~ 弟弟 | dìdi
+~ 医生 | yīshēng
+* 李 | Lǐ
+* 王 | Wáng
+* 高 | Gāo
+* 安安 | Ān'ān
+* 小高 | Xiǎo Gāo
+* 小王 | Xiǎo Wáng
+* 小九 | Xiǎo Jiǔ
+* 大卫 | Dàwèi
+* 墨西哥 | Mòxīgē
+* 北京 | Běijīng
+
+% persona | person
+% quién | who
+% qué | what
+% cuándo | when
+% acción | action
+% verbo | verb
+% adjetivo | adjective
+% cosa | thing
+% cosas | things
+% dueño | owner
+% número | number
+% animal | animal
+% libro | book
+% bebida | drink
+% ropa | clothes
+% lugar | place
+% día | day
+% tiempo | length of time
+% apellido | surname
+% transporte | transport
+% frase | sentence
+% o | or
+
+@ 1 | 好 | Saludar | Greetings | Saludar y despedirte de una persona o de un grupo | Greet and say goodbye to one person or a group
++ 你 好 你好 您 我 们 你们 我们 大家 老师 再见
+# 9 | 你 / 您 | Tú y usted | Informal and polite "you" | 你 es «tú» y 您 es «usted». Usa 您 con personas mayores, clientes y profesores; ante la duda, 您 nunca queda mal. | 你 is the everyday "you" and 您 is the polite one. Use 您 with older people, customers and teachers; when in doubt, 您 is always safe.
+- 你好！ | nǐ hǎo! | ¡Hola! | Hello!
+- 您好！ | nín hǎo! | ¡Hola! (con respeto) | Hello! (polite)
+- 老师，您好！ | lǎoshī, nín hǎo! | ¡Hola, profesora! | Hello, teacher!
+# 2 | persona + 们 | Más de una persona | More than one person | 们 convierte a una persona en grupo: 我 «yo», 我们 «nosotros». Solo va con personas; las cosas no cambian en plural. | 们 turns one person into a group: 我 "I", 我们 "we". It only goes with people; things have no plural form.
+- 你们好！ | nǐmen hǎo! | ¡Hola a todos! | Hello, everyone!
+- 大家好！ | dàjiā hǎo! | ¡Hola a todos! | Hello, everybody!
+- 老师们好！ | lǎoshīmen hǎo! | ¡Hola, profesores! | Hello, teachers!
+# 45 | … ！ | Una palabra basta | One word is enough | Un saludo o una despedida ya es una oración completa: no hace falta decir quién ni poner un verbo. | A greeting or a goodbye is already a full sentence: no subject and no verb needed.
+- 再见！ | zàijiàn! | ¡Adiós! | Goodbye!
+- 老师再见！ | lǎoshī zàijiàn! | ¡Adiós, profesora! | Goodbye, teacher!
+- 大家再见！ | dàjiā zàijiàn! | ¡Adiós a todos! | Goodbye, everyone!
+= Al llegar a clase | Arriving in class
+> 李老师 | 大家好！ | dàjiā hǎo! | ¡Hola a todos! | Hello, everyone!
+> 安安 | 老师，您好！ | lǎoshī, nín hǎo! | ¡Hola, profesora! | Hello, teacher!
+> 小高 | 李老师好！ | Lǐ lǎoshī hǎo! | ¡Hola, profesora Li! | Hello, Ms. Li!
+> 李老师 | 你们好！ | nǐmen hǎo! | ¡Hola, chicos! | Hello, you two!
+> 安安 | 老师再见！ | lǎoshī zàijiàn! | ¡Adiós, profesora! | Goodbye, teacher!
+> 李老师 | 再见！ | zàijiàn! | ¡Adiós! | Goodbye!
+
+@ 2 | 茶 | Gracias y por favor | Please and thank you | Ofrecer, agradecer, disculparte y decir que no | Offer, thank, apologise and say no
++ 请 坐 喝 茶 水 谢谢 不 不客气 对不起 没关系 吗
+# 35 37 38 42 30 | quién + acción + qué | El orden es como en español | Same order as English | Primero quién, luego la acción y al final qué. El verbo nunca cambia: 喝 es «bebo», «bebes» y «beben», así que no te comas el 我. | First who, then the action, then what. The verb never changes: 喝 is "drink" and "drinks", for everyone.
+- 我喝茶。 | wǒ hē chá. | Yo tomo té. | I drink tea.
+- 我们喝水。 | wǒmen hē shuǐ. | Nosotros tomamos agua. | We drink water.
+- 老师喝茶。 | lǎoshī hē chá. | La profesora toma té. | The teacher drinks tea.
+# 20 | 不 + verbo | Decir que no | Saying no | 不 va justo antes del verbo. Delante de otro cuarto tono suena bú, aunque se escriba igual. | 不 goes right before the verb. Before another fourth tone it sounds like bú, though it is written the same.
+- 我不喝茶。 | wǒ bù hē chá. | Yo no tomo té. | I don't drink tea.
+- 老师不坐。 | lǎoshī bù zuò. | La profesora no se sienta. | The teacher isn't sitting down.
+- 你们不喝水吗？ | nǐmen bù hē shuǐ ma? | ¿Ustedes no toman agua? | Don't you drink water?
+# 50 | 请 + verbo | Pedir con cortesía | Asking politely | 请 al principio vuelve amable una orden, como «por favor». | 请 at the start turns an order into a polite request, like "please".
+- 请坐！ | qǐng zuò! | ¡Siéntate, por favor! | Please sit down!
+- 请喝茶。 | qǐng hē chá. | Toma té, por favor. | Please have some tea.
+- 大家请坐。 | dàjiā qǐng zuò. | Siéntense todos, por favor. | Everyone, please sit down.
+# 47 | … 吗？ | Preguntar sí o no | Yes-or-no questions | Agrega 吗 al final y la frase ya es pregunta; el orden no cambia. Se contesta repitiendo el verbo: 喝 «sí», 不喝 «no». | Add 吗 at the end and it becomes a question; the order stays the same. Answer by repeating the verb: 喝 "yes", 不喝 "no".
+- 你喝茶吗？ | nǐ hē chá ma? | ¿Tomas té? | Do you drink tea?
+- 你好吗？ | nǐ hǎo ma? | ¿Cómo estás? | How are you?
+- 老师喝水吗？ | lǎoshī hē shuǐ ma? | ¿La profesora toma agua? | Does the teacher drink water?
+= Una visita | A visit
+> 李老师 | 你好！请坐。 | nǐ hǎo! qǐng zuò. | ¡Hola! Siéntate, por favor. | Hello! Please sit down.
+> 安安 | 谢谢！ | xièxie! | ¡Gracias! | Thank you!
+> 李老师 | 你喝茶吗？ | nǐ hē chá ma? | ¿Tomas té? | Do you drink tea?
+> 安安 | 对不起，我不喝茶。 | duìbuqǐ, wǒ bù hē chá. | Perdón, no tomo té. | Sorry, I don't drink tea.
+> 李老师 | 没关系，请喝水。 | méiguānxi, qǐng hē shuǐ. | No pasa nada, toma agua. | That's all right, have some water.
+> 安安 | 谢谢老师！ | xièxie lǎoshī! | ¡Gracias, profesora! | Thank you, teacher!
+> 李老师 | 不客气。 | bù kèqi. | De nada. | You're welcome.
+
+@ 3 | 名 | Decir quién eres | Saying who you are | Decir tu nombre y tu país, y preguntar los de otra persona | Give your name and country, and ask for someone else's
++ 是 叫 什么 名字 呢 人 国 哪 中国 学生 很 高兴 认识
+# 52 46 | A 是 B | Ser | To be | 是 une a una persona o cosa con lo que es. Se niega con 不是. No se usa con adjetivos: para eso está 很. | 是 links a person or thing to what it is. The negative is 不是. It is not used with adjectives: that is what 很 is for.
+- 我是学生。 | wǒ shì xuéshēng. | Soy estudiante. | I am a student.
+- 李老师是中国人。 | Lǐ lǎoshī shì Zhōngguó rén. | La profesora Li es china. | Ms. Li is Chinese.
+- 我不是老师。 | wǒ bù shì lǎoshī. | No soy profesor. | I am not a teacher.
+# 8 48 | … 什么 / 哪 … ？ | La pregunta no se mueve | The question word stays put | La palabra que pregunta va en el mismo lugar que la respuesta: 你叫什么？ 我叫安安。 No lleva 吗. | The question word sits exactly where the answer goes: 你叫什么？ 我叫安安。 No 吗 needed.
+- 你叫什么名字？ | nǐ jiào shénme míngzi? | ¿Cómo te llamas? | What's your name?
+- 你是哪国人？ | nǐ shì nǎ guó rén? | ¿De qué país eres? | What country are you from?
+- 你喝什么？ | nǐ hē shénme? | ¿Qué tomas? | What are you drinking?
+# 26 | … 呢？ | ¿Y tú? | And you? | 呢 devuelve la pregunta sin repetirla. | 呢 throws the question back without repeating it.
+- 我是学生，你呢？ | wǒ shì xuéshēng, nǐ ne? | Soy estudiante, ¿y tú? | I'm a student, and you?
+- 我很好，您呢？ | wǒ hěn hǎo, nín ne? | Estoy bien, ¿y usted? | I'm fine, and you?
+- 我喝茶，老师呢？ | wǒ hē chá, lǎoshī ne? | Yo tomo té, ¿y la profesora? | I'll have tea, and the teacher?
+# 43 15 | persona + 很 + adjetivo | Los adjetivos van con 很 | Adjectives take 很 | Con adjetivos no se usa 是. Va 很, que aquí apenas significa «muy»: solo une. Para negar, 不: 我不高兴. | Adjectives don't take 是. They take 很, which here barely means "very": it just links. For the negative use 不: 我不高兴.
+- 我很高兴。 | wǒ hěn gāoxìng. | Estoy contento. | I'm happy.
+- 老师很好。 | lǎoshī hěn hǎo. | La profesora es muy buena. | The teacher is very nice.
+- 认识你很高兴。 | rènshi nǐ hěn gāoxìng. | Mucho gusto en conocerte. | Nice to meet you.
+= Mucho gusto | Nice to meet you
+> 小高 | 你好！你叫什么名字？ | nǐ hǎo! nǐ jiào shénme míngzi? | ¡Hola! ¿Cómo te llamas? | Hi! What's your name?
+> 安安 | 我叫安安。你呢？ | wǒ jiào Ān'ān. nǐ ne? | Me llamo Ana. ¿Y tú? | I'm Ana. And you?
+> 小高 | 我叫小高。你是哪国人？ | wǒ jiào Xiǎo Gāo. nǐ shì nǎ guó rén? | Me llamo Xiao Gao. ¿De qué país eres? | I'm Xiao Gao. What country are you from?
+> 安安 | 我是墨西哥人。你是中国人吗？ | wǒ shì Mòxīgē rén. nǐ shì Zhōngguó rén ma? | Soy mexicana. ¿Tú eres chino? | I'm Mexican. Are you Chinese?
+> 小高 | 是，我是中国人。 | shì, wǒ shì Zhōngguó rén. | Sí, soy chino. | Yes, I'm Chinese.
+> 安安 | 认识你很高兴！ | rènshi nǐ hěn gāoxìng! | ¡Mucho gusto! | Nice to meet you!
+
+@ 4 | 家 | Tu familia | Your family | Presentar a tu familia y preguntar quién es alguien | Introduce your family and ask who someone is
++ 爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 他 她 这 那 谁 的
+# 24 39 29 | dueño + 的 + cosa | De quién es | Whose it is | 的 une al dueño con lo suyo, al revés que en español: 老师的茶 es «el té de la profesora». Con la familia se suele omitir: 我妈妈. | 的 works like 's: 老师的茶 is "the teacher's tea". With family it is usually dropped: 我妈妈.
+- 这是老师的茶。 | zhè shì lǎoshī de chá. | Este es el té de la profesora. | This is the teacher's tea.
+- 她是我的老师。 | tā shì wǒ de lǎoshī. | Ella es mi profesora. | She is my teacher.
+- 我妈妈是老师。 | wǒ māma shì lǎoshī. | Mi mamá es profesora. | My mum is a teacher.
+# 10 | 这 / 那 + 是 … | Esto y eso | This and that | 这 es lo que está cerca; 那, lo que está lejos. | 这 is for what is near; 那 is for what is far.
+- 这是我爸爸。 | zhè shì wǒ bàba. | Este es mi papá. | This is my dad.
+- 那是水，不是茶。 | nà shì shuǐ, bù shì chá. | Eso es agua, no té. | That is water, not tea.
+- 那是你的吗？ | nà shì nǐ de ma? | ¿Eso es tuyo? | Is that yours?
+# 9 | 他 / 她 | Él y ella suenan igual | He and she sound the same | Las dos se dicen tā. Solo la escritura distingue: 他 lleva la persona 亻 y 她, la mujer 女. | Both are said tā. Only writing tells them apart: 他 has the person 亻 and 她 the woman 女.
+- 他是我哥哥。 | tā shì wǒ gēge. | Él es mi hermano mayor. | He is my older brother.
+- 她是我姐姐。 | tā shì wǒ jiějie. | Ella es mi hermana mayor. | She is my older sister.
+- 他叫什么名字？ | tā jiào shénme míngzi? | ¿Cómo se llama él? | What's his name?
+# 8 48 | … 谁 … ？ | Quién | Who | 谁 (shéi) va donde iría la respuesta. Con 的 es «de quién». | 谁 (shéi) goes where the answer would be. With 的 it means "whose".
+- 他是谁？ | tā shì shéi? | ¿Quién es él? | Who is he?
+- 谁是你们的老师？ | shéi shì nǐmen de lǎoshī? | ¿Quién es su profesora? | Who is your teacher?
+- 这是谁的茶？ | zhè shì shéi de chá? | ¿De quién es este té? | Whose tea is this?
+= Una foto | A photo
+> 小高 | 这是谁？ | zhè shì shéi? | ¿Quién es esta? | Who is this?
+> 安安 | 这是我妈妈。 | zhè shì wǒ māma. | Es mi mamá. | This is my mum.
+> 小高 | 那是你姐姐吗？ | nà shì nǐ jiějie ma? | ¿Y esa es tu hermana mayor? | Is that your older sister?
+> 安安 | 不是，她是我妹妹。 | bù shì, tā shì wǒ mèimei. | No, es mi hermana menor. | No, she's my younger sister.
+> 小高 | 他呢？他是谁？ | tā ne? tā shì shéi? | ¿Y él? ¿Quién es? | And him? Who is he?
+> 安安 | 他是我爸爸，他是老师。 | tā shì wǒ bàba, tā shì lǎoshī. | Es mi papá. Es profesor. | He's my dad. He's a teacher.
+
+@ 5 | 五 | Números y edad | Numbers and age | Contar hasta 99 y decir cuántos años tienes | Count to 99 and say how old you are
++ 一 二 三 四 五 六 七 八 九 十 几 多 大 岁
+# 11 | número + 十 + número | Contar hasta 99 | Counting to 99 | Después de 十 se suma (十一 es 11) y antes de 十 se multiplica (二十 es 20). Con diez caracteres llegas a 99. | After 十 you add (十一 is 11) and before 十 you multiply (二十 is 20). Ten characters take you to 99.
+- 十一，十二，十三。 | shíyī, shí'èr, shísān. | Once, doce, trece. | Eleven, twelve, thirteen.
+- 二十，三十，四十。 | èrshí, sānshí, sìshí. | Veinte, treinta, cuarenta. | Twenty, thirty, forty.
+- 九十八，九十九。 | jiǔshíbā, jiǔshíjiǔ. | Noventa y ocho, noventa y nueve. | Ninety-eight, ninety-nine.
+# 36 | persona + número + 岁 | La edad va sin verbo | Age takes no verb | «Tengo 20 años» se dice «yo veinte años». Solo para negar aparece 不是. | "I am 20" is said "I twenty years". Only the negative needs 不是.
+- 我二十岁。 | wǒ èrshí suì. | Tengo veinte años. | I'm twenty.
+- 她妈妈五十岁。 | tā māma wǔshí suì. | Su mamá tiene cincuenta años. | Her mum is fifty.
+- 我不是八岁，是九岁。 | wǒ bù shì bā suì, shì jiǔ suì. | No tengo ocho años, tengo nueve. | I'm not eight, I'm nine.
+# 8 | 几岁 / 多大 | Preguntar la edad | Asking someone's age | 几 espera un número pequeño: 几岁 es para niños. A jóvenes y a gente de tu edad se les pregunta 多大. | 几 expects a small number: 几岁 is for children. For young people and people your age, ask 多大.
+- 你弟弟几岁？ | nǐ dìdi jǐ suì? | ¿Cuántos años tiene tu hermanito? | How old is your little brother?
+- 你多大？ | nǐ duō dà? | ¿Cuántos años tienes? | How old are you?
+- 你姐姐多大？ | nǐ jiějie duō dà? | ¿Qué edad tiene tu hermana mayor? | How old is your older sister?
+= ¿Cuántos años tienes? | How old are you?
+> 安安 | 小高，你多大？ | Xiǎo Gāo, nǐ duō dà? | Xiao Gao, ¿cuántos años tienes? | Xiao Gao, how old are you?
+> 小高 | 我二十二岁。你呢？ | wǒ èrshí'èr suì. nǐ ne? | Veintidós. ¿Y tú? | Twenty-two. And you?
+> 安安 | 我二十岁。这是我弟弟。 | wǒ èrshí suì. zhè shì wǒ dìdi. | Yo, veinte. Este es mi hermanito. | I'm twenty. This is my little brother.
+> 小高 | 你好！你几岁？ | nǐ hǎo! nǐ jǐ suì? | ¡Hola! ¿Cuántos años tienes? | Hi! How old are you?
+> 弟弟 | 我八岁。 | wǒ bā suì. | Ocho. | I'm eight.
+> 小高 | 你叫什么名字？ | nǐ jiào shénme míngzi? | ¿Cómo te llamas? | What's your name?
+> 弟弟 | 我叫大卫。 | wǒ jiào Dàwèi. | Me llamo David. | I'm David.
+
+@ 6 | 口 | Cuántos son en casa | People at home | Decir a quién tienes en tu familia y cuántos son | Say who is in your family and how many you are
++ 有 没有 家 家人 口 个 两 和 都 孩子 儿子 女儿
+# 53 20 | 有 / 没有 + qué | Tener y no tener | To have and not have | 有 es «tener». Se niega solo con 没, nunca con 不. | 有 is "to have". Its negative is always 没, never 不.
+- 我有一个姐姐。 | wǒ yǒu yī gè jiějie. | Tengo una hermana mayor. | I have an older sister.
+- 我没有弟弟。 | wǒ méiyǒu dìdi. | No tengo hermanos menores. | I don't have a younger brother.
+- 你有孩子吗？ | nǐ yǒu háizi ma? | ¿Tienes hijos? | Do you have children?
+# 12 32 | número + 个 + persona o cosa | Entre el número y la cosa va 个 | 个 goes between number and noun | En chino no se dice «tres estudiantes» sin un clasificador en medio. 个 es el más común; para contar a la familia se usa 口. | You can't say "three students" without a measure word in between. 个 is the most common; family members are counted with 口.
+- 他有一个儿子。 | tā yǒu yī gè érzi. | Él tiene un hijo. | He has a son.
+- 我家有五口人。 | wǒ jiā yǒu wǔ kǒu rén. | En mi familia somos cinco. | There are five people in my family.
+- 李老师有三个学生。 | Lǐ lǎoshī yǒu sān gè xuéshēng. | La profesora Li tiene tres estudiantes. | Ms. Li has three students.
+# 11 | 两 + 个 + … | Dos se dice de dos formas | Two ways to say two | Para «dos personas» o «dos cosas» se usa 两. 二 queda para contar y para números como 十二. | For "two people" or "two things" use 两. 二 is for counting and for numbers like 十二.
+- 我有两个妹妹。 | wǒ yǒu liǎng gè mèimei. | Tengo dos hermanas menores. | I have two younger sisters.
+- 两个孩子都是学生。 | liǎng gè háizi dōu shì xuéshēng. | Los dos hijos son estudiantes. | Both children are students.
+- 一，二，三。 | yī, èr, sān. | Uno, dos, tres. | One, two, three.
+# 23 28 16 | A 和 B 都 + verbo | «Y» y «todos» | "And" and "all" | 和 une personas o cosas, pero no oraciones. 都 («todos», «los dos») va siempre antes del verbo. | 和 joins people or things, but not sentences. 都 ("all", "both") always goes before the verb.
+- 爸爸和妈妈都是老师。 | bàba hé māma dōu shì lǎoshī. | Papá y mamá son profesores. | Dad and Mum are both teachers.
+- 我们都喝茶。 | wǒmen dōu hē chá. | Todos tomamos té. | We all drink tea.
+- 我和姐姐都不喝茶。 | wǒ hé jiějie dōu bù hē chá. | Mi hermana y yo no tomamos té. | Neither my sister nor I drink tea.
+= Mi familia | My family
+> 小高 | 你家有几口人？ | nǐ jiā yǒu jǐ kǒu rén? | ¿Cuántos son en tu familia? | How many people are in your family?
+> 安安 | 五口人：爸爸、妈妈、一个妹妹、一个弟弟和我。 | wǔ kǒu rén: bàba, māma, yī gè mèimei, yī gè dìdi hé wǒ. | Cinco: mi papá, mi mamá, una hermana, un hermano y yo. | Five: my dad, my mum, a sister, a brother and me.
+> 小高 | 你爸爸和妈妈都是老师吗？ | nǐ bàba hé māma dōu shì lǎoshī ma? | ¿Tu papá y tu mamá son profesores? | Are your parents both teachers?
+> 安安 | 不是，爸爸是老师。你有哥哥吗？ | bù shì, bàba shì lǎoshī. nǐ yǒu gēge ma? | No, mi papá es el profesor. ¿Tú tienes hermanos mayores? | No, my dad is the teacher. Do you have an older brother?
+> 小高 | 没有，我有一个姐姐。 | méiyǒu, wǒ yǒu yī gè jiějie. | No, tengo una hermana mayor. | No, I have an older sister.
+> 安安 | 你姐姐有孩子吗？ | nǐ jiějie yǒu háizi ma? | ¿Tu hermana tiene hijos? | Does your sister have children?
+> 小高 | 有，她有一个女儿。 | yǒu, tā yǒu yī gè nǚ'ér. | Sí, tiene una hija. | Yes, she has a daughter.
+
+@ 7 | 猫 | Amigos y mascotas | Friends and pets | Hablar de tus amigos y describir a un animal | Talk about your friends and describe an animal
++ 朋友 男 女 男朋友 女朋友 他们 她们 狗 猫 只 它 它们 小
+# 29 39 | adjetivo + (的) + cosa | Lo que describe va antes | Descriptions come first | Un adjetivo corto se pega a la cosa: 小狗 «perrito». Si lleva 很, necesita 的: 很大的狗. | A short adjective sticks to the noun: 小狗 "little dog". With 很 it needs 的: 很大的狗.
+- 我有一只小狗。 | wǒ yǒu yī zhī xiǎo gǒu. | Tengo un perrito. | I have a little dog.
+- 她是我的好朋友。 | tā shì wǒ de hǎo péngyou. | Ella es mi buena amiga. | She is my good friend.
+- 那是一只很大的狗。 | nà shì yī zhī hěn dà de gǒu. | Ese es un perro muy grande. | That's a very big dog.
+# 12 | número + 只 + animal | Los animales llevan 只 | Animals take 只 | Cada tipo de cosa tiene su clasificador. El de los animales es 只. | Each kind of thing has its measure word. The one for animals is 只.
+- 我家有两只猫。 | wǒ jiā yǒu liǎng zhī māo. | En mi casa hay dos gatos. | We have two cats at home.
+- 这只狗叫什么名字？ | zhè zhī gǒu jiào shénme míngzi? | ¿Cómo se llama este perro? | What's this dog's name?
+- 它是一只小猫。 | tā shì yī zhī xiǎo māo. | Es un gatito. | It's a kitten.
+# 59 | frase，frase | Dos ideas y una coma | Two ideas and a comma | El chino enlaza frases cortas con una coma, sin «que» ni «quien». | Chinese strings short sentences together with a comma, with no "who" or "which".
+- 这是我朋友，他是中国人。 | zhè shì wǒ péngyou, tā shì Zhōngguó rén. | Este es mi amigo, que es chino. | This is my friend, he's Chinese.
+- 我有一个朋友，她叫安安。 | wǒ yǒu yī gè péngyou, tā jiào Ān'ān. | Tengo una amiga que se llama Ana. | I have a friend called Ana.
+- 他有两只猫，它们都很小。 | tā yǒu liǎng zhī māo, tāmen dōu hěn xiǎo. | Tiene dos gatos, los dos muy pequeños. | He has two cats, and both are very small.
+= El perro de Xiao Gao | Xiao Gao's dog
+> 安安 | 小高，那是你的狗吗？ | Xiǎo Gāo, nà shì nǐ de gǒu ma? | Xiao Gao, ¿ese es tu perro? | Xiao Gao, is that your dog?
+> 小高 | 是，它很小，两岁。 | shì, tā hěn xiǎo, liǎng suì. | Sí, es pequeño, tiene dos años. | Yes, he's little, he's two.
+> 安安 | 它叫什么名字？ | tā jiào shénme míngzi? | ¿Cómo se llama? | What's his name?
+> 小高 | 它叫小九。你有狗吗？ | tā jiào Xiǎo Jiǔ. nǐ yǒu gǒu ma? | Se llama Xiao Jiu. ¿Tú tienes perro? | He's called Xiao Jiu. Do you have a dog?
+> 安安 | 没有，我朋友有两只猫。 | méiyǒu, wǒ péngyou yǒu liǎng zhī māo. | No, un amigo mío tiene dos gatos. | No, a friend of mine has two cats.
+> 小高 | 他是你的男朋友吗？ | tā shì nǐ de nánpéngyou ma? | ¿Es tu novio? | Is he your boyfriend?
+> 安安 | 不是！我没有男朋友。 | bù shì! wǒ méiyǒu nánpéngyou. | ¡No! No tengo novio. | No! I don't have a boyfriend.
+
+@ 8 | 书 | Tus cosas | Your things | Señalar cosas y decir de quién son | Point at things and say whose they are
++ 书 本 桌子 椅子 杯子 手机 电脑 东西 这个 那个 哪个 新
+# 10 12 | 这 / 那 / 哪 + 个 + cosa | Este, ese, cuál | This one, that one, which one | «Este vaso» también lleva clasificador: 这个杯子. Sin la cosa detrás, 这个 es «este» y 哪个, «cuál». | "This cup" also takes a measure word: 这个杯子. On its own, 这个 is "this one" and 哪个 is "which one".
+- 这个杯子是谁的？ | zhège bēizi shì shéi de? | ¿De quién es este vaso? | Whose cup is this?
+- 那本书是我的。 | nà běn shū shì wǒ de. | Ese libro es mío. | That book is mine.
+- 你的手机是哪个？ | nǐ de shǒujī shì nǎge? | ¿Cuál es tu celular? | Which phone is yours?
+# 12 | número + 本 + libro | Los libros llevan 本 | Books take 本 | 本 es el clasificador de libros y cuadernos. | 本 is the measure word for books and notebooks.
+- 我有三本书。 | wǒ yǒu sān běn shū. | Tengo tres libros. | I have three books.
+- 这是一本新书。 | zhè shì yī běn xīn shū. | Este es un libro nuevo. | This is a new book.
+- 你有几本书？ | nǐ yǒu jǐ běn shū? | ¿Cuántos libros tienes? | How many books do you have?
+# 8 48 | 什么 + cosa | Qué cosa | What kind of thing | 什么 también va delante de la cosa: 什么书 es «qué libro». | 什么 also goes before the thing: 什么书 is "what book".
+- 这是什么东西？ | zhè shì shénme dōngxi? | ¿Qué cosa es esta? | What is this thing?
+- 你有什么书？ | nǐ yǒu shénme shū? | ¿Qué libros tienes? | What books do you have?
+- 那是什么茶？ | nà shì shénme chá? | ¿Qué té es ese? | What tea is that?
+= ¿De quién es? | Whose is it?
+> 小高 | 这个手机是谁的？ | zhège shǒujī shì shéi de? | ¿De quién es este celular? | Whose phone is this?
+> 安安 | 是我的，是新手机。 | shì wǒ de, shì xīn shǒujī. | Es mío, es nuevo. | It's mine, it's a new phone.
+> 小高 | 那本书呢？ | nà běn shū ne? | ¿Y ese libro? | And that book?
+> 安安 | 那本书不是我的，是李老师的。 | nà běn shū bù shì wǒ de, shì Lǐ lǎoshī de. | Ese libro no es mío, es de la profesora Li. | That book isn't mine, it's Ms. Li's.
+> 小高 | 哪个杯子是你的？ | nǎge bēizi shì nǐ de? | ¿Cuál vaso es el tuyo? | Which cup is yours?
+> 安安 | 这个。那个电脑是你的吗？ | zhège. nàge diànnǎo shì nǐ de ma? | Este. ¿Esa computadora es tuya? | This one. Is that computer yours?
+> 小高 | 是，那个新电脑是我的。 | shì, nàge xīn diànnǎo shì wǒ de. | Sí, esa computadora nueva es mía. | Yes, that new computer is mine.
+
+@ 9 | 月 | La fecha | The date | Decir qué día es hoy, ayer y mañana | Say what day today, yesterday and tomorrow are
++ 今天 明天 昨天 年 月 日 号 星期 星期日 星期天 今年 去年 明年
+# 69 14 | 月 + 号 | Del mes al día | Month first, then day | La fecha va de lo grande a lo pequeño: año, mes, día. Los meses son números: 一月 es enero. El día es 号 al hablar y 日 por escrito. | Dates go from big to small: year, month, day. Months are numbers: 一月 is January. The day is 号 in speech and 日 in writing.
+- 今天十二月二十四号。 | jīntiān shí'èr yuè èrshísì hào. | Hoy es 24 de diciembre. | Today is December 24.
+- 今天几月几号？ | jīntiān jǐ yuè jǐ hào? | ¿Qué fecha es hoy? | What's the date today?
+- 明天是一月一日。 | míngtiān shì yī yuè yī rì. | Mañana es 1 de enero. | Tomorrow is January 1.
+# 44 36 | día + 星期 + número | Los días de la semana | Days of the week | De lunes a sábado son 星期 con un número: 星期一 es lunes. El domingo es 星期日 o 星期天. No hace falta 是, salvo para negar. | Monday to Saturday are 星期 plus a number: 星期一 is Monday. Sunday is 星期日 or 星期天. 是 is only needed for the negative.
+- 今天星期三。 | jīntiān xīngqī sān. | Hoy es miércoles. | Today is Wednesday.
+- 昨天星期几？ | zuótiān xīngqī jǐ? | ¿Qué día fue ayer? | What day was yesterday?
+- 明天不是星期天。 | míngtiān bù shì xīngqītiān. | Mañana no es domingo. | Tomorrow isn't Sunday.
+# 14 | 去年 / 今年 / 明年 | Este año y el que viene | This year and next year | 今 es «este» y 明, «el que viene», para días y años. Lo pasado cambia: 昨天 «ayer», 去年 «el año pasado». | 今 is "this" and 明 is "next", for days and years. The past differs: 昨天 "yesterday", 去年 "last year".
+- 我今年二十岁。 | wǒ jīnnián èrshí suì. | Este año tengo veinte años. | I'm twenty this year.
+- 去年他十九岁。 | qùnián tā shíjiǔ suì. | El año pasado él tenía diecinueve. | He was nineteen last year.
+- 我弟弟明年九岁。 | wǒ dìdi míngnián jiǔ suì. | Mi hermanito cumple nueve el próximo año. | My little brother will be nine next year.
+= ¿Qué día es hoy? | What day is it?
+> 安安 | 今天几月几号？ | jīntiān jǐ yuè jǐ hào? | ¿Qué fecha es hoy? | What's the date today?
+> 小高 | 今天十二月二十号。 | jīntiān shí'èr yuè èrshí hào. | Hoy es 20 de diciembre. | It's December 20.
+> 安安 | 明天星期几？ | míngtiān xīngqī jǐ? | ¿Qué día es mañana? | What day is tomorrow?
+> 小高 | 明天星期一。 | míngtiān xīngqī yī. | Mañana es lunes. | Tomorrow is Monday.
+> 安安 | 今天是星期天！ | jīntiān shì xīngqītiān! | ¡Hoy es domingo! | Today is Sunday!
+> 小高 | 是，请坐，我们喝茶。 | shì, qǐng zuò, wǒmen hē chá. | Sí. Siéntate, tomemos té. | Yes. Sit down, let's have tea.
+
+@ 10 | 点 | La hora | The time | Decir la hora y contar tu día | Tell the time and describe your day
++ 现在 点 分 半 早上 上午 中午 下午 晚上 时候 起床 睡觉
+# 70 14 | número + 点 + número + 分 | La hora | Telling the time | 点 marca la hora, 分 los minutos y 半 la media. Las dos son 两点, no 二点. | 点 marks the hour, 分 the minutes and 半 the half hour. Two o'clock is 两点, not 二点.
+- 现在两点。 | xiànzài liǎng diǎn. | Son las dos. | It's two o'clock.
+- 现在九点二十分。 | xiànzài jiǔ diǎn èrshí fēn. | Son las nueve y veinte. | It's nine twenty.
+- 现在十点半。 | xiànzài shí diǎn bàn. | Son las diez y media. | It's half past ten.
+# 40 | cuándo + verbo | El momento va antes de la acción | Time comes before the action | Cuándo pasa algo va antes del verbo, nunca al final: «yo a las siete me levanto». | When something happens goes before the verb, never at the end: "I at seven get up".
+- 我早上七点起床。 | wǒ zǎoshang qī diǎn qǐchuáng. | Me levanto a las siete de la mañana. | I get up at seven in the morning.
+- 他晚上十一点睡觉。 | tā wǎnshang shíyī diǎn shuìjiào. | Él se duerme a las once de la noche. | He goes to sleep at eleven at night.
+- 我们下午喝茶。 | wǒmen xiàwǔ hē chá. | Tomamos té por la tarde. | We drink tea in the afternoon.
+# 8 48 | 什么时候 / 几点 + verbo | Cuándo | When | «Cuándo» es 什么时候, «qué momento», y también va antes del verbo. Para la hora exacta, 几点. | "When" is 什么时候, "what moment", and also goes before the verb. For the exact time, use 几点.
+- 你什么时候睡觉？ | nǐ shénme shíhou shuìjiào? | ¿Cuándo te duermes? | When do you go to sleep?
+- 你几点起床？ | nǐ jǐ diǎn qǐchuáng? | ¿A qué hora te levantas? | What time do you get up?
+- 你们什么时候喝茶？ | nǐmen shénme shíhou hē chá? | ¿Cuándo toman té? | When do you have tea?
+= ¿A qué hora te levantas? | What time do you get up?
+> 安安 | 现在几点？ | xiànzài jǐ diǎn? | ¿Qué hora es? | What time is it?
+> 小高 | 十点半。 | shí diǎn bàn. | Las diez y media. | Half past ten.
+> 安安 | 你早上几点起床？ | nǐ zǎoshang jǐ diǎn qǐchuáng? | ¿A qué hora te levantas? | What time do you get up in the morning?
+> 小高 | 我六点半起床。你呢？ | wǒ liù diǎn bàn qǐchuáng. nǐ ne? | A las seis y media. ¿Y tú? | At half past six. And you?
+> 安安 | 我上午九点起床，晚上十二点睡觉。 | wǒ shàngwǔ jiǔ diǎn qǐchuáng, wǎnshang shí'èr diǎn shuìjiào. | Me levanto a las nueve y me duermo a las doce. | I get up at nine and go to sleep at midnight.
+> 小高 | 你中午睡觉吗？ | nǐ zhōngwǔ shuìjiào ma? | ¿Duermes al mediodía? | Do you nap at noon?
+> 安安 | 我中午不睡觉。 | wǒ zhōngwǔ bù shuìjiào. | No, al mediodía no duermo. | No, I don't sleep at noon.
+
+@ 11 | 在 | Dónde está | Where it is | Preguntar y decir dónde está algo | Ask and say where something is
++ 在 哪儿 哪里 这儿 那儿 这里 那里 上 下 里 边 房间 学校
+# 10 8 | quién / qué + 在 + lugar | Estar en | Being somewhere | «Estar en» es 在. 这儿 y 这里 son «aquí», 那儿 y 那里 «allí», 哪儿 y 哪里 «dónde»; con 儿 se oye más en el norte de China. | "To be at" is 在. 这儿 and 这里 are "here", 那儿 and 那里 "there", 哪儿 and 哪里 "where"; the 儿 forms are more common in northern China.
+- 你在哪儿？ | nǐ zài nǎr? | ¿Dónde estás? | Where are you?
+- 我在学校。 | wǒ zài xuéxiào. | Estoy en la escuela. | I'm at school.
+- 老师不在这儿。 | lǎoshī bù zài zhèr. | La profesora no está aquí. | The teacher isn't here.
+# 3 34 | cosa + 上 / 里 / 下边 | Encima, dentro, debajo | On, in, under | La posición va detrás de la cosa, al revés que en español: «mesa encima». 上 y 里 van solos; 下 suele llevar 边, «lado». | The position goes after the noun, the opposite of English: "table on". 上 and 里 stand alone; 下 usually takes 边, "side".
+- 书在桌子上。 | shū zài zhuōzi shàng. | El libro está en la mesa. | The book is on the table.
+- 猫在椅子下边。 | māo zài yǐzi xiàbiān. | El gato está debajo de la silla. | The cat is under the chair.
+- 手机在房间里。 | shǒujī zài fángjiān lǐ. | El celular está en el cuarto. | The phone is in the room.
+= ¿Dónde está mi celular? | Where's my phone?
+> 安安 | 我的手机在哪儿？ | wǒ de shǒujī zài nǎr? | ¿Dónde está mi celular? | Where's my phone?
+> 小高 | 在桌子上吗？ | zài zhuōzi shàng ma? | ¿Está en la mesa? | Is it on the table?
+> 安安 | 不在，桌子上有书和杯子。 | bù zài, zhuōzi shàng yǒu shū hé bēizi. | No, en la mesa hay libros y vasos. | No, there are books and cups on the table.
+> 小高 | 在房间里吗？ | zài fángjiān lǐ ma? | ¿Está en el cuarto? | Is it in the room?
+> 安安 | 不在房间里。 | bù zài fángjiān lǐ. | En el cuarto no está. | It's not in the room.
+> 小高 | 你的手机在那儿，在椅子下边！ | nǐ de shǒujī zài nàr, zài yǐzi xiàbiān! | ¡Tu celular está ahí, debajo de la silla! | Your phone is over there, under the chair!
+> 安安 | 谢谢！ | xièxie! | ¡Gracias! | Thank you!
+
+@ 12 | 去 | Por la ciudad | Around town | Preguntar por un lugar y entender dónde queda | Ask for a place and understand where it is
++ 请问 前 后 外 外边 这边 那边 商店 书店 医院 饭店 去
+# 55 | lugar + 有 + cosa | Hay | There is | Para decir que hay algo, primero va el lugar y luego 有. Se niega con 没有. Las tiendas y las empresas se cuentan con 家. | To say there is something, start with the place and then 有. The negative is 没有. Shops and companies are counted with 家.
+- 学校里有一家书店。 | xuéxiào lǐ yǒu yī jiā shūdiàn. | En la escuela hay una librería. | There's a bookshop in the school.
+- 那边有商店吗？ | nàbiān yǒu shāngdiàn ma? | ¿Hay tiendas por allá? | Are there any shops over there?
+- 这儿没有医院。 | zhèr méiyǒu yīyuàn. | Aquí no hay hospital. | There's no hospital here.
+# 54 | lugar + 是 + cosa | Lo que está ahí es… | What's there is… | 有 dice que algo existe; 是 dice qué es lo que ocupa ese lugar. | 有 says that something exists; 是 says what it is that stands there.
+- 前边是医院。 | qiánbiān shì yīyuàn. | Lo de adelante es el hospital. | The hospital is up ahead.
+- 学校后边是饭店。 | xuéxiào hòubiān shì fàndiàn. | Detrás de la escuela hay un restaurante. | Behind the school is a restaurant.
+- 那边是什么？ | nàbiān shì shénme? | ¿Qué hay allá? | What's over there?
+# 2 3 | 前 / 后 / 外 / 里 + 边 | El lado de… | The side of… | 边 («lado») convierte una dirección en un lugar: 前边 adelante, 后边 atrás, 里边 adentro, 外边 afuera. | 边 ("side") turns a direction into a place: 前边 in front, 后边 behind, 里边 inside, 外边 outside.
+- 商店在学校前边。 | shāngdiàn zài xuéxiào qiánbiān. | La tienda está enfrente de la escuela. | The shop is in front of the school.
+- 狗在外边。 | gǒu zài wàibian. | El perro está afuera. | The dog is outside.
+- 猫在房间里边。 | māo zài fángjiān lǐbiān. | El gato está dentro del cuarto. | The cat is inside the room.
+# 30 | 去 + lugar | Ir a un lugar | Going somewhere | 去 va directo con el lugar, sin «a». | 去 goes straight to the place, with no "to".
+- 你去哪儿？ | nǐ qù nǎr? | ¿Adónde vas? | Where are you going?
+- 我去书店。 | wǒ qù shūdiàn. | Voy a la librería. | I'm going to the bookshop.
+- 明天我们去北京。 | míngtiān wǒmen qù Běijīng. | Mañana vamos a Beijing. | Tomorrow we're going to Beijing.
+= En la calle | On the street
+> 安安 | 请问，医院在哪儿？ | qǐngwèn, yīyuàn zài nǎr? | Disculpe, ¿dónde está el hospital? | Excuse me, where is the hospital?
+> 小王 | 在前边，学校后边是医院。 | zài qiánbiān, xuéxiào hòubiān shì yīyuàn. | Adelante; detrás de la escuela está el hospital. | Up ahead; the hospital is behind the school.
+> 安安 | 这边有商店吗？ | zhèbiān yǒu shāngdiàn ma? | ¿Hay tiendas por aquí? | Are there any shops around here?
+> 小王 | 有，书店那边有一家商店。 | yǒu, shūdiàn nàbiān yǒu yī jiā shāngdiàn. | Sí, por la librería hay una. | Yes, there's one over by the bookshop.
+> 安安 | 谢谢您！ | xièxie nín! | ¡Muchas gracias! | Thank you very much!
+> 小王 | 不客气，再见！ | bù kèqi, zàijiàn! | De nada, ¡adiós! | You're welcome, goodbye!
+
+@ 13 | 饭 | La comida | Food | Decir qué comes y qué bebes | Say what you eat and drink
++ 吃 饭 米饭 面条儿 包子 饺子 菜 鸡蛋 面包 苹果 水果 牛奶
+& 杯 | bēi
+# 49 | verbo + 不 + verbo | ¿Sí o no? | Yes or no? | Otra forma de preguntar: dices el verbo y enseguida su negación. Con 有 es 有没有. No lleva 吗. | Another way to ask: say the verb and then its negative. With 有 it's 有没有. No 吗.
+- 你吃不吃饺子？ | nǐ chī bù chī jiǎozi? | ¿Comes jiaozi? | Do you eat dumplings?
+- 这是不是牛奶？ | zhè shì bù shì niúnǎi? | ¿Esto es leche? | Is this milk?
+- 你们有没有包子？ | nǐmen yǒu méiyǒu bāozi? | ¿Tienen baozi? | Do you have steamed buns?
+# 13 | número + 杯 + bebida | Un vaso de… | A glass of… | El recipiente sirve de clasificador: 杯子 es el vaso y 一杯, «un vaso de». | The container works as the measure word: 杯子 is the cup and 一杯 is "a cup of".
+- 我喝一杯牛奶。 | wǒ hē yī bēi niúnǎi. | Tomo un vaso de leche. | I'm having a glass of milk.
+- 请喝杯茶。 | qǐng hē bēi chá. | Toma una taza de té. | Please have a cup of tea.
+- 他早上喝两杯水。 | tā zǎoshang hē liǎng bēi shuǐ. | Él toma dos vasos de agua por la mañana. | He drinks two glasses of water in the morning.
+# 30 38 | 吃饭 | Comer, así nada más | Just eating | 饭 es arroz cocido y también «comida». Si no dices qué comes, el chino pone 吃饭. | 饭 is cooked rice and also "a meal". If you don't say what you're eating, Chinese says 吃饭.
+- 我们去吃饭。 | wǒmen qù chī fàn. | Vamos a comer. | We're going to eat.
+- 你几点吃饭？ | nǐ jǐ diǎn chī fàn? | ¿A qué hora comes? | What time do you eat?
+- 我中午吃米饭和菜。 | wǒ zhōngwǔ chī mǐfàn hé cài. | Al mediodía como arroz y verduras. | At noon I eat rice and vegetables.
+= ¿Qué desayunas? | What do you have for breakfast?
+> 小高 | 你早上吃什么？ | nǐ zǎoshang chī shénme? | ¿Qué comes por la mañana? | What do you eat in the morning?
+> 安安 | 我吃面包和鸡蛋，喝一杯牛奶。 | wǒ chī miànbāo hé jīdàn, hē yī bēi niúnǎi. | Como pan y huevo, y tomo un vaso de leche. | I have bread and eggs, and a glass of milk.
+> 小高 | 你不吃包子吗？ | nǐ bù chī bāozi ma? | ¿No comes baozi? | Don't you eat steamed buns?
+> 安安 | 我家没有包子。你呢？ | wǒ jiā méiyǒu bāozi. nǐ ne? | En mi casa no hay baozi. ¿Y tú? | We don't have steamed buns at home. And you?
+> 小高 | 我早上吃包子，中午吃面条儿。 | wǒ zǎoshang chī bāozi, zhōngwǔ chī miàntiáor. | En la mañana como baozi y al mediodía, fideos. | Steamed buns in the morning and noodles at noon.
+> 安安 | 你吃不吃水果？ | nǐ chī bù chī shuǐguǒ? | ¿Comes fruta? | Do you eat fruit?
+> 小高 | 吃，这个苹果很大，请吃！ | chī, zhège píngguǒ hěn dà, qǐng chī! | Sí. Esta manzana está grande, ¡cómetela! | Yes. This apple is big, have it!
+
+@ 14 | 要 | En el restaurante | At the restaurant | Pedir comida, proponer algo y decir qué tal está | Order food, suggest something and say how it tastes
++ 想 要 不要 还 些 一些 一点儿 好吃 太 了 吧 怎么样
+# 5 | 想 / 要 + verbo | Querer | Wanting | 想 es «tener ganas de». 要 es más firme, «quiero», y sirve para pedir. «No quiero» es 不想. | 想 is "would like to". 要 is firmer, "I want", and is used to order. "I don't want to" is 不想.
+- 我想吃饺子。 | wǒ xiǎng chī jiǎozi. | Tengo ganas de comer jiaozi. | I'd like to eat dumplings.
+- 我要一杯茶。 | wǒ yào yī bēi chá. | Quiero una taza de té. | I want a cup of tea.
+- 你想不想喝水？ | nǐ xiǎng bù xiǎng hē shuǐ? | ¿Quieres tomar agua? | Do you want some water?
+# 20 | 不要 + verbo | No lo hagas | Don't do it | 不要 delante de un verbo es una prohibición o un consejo: «no…». Delante de una cosa, solo «no quiero». | 不要 before a verb is a warning or advice: "don't…". Before a thing it just means "I don't want".
+- 不要坐这儿。 | bùyào zuò zhèr. | No te sientes aquí. | Don't sit here.
+- 不要喝那杯水。 | bùyào hē nà bēi shuǐ. | No tomes esa agua. | Don't drink that water.
+- 我不要米饭，谢谢。 | wǒ bùyào mǐfàn, xièxie. | No quiero arroz, gracias. | I don't want rice, thank you.
+# 19 61 | 还 + verbo | Y además | Also, as well | 还 suma algo más a lo que ya dijiste. Va antes del verbo o del adjetivo. | 还 adds something to what you've said. It goes before the verb or adjective.
+- 我要米饭，还要一个菜。 | wǒ yào mǐfàn, hái yào yī gè cài. | Quiero arroz y además un platillo. | I want rice, and a dish as well.
+- 你还想吃什么？ | nǐ hái xiǎng chī shénme? | ¿Qué más quieres comer? | What else would you like to eat?
+- 这个饭店很大，还很新。 | zhège fàndiàn hěn dà, hái hěn xīn. | Este restaurante es grande y además nuevo. | This restaurant is big, and new too.
+# 15 51 | 太 + adjetivo + 了 | ¡Qué…! o demasiado | So…! or too… | 太…了 sirve para entusiasmarte y para quejarte: el contexto dice cuál. | 太…了 works for excitement and for complaints: the context tells which.
+- 太好了！ | tài hǎo le! | ¡Qué bien! | That's great!
+- 这个菜太好吃了！ | zhège cài tài hǎochī le! | ¡Este platillo está riquísimo! | This dish is so good!
+- 这个杯子太小了。 | zhège bēizi tài xiǎo le. | Este vaso es demasiado pequeño. | This cup is too small.
+# 26 | … 吧 | Proponer | Suggesting | 吧 al final suaviza la frase y la vuelve propuesta: «vamos a…», «¿y si…?». | 吧 at the end softens the sentence into a suggestion: "let's…", "how about…".
+- 我们吃饭吧。 | wǒmen chī fàn ba. | Vamos a comer. | Let's eat.
+- 喝一点儿茶吧。 | hē yīdiǎnr chá ba. | Toma un poco de té. | Have a little tea.
+- 明天去吧。 | míngtiān qù ba. | Mejor vamos mañana. | Let's go tomorrow.
+= Una comida | A meal
+> 小高 | 你想吃什么？ | nǐ xiǎng chī shénme? | ¿Qué quieres comer? | What would you like to eat?
+> 安安 | 我想吃饺子。你呢？ | wǒ xiǎng chī jiǎozi. nǐ ne? | Quiero comer jiaozi. ¿Y tú? | I'd like dumplings. And you?
+> 小高 | 我要面条儿，还要一些菜。 | wǒ yào miàntiáor, hái yào yīxiē cài. | Quiero fideos y además unas verduras. | I want noodles, and some vegetables too.
+> 安安 | 喝一点儿茶吧。 | hē yīdiǎnr chá ba. | Tomemos un poco de té. | Let's have some tea.
+> 小高 | 好！饺子怎么样？ | hǎo! jiǎozi zěnmeyàng? | ¡Bueno! ¿Qué tal los jiaozi? | OK! How are the dumplings?
+> 安安 | 太好吃了！ | tài hǎochī le! | ¡Están riquísimos! | They're delicious!
+> 小高 | 你还要吗？ | nǐ hái yào ma? | ¿Quieres más? | Do you want more?
+> 安安 | 不要了，谢谢。 | bùyào le, xièxie. | Ya no, gracias. | No more, thank you.
+
+@ 15 | 钱 | Comprar | Shopping | Preguntar un precio, regatear y pagar | Ask for a price, haggle and pay
++ 买 卖 多少 钱 块 元 百 千 零 贵 便宜 店
+# 67 | número + 块（钱） | Los precios | Prices | Al hablar se dice 块; en las etiquetas verás 元. El 钱 del final se puede quitar. | In speech people say 块; on price tags you'll see 元. The final 钱 is optional.
+- 这个多少钱？ | zhège duōshao qián? | ¿Cuánto cuesta este? | How much is this?
+- 苹果八块钱。 | píngguǒ bā kuài qián. | Las manzanas cuestan ocho yuanes. | The apples are eight yuan.
+- 那本书二十四元。 | nà běn shū èrshísì yuán. | Ese libro cuesta veinticuatro yuanes. | That book is twenty-four yuan.
+# 11 | 千 + 百 + 零 | Cien, mil y el cero | Hundreds, thousands and zero | 百 es cien y 千, mil. Un cero en medio se dice: 105 es 一百零五. | 百 is a hundred and 千 a thousand. A zero in the middle is said aloud: 105 is 一百零五.
+- 这个手机两千块。 | zhège shǒujī liǎng qiān kuài. | Este celular cuesta dos mil yuanes. | This phone is two thousand yuan.
+- 那本书一百零五块。 | nà běn shū yī bǎi líng wǔ kuài. | Ese libro cuesta ciento cinco yuanes. | That book is a hundred and five yuan.
+- 我有三百块钱。 | wǒ yǒu sān bǎi kuài qián. | Tengo trescientos yuanes. | I have three hundred yuan.
+# 8 48 | 几 + 个 / 多少 | ¿Pocos o muchos? | A few or many? | 几 espera menos de diez y lleva clasificador; 多少 vale para cualquier cantidad y no lo necesita. | 几 expects fewer than ten and takes a measure word; 多少 works for any amount and doesn't need one.
+- 你有多少钱？ | nǐ yǒu duōshao qián? | ¿Cuánto dinero tienes? | How much money do you have?
+- 你们学校有多少学生？ | nǐmen xuéxiào yǒu duōshao xuéshēng? | ¿Cuántos estudiantes hay en su escuela? | How many students are there in your school?
+- 你买几个苹果？ | nǐ mǎi jǐ gè píngguǒ? | ¿Cuántas manzanas compras? | How many apples are you buying?
+= Comprar fruta | Buying fruit
+> 安安 | 你们卖苹果吗？ | nǐmen mài píngguǒ ma? | ¿Venden manzanas? | Do you sell apples?
+> 小王 | 卖，五块钱一个。 | mài, wǔ kuài qián yī gè. | Sí, a cinco yuanes cada una. | Yes, five yuan each.
+> 安安 | 太贵了！便宜一点儿吧。 | tài guì le! piányi yīdiǎnr ba. | ¡Muy caras! Déjemelas más baratas. | Too expensive! Make it a bit cheaper.
+> 小王 | 你买几个？ | nǐ mǎi jǐ gè? | ¿Cuántas compras? | How many are you buying?
+> 安安 | 我买十个。 | wǒ mǎi shí gè. | Compro diez. | I'll take ten.
+> 小王 | 四十块，怎么样？ | sìshí kuài, zěnmeyàng? | Cuarenta, ¿qué te parece? | Forty yuan, how about that?
+> 安安 | 好，谢谢！ | hǎo, xièxie! | Bien, ¡gracias! | OK, thank you!
+
+@ 16 | 衣 | Ropa y regalos | Clothes and gifts | Dar algo, pedirlo y decir que te gusta | Give something, ask for it and say you like it
++ 衣服 穿 件 漂亮 好看 真 非常 喜欢 给 这些 那些 哪些 女士 先生
+# 58 | 给 + persona + cosa | Dar algo a alguien | Giving someone something | Primero a quién y después qué, sin «a». | First to whom and then what, with no "to".
+- 妈妈给我一件衣服。 | māma gěi wǒ yī jiàn yīfu. | Mamá me da una prenda. | Mum gives me a piece of clothing.
+- 请给我一杯水。 | qǐng gěi wǒ yī bēi shuǐ. | Dame un vaso de agua, por favor. | Please give me a glass of water.
+- 朋友给他一本书。 | péngyou gěi tā yī běn shū. | Un amigo le da un libro. | A friend gives him a book.
+# 15 51 | 真 / 非常 + adjetivo | De verdad y muchísimo | Really and extremely | 非常 es «muy, muchísimo». 真 es «de verdad» y suele ir en exclamaciones. Ocupan el lugar de 很. | 非常 is "extremely". 真 is "really" and is mostly for exclamations. They take the place of 很.
+- 这件衣服真漂亮！ | zhè jiàn yīfu zhēn piàoliang! | ¡Qué bonita es esta ropa! | These clothes are really pretty!
+- 我非常喜欢那本书。 | wǒ fēicháng xǐhuan nà běn shū. | Ese libro me gusta muchísimo. | I like that book very much.
+- 你的猫真好看！ | nǐ de māo zhēn hǎokàn! | ¡Qué lindo es tu gato! | Your cat is really pretty!
+# 12 10 | 件 + ropa / 这些 + cosas | Una prenda y varias | One item and several | 件 es el clasificador de la ropa. 这些 y 那些 son «estos» y «esos», y no llevan número. | 件 is the measure word for clothes. 这些 and 那些 are "these" and "those", and take no number.
+- 你穿这件衣服很漂亮。 | nǐ chuān zhè jiàn yīfu hěn piàoliang. | Esta ropa te queda muy bonita. | You look lovely in this.
+- 这些衣服都很贵。 | zhèxiē yīfu dōu hěn guì. | Toda esta ropa es cara. | All these clothes are expensive.
+- 哪些书是你的？ | nǎxiē shū shì nǐ de? | ¿Cuáles libros son tuyos? | Which books are yours?
+# 29 | apellido + 先生 / 女士 | Señor y señora | Mr. and Ms. | El apellido va primero y el trato después: 王先生 es «el señor Wang». | The surname comes first and the title after: 王先生 is "Mr. Wang".
+- 王先生，您好！ | Wáng xiānsheng, nín hǎo! | ¡Hola, señor Wang! | Hello, Mr. Wang!
+- 李女士在家吗？ | Lǐ nǚshì zài jiā ma? | ¿Está en casa la señora Li? | Is Ms. Li at home?
+- 高先生是我们的老师。 | Gāo xiānsheng shì wǒmen de lǎoshī. | El señor Gao es nuestro profesor. | Mr. Gao is our teacher.
+= Un regalo | A gift
+> 小高 | 安安，这件衣服给你。 | Ān'ān, zhè jiàn yīfu gěi nǐ. | Ana, esta ropa es para ti. | Ana, this is for you.
+> 安安 | 给我吗？真漂亮！ | gěi wǒ ma? zhēn piàoliang! | ¿Para mí? ¡Qué bonita! | For me? It's so pretty!
+> 小高 | 你喜欢吗？ | nǐ xǐhuan ma? | ¿Te gusta? | Do you like it?
+> 安安 | 非常喜欢！谢谢你。 | fēicháng xǐhuan! xièxie nǐ. | ¡Muchísimo! Gracias. | I love it! Thank you.
+> 小高 | 那些书是给谁的？ | nàxiē shū shì gěi shéi de? | ¿Para quién son esos libros? | Who are those books for?
+> 安安 | 是给李女士的。 | shì gěi Lǐ nǚshì de. | Son para la señora Li. | They're for Ms. Li.
+
+@ 17 | 歌 | Lo que te gusta | What you like | Hablar de tus gustos y dar tu opinión | Talk about what you like and give your opinion
++ 爱 听 歌 唱 好听 看 电影 电影院 电视 玩 好玩儿 觉得 也
+# 38 37 | 喜欢 / 爱 + verbo | Gustar | Liking | Quien gusta de algo es el sujeto: 我喜欢… es «yo gusto de…». Detrás puede ir una cosa o una acción. | The person who likes is the subject, as in English. A thing or an action can follow.
+- 我喜欢看电影。 | wǒ xǐhuan kàn diànyǐng. | Me gusta ver películas. | I like watching films.
+- 爸爸爱听歌。 | bàba ài tīng gē. | A papá le encanta oír canciones. | Dad loves listening to songs.
+- 你喜欢玩什么？ | nǐ xǐhuan wán shénme? | ¿A qué te gusta jugar? | What do you like to play?
+# 19 60 | 也 + verbo | También | Also | 也 va siempre antes del verbo, nunca al final de la frase. | 也 always goes before the verb, never at the end of the sentence.
+- 我也喜欢唱歌。 | wǒ yě xǐhuan chàng gē. | A mí también me gusta cantar. | I like singing too.
+- 她爱吃水果，我也爱吃。 | tā ài chī shuǐguǒ, wǒ yě ài chī. | A ella le encanta la fruta, y a mí también. | She loves fruit, and so do I.
+- 他也不看电视。 | tā yě bù kàn diànshì. | Él tampoco ve la tele. | He doesn't watch TV either.
+# 31 | 觉得 + frase | Dar tu opinión | Giving your opinion | 觉得 es «me parece que». Detrás va la frase completa, sin «que». | 觉得 is "I think". A full sentence follows, with no "that".
+- 我觉得这个电影很好看。 | wǒ juéde zhège diànyǐng hěn hǎokàn. | Me parece que esta película es muy buena. | I think this film is very good.
+- 你觉得怎么样？ | nǐ juéde zěnmeyàng? | ¿Qué te parece? | What do you think?
+- 她觉得学校很好玩儿。 | tā juéde xuéxiào hěn hǎowánr. | A ella la escuela le parece divertida. | She thinks school is fun.
+# 29 | 好 + 吃 / 看 / 听 | Rico, bonito, agradable | Good to eat, see, hear | 好 delante de un verbo dice que da gusto hacerlo: 好吃 rico, 好看 bonito, 好听 agradable de oír. | 好 before a verb says it's nice to do: 好吃 tasty, 好看 good-looking, 好听 nice to hear.
+- 她的歌很好听。 | tā de gē hěn hǎotīng. | Sus canciones son muy bonitas. | Her songs are lovely.
+- 这个菜不好吃。 | zhège cài bù hǎochī. | Este platillo no está rico. | This dish isn't tasty.
+- 那件衣服很好看。 | nà jiàn yīfu hěn hǎokàn. | Esa ropa es muy bonita. | That outfit looks nice.
+= ¿Vamos al cine? | Shall we go to the cinema?
+> 安安 | 你喜欢看电影吗？ | nǐ xǐhuan kàn diànyǐng ma? | ¿Te gusta ver películas? | Do you like watching films?
+> 小高 | 喜欢。你呢？ | xǐhuan. nǐ ne? | Sí. ¿Y a ti? | Yes. And you?
+> 安安 | 我也喜欢。明天去电影院吧！ | wǒ yě xǐhuan. míngtiān qù diànyǐngyuàn ba! | A mí también. ¡Vamos al cine mañana! | Me too. Let's go to the cinema tomorrow!
+> 小高 | 好！看什么电影？ | hǎo! kàn shénme diànyǐng? | ¡Va! ¿Qué película vemos? | Great! What shall we see?
+> 安安 | 看中国电影，怎么样？ | kàn Zhōngguó diànyǐng, zěnmeyàng? | Una película china, ¿qué te parece? | A Chinese film, how about that?
+> 小高 | 太好了！几点去？ | tài hǎo le! jǐ diǎn qù? | ¡Qué bien! ¿A qué hora vamos? | Perfect! What time?
+> 安安 | 下午三点。 | xiàwǔ sān diǎn. | A las tres de la tarde. | Three in the afternoon.
+
+@ 18 | 做 | Al teléfono | On the phone | Llamar por teléfono y decir qué estás haciendo | Make a phone call and say what you're doing
++ 做 做饭 正在 电话 打电话 喂 说话 写 读 读书 字 事
+# 17 64 | 在 / 正在 + verbo | Estar haciendo | Doing it right now | 在 delante del verbo dice que la acción está en curso. 正在 insiste en «justo ahora». | 在 before the verb says the action is in progress. 正在 stresses "right now".
+- 妈妈在做饭。 | māma zài zuò fàn. | Mamá está cocinando. | Mum is cooking.
+- 他正在打电话。 | tā zhèngzài dǎ diànhuà. | Él está hablando por teléfono. | He's on the phone right now.
+- 你在做什么？ | nǐ zài zuò shénme? | ¿Qué estás haciendo? | What are you doing?
+# 65 66 | … 呢 | Otra forma de «estar haciendo» | Another way to say "-ing" | 呢 al final también marca lo que pasa en este momento, con 在 o sin él. | 呢 at the end also marks what's happening now, with or without 在.
+- 他在写字呢。 | tā zài xiě zì ne. | Él está escribiendo. | He's writing.
+- 我看书呢。 | wǒ kàn shū ne. | Estoy leyendo. | I'm reading.
+- 孩子们在玩呢。 | háizimen zài wán ne. | Los niños están jugando. | The children are playing.
+# 27 | 喂，… | Contestar el teléfono | Answering the phone | 喂 es el «¿bueno?» o «¿diga?» del teléfono. Al contestar suele decirse wéi, con el tono que sube. | 喂 is the "hello?" you say on the phone. When answering it's usually said wéi, with a rising tone.
+- 喂，你好！ | wèi, nǐ hǎo! | ¿Bueno? ¡Hola! | Hello? Hi!
+- 喂，请问李老师在吗？ | wèi, qǐngwèn Lǐ lǎoshī zài ma? | ¿Bueno? ¿Está la profesora Li? | Hello, is Ms. Li there, please?
+- 喂，是小高吗？ | wèi, shì Xiǎo Gāo ma? | ¿Bueno? ¿Eres Xiao Gao? | Hello, is that Xiao Gao?
+= Una llamada | A phone call
+> 安安 | 喂，小高，你在做什么？ | wèi, Xiǎo Gāo, nǐ zài zuò shénme? | ¿Bueno? Xiao Gao, ¿qué estás haciendo? | Hello, Xiao Gao, what are you doing?
+> 小高 | 我在看书呢。你呢？ | wǒ zài kàn shū ne. nǐ ne? | Estoy leyendo. ¿Y tú? | I'm reading. And you?
+> 安安 | 我正在做饭。 | wǒ zhèngzài zuò fàn. | Estoy cocinando. | I'm cooking right now.
+> 小高 | 你做什么菜？ | nǐ zuò shénme cài? | ¿Qué preparas? | What are you making?
+> 安安 | 我做饺子。你有事吗？ | wǒ zuò jiǎozi. nǐ yǒu shì ma? | Jiaozi. ¿Tienes algo que hacer? | Dumplings. Are you busy?
+> 小高 | 没有。我也想吃饺子！ | méiyǒu. wǒ yě xiǎng chī jiǎozi! | No. ¡Yo también quiero jiaozi! | No. I want dumplings too!
+
+@ 19 | 学 | Estudiar chino | Studying Chinese | Decir qué sabes hacer y pedir ayuda en clase | Say what you can do and ask for help in class
++ 学 学习 汉语 中文 汉字 说 会 问 问题 课 第 一下
+# 4 | 会 + verbo | Saber hacer | Knowing how to | 会 es saber hacer algo que se aprendió: hablar un idioma, escribir, cocinar. | 会 is being able to do something you learned: speak a language, write, cook.
+- 我会说中文。 | wǒ huì shuō Zhōngwén. | Sé hablar chino. | I can speak Chinese.
+- 你会写汉字吗？ | nǐ huì xiě Hànzì ma? | ¿Sabes escribir caracteres chinos? | Can you write Chinese characters?
+- 我不会做中国菜。 | wǒ bù huì zuò Zhōngguó cài. | No sé cocinar comida china. | I can't cook Chinese food.
+# 1 68 | 第 + número | Primero, segundo, tercero | First, second, third | 第 delante del número lo vuelve ordinal. | 第 before a number makes it ordinal.
+- 今天我们学第六课。 | jīntiān wǒmen xué dì liù kè. | Hoy estudiamos la lección seis. | Today we're studying lesson six.
+- 这是我的第一本中文书。 | zhè shì wǒ de dì yī běn Zhōngwén shū. | Este es mi primer libro en chino. | This is my first Chinese book.
+- 第二个问题是什么？ | dì èr gè wèntí shì shénme? | ¿Cuál es la segunda pregunta? | What's the second question?
+# 41 | verbo + 一下 | Un momento | Just a moment | 一下 después del verbo quita peso a lo que pides: «un poco», «un momento». | 一下 after the verb softens the request: "a bit", "for a moment".
+- 你看一下这个字。 | nǐ kàn yīxià zhège zì. | Mira un momento este carácter. | Take a look at this character.
+- 我想一下。 | wǒ xiǎng yīxià. | Déjame pensar un momento. | Let me think for a second.
+- 你问一下老师吧。 | nǐ wèn yīxià lǎoshī ba. | Pregúntale a la profesora. | Ask the teacher.
+= En clase de chino | In Chinese class
+> 李老师 | 你们会说中文吗？ | nǐmen huì shuō Zhōngwén ma? | ¿Saben hablar chino? | Can you speak Chinese?
+> 安安 | 我会说一点儿。 | wǒ huì shuō yīdiǎnr. | Hablo un poco. | I can speak a little.
+> 李老师 | 你会写汉字吗？ | nǐ huì xiě Hànzì ma? | ¿Sabes escribir caracteres? | Can you write characters?
+> 安安 | 会，我会写五十个字。 | huì, wǒ huì xiě wǔshí gè zì. | Sí, sé escribir cincuenta. | Yes, I can write fifty.
+> 李老师 | 真好！今天我们学习第三课。 | zhēn hǎo! jīntiān wǒmen xuéxí dì sān kè. | ¡Muy bien! Hoy estudiamos la lección tres. | Very good! Today we're studying lesson three.
+> 安安 | 老师，我有一个问题。 | lǎoshī, wǒ yǒu yī gè wèntí. | Profesora, tengo una pregunta. | Teacher, I have a question.
+> 李老师 | 好，你问吧。 | hǎo, nǐ wèn ba. | Claro, pregunta. | Sure, go ahead.
+
+@ 20 | 课 | La escuela | School | Contar qué estudias, dónde y a qué hora | Say what you study, where and when
++ 上课 下课 上学 同学 小学 小学生 中学 中学生 大学 大学生 小朋友 来
+# 56 | 来 / 去 + lugar + verbo | Para qué vas | What you're going for | La segunda acción es el motivo de la primera, sin decir «para». | The second action is the reason for the first, with no "to" or "for".
+- 我来中国学习汉语。 | wǒ lái Zhōngguó xuéxí Hànyǔ. | Vine a China a estudiar chino. | I've come to China to study Chinese.
+- 她去学校上课。 | tā qù xuéxiào shàngkè. | Ella va a la escuela a clase. | She goes to school for class.
+- 你来我家玩吧。 | nǐ lái wǒ jiā wán ba. | Ven a pasar el rato a mi casa. | Come over to my place.
+# 7 | 上 + … + 课 | Verbos que se parten | Verbs that split | 上课, 睡觉 y 唱歌 son un verbo con su objeto. Lo que agregas va en medio: 上中文课. | 上课, 睡觉 and 唱歌 are a verb plus its object. Anything you add goes in the middle: 上中文课.
+- 我们上午上中文课。 | wǒmen shàngwǔ shàng Zhōngwén kè. | Por la mañana tenemos clase de chino. | We have Chinese class in the morning.
+- 她在唱中国歌。 | tā zài chàng Zhōngguó gē. | Ella está cantando una canción china. | She's singing a Chinese song.
+- 你们几点下课？ | nǐmen jǐ diǎn xiàkè? | ¿A qué hora salen de clase? | What time does your class end?
+# 1 | 小 + apellido | Xiao Gao, Xiao Wang | Xiao Gao, Xiao Wang | 小 delante del apellido es un trato de confianza entre jóvenes. También está en 小学 «primaria» y 小朋友 «niño». | 小 before a surname is a friendly way to call someone young. It's also in 小学 "primary school" and 小朋友 "child".
+- 小高是大学生。 | Xiǎo Gāo shì dàxuéshēng. | Xiao Gao es universitario. | Xiao Gao is a university student.
+- 小王，你来吗？ | Xiǎo Wáng, nǐ lái ma? | Xiao Wang, ¿vienes? | Xiao Wang, are you coming?
+- 小朋友，你几岁？ | xiǎopéngyǒu, nǐ jǐ suì? | Niño, ¿cuántos años tienes? | Little one, how old are you?
+= ¿Qué estudias? | What do you study?
+> 小王 | 你来中国做什么？ | nǐ lái Zhōngguó zuò shénme? | ¿A qué viniste a China? | What brings you to China?
+> 安安 | 我来学习汉语，我是大学生。 | wǒ lái xuéxí Hànyǔ, wǒ shì dàxuéshēng. | Vine a estudiar chino, soy universitaria. | I came to study Chinese, I'm a university student.
+> 小王 | 你们几点上课？ | nǐmen jǐ diǎn shàngkè? | ¿A qué hora tienen clase? | What time is your class?
+> 安安 | 上午九点上课，十二点下课。 | shàngwǔ jiǔ diǎn shàngkè, shí'èr diǎn xiàkè. | Entramos a las nueve y salimos a las doce. | It starts at nine and ends at twelve.
+> 小王 | 你的同学都是大学生吗？ | nǐ de tóngxué dōu shì dàxuéshēng ma? | ¿Todos tus compañeros son universitarios? | Are all your classmates university students?
+> 安安 | 不都是，还有两个中学生。 | bù dōu shì, hái yǒu liǎng gè zhōngxuéshēng. | No todos, también hay dos de secundaria. | Not all, there are two secondary students as well.
+
+@ 21 | 工 | El trabajo | Work | Decir dónde trabajas y ponerte de acuerdo con alguien | Say where you work and make arrangements
++ 工作 公司 上班 下班 忙 能 可以 时间 知道 没事 回 住
+# 21 33 40 | 在 + lugar + verbo | El lugar va antes de la acción | Place comes before the action | Dónde se hace algo va delante del verbo: «yo en la empresa trabajo». | Where something is done goes before the verb: "I at the company work".
+- 我在公司工作。 | wǒ zài gōngsī gōngzuò. | Trabajo en una empresa. | I work at a company.
+- 她在大学学习。 | tā zài dàxué xuéxí. | Ella estudia en la universidad. | She studies at university.
+- 我们在家吃饭吧。 | wǒmen zài jiā chī fàn ba. | Comamos en casa. | Let's eat at home.
+# 6 4 | 可以 / 能 + verbo | Poder | Can and may | 可以 es tener permiso; 能, que las circunstancias lo permitan. Saber hacer algo es 会. | 可以 is having permission; 能 is being able to because circumstances allow it. Knowing how is 会.
+- 我可以坐这儿吗？ | wǒ kěyǐ zuò zhèr ma? | ¿Puedo sentarme aquí? | May I sit here?
+- 这儿不可以打电话。 | zhèr bù kěyǐ dǎ diànhuà. | Aquí no se puede hablar por teléfono. | You can't make calls here.
+- 明天你能来吗？ | míngtiān nǐ néng lái ma? | ¿Puedes venir mañana? | Can you come tomorrow?
+# 37 42 | 回 + lugar | Volver | Going back | 回 es regresar a un lugar que es tuyo: 回家 a casa, 回国 a tu país. Tampoco lleva «a». | 回 is returning to a place that is yours: 回家 home, 回国 to your country. No "to" needed.
+- 我六点回家。 | wǒ liù diǎn huí jiā. | Regreso a casa a las seis. | I go home at six.
+- 你什么时候回国？ | nǐ shénme shíhou huí guó? | ¿Cuándo regresas a tu país? | When are you going back to your country?
+- 他下午回公司。 | tā xiàwǔ huí gōngsī. | Él vuelve a la empresa por la tarde. | He's going back to the office this afternoon.
+= Después del trabajo | After work
+> 安安 | 小王，你在哪儿工作？ | Xiǎo Wáng, nǐ zài nǎr gōngzuò? | Xiao Wang, ¿dónde trabajas? | Xiao Wang, where do you work?
+> 小王 | 我在一家电脑公司工作。 | wǒ zài yī jiā diànnǎo gōngsī gōngzuò. | En una empresa de computadoras. | At a computer company.
+> 安安 | 你工作忙吗？ | nǐ gōngzuò máng ma? | ¿Tienes mucho trabajo? | Are you busy at work?
+> 小王 | 很忙，早上八点上班，晚上七点下班。 | hěn máng, zǎoshang bā diǎn shàngbān, wǎnshang qī diǎn xiàbān. | Sí, entro a las ocho y salgo a las siete. | Very, I start at eight and finish at seven.
+> 安安 | 你星期六有时间吗？ | nǐ xīngqī liù yǒu shíjiān ma? | ¿Tienes tiempo el sábado? | Do you have time on Saturday?
+> 小王 | 有，星期六我没事。 | yǒu, xīngqī liù wǒ méishì. | Sí, el sábado no tengo nada. | Yes, I'm free on Saturday.
+> 安安 | 你能来我家吃饭吗？ | nǐ néng lái wǒ jiā chī fàn ma? | ¿Puedes venir a comer a mi casa? | Can you come to my place for dinner?
+> 小王 | 可以！你住哪儿？ | kěyǐ! nǐ zhù nǎr? | ¡Claro! ¿Dónde vives? | Sure! Where do you live?
+
+@ 22 | 车 | Cómo llegar | Getting there | Decir en qué vas y preguntar cómo se hace algo | Say how you travel and ask how something is done
++ 到 车 火车 飞机 出租车 开 开车 怎么 超市 找 见
+# 57 | 坐 + transporte + 去 | En qué vas | How you travel | El medio va antes de 去. 坐 («sentarse») sirve para tren, avión y taxi; si tú manejas, 开车. | The means of transport comes before 去. 坐 ("sit") works for trains, planes and taxis; if you drive, 开车.
+- 我坐飞机去中国。 | wǒ zuò fēijī qù Zhōngguó. | Voy a China en avión. | I'm flying to China.
+- 她坐出租车去公司。 | tā zuò chūzūchē qù gōngsī. | Ella va a la empresa en taxi. | She takes a taxi to the office.
+- 我们开车去超市吧。 | wǒmen kāichē qù chāoshì ba. | Vamos al súper en coche. | Let's drive to the supermarket.
+# 8 48 | 怎么 + verbo | Cómo se hace | How to do it | 怎么 va pegado al verbo: 怎么去 «cómo ir», 怎么读 «cómo se lee». | 怎么 goes right before the verb: 怎么去 "how to get there", 怎么读 "how to read it".
+- 你怎么去学校？ | nǐ zěnme qù xuéxiào? | ¿Cómo vas a la escuela? | How do you get to school?
+- 这个字怎么读？ | zhège zì zěnme dú? | ¿Cómo se lee este carácter? | How do you read this character?
+- 饺子怎么做？ | jiǎozi zěnme zuò? | ¿Cómo se hacen los jiaozi? | How do you make dumplings?
+# 38 40 | 到 + lugar | Llegar | Arriving | 到 es llegar. La hora, como siempre, va antes. | 到 is to arrive. The time, as always, goes first.
+- 火车几点到？ | huǒchē jǐ diǎn dào? | ¿A qué hora llega el tren? | What time does the train arrive?
+- 我十点到学校。 | wǒ shí diǎn dào xuéxiào. | Llego a la escuela a las diez. | I get to school at ten.
+- 飞机下午到北京。 | fēijī xiàwǔ dào Běijīng. | El avión llega a Beijing por la tarde. | The plane gets to Beijing in the afternoon.
+= ¿Cómo vamos? | How do we get there?
+> 小高 | 明天我们怎么去北京？ | míngtiān wǒmen zěnme qù Běijīng? | ¿Cómo vamos mañana a Beijing? | How are we getting to Beijing tomorrow?
+> 安安 | 坐火车去吧。 | zuò huǒchē qù ba. | Vamos en tren. | Let's take the train.
+> 小高 | 火车几点到？ | huǒchē jǐ diǎn dào? | ¿A qué hora llega? | What time does it arrive?
+> 安安 | 下午两点到。你会开车吗？ | xiàwǔ liǎng diǎn dào. nǐ huì kāichē ma? | A las dos de la tarde. ¿Sabes manejar? | At two in the afternoon. Can you drive?
+> 小高 | 会，我没有车。 | huì, wǒ méiyǒu chē. | Sí, pero no tengo coche. | Yes, but I don't have a car.
+> 安安 | 没关系，明天上午见！ | méiguānxi, míngtiān shàngwǔ jiàn! | No importa, ¡nos vemos mañana en la mañana! | Never mind, see you tomorrow morning!
+
+@ 23 | 了 | Lo que hiciste | What you did | Contar lo que hiciste ayer y lo que no | Say what you did yesterday and what you didn't
++ 早饭 午饭 晚饭 白天 早 晚 再 一半 看见 听见
+& 没 | méi
+# 25 62 | verbo + 了 | Ya se hizo | It's done | 了 después del verbo dice que la acción se completó. | 了 after the verb says the action was completed.
+- 我买了一个面包。 | wǒ mǎi le yī gè miànbāo. | Compré un pan. | I bought a loaf of bread.
+- 你吃早饭了吗？ | nǐ chī zǎofàn le ma? | ¿Ya desayunaste? | Have you had breakfast?
+- 他看了三本书。 | tā kàn le sān běn shū. | Él leyó tres libros. | He read three books.
+# 20 | 没 + verbo | No se hizo | It didn't happen | Lo que no ocurrió se niega con 没, y entonces 了 desaparece. | For what didn't happen use 没, and then 了 disappears.
+- 我没吃午饭。 | wǒ méi chī wǔfàn. | No almorcé. | I didn't have lunch.
+- 昨天他没来。 | zuótiān tā méi lái. | Ayer él no vino. | He didn't come yesterday.
+- 我没听见。 | wǒ méi tīngjiàn. | No oí. | I didn't hear.
+# 18 | 再 + verbo | Otra vez | Once more | 再 es «otra vez» o «uno más», de algo que todavía no pasa. | 再 is "again" or "one more", for something that hasn't happened yet.
+- 请再说一下。 | qǐng zài shuō yīxià. | Dilo otra vez, por favor. | Please say it again.
+- 我想再买一本。 | wǒ xiǎng zài mǎi yī běn. | Quiero comprar otro. | I'd like to buy one more.
+- 再喝一杯吧！ | zài hē yī bēi ba! | ¡Tómate otra! | Have another cup!
+= ¿Qué hiciste ayer? | What did you do yesterday?
+> 小高 | 昨天你做什么了？ | zuótiān nǐ zuò shénme le? | ¿Qué hiciste ayer? | What did you do yesterday?
+> 安安 | 白天我去了商店，晚上看了电影。 | báitiān wǒ qù le shāngdiàn, wǎnshang kàn le diànyǐng. | De día fui a la tienda y en la noche vi una película. | I went to the shops during the day and saw a film at night.
+> 小高 | 你吃晚饭了吗？ | nǐ chī wǎnfàn le ma? | ¿Cenaste? | Did you have dinner?
+> 安安 | 没吃，太晚了。 | méi chī, tài wǎn le. | No, ya era muy tarde. | No, it was too late.
+> 小高 | 你看见我的书了吗？ | nǐ kànjiàn wǒ de shū le ma? | ¿Has visto mi libro? | Have you seen my book?
+> 安安 | 看见了，在桌子上。 | kànjiàn le, zài zhuōzi shàng. | Sí, está en la mesa. | Yes, it's on the table.
+> 小高 | 谢谢！我看了一半。 | xièxie! wǒ kàn le yībàn. | ¡Gracias! Llevo la mitad. | Thanks! I'm halfway through it.
+
+@ 24 | 雪 | El clima | The weather | Hablar del tiempo que hace y de lo que cambia | Talk about the weather and about what changes
++ 天气 天 热 冷 雨 下雨 雪 有点儿 有的 有些
+# 63 26 | … 了 | Algo cambió | Something changed | 了 al final de la frase avisa de una situación nueva: antes no, ahora sí. | 了 at the end of the sentence announces a new situation: it wasn't so before, now it is.
+- 下雨了！ | xiàyǔ le! | ¡Está lloviendo! | It's raining!
+- 天气冷了。 | tiānqì lěng le. | Ya hace frío. | The weather has turned cold.
+- 八点了，起床吧。 | bā diǎn le, qǐchuáng ba. | Ya son las ocho, levántate. | It's eight o'clock, time to get up.
+# 15 | 有点儿 + adjetivo | Un poco (y no me gusta) | A bit (and I don't like it) | 有点儿 va antes del adjetivo y suena a queja leve. 一点儿 va después y pide o compara: 便宜一点儿. | 有点儿 goes before the adjective and sounds like a mild complaint. 一点儿 goes after and asks or compares: 便宜一点儿.
+- 今天有点儿冷。 | jīntiān yǒudiǎnr lěng. | Hoy hace un poco de frío. | It's a bit cold today.
+- 这件衣服有点儿贵。 | zhè jiàn yīfu yǒudiǎnr guì. | Esta ropa está un poco cara. | This is a bit expensive.
+- 我有点儿忙。 | wǒ yǒudiǎnr máng. | Estoy un poco ocupado. | I'm a bit busy.
+# 10 | 有的 … ，有的 … | Unos sí y otros no | Some do, some don't | 有的 y 有些 son «algunos». Repetido, 有的…有的… es «unos…, otros…». | 有的 and 有些 are "some". Repeated, 有的…有的… is "some…, others…".
+- 有的人喜欢热，有的人喜欢冷。 | yǒude rén xǐhuan rè, yǒude rén xǐhuan lěng. | A unos les gusta el calor y a otros, el frío. | Some people like the heat and others the cold.
+- 有些字我不会写。 | yǒuxiē zì wǒ bù huì xiě. | Hay algunos caracteres que no sé escribir. | There are some characters I can't write.
+- 苹果有的大，有的小。 | píngguǒ yǒude dà, yǒude xiǎo. | Unas manzanas son grandes y otras, pequeñas. | Some of the apples are big and some are small.
+= Hace frío | It's cold
+> 安安 | 今天天气怎么样？ | jīntiān tiānqì zěnmeyàng? | ¿Qué tiempo hace hoy? | What's the weather like today?
+> 小高 | 有点儿冷，外边在下雨呢。 | yǒudiǎnr lěng, wàibian zài xiàyǔ ne. | Un poco frío, afuera está lloviendo. | A bit cold, it's raining outside.
+> 安安 | 你看，下雪了！ | nǐ kàn, xià xuě le! | ¡Mira, está nevando! | Look, it's snowing!
+> 小高 | 真漂亮！你喜欢雪吗？ | zhēn piàoliang! nǐ xǐhuan xuě ma? | ¡Qué bonito! ¿Te gusta la nieve? | How pretty! Do you like snow?
+> 安安 | 非常喜欢！我家那儿没有雪。 | fēicháng xǐhuan! wǒ jiā nàr méiyǒu xuě. | ¡Muchísimo! En mi tierra no hay nieve. | I love it! There's no snow where I come from.
+> 小高 | 天冷了，喝杯热茶吧！ | tiān lěng le, hē bēi rè chá ba! | Ya hace frío, ¡tómate un té caliente! | It's getting cold, have a hot tea!
+
+@ 25 | 医 | La salud | Health | Decir que te sientes mal y entender al médico | Say you feel unwell and understand the doctor
++ 病 生病 看病 医生 睡 休息 对 少 小时 分钟
+# 7 63 | 生病 / 看病 | Estar enfermo e ir al médico | Being ill and seeing a doctor | 生病 es enfermarse y 看病, ir a consulta. El 了 del final dice que ya es así. | 生病 is to fall ill and 看病 is to see a doctor. The final 了 says that's how things are now.
+- 他生病了。 | tā shēngbìng le. | Él está enfermo. | He's ill.
+- 你去看病了吗？ | nǐ qù kànbìng le ma? | ¿Ya fuiste al médico? | Have you been to the doctor?
+- 她的病好了。 | tā de bìng hǎo le. | Ella ya se curó. | She's recovered.
+# 22 | 和 / 对 + persona + verbo | Con alguien, a alguien | With someone, to someone | Con quién o a quién va antes del verbo: 和 es «con» y 对, «a» o «con». | With whom or to whom goes before the verb: 和 is "with" and 对 is "to".
+- 我和朋友去看电影。 | wǒ hé péngyou qù kàn diànyǐng. | Voy al cine con un amigo. | I'm going to see a film with a friend.
+- 医生对我说，要休息。 | yīshēng duì wǒ shuō, yào xiūxi. | El médico me dijo que descanse. | The doctor told me to rest.
+- 老师对我们很好。 | lǎoshī duì wǒmen hěn hǎo. | La profesora es muy buena con nosotros. | The teacher is very good to us.
+# 14 40 | verbo + tiempo | Cuánto dura | How long it lasts | Cuándo va antes del verbo, pero cuánto dura va después. 小时 lleva 个; 分钟 no. | When goes before the verb, but how long goes after. 小时 takes 个; 分钟 doesn't.
+- 我睡了八个小时。 | wǒ shuì le bā gè xiǎoshí. | Dormí ocho horas. | I slept for eight hours.
+- 请休息十分钟。 | qǐng xiūxi shí fēnzhōng. | Descansa diez minutos, por favor. | Please rest for ten minutes.
+- 我们学习了两个小时。 | wǒmen xuéxí le liǎng gè xiǎoshí. | Estudiamos dos horas. | We studied for two hours.
+= Con el médico | At the doctor's
+> 医生 | 你好，你怎么了？ | nǐ hǎo, nǐ zěnme le? | Hola, ¿qué te pasa? | Hello, what's the matter?
+> 安安 | 我觉得很冷，不想吃饭。 | wǒ juéde hěn lěng, bù xiǎng chī fàn. | Tengo mucho frío y no quiero comer. | I feel very cold and I don't want to eat.
+> 医生 | 你昨天睡了几个小时？ | nǐ zuótiān shuì le jǐ gè xiǎoshí? | ¿Cuántas horas dormiste ayer? | How many hours did you sleep yesterday?
+> 安安 | 四个小时，我太忙了。 | sì gè xiǎoshí, wǒ tài máng le. | Cuatro, estoy muy ocupada. | Four, I'm too busy.
+> 医生 | 少看手机，多喝水，休息两天。 | shǎo kàn shǒujī, duō hē shuǐ, xiūxi liǎng tiān. | Menos celular, más agua y descansa dos días. | Less phone, more water, and rest for two days.
+> 安安 | 明天我能去上课吗？ | míngtiān wǒ néng qù shàngkè ma? | ¿Puedo ir a clase mañana? | Can I go to class tomorrow?
+> 医生 | 不能，在家休息吧。 | bù néng, zài jiā xiūxi ba. | No, quédate en casa a descansar. | No, stay home and rest.
+> 安安 | 好，谢谢医生！ | hǎo, xièxie yīshēng! | Bien, ¡gracias, doctor! | All right, thank you, doctor!

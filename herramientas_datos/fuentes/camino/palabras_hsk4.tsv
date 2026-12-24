@@ -1,0 +1,996 @@
+# Las palabras que el HSK 4 del temario de noviembre de 2025 (en vigor desde julio de 2026) agrega a las de los niveles anteriores, con una glosa corta.
+# La lista es la del PDF oficial (《HSK 考试大纲》, chinesetest.cn). Las glosas son propias.
+# El temario cuenta 1000: aquí no se repiten las que ya tienen fila con el mismo texto (等 en las listas, 干 gān, 着 zháo, 种 zhòng, 重 chóng y zhòng…).
+# «pinyin» solo se llena si la palabra no está en hsk30.csv o si aquí se enseña otra lectura.
+# Dos glosas que empiezan igual (hasta la coma o el paréntesis) nunca salen juntas como opciones de un ejercicio.
+palabra	es	en	pinyin
+课程	curso, materia	course	
+课堂	aula, clase	classroom, class	
+教学	enseñanza	teaching	
+教师	docente	schoolteacher	
+预习	preparar la lección	to prepare for class	
+功课	deberes de la escuela	schoolwork	
+听力	comprensión auditiva	listening (skill)	
+口语	lengua hablada	spoken language	
+语法	gramática	grammar	
+阅读	lectura	reading	
+词语	palabra o expresión	word or phrase	
+作文	redacción	composition, essay	
+流利	fluido	fluent	
+基础	base, bases	foundation, basics	
+自习	estudiar en silencio	private study	zìxí
+自学	aprender por cuenta propia	to teach oneself	
+普通话	mandarín estándar	standard Mandarin	
+好好	como se debe	properly, well	
+对于	en cuanto a	as for, regarding	
+笔试	examen escrito	written exam	
+考生	aspirante (en un examen)	exam candidate	
+试题	pregunta de examen	exam question	
+答	contestar	to reply, to answer	
+答案	respuesta	answer	
+期中	medio semestre	mid-term	
+期末	fin de semestre	end of term	
+期	periodo, etapa	period, issue	
+合格	aprobado, apto	up to standard	
+分数	puntaje	mark, score	
+填写	llenar (un formulario)	to fill in	
+正确	correcto	correct	
+错误	error	mistake	
+准确	exacto, preciso	accurate	
+仔细	con cuidado, minucioso	careful, thorough	
+粗心	descuidado	careless	
+细心	atento a los detalles	attentive to detail	
+高考	examen de ingreso a la universidad	university entrance exam	
+报考	inscribirse a un examen	to enter for an exam	
+及时	a tiempo, oportuno	in time, timely	
+交	entregar	to hand in	
+本科	licenciatura	first degree	
+硕士	maestría	master's degree	
+博士	doctorado	doctorate	
+研究	investigar	to research	
+研究生	estudiante de posgrado	postgraduate	
+教授	catedrático	professor	
+学院	facultad, instituto	college, faculty	
+院长	director (de facultad u hospital)	dean, director	
+毕业	terminar los estudios	to graduate	
+毕业生	egresado	graduate	
+专业	carrera, especialidad	major, specialism	
+学费	colegiatura	tuition fees	
+奖学金	beca	scholarship	
+申请	solicitar	to apply for	
+师生	maestros y alumnos	teachers and students	
+入学	entrar a la escuela	to start school	
+报名	inscribirse	to sign up	
+教育	educación	education	
+翻译	traducir, traductor	to translate, translator	
+交流	intercambiar ideas	to exchange ideas	
+文字	escritura, texto	writing, script	
+说法	manera de decirlo	way of putting it	
+解释	explicar	to explain	
+理解	comprender	to comprehend	
+例如	por ejemplo	for example	
+例子	ejemplo	example	
+举例	poner un ejemplo	to give an example	
+总结	resumir	to sum up	
+内容	contenido	content	
+重点	punto clave	key point	
+说明	aclarar, explicación	to make clear, explanation	
+说明书	instructivo	instruction manual	
+详细	detallado	detailed	
+区别	diferencia	distinction	
+相反	contrario	opposite	
+叫作	llamarse, denominarse	to be called	
+复杂	complicado	complicated	
+打招呼	saludar	to say hello	
+友谊	amistad (formal)	friendship	
+友情	cariño entre amigos	affection between friends	
+友好	amistoso	friendly	
+熟悉	conocer bien	to be familiar with	
+熟	familiar, cocido	familiar, cooked	
+联系	ponerse en contacto	to contact	
+陪	acompañar	to keep company	
+聚会	reunión, fiesta	get-together	
+聚	juntarse	to gather	
+聚餐	comer en grupo	to have a meal together	jùcān
+干杯	¡salud!, brindar	cheers!	
+邀请	invitar (formal)	to invite	
+答应	aceptar, prometer	to agree, to promise	
+相互	mutuamente	mutually	
+互相	el uno al otro	each other	
+共同	en común	shared, in common	
+谈	platicar de, hablar	to talk about	
+之间	entre (dos cosas)	between	
+嗯	ajá, sí	mm-hm	ǹg
+性格	carácter	personality	
+活泼	vivaz	lively	
+幽默	con sentido del humor	humorous	
+害羞	tímido	shy	
+诚实	honesto	honest	
+勇敢	valiente	brave	
+敢	atreverse	to dare	
+耐心	paciencia	patience	
+骄傲	orgulloso	proud	
+懒	flojo, perezoso	lazy	
+冷静	sereno	calm, cool-headed	
+脾气	genio, humor	temper	
+优点	virtud, punto fuerte	strength, good point	
+缺点	defecto	shortcoming	
+自信	seguro de sí mismo	self-confident	
+态度	actitud	attitude	
+笨	torpe, tonto	stupid, clumsy	
+老是	siempre (con queja)	always (complaining)	
+父母	los padres	parents	
+父亲	padre	father	
+母亲	madre	mother	
+父子	padre e hijo	father and son	
+父女	padre e hija	father and daughter	
+母子	madre e hijo	mother and son	
+母女	madre e hija	mother and daughter	
+孙子	nieto	grandson	
+孙女	nieta	granddaughter	
+亲戚	pariente	relative	
+俩	los dos	the two of them	
+家庭	hogar, familia	household, family	
+童年	infancia	childhood	
+儿童	niños (formal)	children (formal)	
+家长	padre o tutor	parent, guardian	
+兄弟	hermanos varones	brothers	
+少年	adolescente	teenager	
+姑娘	muchacha	young woman	
+小伙子	muchacho	young man	
+连	incluso, hasta	even	
+客厅	sala	living room	
+厨房	cocina	kitchen	
+窗	ventana (corto)	window (short form)	chuāng
+窗户	ventana	window	
+镜子	espejo	mirror	
+钥匙	llave	key	
+家具	muebles	furniture	
+院子	patio	courtyard, yard	
+厕所	baño, retrete	toilet	
+敲	tocar, golpear	to knock	
+房东	casero	landlord	
+房租	renta (de casa)	rent	
+租	rentar	to rent	
+出租	dar en renta	to let, to hire out	
+空	vacío	empty	
+满	lleno	full	
+装	meter, cargar	to pack, to load	
+地址	dirección	address	
+台	(para aparatos)	(for machines)	
+收拾	recoger	to tidy up	
+整理	ordenar	to sort out	
+擦	limpiar frotando	to wipe	
+扔	tirar	to throw away	
+垃圾	basura	rubbish	
+乱	desordenado	messy	
+弄	hacer, manipular	to do, to fiddle with	
+挂	colgar	to hang	
+抬	levantar, cargar entre dos	to lift	
+推	empujar	to push	
+拉	jalar	to pull	
+倒	verter, servir	to pour	dào
+盒子	caja	box	
+袋子	bolsa	bag	dàizi
+桶	cubeta, bote	bucket, bin	
+毛巾	toalla	towel	
+干活儿	trabajar (con las manos)	to do manual work	
+随便	como sea, a tu gusto	casually, as you like	
+破	roto, gastado	torn, worn out	
+卫生	higiene, limpieza	hygiene, cleaning	
+厨师	cocinero	cook, chef	
+盐	sal	salt	
+油	aceite	oil	
+酸	ácido, agrio	sour	
+辣	picante	spicy	
+咸	salado	salty	
+苦	amargo	bitter	
+味道	sabor	taste	
+味	sabor, olor (corto)	flavour, smell (short form)	wèi
+鲜	fresco, sabroso	fresh, savoury	
+香	que huele bien	fragrant	
+汤	sopa	soup	
+火	fuego	fire	
+烤	asar, hornear	to roast, to bake	
+刀	cuchillo	knife	
+闻	oler	to smell	
+克	gramo	gram	
+千克	kilogramo	kilogram	
+中餐	comida china	Chinese food	
+既	tanto… (como)	both… (and)	
+馒头	pan al vapor	steamed bun	
+饼干	galleta	biscuit	
+巧克力	chocolate	chocolate	
+葡萄	uva	grape	
+葡萄酒	vino	wine	
+西红柿	jitomate	tomato	
+果汁	jugo	fruit juice	
+汽水	refresco	fizzy drink	
+酸奶	yogur	yoghurt	
+食物	alimento	food	
+食品	producto alimenticio	food product	
+零食	botana	snack between meals	
+小吃	antojito	street food	
+美食	comida deliciosa	fine food	
+月饼	pastel de luna	mooncake	
+茶叶	hojas de té	tea leaves	
+白酒	licor blanco	Chinese spirit	
+细	delgado, fino	thin, fine	
+粗	grueso, tosco	thick, coarse	
+不仅	no solo	not only	
+不光	no solo (hablado)	not just	
+餐厅	restaurante	restaurant	
+早餐	desayuno (formal)	breakfast (formal)	
+午餐	almuerzo	lunch (formal)	
+晚餐	cena (formal)	dinner (formal)	
+快餐	comida rápida	fast food	
+食堂	comedor	canteen	
+顾客	cliente	customer	
+结账	pagar la cuenta	to pay the bill	jiézhàng
+客气	cortés	polite	
+座位	asiento	seat	
+座	(para puentes, cerros), asiento	(for bridges, hills), seat	
+份	(porción, ejemplar)	(portion, copy)	
+顿	(para comidas)	(for meals)	
+排队	hacer fila	to queue	
+排	fila, formar	row, to line up	
+剩	sobrar	to be left over	
+纸巾	servilleta, pañuelo de papel	paper napkin, tissue	zhǐjīn
+烟	cigarro, humo	cigarette, smoke	
+不过	solo que, pero	though, but	
+订	reservar, encargar	to book, to order	
+购物	ir de compras	shopping	
+购买	adquirir	to purchase	
+商品	mercancía	goods	
+价格	precio	price	
+价钱	precio (hablado)	price (spoken)	
+打折	hacer descuento	to give a discount	
+降价	bajar de precio	to cut the price	
+高价	precio alto	high price	
+低价	precio bajo	low price	
+现金	efectivo	cash	
+零钱	cambio, monedas	small change	
+付	pagar	to pay	
+质量	calidad	quality	
+逛	pasear viendo	to stroll around	
+值得	valer la pena	to be worth it	
+值	valer	to be worth	
+牌子	marca, letrero	brand, sign	
+牌	placa, carta, marca	plate, card, brand	
+假	falso	fake	
+就是	justamente, solo que	exactly, only that	
+网购	comprar en línea	online shopping	wǎnggòu
+快递	paquetería, paquete	courier, parcel	
+线上	en línea	online	xiànshàng
+线下	en persona, en tienda	offline	xiànxià
+扫码	escanear un código	to scan a code	sǎomǎ
+寄	enviar por correo	to post, to send	
+货	mercancía (corto)	goods (short form)	
+网页	página web	web page	
+网址	dirección web	web address	
+网友	amigo de internet	online friend	
+密码	contraseña	password	
+短信	mensaje de texto	text message	
+发送	enviar (un mensaje)	to send (a message)	
+支付	pagar (formal)	to pay (formal)	
+转发	reenviar	to forward	zhuǎnfā
+上门	ir a domicilio	to come to the door	
+收费	cobrar	to charge a fee	
+免费	gratis	free of charge	
+会员	miembro, socio	member	
+不如	no ser tan bueno como	not as good as	
+赚	ganar (dinero)	to earn	
+工资	sueldo	wages	
+收入	ingresos	income	
+奖金	bono, premio en dinero	bonus, prize money	
+存	guardar, ahorrar	to save, to deposit	
+费	gastar, cuota	to use up, fee	
+费用	gasto, costo	expense	
+节约	ahorrar, economizar	to economise	
+浪费	desperdiciar	to waste	
+够	bastar	to be enough	
+不够	no alcanzar	not enough	
+零花钱	dinero para gastos	pocket money	
+打工	tener un trabajo temporal	to do casual work	
+仅	solamente	merely	
+仅仅	tan solo	no more than	
+至少	por lo menos	at least	
+光	solo, puro, luz	only, light	
+共	en total	in all	
+全	todo, completo	whole, all	
+应聘	postularse a un empleo	to apply for a job	
+招聘	contratar personal	to recruit	
+面试	entrevista	interview	
+经验	experiencia (aprendida)	experience (know-how)	
+经历	vivencia, vivir algo	experience (lived)	
+条件	condición, requisito	condition, requirement	
+能力	capacidad	ability	
+职业	profesión	occupation	
+符合	cumplir con	to meet (a standard)	
+适合	convenir, quedar bien	to suit	
+适应	adaptarse	to adapt	
+竞争	competir	to compete	
+优秀	excelente	outstanding	
+律师	abogado	lawyer	
+警察	policía	police officer	
+师傅	maestro (de oficio)	master (of a trade)	
+通过	aprobar, por medio de	to pass, by means of	
+正式	formal, oficial	formal, official	
+首先	en primer lugar	first of all	
+其次	en segundo lugar	secondly	
+办公	trabajar en oficina	to do office work	
+单位	centro de trabajo	workplace, unit	
+部门	departamento	department	
+部	parte, sección	part, section	
+加班	trabajar horas extra	to work overtime	
+出差	viajar por trabajo	to go on a business trip	
+任务	tarea, misión	task	
+材料	material	material	
+文件	documento	document	
+复印	fotocopiar	to photocopy	
+打印	imprimir	to print	
+打印机	impresora	printer	
+负责	encargarse	to be in charge	
+负责人	responsable	person in charge	
+管理	administrar	to manage	
+人员	personal	staff	
+责任	responsabilidad	responsibility	
+工人	obrero	factory worker	
+工厂	fábrica	factory	
+厂	planta, fábrica (corto)	plant, factory (short form)	
+由	por, a cargo de	by, up to	
+普通	común, ordinario	ordinary	
+当	ser, trabajar de	to serve as, when	
+讨论	discutir, debatir	to discuss	
+商量	consultar, ponerse de acuerdo	to talk over	
+意见	opinión, objeción	opinion, objection	
+建议	sugerir	to suggest	
+看法	punto de vista	point of view	
+想法	idea, pensamiento	idea, thought	
+主意	buena idea, plan	idea, plan	
+反对	oponerse	to oppose	
+支持	apoyar	to support	
+考虑	considerar	to consider	
+提出	plantear	to put forward	
+提	mencionar, levantar	to mention, to lift	
+判断	juzgar	to judge	
+拒绝	rechazar	to refuse	
+接受	aceptar	to accept	
+方面	aspecto	aspect	
+不满	inconforme	dissatisfied	
+另	otro (de dos)	the other	
+表示	expresar	to express	
+提到	hacer mención de	to mention	
+定	fijar, decidir	to fix, to settle	
+计划	plan, planear	plan	
+按时	a la hora fijada	on time	
+准时	puntual	punctual	
+提前	adelantar	to bring forward	
+推迟	posponer	to put off	
+日期	fecha	date	
+时间表	horario, calendario	timetable	
+安排	organizar, arreglar	to arrange	
+来得及	dar tiempo	to have time for	
+来不及	no dar tiempo	to have no time for	
+赶	apurarse para alcanzar	to rush, to catch	
+赶紧	cuanto antes	at once	
+赶快	rápido	hurry up	
+迟	tarde, con retraso	late	
+当时	en aquel momento	at the time	
+等到	para cuando	by the time	
+秒	segundo (tiempo)	second (time)	
+以内	dentro de	within	
+取消	cancelar	to cancel	
+赶上	alcanzar	to catch up with	
+要是	si (hablado)	if (spoken)	
+旅行	viajar	to travel	
+旅客	viajero	traveller	
+旅馆	hostal, hotel	guesthouse	
+入住	registrarse en un hotel	to check in	rùzhù
+导游	guía de turistas	tour guide	
+景点	lugar turístico	tourist spot	
+景区	zona turística	scenic area	
+景色	vista, paisaje	scenery	
+美景	hermoso paisaje	beautiful view	
+风景	paisaje	landscape	
+参观	visitar (un lugar)	to visit (a place)	
+游玩	pasear, divertirse	to go sightseeing	
+度假	ir de vacaciones	to go on holiday	
+假日	día feriado	holiday	
+节假日	fiestas y feriados	festivals and holidays	
+寒假	vacaciones de invierno	winter holidays	
+暑假	vacaciones de verano	summer holidays	
+著名	célebre	famous	
+美丽	hermoso	beautiful	
+于是	así que	so, whereupon	
+拍	tomar (una foto), dar palmadas	to take (a photo), to pat	
+美	bello	lovely	
+航班	vuelo	flight	
+登机	abordar	to board (a plane)	
+降落	aterrizar	to land	
+签证	visa	visa	
+安检	control de seguridad	security check	
+乘客	pasajero	passenger	
+乘坐	viajar en	to travel by	
+乘	tomar (un transporte)	to ride, to take	
+转机	hacer escala	to change planes	
+目的地	destino	destination	
+出行	salir de viaje	to make a journey	
+外出	salir	to go out	
+背包	mochila	rucksack	
+背	cargar en la espalda	to carry on the back	bēi
+国际	internacional	international	
+使馆	embajada	embassy	shǐguǎn
+出口	salida	exit	
+入口	entrada	entrance	
+国籍	nacionalidad	nationality	
+入	entrar	to enter	
+已	ya (formal)	already (formal)	
+将	futuro formal, tomar	will, (marks the object)	
+将要	estar por	to be about to	
+交通	tránsito	traffic, transport	
+堵车	haber embotellamiento	traffic jam	
+大巴	autobús grande	coach	
+动车	tren bala	high-speed train	dòngchē
+电动车	bici o moto eléctrica	electric bike	
+换乘	transbordar	to change (lines)	huànchéng
+停车	estacionarse	to park	
+停车场	estacionamiento	car park	
+停	parar	to stop	
+加油站	gasolinera	petrol station	
+公路	carretera	main road	
+高速	alta velocidad	high speed	
+车速	velocidad (del coche)	speed (of a vehicle)	
+车位	cajón de estacionamiento	parking space	
+交警	agente de tránsito	traffic police	
+售票员	vendedor de boletos	ticket seller	shòupiàoyuán
+速度	velocidad	speed	
+公共	público	public	
+趟	(para viajes)	(for trips)	
+差点儿	por poco	almost	
+由于	debido a	owing to	
+因此	por lo tanto	therefore	
+公里	kilómetro	kilometre	
+原因	causa, motivo	cause, reason	
+十字路口	cruce	crossroads	
+桥	puente	bridge	
+街道	calle, vía	street	
+道路	camino, vía	road	
+道	camino, (para rayas, platillos)	way, (for lines, dishes)	
+对面	enfrente	opposite	
+周围	alrededor	around	
+底	fondo	bottom	
+底下	debajo	underneath	
+前方	adelante	ahead	
+前后	alrededor de (una fecha)	around (a date)	
+路过	pasar por	to pass by	
+距离	distancia	distance	
+左右	más o menos	or so	
+约	aproximadamente (corto)	about (short form)	
+大约	aproximadamente	approximately	
+低	bajo	low	
+转	dar vuelta	to turn	
+掉	caerse	to fall, to drop	
+步	paso	step	
+农村	campo, zona rural	countryside	
+村	aldea, pueblo	village	
+城	ciudad (corto), muralla	city (short form), city wall	
+市区	zona urbana	urban area	
+郊区	afueras	suburbs	
+区	zona, distrito	district	
+省	provincia	province	
+北部	parte norte	northern part	
+南部	parte sur	southern part	
+东部	parte este	eastern part	
+西部	parte oeste	western part	
+内	dentro, interior	inside	
+老家	lugar de origen	home town	
+家乡	tierra natal	native place	
+市场	mercado	market	
+热闹	animado, con ambiente	bustling	
+暂时	por el momento	for the time being	
+首都	capital	capital (city)	
+人数	número de personas	number of people	
+无聊	aburrido	boring	
+相比	comparado	compared	
+大自然	la naturaleza	the natural world	
+自然	natural	natural	
+海洋	océano	ocean	
+森林	selva, bosque	forest	
+树林	arboleda	woods	
+江	río grande	large river	
+植物	planta	plant	
+叶子	hoja	leaf	
+棵	(para plantas)	(for plants)	
+土	tierra	soil	
+地球	la Tierra	the Earth	
+活	vivir, vivo	to live, alive	
+生命	vida	life	
+生	nacer, crudo	to be born, raw	
+深	profundo	deep	
+落	caer (hojas, sol)	to fall (leaves, sun)	
+厚	grueso (de espesor)	thick	
+许多	muchos	many	
+全球	mundial	worldwide	
+亚洲	Asia	Asia	Yàzhōu
+片	(para hojas, extensiones)	(for leaves, stretches)	
+气候	clima	climate	
+气温	temperatura del aire	air temperature	
+温度	temperatura	temperature	
+摄氏度	grado centígrado	degree Celsius	
+低温	temperatura baja	low temperature	
+高温	temperatura alta	high temperature	
+降温	bajar la temperatura	to get colder	
+零下	bajo cero	below zero	
+寒冷	frío intenso	bitterly cold	
+暖和	calientito, templado	nice and warm	
+凉	frío, fresco	cool, cold	
+云	nube	cloud	
+阳光	luz del sol	sunshine	
+星星	estrella	star	
+夜	noche (corto)	night (short form)	
+夜晚	la noche	night-time	
+早晨	mañana temprano	early morning	
+月份	mes (del año)	month (of the year)	
+平常	normalmente, común	usually, ordinary	
+忽然	de repente	suddenly	
+低于	por debajo de	lower than	
+高于	por encima de	higher than	
+也许	quizá	perhaps	
+恐怕	me temo que	I'm afraid	
+环保	protección ambiental	environmental protection	
+污染	contaminar	to pollute	
+空气	aire	air	
+塑料	plástico	plastic	
+减少	reducir	to reduce	
+保护	proteger	to protect	
+使用	usar, utilizar	to use	
+大量	gran cantidad	large amount	
+缺少	carecer de	to lack	
+缺	faltar	to be short of	
+少量	poca cantidad	small amount	
+数量	cantidad	quantity	
+甚至	incluso	even (so far as)	
+严重	grave	serious	
+引起	provocar	to cause	
+重视	dar importancia	to take seriously	
+增加	aumentar	to increase	
+发出	emitir	to give off	
+老虎	tigre	tiger	lǎohǔ
+熊	oso	bear	
+死	morir	to die	
+怀疑	dudar, sospechar	to doubt, to suspect	
+吃惊	asombrarse	to be shocked	
+可惜	qué lástima	what a pity	
+危险	peligroso	dangerous	
+远离	alejarse de	to keep away from	
+观看	observar	to watch	
+样子	aspecto	appearance	
+大大	enormemente	greatly	
+喊	gritar	to shout	
+仍	todavía (formal)	still (formal)	
+仍然	aún, todavía	still	
+好处	ventaja, beneficio	benefit	
+坏处	desventaja, daño	harm, drawback	
+少见	raro, poco común	rare	
+气	aire, enojarse	air, to get angry	
+吸	aspirar	to breathe in	
+咳嗽	tos, toser	cough	
+咳	toser (corto)	to cough (short form)	
+头痛	dolor de cabeza	headache	tóutòng
+痛	doler	to hurt	
+肚子	vientre, estómago	stomach, belly	
+打针	poner una inyección	to give an injection	
+大夫	doctor (hablado)	doctor (spoken)	
+护士	enfermero	nurse	
+体温	temperatura del cuerpo	body temperature	
+体检	chequeo médico	medical check-up	
+受伤	lastimarse	to be injured	
+血	sangre	blood	
+躺	acostarse, recostarse	to lie down	
+全身	todo el cuerpo	whole body	
+效果	efecto, resultado	effect	
+有效	eficaz, válido	effective, valid	
+减轻	aliviar, aligerar	to ease	
+受不了	no soportar	can't stand	
+情况	situación	situation	
+正常	normal	normal	
+量	medir	to measure	
+健身	hacer ejercicio	to work out	
+健身房	gimnasio	gym	jiànshēnfáng
+体重	peso corporal	body weight	
+减	restar, bajar	to subtract, to cut	
+皮肤	piel	skin	
+胳膊	brazo	arm	
+鼻子	nariz	nose	
+力气	fuerza física	physical strength	
+汗	sudor	sweat	
+困	tener sueño	sleepy	
+醒	despertar	to wake up	
+散步	dar un paseo	to go for a walk	
+养成	formar (un hábito)	to form (a habit)	
+标准	estándar	standard	
+压力	presión, estrés	pressure, stress	
+压	presionar, aplastar	to press	
+放松	relajarse	to relax	
+轻松	relajado, ligero	relaxed	
+轻	ligero, leve	light, gentle	
+即使	aunque, aun si	even if	
+厉害	tremendo, fuerte	terrible, formidable	
+乒乓球	ping-pong	table tennis	
+排球	voleibol	volleyball	
+队	equipo, fila	team, queue	
+队员	miembro del equipo	team member	
+队长	capitán	captain	
+对方	la otra parte	the other side	
+教练	entrenador	coach	
+球队	equipo de pelota	ball team	
+球迷	aficionado	sports fan	
+输	perder	to lose	
+赢	ganar	to win	
+赢得	conseguir ganar	to win, to gain	
+打败	derrotar	to defeat	
+加油	¡échale ganas!, cargar gasolina	come on!, to fill up	
+加强	reforzar	to strengthen	
+动作	movimiento	movement	
+棒	estupendo	great	
+操场	patio, cancha	sports ground	
+强	fuerte, potente	strong	
+组	grupo	group	
+场	(para partidos, funciones)	(for matches, shows)	
+表扬	felicitar, elogiar	to praise	
+批评	criticar	to criticise	
+大赛	gran competencia	big contest	
+参赛	competir en un torneo	to enter a contest	
+获奖	ganar un premio	to win a prize	
+获得	obtener	to obtain	
+奖	premio	prize	
+成功	tener éxito	to succeed	
+失败	fracasar	to fail	
+取得	lograr	to achieve	
+激动	emocionado, conmovido	moved, worked up	
+兴奋	excitado, eufórico	excited	
+紧张	nervioso	nervous	
+鼓励	animar	to encourage	
+尽管	a pesar de que	although	
+竟然	quién lo diría	would you believe it	
+放弃	rendirse, renunciar	to give up	
+继续	continuar	to continue	
+最终	finalmente	in the end	
+演出	función	show	
+演员	actor	actor	
+演	actuar	to act	
+京剧	ópera de Pekín	Peking opera	
+话剧	obra de teatro	stage play	
+剧院	teatro	theatre	
+观众	público	audience	
+歌手	cantante	singer	
+歌声	canto, voz	singing voice	
+琴	instrumento de cuerda o teclado	stringed or keyboard instrument	
+钢琴	piano	piano	
+弹	tocar (piano, guitarra)	to play (piano, guitar)	
+演唱	cantar en público	to sing on stage	
+精彩	magnífico	brilliant	
+表现	desempeño, mostrar	performance, to show	
+大厅	salón, vestíbulo	hall	
+开玩笑	bromear	to joke	
+笑话	chiste	joke	
+好笑	gracioso	funny	
+专门	especialmente, a propósito	specially	
+首	(para canciones)	(for songs)	
+电视剧	serie de televisión	TV series	
+广播	radio, transmisión	radio broadcast	
+广告	anuncio	advert	
+播放	reproducir, transmitir	to play, to broadcast	
+收听	escuchar (la radio)	to listen to (the radio)	
+听众	oyentes	listeners	
+记者	periodista	reporter	
+消息	noticia, aviso	news, message	
+杂志	revista	magazine	
+视频	video	video	
+图	dibujo, gráfica	picture, chart	
+图片	imagen	picture, image	
+幅	(para cuadros)	(for paintings)	
+篇	(para textos)	(for articles)	
+推出	lanzar al público	to launch	
+吸引	atraer	to attract	
+流行	estar de moda	popular, in fashion	
+流	fluir	to flow	
+调查	encuestar, investigar	to survey, to look into	
+并	y, además	and, moreover	
+并且	y además	and also	
+文章	artículo, texto	article	
+小说	novela	novel	
+作家	escritor	writer	
+作者	autor	author	
+作品	obra	work (of art)	
+读者	lector	reader	
+查看	revisar	to look over	
+查找	buscar (información)	to look up	
+资料	datos, material de consulta	data, reference material	
+有趣	divertido	amusing	
+感人	conmovedor	touching	
+感情	sentimiento	emotion	
+原来	resulta que	as it turns out	
+其中	entre ellos	among them	
+之	(的 de los escritos)	(written 的)	
+世纪	siglo	century	
+者	el que, persona que	one who	
+互联网	internet	the internet	
+科技	ciencia y tecnología	science and technology	
+技术	técnica	technology, skill	
+科学	ciencia	science	
+信息	información	information	
+信号	señal	signal	
+通	comunicar, pasar	to connect, to get through	
+获取	conseguir (datos)	to acquire	
+提供	proporcionar	to provide	
+用来	servir para	to be used to	
+用于	emplearse en	to be used for	
+便于	facilitar	to be easy to	
+不便	incómodo	inconvenient	
+作用	función, efecto	function	
+起到	surtir (efecto)	to have (an effect)	
+普遍	generalizado	widespread	
+今后	de ahora en adelante	from now on	
+目前	por ahora	at present	
+随着	a medida que	along with	
+同时	al mismo tiempo	at the same time	
+快速	veloz	rapid	
+而	y, sino, en cambio	and, but, whereas	
+年龄	edad	age	
+感动	conmover	to touch, to move	
+幸福	feliz, dichoso	happy (in life)	
+愉快	alegre, agradable	cheerful, pleasant	
+感觉	sensación, sentir	feeling	
+感	sentir (corto)	sense (short form)	
+感受	experimentar, impresión	to experience	
+心情	estado de ánimo	mood	
+内心	interior, corazón	innermost heart	
+心	corazón	heart	
+日子	día, vida	days, life	
+美好	bonito, dichoso	lovely, fine	
+羡慕	tener envidia (de la buena)	to envy, to admire	
+得意	satisfecho, ufano	pleased with oneself	
+难忘	inolvidable	unforgettable	
+梦	sueño	dream	
+做梦	soñar	to have a dream	
+永远	para siempre	forever	
+晚安	buenas noches	good night	
+使	hacer que	to make, to cause	
+伤心	dolido, triste	heartbroken	
+失望	decepcionado	disappointed	
+后悔	arrepentirse	to regret	
+烦恼	preocupación	worry	
+烦	fastidiado, harto	fed up	
+讨厌	detestar	to hate	
+难受	sentirse mal	to feel unwell	
+误会	malentendido	misunderstanding	
+抱	abrazar	to hug	
+失去	perder (algo valioso)	to lose (something dear)	
+究竟	al fin y al cabo	exactly, after all	
+到底	a fin de cuentas	on earth	
+难道	¿acaso…?	surely not…?	
+故意	a propósito	on purpose	
+道歉	disculparse	to apologise	
+抱歉	apenado, lo siento	sorry	
+原谅	perdonar	to forgive	
+麻烦	molestia, molestar	trouble, to bother	
+打扰	interrumpir	to disturb	
+礼貌	cortesía	politeness, polite	
+尊重	respetar	to respect	
+感谢	agradecer	to thank	
+通知	avisar	to notify	
+提醒	recordar (a alguien)	to remind	
+否则	de lo contrario	otherwise	
+千万	por nada del mundo	whatever you do	
+正好	justo, a punto	just right	
+只好	no quedar más que	to have to	
+顺便	de paso	while you're at it	
+困难	dificultad	difficulty	
+辛苦	pesado, duro	hard, tiring	
+确实	en efecto	indeed	
+巧	qué coincidencia, hábil	coincidental, skilful	
+爱情	amor	romantic love	
+约会	cita	date	
+浪漫	romántico	romantic	
+爱心	cariño, bondad	loving care	
+帅	guapo	handsome	
+性别	sexo, género	gender	
+男士	caballero	gentleman	
+男性	hombre (sexo masculino)	male	
+女性	mujer (sexo femenino)	female	
+青年	juventud, joven	youth	
+中年	edad madura	middle age	
+老年	vejez	old age	
+一生	toda una vida	a lifetime	
+真正	verdadero	genuine	
+相同	igual, idéntico	identical	
+同样	del mismo modo	equally	
+完全	por completo	completely	
+印象	impresión	impression	
+无论	no importa (qué)	no matter	
+庆祝	celebrar	to celebrate	
+祝贺	felicitar	to congratulate	
+祝	desear (algo bueno)	to wish	
+鲜花	flores frescas	fresh flowers	
+红包	sobre rojo con dinero	red envelope	
+举办	organizar (un evento)	to host, to put on	
+举行	celebrarse, tener lugar	to hold, to take place	
+举	levantar, alzar	to raise	
+活动	actividad, evento	activity, event	
+进行	llevar a cabo	to carry out	
+到来	llegada	arrival	
+年底	fin de año	end of the year	
+末	final (de un periodo)	end (of a period)	
+之后	después de (formal)	after (formal)	
+之前	antes de (formal)	before (formal)	
+从此	a partir de entonces	from then on	
+准	permitir, seguro	to allow, certain	
+点头	asentir	to nod	
+既然	ya que	since, now that	
+毛衣	suéter	jumper	
+帽子	gorro, sombrero	hat	
+袜子	calcetín	sock	
+皮鞋	zapatos de piel	leather shoes	
+外套	chamarra, abrigo	jacket, coat	
+戴	ponerse (lentes, gorra)	to wear (hat, glasses)	
+脱	quitarse (ropa)	to take off	
+眼镜	lentes	glasses	
+理发	cortarse el pelo	to have a haircut	
+牙膏	pasta de dientes	toothpaste	
+修	arreglar	to mend	
+修理	reparar	to repair	
+吹	soplar	to blow	
+响	sonar, ruidoso	to ring, loud	
+亮	brillante, iluminado	bright	
+指	señalar	to point at	
+数	número, cifra	number, figure	shù
+数字	dígito, cifra	digit, numeral	
+倍	veces, doble	times, -fold	
+规定	reglamento, estipular	rule, regulation	
+禁止	prohibir	to forbid	
+允许	permitir	to permit	
+严格	estricto	strict	
+保证	garantizar	to guarantee	
+不管	no importa (hablado)	no matter (spoken)	
+不论	sin importar	regardless of	
+任何	cualquier	any	
+停止	detener	to come to a halt	
+法律	ley, derecho	law	
+法	método, ley (corto)	method, law (short form)	
+着火	incendiarse	to catch fire	
+暂停	hacer una pausa	to pause	
+点名	pasar lista	to call the roll	
+超过	exceder	to exceed	
+直接	directo	direct	
+按	según, oprimir	by, to press	
+按照	de acuerdo con	according to	
+管	encargarse de, controlar	to look after, to control	
+证件	identificación, papeles	ID, papers	
+身份证	credencial de identidad	identity card	
+证明	demostrar, constancia	to prove, certificate	
+证	credencial (corto)	permit (short form)	
+表格	formulario	form	
+表	tabla, reloj	table, watch	
+办理	tramitar	to handle, to process	
+办事	hacer un trámite	to run errands	
+顺序	orden, secuencia	order, sequence	
+顺利	sin contratiempos	smoothly	
+特点	característica	feature	
+身	cuerpo	body	shēn
+取	recoger, sacar	to fetch, to withdraw	
+不必	no hace falta	no need to	
+不得不	no tener más remedio que	can't help but	
+重新	de nuevo, desde cero	afresh	
+重	repetir, otra vez	again, over	chóng
+再次	una vez más	once again	
+再说	ya veremos, además	we'll see, besides	
+社会	sociedad	society	
+经济	economía	economy	
+生意	negocio	business	
+增长	crecer (cifras)	to grow (figures)	
+降低	reducir, bajar	to lower	
+降	descender	to go down	
+下降	disminuir	to decline	
+改变	cambiar, transformar	to change	
+改	corregir, modificar	to alter, to correct	
+加快	acelerar	to speed up	
+成为	convertirse en	to become	
+作为	como, en calidad de	as, in the role of	
+然而	sin embargo	however	
+实际	real, práctico	actual, practical	
+实际上	en realidad	in reality	
+艺术	arte	art	
+民族	pueblo, etnia	ethnic group	
+丰富	abundante, rico	rich, plentiful	
+多样	diverso	varied	
+全部	la totalidad	all of it	
+全都	todos sin excepción	every one of them	
+所有	todo, todos	all	
+一切	todo, absolutamente todo	everything	
+各	cada	each	
+各地	distintos lugares	various places	
+各个	cada uno	each one	
+各位	todos ustedes	everybody (polite)	
+各种	toda clase de	all kinds of	
+少数	minoría	minority	
+多数	mayoría	majority	
+部分	parte	part	
+分为	dividirse en	to be divided into	
+基本	básico	basic	
+基本上	básicamente	basically	
+之中	en medio de	in the midst of	
+此	este (formal)	this (formal)	
+理想	ideal, aspiración	ideal, ambition	
+梦想	sueño, ilusión	dream, aspiration	
+目标	meta	goal	
+目的	propósito	purpose	
+信心	confianza	confidence	
+积极	activo, positivo	active, positive	
+积累	acumular	to accumulate	
+知识	conocimiento	knowledge	
+达到	alcanzar (una meta)	to reach (a goal)	
+能够	ser capaz de	to be able to	
+能否	¿se puede?	whether one can	
+是否	si es o no	whether or not	
+过程	proceso	process	
+关键	clave	crucial, key	
+结果	resultado	result	
+估计	calcular, estimar	to estimate	
+肯定	seguro, sin duda	definitely	
+错过	dejar pasar	to miss out on	
+从来	jamás, siempre	always, never	
+本来	en un principio	originally	
+方式	modo, forma	way, mode	
+做法	procedimiento	way of doing it	
+出现	aparecer	to appear	
+产生	generar, surgir	to give rise to	
+进入	ingresar	to get into	
+加入	unirse a	to join	
+加上	más, además	plus, on top of that	
+此次	esta vez (formal)	this time (formal)	
+此外	además	in addition	
+从中	de ello, de ahí	from it	
+稍	ligeramente (corto)	slightly (short form)	
+稍微	un poquito	a little bit	
+尤其	sobre todo	especially	
+现有	existente, actual	existing	
+另外	aparte, otra cosa	also, another	
+日常	cotidiano	day-to-day	
+日记	diario personal	diary	
+功夫	tiempo, habilidad, kung-fu	time, skill, kung fu	
+偶尔	de vez en cuando	now and then	
+往往	por lo regular	more often than not	
+不断	sin parar	constantly	
+接着	a continuación	next, then	
+算	calcular, contar como	to work out, to count as	
+猜	adivinar	to guess	
+更加	todavía más	even more so	
+多么	qué, cuán	how (exclamation)	
+十分	sumamente	extremely	
+实在	de verdad	honestly, really	
+与	con, y (formal)	with, and (formal)	
+自	desde (formal)	from (formal)	
+人生	la vida (humana)	(human) life	
+回忆	recordar, recuerdo	to recall, memory	
+回信	contestar una carta	to write back	
+回复	responder (un mensaje)	to reply	
+留	quedarse, dejar	to stay, to leave behind	
+留下	dejar (algo) atrás	to leave (something)	
+将来	futuro	future	
+眼前	ante los ojos, por ahora	before one's eyes, at hand	
+面对	enfrentar	to face	
+小组	grupo pequeño	small group, team	
+项	punto, (para asuntos)	item, (for tasks)	
+整	entero, en punto	whole, on the dot	
+整个	todo el, entero	the whole	
+指出	señalar, hacer ver	to point out	
+有着	poseer	to possess	
+却	y sin embargo	yet	
+无	no haber, sin	without	
+无法	no haber manera	to be unable to	
+抬头	alzar la vista	to look up	
+待	quedarse (en un lugar)	to stay (somewhere)	
+性	naturaleza, -idad	nature, -ness	
+列	fila, (para trenes)	line, (for trains)	

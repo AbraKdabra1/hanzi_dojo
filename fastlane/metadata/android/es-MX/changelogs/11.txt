@@ -1,0 +1,1 @@
+Beta 2 de la 4.0: actualiza desde la app. Cuando salga una versión nueva, toca «Actualizar» en Ajustes: se baja ahí mismo y se abre el instalador, sin pasar por el navegador. Esta beta todavía se instala como las anteriores. Se instala encima y conserva tu progreso.
