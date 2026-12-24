@@ -1,0 +1,18 @@
+contenido.db  versión c81b037dc679  (48.5 MB)
+  caracteres: 9574  | por nivel: fuera=6574, 1=300, 2=300, 3=300, 4=300, 5=300, 6=300, 7-9=1200
+  significados en español (HSK): 3000 de 3000
+  radicales: 214  | ejemplos: 4518
+  libros: 7  | capítulos: 35  | párrafos: 376  | preguntas: 105
+  temas de HSK 7-9: 29  | textos: 58
+  tradicional → simplificado: 3221 caracteres
+  palabras: 12144  | con español: 12144  | con grabación: 7249
+  frases esenciales: 88
+  camino: 266 unidades, 5333 unidad palabras, 527 gramatica, 4693 oraciones, 668 preguntas lectura, 700 unidad caracteres, 12 guiones, 96 guion frases
+  curvas de tono: 4745
+  avisos (1):
+   - 龶: sin lectura (componente sin pronunciación propia)
+contenido.db versión c81b037dc679: 9574 caracteres, 3000 HSK, 2755 con ejemplos, 3000 con español, 36 libros (550 párrafos, 279 preguntas), 12144 palabras, 88 frases esenciales, 266 unidades con 4693 oraciones
+  AVISO: 9 radicales no tienen ningún carácter HSK en su familia (normal en radicales raros)
+  AVISO: Libro poemas-tang: «浥» no está en la base (no se podrá consultar)
+  AVISO: El camino usa caracteres fuera de HSK: 侄嗯晾椎蚁蚂蝴蝶
+✓ La base cumple con todo lo revisado

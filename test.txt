@@ -1,0 +1,591 @@
+Resolving dependencies...
+Downloading packages...
+  archive 4.3.0 (4.8.0 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.0.0 (2.2.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dev_build 1.1.8+3 (1.2.3 available)
+  glob 2.1.3 (2.2.0 available)
+  hooks 1.0.2 (2.2.0 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  intl 0.20.2 (0.20.3 available)
+  jni 1.1.0 (1.3.0 available)
+  jni_flutter 1.0.4+1 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  native_toolchain_c 0.17.6 (0.19.7 available)
+  objective_c 9.3.0 (9.6.4 available)
+  path_provider 2.1.6 (2.1.7 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  platform 3.1.6 (3.2.0 available)
+  posix 6.5.2 (6.5.4 available)
+  process_run 1.3.3+1 (1.4.4+3 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  sqflite 2.4.2 (2.4.8 available)
+  sqflite_android 2.4.2+3 (2.4.8 available)
+  sqflite_common 2.5.6 (2.5.19 available)
+  sqflite_common_ffi 2.4.0+3 (2.4.8 available)
+  sqflite_common_ffi_web 1.1.1 (1.3.2 available)
+  sqflite_darwin 2.4.2 (2.4.6 available)
+  sqflite_platform_interface 2.4.0 (2.4.4+1 available)
+  sqlite3 3.5.2 (3.9.4 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.4.0 (3.6.1+3 available)
+  test_api 0.7.11 (0.7.16 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.0.2 (15.4.0 available)
+  web 1.1.1 (1.1.2 available)
+  yaml 3.1.3 (3.1.4 available)
+Got dependencies!
+45 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart
+00:00 +0: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: Version se lee con o sin "v" y sin el número de compilación
+00:00 +1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: Version orden semántico
+00:00 +2: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: el APK de cada procesador
+00:00 +3: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: elegirVersionNueva una beta ve la beta más nueva (no los borradores) y su APK
+00:00 +4: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: elegirVersionNueva trae lo que mide y su huella, y se guarda completa
+00:00 +5: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: elegirVersionNueva sin huella (o una rara) no se instala desde la app
+00:00 +6: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: (setUpAll)
+00:00 +7: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: (setUpAll)
+00:00 +8: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: (setUpAll)
+00:00 +9: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: (setUpAll)
+00:00 +10: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: (setUpAll)
+00:00 +10: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: revisar (setUpAll)
+00:00 +10: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: el enlace es de PayPal y no lleva el correo
+00:00 +11: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: revisar la pregunta empieza sin contestar y se guarda
+00:00 +12: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: el aviso sale una sola vez y con 3 logros o más
+00:01 +13: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: el aviso sale una sola vez y con 3 logros o más
+00:01 +14: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: el aviso sale una sola vez y con 3 logros o más
+00:01 +15: /home/runner/work/hanzi_dojo/hanzi_dojo/test/apoyo_test.dart: el aviso sale una sola vez y con 3 logros o más
+00:01 +16: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: revisar sin saber la versión instalada no se consulta
+00:02 +17: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: revisar «Ahora no» se recuerda
+00:02 +18: /home/runner/work/hanzi_dojo/hanzi_dojo/test/actualizaciones_test.dart: revisar (tearDownAll)
+00:03 +18: /home/runner/work/hanzi_dojo/hanzi_dojo/test/capturas_test.dart: (setUpAll)
+00:04 +18: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si lee todo, no se tocan grabaciones
+00:04 +18 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si lee todo, no se tocan grabaciones
+00:04 +19 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:05 +20 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:05 +21 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:05 +22 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:05 +23 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:05 +24 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:06 +25 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:06 +26 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:07 +27 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si se queda callada a media oración, siguen las grabaciones desde ahí
+00:08 +28 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si solo le faltó avisar que terminó, no se repite nada
+00:09 +29 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si solo le faltó avisar que terminó, no se repite nada
+00:09 +30 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si solo le faltó avisar que terminó, no se repite nada
+00:09 +31 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si solo le faltó avisar que terminó, no se repite nada
+00:10 +32 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si solo le faltó avisar que terminó, no se repite nada
+00:10 +33 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si solo le faltó avisar que terminó, no se repite nada
+00:11 +34 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla de «Leer» a los temas, y de ahí a un texto
+00:13 +35 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/voz_telefono_test.dart: si algo la interrumpe, no siguen las grabaciones
+00:14 +36 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla un texto: su lista de palabras se abre, se termina y se practica
+00:15 +37 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla un texto: su lista de palabras se abre, se termina y se practica
+00:16 +38 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla un texto: su lista de palabras se abre, se termina y se practica
+00:16 +39 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/lectura_test.dart: Libros en la base cada párrafo trae una sílaba por carácter y sus nombres propios
+00:16 +40 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla en el camino siguen a HSK 6, con su avance
+00:17 +41 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla en el camino siguen a HSK 6, con su avance
+00:17 +42 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla en el camino siguen a HSK 6, con su avance
+00:17 +43 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla en el camino siguen a HSK 6, con su avance
+00:18 +44 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla en el camino siguen a HSK 6, con su avance
+00:18 +45 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla en el camino siguen a HSK 6, con su avance
+00:18 +46 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/temas_test.dart: En pantalla en el camino siguen a HSK 6, con su avance
+00:19 +47 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/lectura_test.dart: Texto del lector tocar un carácter avisa su posición; la puntuación no
+00:19 +48 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/lectura_test.dart: Texto del lector preguntas de comprensión: se contestan una vez y dan el resumen
+00:19 +49 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: LecturaBateria la corriente se interpreta en µA o mA y sin importar el signo
+00:19 +50 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: LecturaBateria capacidad a partir de lo que queda y el porcentaje
+00:19 +51 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: LecturaBateria desde el mapa de Android; cargando no cuenta la corriente
+00:19 +52 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la medición acumula y calcula el promedio
+00:19 +53 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: 120 Hz al tocar, se suelta al quedarse quieta; máxima y ahorro
+00:19 +54 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +55 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +56 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +57 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +58 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +59 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +60 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +61 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +62 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +63 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +64 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +65 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/energia_test.dart: la pantalla muestra el consumo y las opciones de fluidez
+00:20 +66 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real filtros: con audio, de dos caracteres y sin erhua
+00:21 +67 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real caracteres para el entrenador de tonos
+00:21 +68 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: la curva de la voz sigue una nota fija en voces graves y agudas, y a cualquier tasa de muestreo
+00:21 +69 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +70 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +71 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +72 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +73 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +74 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +75 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +76 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +77 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real repaso de palabras: sesión, calendario y límite diario
+00:21 +78 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad cada palabra para decir trae una curva que la app da por buena
+00:22 +79 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad cada palabra para decir trae una curva que la app da por buena
+00:22 +80 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real ejercicios: resumen, tonos confundidos y racha
+00:22 +81 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad cada contraste tiene preguntas de sobra, con grabación y el mismo tono
+aire: 69
+zhJ: 32
+chQ: 29
+shX: 29
+nNg: 76
+zC: 15
+rL: 16
+uV: 14
+00:23 +82 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/practica_test.dart: Con la base real el respaldo lleva el vocabulario y los ejercicios
+00:23 +83 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad el contraste difícil es en el que más fallas
+00:23 +84 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:25 +85 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:25 +86 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:25 +87 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:26 +88 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:26 +89 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:26 +90 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:27 +91 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Tu tono»: decirlo bien, decir otro, y sin permiso
+00:27 +92 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/base_datos_test.dart: calificar con una tarjeta "vieja" parte del progreso guardado
+00:27 +93 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Sonidos parecidos»: contestar, grabarse y seguir
+00:28 +94 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad «Sonidos parecidos»: contestar, grabarse y seguir
+00:28 +95 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/tono_test.dart: con la base de verdad al salir a media grabación se suelta el micrófono
+00:29 +96 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: dos por nivel del camino, con dos papeles completos, en los dos idiomas
+00:29 +97 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: sus frases suenan con las grabaciones
+00:30 +98 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: sus frases suenan con las grabaciones
+00:30 +99 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: sus frases suenan con las grabaciones
+00:30 +100 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: sus frases suenan con las grabaciones
+00:30 +101 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: sus frases suenan con las grabaciones
+00:30 +102 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: sus frases suenan con las grabaciones
+00:30 +103 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: sus frases suenan con las grabaciones
+00:30 +104 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: se recuerda cuáles practicaste
+00:30 +105 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:30 +106 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:30 +107 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:31 +108 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:31 +109 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:31 +110 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:32 +111 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:32 +112 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+00:32 +113 ~1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TypeWidgetFinder:<Found 1 widget with type "PantallaGuion": [
+            PantallaGuion(dependencies: [InheritedCupertinoTheme, _InheritedTheme,
+_LocalizationsScope-[GlobalKey#82688]], state: _PantallaGuionState#8c82e),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart:138:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart line 138
+The test description was:
+  cada papel ve solo lo suyo; al terminar queda marcado
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:33 +113 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/datos_usuario_test.dart: migración: quien tenía la versión 1 conserva su avance y gana el historial
+00:33 +113 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado [E]
+  Test failed. See exception logs above.
+  The test description was: cada papel ve solo lo suyo; al terminar queda marcado
+  
+00:33 +114 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla en el camino están al terminar cada nivel
+00:34 +115 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla en el camino están al terminar cada nivel
+00:34 +116 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla en el camino están al terminar cada nivel
+00:35 +117 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla en el camino están al terminar cada nivel
+00:35 +118 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/datos_usuario_test.dart: Respaldo nombre sugerido con la fecha
+00:35 +119 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/datos_usuario_test.dart: (tearDownAll)
+00:36 +119 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: (setUpAll)
+00:36 +119 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:37 +120 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:37 +121 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:37 +122 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:38 +123 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:38 +124 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:39 +125 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:39 +126 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:40 +127 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:40 +128 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas
+00:41 +129 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/frases_test.dart: Pantallas la lista muestra las frases por situación y se puede filtrar
+00:41 +130 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/frases_test.dart: Pantallas la lista muestra las frases por situación y se puede filtrar
+00:42 +131 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/frases_test.dart: Pantallas la lista muestra las frases por situación y se puede filtrar
+00:42 +132 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 3: en todos los pasos, cada pregunta tiene una sola respuesta
+00:43 +133 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/frases_test.dart: Pantallas escuchar y elegir: al contestar se ve la frase y se guarda el repaso
+00:43 +134 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 4: en todos los pasos, cada pregunta tiene una sola respuesta
+00:44 +135 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/frases_test.dart: Pantallas armar la frase: en orden está bien; al revés, no
+00:44 +136 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:45 +137 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:46 +138 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:46 +139 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:46 +140 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:46 +141 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:47 +142 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:47 +143 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:47 +144 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:47 +145 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:47 +146 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:47 +147 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:48 +148 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 5: en todos los pasos, cada pregunta tiene una sola respuesta
+00:48 +149 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/sesion_diaria_test.dart: con la base real lo que ya empezaste hoy se descuenta; al terminar, queda al día
+00:48 +150 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 6: en todos los pasos, cada pregunta tiene una sola respuesta
+00:49 +151 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 6: en todos los pasos, cada pregunta tiene una sola respuesta
+00:49 +152 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 6: en todos los pasos, cada pregunta tiene una sola respuesta
+00:51 +153 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 6: en todos los pasos, cada pregunta tiene una sola respuesta
+00:52 +154 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido HSK 6: en todos los pasos, cada pregunta tiene una sola respuesta
+00:53 +155 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: empezar desde cero: las lecciones son lo que toca hasta terminar las seis
+00:53 +156 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido todo suena con las grabaciones, aunque el teléfono no tenga voz china
+00:53 +157 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido todo suena con las grabaciones, aunque el teléfono no tenga voz china
+00:54 +158 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido todo suena con las grabaciones, aunque el teléfono no tenga voz china
+00:54 +159 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido todo suena con las grabaciones, aunque el teléfono no tenga voz china
+00:56 +160 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: El contenido todo suena con las grabaciones, aunque el teléfono no tenga voz china
+00:57 +161 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 2 se recorre completa y queda terminada
+00:58 +162 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 2 se recorre completa y queda terminada
+00:58 +163 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: Tu avance aprobar solo la prueba la salta, y sus palabras entran a tus repasos
+00:58 +164 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 3 se recorre completa y queda terminada
+00:58 +165 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 3 se recorre completa y queda terminada
+00:59 +166 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 3 se recorre completa y queda terminada
+00:59 +167 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 3 se recorre completa y queda terminada
+00:59 +168 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 3 se recorre completa y queda terminada
+01:00 +169 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: Tu avance si dejas de repasar sus palabras se le cae un pétalo, y al repasarlas vuelve
+01:00 +170 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 4 se recorre completa y queda terminada
+01:00 +171 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 4 se recorre completa y queda terminada
+01:01 +172 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 4 se recorre completa y queda terminada
+01:01 +173 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 4 se recorre completa y queda terminada
+01:01 +174 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: Tu avance quien tenía la versión 8 conserva todo y gana la tabla del camino
+01:01 +175 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: la lección 5 se recorre completa y queda terminada
+01:03 +176 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 1: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:05 +177 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 1: una unidad entera, paso por paso, hasta que se abre la flor
+01:06 +178 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 1: una unidad entera, paso por paso, hasta que se abre la flor
+01:07 +179 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: tras el tutorial pregunta; desde cero, «Continuar» son las lecciones
+01:08 +179 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 2: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:08 +180 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 2: una unidad entera, paso por paso, hasta que se abre la flor
+01:11 +181 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/desde_cero_test.dart: omitir la pregunta: «Continuar» va a la primera unidad y las lecciones siguen ahí
+01:11 +182 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:13 +183 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:14 +184 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +185 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +186 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +187 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +188 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +189 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +190 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +191 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +192 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +193 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +194 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +195 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +196 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +197 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +198 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +199 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +200 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +201 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +202 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +203 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +204 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +205 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:14 +206 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:15 +207 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:15 +208 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:15 +209 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:15 +210 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:15 +211 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:15 +212 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:15 +213 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:16 +214 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:16 +215 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:16 +216 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:16 +217 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 5: una unidad entera, paso por paso, hasta que se abre la flor
+01:16 +218 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+01:16 +219 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+01:16 +220 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+01:17 +221 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+01:17 +222 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+01:17 +223 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+01:17 +224 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:17 +225 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:17 +226 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:19 +227 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+Warning database has been locked for 0:00:10.000000. Make sure you always use the transaction object for database operations during a transaction
+01:19 +228 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla HSK 6: una unidad entera, paso por paso, hasta que se abre la flor
+01:21 +229 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/bienvenida_test.dart: se recorre hasta escribir el primer carácter
+01:21 +230 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla la lectura: al tocar una oración se ve su ayuda
+01:21 +231 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/bienvenida_test.dart: «Omitir» lo cierra y queda visto
+01:22 +232 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/bienvenida_test.dart: «Omitir» lo cierra y queda visto
+01:23 +233 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/bienvenida_test.dart: «Omitir» lo cierra y queda visto
+01:23 +234 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla lo que fallas vuelve a salir
+01:23 +235 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +236 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +237 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +238 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +239 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +240 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +241 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +242 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:23 +243 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/camino_test.dart: En pantalla reprobar la prueba no abre nada y se puede repetir
+01:24 +244 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:25 +245 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +246 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +247 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +248 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +249 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +250 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +251 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +252 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +253 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +254 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +255 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +256 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +257 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +258 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +259 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:26 +260 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:27 +261 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:27 +262 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:27 +263 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:27 +264 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:27 +265 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:27 +266 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la primera vez, «Continuar» es el primer paso de la unidad 1
+01:28 +267 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/calma_test.dart: ninguna pantalla muestra emojis
+01:28 +268 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:28 +269 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:28 +270 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:28 +271 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:28 +272 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +273 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +274 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +275 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +276 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +277 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +278 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +279 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +280 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +281 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:29 +282 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:30 +283 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:30 +284 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:30 +285 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:31 +286 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:31 +287 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:32 +288 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:32 +289 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:32 +290 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:32 +291 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:32 +292 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:32 +293 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la lista de niveles lleva a cualquiera de la rama
+01:32 +294 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/instalador_test.dart: el aviso «Actualizar» muestra el avance y abre el instalador
+01:33 +295 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +296 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +297 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +298 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +299 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +300 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +301 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +302 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:33 +303 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:34 +304 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:34 +305 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:34 +306 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:34 +307 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:34 +308 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:34 +309 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:34 +310 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:35 +311 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:36 +312 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:36 +313 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: las pestañas: cada una su pantalla, y atrás vuelve al camino
+01:37 +314 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/examen_test.dart: simulacro nuevo, con el camino de verdad HSK 3: sus preguntas y minutos, nada dos veces y una sola respuesta correcta
+01:37 +315 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: con repasos, primero los repasos y después la unidad
+01:38 +316 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: con repasos, primero los repasos y después la unidad
+01:39 +317 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: con repasos, primero los repasos y después la unidad
+01:40 +318 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/examen_test.dart: simulacro nuevo, con el camino de verdad HSK 6: sus preguntas y minutos, nada dos veces y una sola respuesta correcta
+01:41 +319 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: la rama: se lleva a la vista lo que toca y se abre cualquier unidad
+01:43 +320 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/examen_test.dart: simulacro nuevo, con el camino de verdad HSK 2 en pantalla: contestar todo, ordenar, trazar y ver la parte oral
+01:44 +321 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:44 +322 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:44 +323 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:44 +324 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +325 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +326 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +327 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +328 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +329 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +330 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +331 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +332 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +333 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +334 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +335 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +336 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:45 +337 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:46 +338 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: cabe con la letra del teléfono al doble
+01:46 +339 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/mis_libros_test.dart: Texto UTF-8 con y sin BOM, UTF-16 con BOM y GBK
+01:47 +340 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: terminado el camino, «Continuar» sigue con lo nuevo de tu nivel
+01:47 +341 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: terminado el camino, «Continuar» sigue con lo nuevo de tu nivel
+01:47 +342 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: terminado el camino, «Continuar» sigue con lo nuevo de tu nivel
+01:48 +343 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: terminado el camino, «Continuar» sigue con lo nuevo de tu nivel
+01:48 +344 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: terminado el camino, «Continuar» sigue con lo nuevo de tu nivel
+01:48 +345 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: terminado el camino, «Continuar» sigue con lo nuevo de tu nivel
+01:48 +346 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/mis_libros_test.dart: Pinyin y nivel lectura principal, partículas y cambios de tono de 一 y 不
+01:49 +347 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: con todo al día, lo dice y suelta el acento
+01:49 +348 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: con todo al día, lo dice y suelta el acento
+01:50 +349 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/mis_libros_test.dart: Guardar en la base guardar, leer, marcar leído y borrar
+01:50 +350 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:51 +351 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:51 +352 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:52 +353 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:52 +354 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +355 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +356 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +357 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +358 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +359 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +360 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +361 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +362 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +363 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +364 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +365 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +366 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +367 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:53 +368 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:54 +369 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: una versión nueva: un punto en «Yo» y el aviso en Ajustes
+01:54 +370 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/rama_ciruelo_test.dart: el fondo tenue se arma sin errores
+01:54 +371 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: «Buscar ahora» sube al aviso con su botón para actualizar
+01:57 +372 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: desde cero: «Continuar» es la lección que sigue
+01:59 +373 ~1 -1: /home/runner/work/hanzi_dojo/hanzi_dojo/test/inicio_test.dart: (tearDownAll)
+01:59 +373 ~1 -1: Some tests failed.
+
+Failing tests:
+  /home/runner/work/hanzi_dojo/hanzi_dojo/test/guiones_test.dart: En pantalla cada papel ve solo lo suyo; al terminar queda marcado
