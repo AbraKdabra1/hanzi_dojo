@@ -1,0 +1,132 @@
+[chrome_android] 20:38:05 [consola debug] Injecting <script> tag. Using callback.
+[chrome_android] 20:38:05 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[chrome_android] 20:38:06 [consola log] Arranque: carpeta de datos
+[chrome_android] 20:38:06 [consola log] Arranque: registro de errores
+[chrome_android] 20:38:06 [consola log] Arranque: base de datos
+[chrome_android] 20:38:12 [consola log] Arranque: ajustes
+[chrome_android] 20:38:13 [consola log] Arranque: dibujos del fondo
+[chrome_android] 20:38:13 [consola log] Arranque: listo
+[chrome_android] 20:38:14 tutorial a los 8.6 s
+[chrome_android] 20:38:15 captura 00_tutorial
+[chrome_android] 20:38:20 captura 00b_desde_cero
+[chrome_android] 20:38:24 [falló] http://localhost:8000/hanzi_dojo/sqflite_sw.js net::ERR_ABORTED
+[chrome_android] 20:38:24 [consola debug] Injecting <script> tag. Using callback.
+[chrome_android] 20:38:25 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[chrome_android] 20:38:25 [consola log] Arranque: carpeta de datos
+[chrome_android] 20:38:26 [consola log] Arranque: registro de errores
+[chrome_android] 20:38:26 [consola log] Arranque: base de datos
+[chrome_android] 20:38:27 [consola log] Arranque: ajustes
+[chrome_android] 20:38:28 [consola log] Arranque: dibujos del fondo
+[chrome_android] 20:38:28 [consola log] Arranque: listo
+[chrome_android] 20:38:31 primera vez: "Continuar" a los 6.7 s
+[chrome_android] 20:38:34 captura 01_inicio
+[chrome_android] 20:38:34 guardado en IndexedDB: {"bloques":11911,"ms":1}
+[chrome_android] 20:38:37 captura 02_paso
+[chrome_android] 20:38:37 [falló] http://localhost:8000/hanzi_dojo/sqflite_sw.js net::ERR_ABORTED
+[chrome_android] 20:38:37 [consola debug] Injecting <script> tag. Using callback.
+[chrome_android] 20:38:37 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[chrome_android] 20:38:37 [consola log] Arranque: carpeta de datos
+[chrome_android] 20:38:39 [consola log] Arranque: registro de errores
+[chrome_android] 20:38:39 [consola log] Arranque: base de datos
+[chrome_android] 20:38:40 [consola log] Arranque: ajustes
+[chrome_android] 20:38:40 [consola log] Arranque: dibujos del fondo
+[chrome_android] 20:38:40 [consola log] Arranque: listo
+[chrome_android] 20:38:43 de vuelta al camino: "Continuar" a los 6.5 s
+[chrome_android] 20:38:49 captura 03_repasar
+[chrome_android] 20:38:52 captura 04_niveles
+[chrome_android] 20:38:52 audio: Ogg Opus "probably", CAF Opus "", ma1 200 1457 bytes
+[chrome_android] 20:38:53 sonido: {"resultado":"true","sono":true,"desbloqueado":true,"archivo":"silabas/ma1.opus"}
+[chrome_android] 20:38:53 [consola debug] Injecting <script> tag. Using callback.
+[chrome_android] 20:38:53 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[chrome_android] 20:38:54 [consola log] Arranque: carpeta de datos
+[chrome_android] 20:38:55 [consola log] Arranque: registro de errores
+[chrome_android] 20:38:55 [consola log] Arranque: base de datos
+[chrome_android] 20:38:56 [consola log] Arranque: ajustes
+[chrome_android] 20:38:57 [consola log] Arranque: dibujos del fondo
+[chrome_android] 20:38:57 [consola log] Arranque: listo
+[chrome_android] 20:39:00 segunda vez: "Continuar" a los 7.2 s
+[chrome_android] 20:39:03 captura 05_segunda_vez
+[chrome_android] 20:39:07 [consola debug] Injecting <script> tag. Using callback.
+[chrome_android] 20:39:07 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[chrome_android] 20:39:07 [consola log] Arranque: carpeta de datos
+[chrome_android] 20:39:09 [consola log] Arranque: registro de errores
+[chrome_android] 20:39:09 [consola log] Arranque: base de datos
+[chrome_android] 20:39:10 [consola log] Arranque: ajustes
+[chrome_android] 20:39:10 [consola log] Arranque: dibujos del fondo
+[chrome_android] 20:39:10 [consola log] Arranque: listo
+[chrome_android] 20:39:14 sin internet: "Continuar" a los 7.4 s
+[chrome_android] 20:39:17 captura 06_sin_internet
+[chrome_android] 20:39:17 [fuera del sitio] GET https://api.github.com/repos/AbraKdabra1/hanzi_dojo/releases?per_page=10
+[chrome_android] 20:39:17 descarga: Versión 4.0.0-beta.1 · 65 MB → https://github.com/AbraKdabra1/hanzi_dojo/releases/download/v4.0.0-beta.1/Meizi_Hanzi_4.0.0-beta.1_arm64.apk
+[chrome_android] 20:39:17 descarga: plataforma android
+[chrome_android] 20:39:19 captura 07_descarga
+[chrome_android] 20:39:19 privacidad: Aviso de privacidad de Meizi Hanzi
+[chrome_android] 20:39:19 pasos completos: 7 de 7
+[safari_iphone] 20:39:27 [consola debug] Injecting <script> tag. Using callback.
+[safari_iphone] 20:39:27 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[safari_iphone] 20:39:28 [consola log] Arranque: carpeta de datos
+[safari_iphone] 20:39:29 [consola log] Arranque: registro de errores
+[safari_iphone] 20:39:29 [consola log] Arranque: base de datos
+[safari_iphone] 20:39:31 [consola log] Arranque: ajustes
+[safari_iphone] 20:39:31 [consola log] Arranque: dibujos del fondo
+[safari_iphone] 20:39:31 [consola log] Arranque: listo
+[safari_iphone] 20:39:32 tutorial a los 4.9 s
+[safari_iphone] 20:39:34 captura 00_tutorial
+[safari_iphone] 20:39:39 captura 00b_desde_cero
+[safari_iphone] 20:39:44 [consola debug] Injecting <script> tag. Using callback.
+[safari_iphone] 20:39:44 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[safari_iphone] 20:39:44 [consola log] Arranque: carpeta de datos
+[safari_iphone] 20:39:45 [consola log] Arranque: registro de errores
+[safari_iphone] 20:39:45 [consola log] Arranque: base de datos
+[safari_iphone] 20:39:45 [consola log] Arranque: ajustes
+[safari_iphone] 20:39:45 [consola log] Arranque: dibujos del fondo
+[safari_iphone] 20:39:45 [consola log] Arranque: listo
+[safari_iphone] 20:39:46 primera vez: "Continuar" a los 3.0 s
+[safari_iphone] 20:39:50 captura 01_inicio
+[safari_iphone] 20:39:50 guardado en IndexedDB: {"bloques":11911,"ms":11}
+[safari_iphone] 20:39:51 [falló] blob:http://localhost:8000/ee772006-6053-4de1-9ae9-27f5701012cb Load request cancelled
+[safari_iphone] 20:39:51 [error de página] 
+[safari_iphone] 20:39:53 captura 02_paso
+[safari_iphone] 20:39:53 [consola debug] Injecting <script> tag. Using callback.
+[safari_iphone] 20:39:53 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[safari_iphone] 20:39:53 [consola log] Arranque: carpeta de datos
+[safari_iphone] 20:39:54 [consola log] Arranque: registro de errores
+[safari_iphone] 20:39:54 [consola log] Arranque: base de datos
+[safari_iphone] 20:39:54 [consola log] Arranque: ajustes
+[safari_iphone] 20:39:55 [consola log] Arranque: dibujos del fondo
+[safari_iphone] 20:39:55 [consola log] Arranque: listo
+[safari_iphone] 20:39:56 de vuelta al camino: "Continuar" a los 3.5 s
+[safari_iphone] 20:40:03 captura 03_repasar
+[safari_iphone] 20:40:06 captura 04_niveles
+[safari_iphone] 20:40:06 audio: Ogg Opus "probably", CAF Opus "", ma1 200 1457 bytes
+[safari_iphone] 20:40:06 sonido: no se prueba en WebKit de Playwright (no toca Opus ni CAF)
+[safari_iphone] 20:40:06 [consola debug] Injecting <script> tag. Using callback.
+[safari_iphone] 20:40:06 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+[safari_iphone] 20:40:06 [consola log] Arranque: carpeta de datos
+[safari_iphone] 20:40:07 [consola log] Arranque: registro de errores
+[safari_iphone] 20:40:07 [consola log] Arranque: base de datos
+[safari_iphone] 20:40:07 [consola log] Arranque: ajustes
+[safari_iphone] 20:40:07 [consola log] Arranque: dibujos del fondo
+[safari_iphone] 20:40:07 [consola log] Arranque: listo
+[safari_iphone] 20:40:09 segunda vez: "Continuar" a los 3.0 s
+[safari_iphone] 20:40:12 captura 05_segunda_vez
+[safari_iphone] 20:40:12 sin internet: no se prueba en WebKit de Playwright (sin service workers)
+[safari_iphone] 20:40:12 [fuera del sitio] GET https://api.github.com/repos/AbraKdabra1/hanzi_dojo/releases?per_page=10
+[safari_iphone] 20:40:15 descarga: Versión 4.0.0-beta.1 · 65 MB → https://github.com/AbraKdabra1/hanzi_dojo/releases/download/v4.0.0-beta.1/Meizi_Hanzi_4.0.0-beta.1_arm64.apk
+[safari_iphone] 20:40:15 descarga: plataforma ios
+[safari_iphone] 20:40:16 captura 07_descarga
+[safari_iphone] 20:40:16 privacidad: Aviso de privacidad de Meizi Hanzi
+[safari_iphone] 20:40:16 pasos completos: 7 de 7
+chrome_android · primera vez: 6.7 s
+chrome_android · base guardada: 11911 bloques, 0.0 s después de abrir
+chrome_android · de vuelta al camino: 6.5 s
+chrome_android · audio: ogg="probably" caf=""
+chrome_android · segunda vez: 7.2 s
+chrome_android · sin internet: 7.4 s
+chrome_android · pasos completos: 7 de 7
+safari_iphone · primera vez: 3.0 s
+safari_iphone · base guardada: 11911 bloques, 0.0 s después de abrir
+safari_iphone · de vuelta al camino: 3.5 s
+safari_iphone · audio: ogg="probably" caf=""
+safari_iphone · segunda vez: 3.0 s
+safari_iphone · pasos completos: 7 de 7

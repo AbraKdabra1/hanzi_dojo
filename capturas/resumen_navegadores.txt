@@ -1,0 +1,13 @@
+chrome_android · primera vez: 6.7 s
+chrome_android · base guardada: 11911 bloques, 0.0 s después de abrir
+chrome_android · de vuelta al camino: 6.5 s
+chrome_android · audio: ogg="probably" caf=""
+chrome_android · segunda vez: 7.2 s
+chrome_android · sin internet: 7.4 s
+chrome_android · pasos completos: 7 de 7
+safari_iphone · primera vez: 3.0 s
+safari_iphone · base guardada: 11911 bloques, 0.0 s después de abrir
+safari_iphone · de vuelta al camino: 3.5 s
+safari_iphone · audio: ogg="probably" caf=""
+safari_iphone · segunda vez: 3.0 s
+safari_iphone · pasos completos: 7 de 7
