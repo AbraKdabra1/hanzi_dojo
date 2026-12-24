@@ -69,14 +69,15 @@ void main() {
   });
 
   group('El contenido', () {
-    // Lo que pide el temario en cada nivel. Las 3 y 9 palabras que faltan de
-    // HSK 2 y 3 (过 guò, 还 huán, 长 zhǎng…) se escriben igual que otras y las
-    // enseña la gramática.
+    // Lo que pide el temario en cada nivel. Las que faltan desde HSK 2 para
+    // llegar a sus 200, 500, 1000 y 1600 (过 guò, 还 huán, 长 zhǎng…) se
+    // escriben igual que otras y las enseña la gramática.
     const temario = {
       1: (unidades: 25, palabras: 300, puntos: (1, 70), letras: 75),
       2: (unidades: 20, palabras: 197, puntos: (71, 148), letras: 25),
       3: (unidades: 35, palabras: 491, puntos: (149, 244), letras: 150),
       4: (unidades: 50, palabras: 990, puntos: (245, 339), letras: 150),
+      5: (unidades: 64, palabras: 1579, puntos: (340, 409), letras: 150),
     };
 
     test('cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas', () async {
@@ -90,7 +91,7 @@ void main() {
       final deNivel = {for (final n in temario.keys) n: 0}, letras = {...deNivel};
       for (final u in camino.unidades) {
         final c = await repo.contenidoDeUnidad(u.id);
-        expect(c.palabras.length, inInclusiveRange(8, u.nivel < 4 ? 17 : 25), reason: u.titulo);
+        expect(c.palabras.length, inInclusiveRange(8, u.nivel < 4 ? 17 : 26), reason: u.titulo);
         deNivel[u.nivel] = deNivel[u.nivel]! + c.palabras.length;
         letras[u.nivel] = letras[u.nivel]! + c.caracteres.length;
         expect(u.conLectura, u.nivel >= 2, reason: u.titulo);
@@ -119,7 +120,7 @@ void main() {
         expect(c.dialogo.length, greaterThanOrEqualTo(4), reason: u.titulo);
         expect(c.dialogo.every((l) => l.quien.isNotEmpty && l.quienPinyin.isNotEmpty), isTrue);
         expect(c.caracteres.length, inInclusiveRange(1, 5), reason: u.titulo);
-        expect(c.caracteres.every((x) => x.trazosSvgJson != null && x.nivelEscritura != null), isTrue, reason: u.titulo);
+        expect(c.caracteres.every((x) => x.trazosSvg.isNotEmpty), isTrue, reason: u.titulo);
         // Quien va siguiéndolo solo conoce lo anterior: los distractores salen
         // de ahí.
         expect(c.anteriores.length, palabras.length - c.palabras.length);
@@ -138,6 +139,7 @@ void main() {
       expect(await repo.caracteresAMano(2), hasLength(100));
       expect(await repo.caracteresAMano(3), hasLength(250));
       expect(await repo.caracteresAMano(4), hasLength(400));
+      expect(await repo.caracteresAMano(5), hasLength(550));
     });
 
     test('en todos los pasos, cada pregunta tiene una sola respuesta', () async {
@@ -484,7 +486,7 @@ void main() {
       return n;
     }
 
-    for (final (nivel, antes) in [(1, 0), (2, 125), (4, 335)]) {
+    for (final (nivel, antes) in [(1, 0), (2, 125), (5, 450)]) {
       testWidgets('HSK $nivel: una unidad entera, paso por paso, hasta que se abre la flor', (tester) async {
         await tester.runAsync(() => terminarCamino(base, hasta: antes));
         final u = (await tester.runAsync(repo.unidadActual))!;

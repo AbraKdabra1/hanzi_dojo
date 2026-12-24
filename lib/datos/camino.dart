@@ -570,7 +570,7 @@ List<Ficha> _armar(ContenidoUnidad u, Random azar) => [
 /// se preguntan. Desde HSK 2, además, tres oraciones con el teclado.
 List<Ficha> _escribir(ContenidoUnidad u, Random azar) {
   bool sabido(Caracter c) => (c.progreso?.vecesVisto ?? 0) > 0;
-  final paraTeclear = {for (final o in u.oraciones) if (seTeclea(o)) o.chino: o}.values;
+  final paraTeclear = {for (final o in u.oraciones) if (seTeclea(o, nivel: u.nivel)) o.chino: o}.values;
   return [
     for (final c in u.caracteres) if (!sabido(c)) FichaEscribir(c, conocer: true),
     for (final c in u.caracteres) FichaEscribir(c),
@@ -580,7 +580,9 @@ List<Ficha> _escribir(ContenidoUnidad u, Random azar) {
 }
 
 /// Ni tan corta que no enseñe ni tan larga que se olvide al escribirla.
-bool seTeclea(Oracion o) => o.palabras.length >= 3 && o.palabras.length <= 8;
+/// Hasta HSK 4, ocho palabras; después las oraciones ya son más largas.
+bool seTeclea(Oracion o, {int nivel = 1}) =>
+    o.palabras.length >= 3 && o.palabras.length <= (nivel < 5 ? 8 : 10);
 
 /// El texto y luego sus preguntas. Desde HSK 4, primero se oye (y una pregunta
 /// se contesta de oído), y al final se escribe un párrafo.

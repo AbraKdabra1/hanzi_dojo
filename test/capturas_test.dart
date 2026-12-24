@@ -389,6 +389,11 @@ void main() {
       await t.tap(find.text('Comparar con un modelo'));
       await t.pump(const Duration(milliseconds: 400));
     });
+    await capturar(tester, '01x_unidad_hsk5', PantallaUnidad(unidad: camino.unidades.firstWhere((u) => u.id == 560)));
+    await capturar(tester, '01y_otro_nivel', const PantallaInicio(), accion: (t) async {
+      await t.tap(find.byTooltip('Ir a otro nivel'));
+      await t.pump(const Duration(milliseconds: 400));
+    });
     await capturar(tester, '01l_teclado', const PantallaTeclado());
     await capturar(tester, '01m_teclado_mal', const PantallaTeclado(), accion: (t) async {
       await t.enterText(find.byType(TextField), '我们不是');

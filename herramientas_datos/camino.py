@@ -41,7 +41,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, "herramientas_datos", "fuentes", "camino")
 
 # Puntos de gramática del temario que cubre cada nivel del camino.
-PUNTOS = {1: range(1, 71), 2: range(71, 149), 3: range(149, 245), 4: range(245, 340)}
+PUNTOS = {1: range(1, 71), 2: range(71, 149), 3: range(149, 245), 4: range(245, 340),
+          5: range(340, 410)}
 NIVELES = tuple(PUNTOS)
 
 # Desde este nivel cada unidad trae una lectura corta.
@@ -50,7 +51,7 @@ PRIMERO_CON_LECTURA = 2
 # Y desde este, lecturas más largas y un párrafo para escribir.
 PRIMERO_CON_PARRAFO = 4
 
-MIN_PALABRAS, MAX_PALABRAS = 8, 25
+MIN_PALABRAS, MAX_PALABRAS = 8, 26
 
 # A mano, en HSK 1, no más de estos por unidad: los que sobran son los de
 # HSK 2, donde el temario no agrega ninguno.

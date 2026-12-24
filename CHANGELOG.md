@@ -3,6 +3,14 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 3.4.0
+
+**HSK 5.** 64 unidades más, con las palabras y los 70 puntos de gramática que el examen nuevo agrega en ese nivel. El camino ya tiene 194 unidades y 3,600 palabras.
+
+- **Otro nivel, de un toque.** En la orilla del camino hay una lista de los niveles, con lo que llevas de cada uno. Ya no hace falta deslizar toda la rama.
+- **Simulacro de HSK 5** con el tamaño del examen nuevo en escucha y lectura: 70 preguntas en 60 minutos, con once textos. En ese nivel la escritura son dos redacciones, que la app no sabe calificar: ofrece un párrafo para compararlo con un modelo, y no cuenta.
+- Los 150 caracteres que se piden a mano en HSK 5 están repartidos en sus unidades.
+
 ## 3.3.0
 
 **HSK 4.** Con esto el camino pasa de saber frases a sostener una conversación y contar algo por escrito: 50 unidades más, con las palabras y los 95 puntos de gramática que el examen nuevo agrega en ese nivel.

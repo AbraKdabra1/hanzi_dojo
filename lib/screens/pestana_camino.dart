@@ -4,8 +4,9 @@
 // Arriba, lo que llevas de tu meta y tu racha. En medio, la rama: primero las
 // seis lecciones de «Chino desde cero» y luego una flor por unidad (botón
 // cerrado, el que toca con su anillo de avance, flor abierta y, si se te está
-// olvidando, un pétalo caído). Se puede tocar cualquiera. Abajo, al alcance del
-// pulgar, «Continuar»: los repasos de hoy y después el paso que sigue.
+// olvidando, un pétalo caído). Se puede tocar cualquiera, y con el botón de la
+// orilla se va de un nivel a otro. Abajo, al alcance del pulgar, «Continuar»:
+// los repasos de hoy y después el paso que sigue.
 //
 // El dibujo está en painters/rama_camino.dart; qué unidad sigue, en
 // datos/camino.dart.
@@ -66,6 +67,9 @@ class _PestanaCaminoState extends State<PestanaCamino> {
 
   /// El renglón que toca, para llevarlo a la vista cuando cambie.
   int? _enVista;
+
+  /// A qué altura de la rama empieza cada renglón.
+  double Function(int)? _altura;
 
   @override
   void initState() {
@@ -151,6 +155,13 @@ class _PestanaCaminoState extends State<PestanaCamino> {
 
   // ── En pantalla ──────────────────────────────────────────────────────────
 
+  void _irA(int renglon) {
+    final scroll = _scroll, altura = _altura;
+    if (scroll == null || !scroll.hasClients || altura == null) return;
+    // Un poco antes, para que no quede bajo la orilla desvanecida.
+    scroll.jumpTo((altura(renglon) - 12).clamp(0.0, scroll.position.maxScrollExtent));
+  }
+
   List<_Punto> _puntos(_Datos d) {
     final leccion = _leccion(d);
     final actual = leccion == null ? d.camino.actual : null;
@@ -202,6 +213,7 @@ class _PestanaCaminoState extends State<PestanaCamino> {
   @override
   Widget build(BuildContext context) {
     final d = _datos;
+    final puntos = d == null ? const <_Punto>[] : _puntos(d);
     return FondoTintaChina(
       conRama: false, // aquí la rama es el camino
       child: SafeArea(
@@ -215,9 +227,13 @@ class _PestanaCaminoState extends State<PestanaCamino> {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        _rama(_puntos(d)),
+                        _rama(puntos),
                         // La rama se desvanece arriba y abajo en vez de cortarse.
                         for (final arriba in [true, false]) _Orilla(arriba: arriba),
+                        Align(
+                          alignment: Alignment.topRight,
+                          child: _OtroNivel(puntos: puntos, onIr: _irA),
+                        ),
                       ],
                     ),
                   ),
@@ -241,12 +257,17 @@ class _PestanaCaminoState extends State<PestanaCamino> {
         final escala = MediaQuery.textScalerOf(context).scale(14) / 14;
         double alto(int i) => (puntos[i].esTramo ? 78 : 104) * math.max(1, escala * 0.86);
 
-        final toca = puntos.indexWhere((p) => p.toca);
-        var donde = 0.0;
-        for (var i = 0; i < toca; i++) {
-          donde += alto(i);
+        double altura(int hasta) {
+          var donde = 0.0;
+          for (var i = 0; i < hasta; i++) {
+            donde += alto(i);
+          }
+          return donde;
         }
-        final destino = math.max(0.0, donde - espacio.maxHeight * 0.36);
+
+        _altura = altura;
+        final toca = puntos.indexWhere((p) => p.toca);
+        final destino = math.max(0.0, altura(toca) - espacio.maxHeight * 0.36);
         final scroll = _scroll ??= ScrollController(initialScrollOffset: destino);
         if (_enVista != null && _enVista != toca && toca >= 0) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -269,6 +290,39 @@ class _PestanaCaminoState extends State<PestanaCamino> {
           ),
         );
       });
+}
+
+/// Para no deslizar cientos de unidades: la lista de niveles, con lo que
+/// llevas de cada uno.
+class _OtroNivel extends StatelessWidget {
+  const _OtroNivel({required this.puntos, required this.onIr});
+
+  final List<_Punto> puntos;
+  final ValueChanged<int> onIr;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colores;
+    return PopupMenuButton<int>(
+      icon: Icon(Icons.unfold_more, color: c.suave),
+      tooltip: tr('Ir a otro nivel'),
+      onSelected: onIr,
+      itemBuilder: (_) => [
+        for (final (i, p) in puntos.indexed)
+          if (p.esTramo)
+            PopupMenuItem(
+              value: i,
+              child: Row(
+                children: [
+                  Expanded(child: Text(p.titulo, style: TextStyle(color: c.tinta))),
+                  const SizedBox(width: 16),
+                  Text(p.detalle!, style: TextStyle(fontSize: 13, color: c.suave)),
+                ],
+              ),
+            ),
+      ],
+    );
+  }
 }
 
 class _Orilla extends StatelessWidget {

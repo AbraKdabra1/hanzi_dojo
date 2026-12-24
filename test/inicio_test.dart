@@ -119,6 +119,20 @@ void main() {
     await cerrar(tester);
   });
 
+  testWidgets('la lista de niveles lleva a cualquiera de la rama', (tester) async {
+    await mostrarInicio(tester, letra: 1.3);
+    final niveles = (await tester.runAsync(repo.camino))!.niveles;
+    for (final n in [niveles.last, niveles.first]) {
+      await tester.tap(find.byTooltip('Ir a otro nivel'));
+      await esperar(tester);
+      await tester.tap(find.widgetWithText(PopupMenuItem<int>, 'HSK $n'));
+      await esperar(tester);
+      expect(find.text('HSK $n').hitTestable(), findsOneWidget);
+      expect(find.textContaining('1. ').hitTestable(), findsWidgets);
+    }
+    await cerrar(tester);
+  });
+
   testWidgets('las pestañas: cada una su pantalla, y atrás vuelve al camino', (tester) async {
     await mostrarInicio(tester);
     expect(find.byType(PantallaPractica), findsNothing); // no se arman hasta abrirlas

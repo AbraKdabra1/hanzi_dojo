@@ -25,7 +25,7 @@ avisarte de versiones nuevas.
 | Función | Detalle |
 |---|---|
 | Cuatro pestañas | 路 **Camino** (lo que toca), 习 **Repasar** (los repasos de hoy y la práctica libre), 读 **Leer** y 我 **Yo** (tu avance, los logros y los ajustes). |
-| El camino | Una rama de ciruelo con una flor por unidad: botón cerrado, flor abierta y, si la estás olvidando, un pétalo caído. Sin candados: se puede entrar a cualquiera. De HSK 1 a 4 son 130 unidades (25, 20, 35 y 50) con las 2,000 palabras y los 339 puntos de gramática del examen nuevo, y un diálogo en cada una. |
+| El camino | Una rama de ciruelo con una flor por unidad: botón cerrado, flor abierta y, si la estás olvidando, un pétalo caído. Sin candados: se puede entrar a cualquiera. Un botón en la orilla lleva de un nivel a otro. De HSK 1 a 5 son 194 unidades (25, 20, 35, 50 y 64) con las 3,600 palabras y los 409 puntos de gramática del examen nuevo, y un diálogo en cada una. |
 | Una unidad | Pasos cortos: **Oír** un diálogo, **Palabras** nuevas, **Armar** oraciones con su gramática, **Escribir** algunos caracteres (y, desde HSK 2, oraciones con el teclado), **Decir** el diálogo en voz alta (si quieres, te grabas y te comparas), **Leer** un texto corto (desde HSK 2; desde HSK 4 primero se oye y al final se escribe un párrafo, que se compara con un modelo: la app no lo califica) y la **Prueba**, que abre la flor con 8 de 10. Quien ya la sabe hace la prueba y la salta. Lo que fallas vuelve a salir. |
 | Chino desde cero | El principio de la rama: seis lecciones cortas e interactivas para quien nunca ha estudiado chino: qué es un hanzi, de dónde vienen, los trazos y su orden, el pinyin, los tonos y las primeras palabras. |
 | Continuar | Primero, lo que estás por olvidar (caracteres, palabras y frases en una sola sesión); después, el paso que sigue de tu unidad. Terminado el camino, agrega algo nuevo de tu nivel cada día; el ritmo sale de tu meta diaria. |
@@ -47,7 +47,7 @@ avisarte de versiones nuevas.
 | Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
 | Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte de oído. |
 | Escribir con teclado | En Repasar. Suena una oración de las unidades que ya empezaste y la escribes en chino con el teclado del teléfono; sin teclado chino, con fichas. |
-| Simulacro HSK | Al final de cada nivel de la rama y en Repasar. Los de HSK 1 a 4 tienen el tamaño del examen nuevo: 40 preguntas en 32 minutos, 60 en 55, 70 en 78 y 70 en 75, con escucha, lectura y, desde HSK 2, escritura (los tipos de pregunta son de la app, no los oficiales). Al terminar se ofrecen una parte oral y, en HSK 4, un párrafo, que no cuentan. Los demás niveles, 30 preguntas en 12 minutos. No dice si acertaste hasta el final; se aprueba con 60 y se recuerda tu mejor calificación. |
+| Simulacro HSK | Al final de cada nivel de la rama y en Repasar. Los de HSK 1 a 5 tienen el tamaño del examen nuevo: 40 preguntas en 32 minutos, 60 en 55, 70 en 78, 70 en 75 y 70 en 60, con escucha, lectura y, de HSK 2 a 4, escritura (los tipos de pregunta son de la app, no los oficiales). En HSK 5 la escritura del examen son dos redacciones en otros 40 minutos, que la app no sabe calificar. Al terminar se ofrecen una parte oral y, desde HSK 4, un párrafo, que no cuentan. Los demás niveles, 30 preguntas en 12 minutos. No dice si acertaste hasta el final; se aprueba con 60 y se recuerda tu mejor calificación. |
 | Examen de ubicación | En Repasar. Cinco preguntas por nivel, de HSK 1 hacia arriba, hasta encontrar el nivel por el que te conviene empezar: las unidades de los niveles de abajo se dan por sabidas. |
 | Meta diaria | Ajustes → Tu hábito: 10, 20, 40 o 60 repasos y ejercicios al día. Arriba del camino se ve como un anillo que se llena; al cumplirla, la app lo celebra. |
 | Recordatorio | Ajustes → Tu hábito: un aviso al día a la hora que elijas, solo si todavía no cumples tu meta. Lo programa Android (sin servicios de Google: funciona en Huawei) y sobrevive a reinicios. |
@@ -129,19 +129,19 @@ eso, cuando no está claro, la app lo dice en vez de calificar.
 `herramientas_datos/fuentes/camino/` es lo que se edita, y `camino.py` lo mete
 en la base (el formato está explicado al principio de ese archivo):
 
-- `hsk1.txt` a `hsk4.txt`: las unidades: sus palabras, la gramática con sus
+- `hsk1.txt` a `hsk5.txt`: las unidades: sus palabras, la gramática con sus
   ejemplos, el diálogo, desde HSK 2 la lectura con sus preguntas y desde HSK 4
   el párrafo que se pide escribir, en español e inglés.
-- `palabras_hsk1.tsv` a `palabras_hsk4.tsv`: las palabras con una traducción
-  corta en cada idioma (300, 197, 491 y 990: las que se escriben igual que otra
-  ya enseñada, como 长 zhǎng, las explica la gramática).
-- `escritura.txt`: los 400 caracteres que se piden a mano hasta HSK 4.
+- `palabras_hsk1.tsv` a `palabras_hsk5.tsv`: las palabras con una traducción
+  corta en cada idioma (300, 197, 491, 990 y 1,579: las que se escriben igual
+  que otra ya enseñada, como 长 zhǎng, las explica la gramática).
+- `escritura.txt`: los 550 caracteres que se piden a mano hasta HSK 5.
 
-`validar_db.py` revisa que estén todas las palabras y los 339 puntos de
+`validar_db.py` revisa que estén todas las palabras y los 409 puntos de
 gramática, que cada oración use solo palabras ya vistas y que su pinyin cuadre.
 Qué lleva cada nivel sale de las tablas del examen nuevo transcritas en
 [ofou/hsk](https://github.com/ofou/hsk) (MIT), y las palabras y los caracteres
-de estos cuatro niveles se cotejaron con el PDF oficial (《HSK 考试大纲》,
+de estos cinco niveles se cotejaron con el PDF oficial (《HSK 考试大纲》,
 chinesetest.cn). El orden, los diálogos, las lecturas, los ejemplos y las
 explicaciones están escritos para Meizi Hanzi, con ayuda de IA, y **falta que
 los revise alguien de lengua materna china**.

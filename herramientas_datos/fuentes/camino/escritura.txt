@@ -1,7 +1,8 @@
-# Los caracteres que el temario de noviembre de 2025 pide escribir a mano: 100 en los niveles 1 y 2, 150 más en el 3 y otros 150 en el 4.
+# Los caracteres que el temario de noviembre de 2025 pide escribir a mano: 100 en los niveles 1 y 2, 150 más en el 3, otros 150 en el 4 y 150 en el 5.
 # Cada línea: desde qué nivel del camino se practican | los caracteres.
 # Fuente: el PDF oficial (《HSK 考试大纲》, chinesetest.cn); los 100 primeros coinciden con github.com/ofou/hsk (MIT, © 2021 Shawky).
 # El HSK 1 no trae parte escrita; en el camino se practican desde ahí, unos cuantos por unidad, para llegar preparado al HSK 2.
 1 | 爱八爸百半比边不茶打大地的点对多儿二分哥个工口国过还汉好和很后会几家间叫姐今男九可来了两六妈吗么没们名那你年七去人日三少上什生十时是书说四岁他她天同为文我五午习下小现写学要也一以有语月在长这中子女字作
 3 | 安把般板办饱报北被必变冰才参草层查差成城除处春答带单当灯典调定丢冬段而耳发法方放风复该干刚更共故瓜海合河护化换活或级急加假讲角饺节结借斤净久句卡渴刻空哭礼李力练凉马毛目南难努怕胖片平瓶其汽且轻秋求区全如伞山勺声实适收受树特挺图闻务物夏相香响向心信行须选牙言羊阳养业页音饮应用又于育咱张者直纸种重主助总
 4 | 巴保抱背标并部餐产厂晨程吹此村达刀导倒低掉度断队烦反份否父改敢各够挂观管广喊忽虎划基及计技际济寄建江将金京究举科克况困拉利例俩连联量另流论麻美民内农弄排牌篇品普强青取确任扔入社深省食使示式输熟术顺随台态谈汤堂讨套庭停通痛土推味温无误线象性兄许血压亚研验夜印永由油与原约云增章之支止指至志众专转装资组座
+5 | 版扮伴宝贝币闭补布采册测叉吵沉称承尺冲充虫抽丑臭传创代胆旦挡敌冻斗豆独吨范防访疯佛府妇搞贡构古柜哈含胡湖华挥挤甲架艰局巨军均靠宽亏括劳泪类立良疗烈领令龙陆录骂秘某念派配盆碰匹拼齐欠曲权劝忍晒舍设神升胜诗石似势守私素宿挑团退拖伟未胃武夕析席闲显县形宣寻训咬依乙亿义益映余玉圆载造占召政织制治致猪竹抓状追

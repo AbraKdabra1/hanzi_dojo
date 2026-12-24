@@ -2043,4 +2043,6 @@ const textosEn = <String, String>{
       'Copied',
   'Oír, leer y escribir un texto':
       'Hear, read and write a text',
+  'Ir a otro nivel':
+      'Go to another level',
 };
