@@ -390,6 +390,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     });
     await capturar(tester, '01x_unidad_hsk5', PantallaUnidad(unidad: camino.unidades.firstWhere((u) => u.id == 560)));
+    await capturar(tester, '01z_unidad_hsk6', PantallaUnidad(unidad: camino.unidades.firstWhere((u) => u.id == 638)));
     await capturar(tester, '01y_otro_nivel', const PantallaInicio(), accion: (t) async {
       await t.tap(find.byTooltip('Ir a otro nivel'));
       await t.pump(const Duration(milliseconds: 400));

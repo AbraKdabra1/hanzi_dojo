@@ -83,7 +83,7 @@ void main() {
       await carpeta.delete(recursive: true);
     });
 
-    for (final (nivel, escucha, lectura, escritura, minutos) in [(1, 20, 20, 0, 32), (2, 25, 25, 10, 55), (3, 30, 30, 10, 78), (4, 32, 32, 6, 75), (5, 35, 35, 0, 60)]) {
+    for (final (nivel, escucha, lectura, escritura, minutos) in [(1, 20, 20, 0, 32), (2, 25, 25, 10, 55), (3, 30, 30, 10, 78), (4, 32, 32, 6, 75), (5, 35, 35, 0, 60), (6, 40, 40, 0, 70)]) {
       test('HSK $nivel: sus preguntas y minutos, nada dos veces y una sola respuesta correcta', () async {
         final palabras = await repo.palabrasDeUnidades(nivel * 100, nivel * 100 + 99);
         final oraciones = await repo.oracionesDelCamino(nivel);

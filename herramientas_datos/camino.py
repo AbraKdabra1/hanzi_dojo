@@ -22,7 +22,7 @@ Archivos en herramientas_datos/fuentes/camino/:
 Qué se revisa (lo que falle sale como aviso al construir y como error al
 validar):
     · las unidades enseñan todas las palabras de la lista, una sola vez;
-    · cada unidad tiene de 8 a 25 palabras, gramática y un diálogo; desde
+    · cada unidad tiene de 8 a 26 palabras, gramática y un diálogo; desde
       HSK 2, además, una lectura con sus preguntas, y desde HSK 4 un párrafo
       para escribir, con palabras que ya se vieron;
     · están todos los puntos de gramática del temario;
@@ -42,7 +42,7 @@ CARPETA = os.path.join(RAIZ, "herramientas_datos", "fuentes", "camino")
 
 # Puntos de gramática del temario que cubre cada nivel del camino.
 PUNTOS = {1: range(1, 71), 2: range(71, 149), 3: range(149, 245), 4: range(245, 340),
-          5: range(340, 410)}
+          5: range(340, 410), 6: range(410, 460)}
 NIVELES = tuple(PUNTOS)
 
 # Desde este nivel cada unidad trae una lectura corta.
@@ -127,7 +127,8 @@ def leer_unidades(nivel):
                     continue                     # comentario
                 puntos, estructura, tes, ten, ees, een = _campos(resto, 6, donde)
                 unidades[-1]["gramatica"].append({
-                    "puntos": [int(p) for p in puntos.split()],
+                    # «-» es un repaso o una estructura útil que el temario no numera.
+                    "puntos": [int(p) for p in puntos.split() if p != "-"],
                     "estructura_es": estructura,
                     "estructura_en": _al_ingles(estructura, glosario, donde),
                     "titulo_es": tes, "titulo_en": ten,

@@ -6,9 +6,10 @@
 //   · Los niveles que ya tienen su camino usan los tamaños y tiempos del examen
 //     nuevo ([formatosNuevos]) y preguntan sus palabras y sus oraciones. HSK 1:
 //     20 de escucha y 20 de lectura; HSK 2 y 3 suman 10 de escritura, y HSK 4,
-//     con más textos, 6. En HSK 5 toda la escritura del examen son
-//     redacciones: aquí cuentan las 35 de escucha y las 35 de lectura, con
-//     sus 25 y 35 minutos. Los tipos de pregunta son nuestros:
+//     con más textos, 6. En HSK 5 y 6 toda la escritura del examen son
+//     redacciones: aquí cuentan la escucha y la lectura, con sus minutos (35
+//     y 35 preguntas en 25 y 35 minutos; 40 y 40 en 30 y 40). Los tipos de
+//     pregunta son nuestros:
 //       escucha   → una palabra y su significado; una oración y si la
 //                   traducción es cierta; una oración y su traducción; un texto
 //                   corto y qué dice.
@@ -194,6 +195,9 @@ class Examen {
     5: FormatoExamen(
         escucha: 35, lectura: 35, //
         textosOidos: 5, textosLeidos: 6, preguntasPorTexto: 3, minutos: 60, conParrafo: true),
+    6: FormatoExamen(
+        escucha: 40, lectura: 40, //
+        textosOidos: 6, textosLeidos: 8, preguntasPorTexto: 3, minutos: 70, conParrafo: true),
   };
 
   static int preguntasDe(int nivel) => formatosNuevos[nivel]?.total ?? porSeccion * 3;

@@ -325,6 +325,7 @@
 
 @ 11 | 眠 | Vida sana | Healthy living | Hablar de sueño, comida y hábitos | Talk about sleep, food and habits
 + 睡眠 失眠 熬夜 减肥 饮食 营养 热量 吸收 消化 蔬菜 主食 水分 体力 精力 精神 平衡 预防 不良 有害 有益 过度 适当 保持 恢复 过于
+& 不得 | bude
 # 382 | verbo + 得 , 不得 | Que se puede, que no se debe | May, must not | Detrás del verbo, 不得 advierte: hacerlo tendría consecuencias. 吃不得 «eso no se come». 得 solo sale casi siempre en preguntas. | After the verb, 不得 is a warning: doing it would have consequences. 吃不得 "you mustn't eat that". 得 alone mostly appears in questions.
 - 这种水果坏了，吃不得。 | zhè zhǒng shuǐguǒ huài le, chī bude. | Esta fruta está echada a perder, no se puede comer. | This fruit has gone off. You mustn't eat it.
 - 他的话信不得。 | tā de huà xìn bude. | No hay que creerle lo que dice. | You can't trust what he says.

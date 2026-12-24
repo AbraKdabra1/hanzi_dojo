@@ -3,6 +3,13 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 4.0.0
+
+**HSK 6.** 72 unidades más, con las palabras y los 50 puntos de gramática que el examen nuevo agrega en ese nivel, y otras estructuras del chino escrito que ese nivel ya usa. El camino queda completo de HSK 1 a 6: 266 unidades y 5,400 palabras.
+
+- **Simulacro de HSK 6** con el tamaño del examen nuevo en escucha y lectura: 80 preguntas en 70 minutos, con catorce textos. Como en HSK 5, la escritura son dos redacciones que la app no sabe calificar: ofrece un párrafo para compararlo con un modelo, y no cuenta.
+- Los 150 caracteres que se piden a mano en HSK 6 están repartidos en sus unidades: con ellos son los 700 de los seis niveles.
+
 ## 3.4.0
 
 **HSK 5.** 64 unidades más, con las palabras y los 70 puntos de gramática que el examen nuevo agrega en ese nivel. El camino ya tiene 194 unidades y 3,600 palabras.

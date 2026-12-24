@@ -70,7 +70,7 @@ void main() {
 
   group('El contenido', () {
     // Lo que pide el temario en cada nivel. Las que faltan desde HSK 2 para
-    // llegar a sus 200, 500, 1000 y 1600 (过 guò, 还 huán, 长 zhǎng…) se
+    // llegar a sus 200, 500, 1000, 1600 y 1800 (过 guò, 还 huán, 长 zhǎng…) se
     // escriben igual que otras y las enseña la gramática.
     const temario = {
       1: (unidades: 25, palabras: 300, puntos: (1, 70), letras: 75),
@@ -78,6 +78,7 @@ void main() {
       3: (unidades: 35, palabras: 491, puntos: (149, 244), letras: 150),
       4: (unidades: 50, palabras: 990, puntos: (245, 339), letras: 150),
       5: (unidades: 64, palabras: 1579, puntos: (340, 409), letras: 150),
+      6: (unidades: 72, palabras: 1776, puntos: (410, 459), letras: 150),
     };
 
     test('cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas', () async {
@@ -140,63 +141,66 @@ void main() {
       expect(await repo.caracteresAMano(3), hasLength(250));
       expect(await repo.caracteresAMano(4), hasLength(400));
       expect(await repo.caracteresAMano(5), hasLength(550));
+      expect(await repo.caracteresAMano(6), hasLength(700));
     });
 
-    test('en todos los pasos, cada pregunta tiene una sola respuesta', () async {
-      final azar = Random(3);
-      for (final u in (await repo.camino()).unidades) {
-        final c = await repo.contenidoDeUnidad(u.id);
-        for (final paso in u.susPasos) {
-          for (var vuelta = 0; vuelta < 4; vuelta++) {
-            final fichas = armarPaso(paso, c, azar);
-            final donde = '${u.titulo} · ${paso.name}';
-            expect(fichas, isNotEmpty, reason: donde);
-            for (final f in fichas) {
-              switch (f) {
-                case FichaPregunta(:final pregunta):
-                  expect(pregunta.opciones, hasLength(4), reason: '$donde ${pregunta.objetivo.palabra}');
-                  expect(pregunta.opciones.map((o) => PreguntaCamino.claveGlosa(o.breve)).toSet(), hasLength(4),
-                      reason: '$donde ${pregunta.objetivo.palabra}');
-                  expect(pregunta.opciones.map((o) => o.claves.join(' ')).toSet(), hasLength(4), reason: donde);
-                  expect(pregunta.opciones[pregunta.correcta], pregunta.objetivo);
-                case FichaOracion(:final oracion, armar: false, :final otras):
-                  final q = PreguntaFrase.armar(oracion, otras, azar);
-                  expect(q.opciones.length, greaterThanOrEqualTo(3), reason: '$donde ${oracion.chino}');
-                  expect(q.opciones.map((o) => o.traduccion).toSet(), hasLength(q.opciones.length),
-                      reason: '$donde ${oracion.chino}');
-                case FichaOracion(:final oracion, :final otras):
-                  final a = ArmarFrase.armar(oracion, otras, azar);
-                  expect(a.esCorrecta(oracion.palabras), isTrue, reason: '$donde ${oracion.chino}');
-                case FichaTeclado(:final oracion):
-                  expect(ArmarFrase.bienTecleada(oracion, oracion.chino), isTrue, reason: '$donde ${oracion.chino}');
-                case FichaComprension(:final lectura, :final pregunta):
-                  final original = lectura.preguntas.firstWhere((p) => p.id == pregunta.id);
-                  expect(pregunta.opcionesEs[pregunta.correcta], original.opcionesEs.first);
-                  expect(pregunta.opcionesEn[pregunta.correcta], original.opcionesEn.first);
-                default:
+    for (final nivel in temario.keys) {
+      test('HSK $nivel: en todos los pasos, cada pregunta tiene una sola respuesta', () async {
+        final azar = Random(3);
+        for (final u in (await repo.camino()).unidades.where((u) => u.nivel == nivel)) {
+          final c = await repo.contenidoDeUnidad(u.id);
+          for (final paso in u.susPasos) {
+            for (var vuelta = 0; vuelta < 4; vuelta++) {
+              final fichas = armarPaso(paso, c, azar);
+              final donde = '${u.titulo} · ${paso.name}';
+              expect(fichas, isNotEmpty, reason: donde);
+              for (final f in fichas) {
+                switch (f) {
+                  case FichaPregunta(:final pregunta):
+                    expect(pregunta.opciones, hasLength(4), reason: '$donde ${pregunta.objetivo.palabra}');
+                    expect(pregunta.opciones.map((o) => PreguntaCamino.claveGlosa(o.breve)).toSet(), hasLength(4),
+                        reason: '$donde ${pregunta.objetivo.palabra}');
+                    expect(pregunta.opciones.map((o) => o.claves.join(' ')).toSet(), hasLength(4), reason: donde);
+                    expect(pregunta.opciones[pregunta.correcta], pregunta.objetivo);
+                  case FichaOracion(:final oracion, armar: false, :final otras):
+                    final q = PreguntaFrase.armar(oracion, otras, azar);
+                    expect(q.opciones.length, greaterThanOrEqualTo(3), reason: '$donde ${oracion.chino}');
+                    expect(q.opciones.map((o) => o.traduccion).toSet(), hasLength(q.opciones.length),
+                        reason: '$donde ${oracion.chino}');
+                  case FichaOracion(:final oracion, :final otras):
+                    final a = ArmarFrase.armar(oracion, otras, azar);
+                    expect(a.esCorrecta(oracion.palabras), isTrue, reason: '$donde ${oracion.chino}');
+                  case FichaTeclado(:final oracion):
+                    expect(ArmarFrase.bienTecleada(oracion, oracion.chino), isTrue, reason: '$donde ${oracion.chino}');
+                  case FichaComprension(:final lectura, :final pregunta):
+                    final original = lectura.preguntas.firstWhere((p) => p.id == pregunta.id);
+                    expect(pregunta.opcionesEs[pregunta.correcta], original.opcionesEs.first);
+                    expect(pregunta.opcionesEn[pregunta.correcta], original.opcionesEn.first);
+                  default:
+                }
+              }
+              if (paso == PasoUnidad.prueba) {
+                expect(fichas, hasLength(preguntasDePrueba), reason: donde);
+                expect(fichas.every((f) => f.sePregunta), isTrue, reason: donde);
+              }
+              if (paso == PasoUnidad.escribir) {
+                expect(fichas.whereType<FichaTeclado>(), hasLength(u.nivel >= 2 ? oracionesConTeclado : 0), reason: donde);
               }
             }
-            if (paso == PasoUnidad.prueba) {
-              expect(fichas, hasLength(preguntasDePrueba), reason: donde);
-              expect(fichas.every((f) => f.sePregunta), isTrue, reason: donde);
-            }
-            if (paso == PasoUnidad.escribir) {
-              expect(fichas.whereType<FichaTeclado>(), hasLength(u.nivel >= 2 ? oracionesConTeclado : 0), reason: donde);
-            }
           }
+          // «Palabras»: todas salen y todas entran a los repasos.
+          final fichas = armarPaso(PasoUnidad.palabras, c, azar);
+          expect([for (final f in fichas) if (f is FichaPalabra) f.palabra.palabra], c.palabras.map((x) => x.palabra));
+          expect({
+            for (final f in fichas)
+              if (f is FichaPregunta && f.registra) f.pregunta.objetivo.palabra,
+          }, {
+            for (final x in c.palabras)
+              if (!x.esParticula) x.palabra,
+          });
         }
-        // «Palabras»: todas salen y todas entran a los repasos.
-        final fichas = armarPaso(PasoUnidad.palabras, c, azar);
-        expect([for (final f in fichas) if (f is FichaPalabra) f.palabra.palabra], c.palabras.map((x) => x.palabra));
-        expect({
-          for (final f in fichas)
-            if (f is FichaPregunta && f.registra) f.pregunta.objetivo.palabra,
-        }, {
-          for (final x in c.palabras)
-            if (!x.esParticula) x.palabra,
-        });
-      }
-    });
+      });
+    }
 
     test('todo suena con las grabaciones, aunque el teléfono no tenga voz china', () async {
       final silabas = File('assets/audio/silabas.txt').readAsLinesSync().where((l) => l.isNotEmpty).toSet();
@@ -486,7 +490,7 @@ void main() {
       return n;
     }
 
-    for (final (nivel, antes) in [(1, 0), (2, 125), (5, 450)]) {
+    for (final (nivel, antes) in [(1, 0), (2, 125), (5, 450), (6, 564)]) {
       testWidgets('HSK $nivel: una unidad entera, paso por paso, hasta que se abre la flor', (tester) async {
         await tester.runAsync(() => terminarCamino(base, hasta: antes));
         final u = (await tester.runAsync(repo.unidadActual))!;
