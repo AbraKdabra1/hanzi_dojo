@@ -48,7 +48,7 @@ import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
 import 'package:hanzi_dojo/screens/pantalla_lectura.dart';
 import 'package:hanzi_dojo/screens/pantalla_libro.dart';
 import 'package:hanzi_dojo/screens/pantalla_logros.dart';
-import 'package:hanzi_dojo/screens/pantalla_modo.dart';
+import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
 import 'package:hanzi_dojo/screens/pantalla_pinyin.dart';
 import 'package:hanzi_dojo/screens/pantalla_practica.dart';
 import 'package:hanzi_dojo/screens/pantalla_radicales.dart';
@@ -64,6 +64,8 @@ import 'package:hanzi_dojo/widgets/fondo_tinta.dart';
 import 'package:hanzi_dojo/widgets/lienzo_escritura.dart';
 import 'package:hanzi_dojo/widgets/logro_dialogo.dart';
 import 'package:hanzi_dojo/widgets/preguntas_comprension.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_escribir.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_frase.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 final _pedidas = Platform.environment.containsKey('CAPTURAS');
@@ -116,6 +118,28 @@ Future<void> _trazar(WidgetTester t, int cual, {bool alReves = false}) async {
   }
   await gesto.up();
   await t.pump(const Duration(milliseconds: 400));
+}
+
+/// En «Continuar»: pasa tarjetas (enseñadas o contestadas) hasta una [tipo].
+Future<void> _avanzarHasta(WidgetTester t, Type tipo) async {
+  Future<void> esperar() async {
+    for (var i = 0; i < 6; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  for (var i = 0; i < 12 && find.byType(tipo).evaluate().isEmpty; i++) {
+    if (find.byType(TarjetaEscribir).evaluate().isNotEmpty) {
+      t.widget<LienzoEscritura>(find.byType(LienzoEscritura)).onCompletado(0);
+      await t.pump();
+    } else if (find.text('Mostrar').evaluate().isNotEmpty) {
+      await t.tap(find.text('Mostrar'));
+      await t.pump();
+    }
+    await t.tap(find.text(find.text('Siguiente').evaluate().isNotEmpty ? 'Siguiente' : 'Medio'));
+    await esperar();
+  }
 }
 
 /// Escribe el carácter entero.
@@ -273,7 +297,7 @@ void main() {
         caracter: '人',
         indice: 1,
         alReves: false,
-        modoNovato: true,
+        conSilueta: true,
         momento: DateTime(2026, 10, 9, 20),
         puntos: const [Offset(520, 560), Offset(640, 380), Offset(830, 140)],
       ));
@@ -289,24 +313,25 @@ void main() {
     Energia.ahorro.value = true;
     await capturar(tester, '01b_inicio_ahorro', const PantallaInicio());
     Energia.ahorro.value = false;
-    await capturar(tester, '02_modo', const PantallaModo(),
-        accion: (t) => t.tap(find.text('Experto'), warnIfMissed: false));
-    await tester.runAsync(() => repo.guardarModoNovato(true));
-    await capturar(tester, '03_niveles', const PantallaSeleccion(modoNovato: true));
-    await capturar(tester, '04_estudio', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true));
-    await capturar(tester, '04b_estudio_mas', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true),
+    // «Continuar»: lo nuevo se enseña (una palabra), y luego se pregunta.
+    await capturar(tester, '02_sesion', const PantallaSesion());
+    await capturar(tester, '02b_sesion_escribir', const PantallaSesion(), accion: (t) => _avanzarHasta(t, TarjetaEscribir));
+    await capturar(tester, '02c_sesion_frase', const PantallaSesion(), accion: (t) => _avanzarHasta(t, TarjetaFrase));
+    await capturar(tester, '03_niveles', const PantallaSeleccion());
+    await capturar(tester, '04_estudio', PantallaEstudio(filtro: FiltroEstudio.unico(idHao)));
+    await capturar(tester, '04b_estudio_mas', PantallaEstudio(filtro: FiltroEstudio.unico(idHao)),
         accion: (t) => t.tap(find.text('Más'), warnIfMissed: false));
     // Escrito sin errores (la calificación sugerida) y con el primer trazo
     // dibujado al revés (la pista).
-    await capturar(tester, '04c_calificar', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true),
+    await capturar(tester, '04c_calificar', PantallaEstudio(filtro: FiltroEstudio.unico(idHao)),
         accion: _escribir);
-    await capturar(tester, '04d_al_reves', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true),
+    await capturar(tester, '04d_al_reves', PantallaEstudio(filtro: FiltroEstudio.unico(idHao)),
         alMomento: true, accion: (t) async {
       await _trazar(t, 0, alReves: true);
       await t.pump(const Duration(milliseconds: 300));
     });
-    await capturar(tester, '05_radicales', const PantallaRadicales(modoNovato: true));
-    await capturar(tester, '05b_familia', const PantallaFamiliaRadical(numero: 38, modoNovato: true));
+    await capturar(tester, '05_radicales', const PantallaRadicales());
+    await capturar(tester, '05b_familia', const PantallaFamiliaRadical(numero: 38));
     await capturar(tester, '06_biblioteca', const PantallaBiblioteca());
     await capturar(tester, '06b_libro', PantallaLibro(libro: libro));
     await capturar(tester, '07_lectura', PantallaLectura(libro: libro, capitulos: capitulos, indice: 0));
@@ -348,8 +373,15 @@ void main() {
     await capturar(tester, '12b_tonos_palabras', const PantallaTonos(nivel: 2),
         accion: (t) => t.tap(find.text('Palabras'), warnIfMissed: false));
     await capturar(tester, '13_escucha', const PantallaEscucha(nivel: 1));
-    await capturar(tester, '14_vocabulario', const PantallaVocabulario(nivel: 1),
-        accion: (t) => t.tap(find.text('Mostrar'), warnIfMissed: false));
+    await capturar(tester, '14_vocabulario', const PantallaVocabulario(nivel: 1), accion: (t) async {
+      // Lo nuevo primero se enseña; a las tres tarjetas se pregunta.
+      for (var i = 0; i < 8 && find.text('Mostrar').evaluate().isEmpty; i++) {
+        await t.tap(find.text('Siguiente'));
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+        await t.pump(const Duration(milliseconds: 300));
+      }
+      await t.tap(find.text('Mostrar'));
+    });
     await capturar(tester, '15_pinyin', const PantallaPinyin(nivel: 1), accion: (t) async {
       await t.enterText(find.byType(TextField), 'ni3hao');
     });
@@ -436,7 +468,7 @@ void main() {
     // La interfaz en inglés (Ajustes › Idioma).
     Idioma.actual.value = Lengua.ingles;
     await capturar(tester, '20_inicio_en', const PantallaInicio());
-    await capturar(tester, '21_estudio_en', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true));
+    await capturar(tester, '21_estudio_en', PantallaEstudio(filtro: FiltroEstudio.unico(idHao)));
     await capturar(tester, '22_practica_en', const PantallaPractica());
     await capturar(tester, '23_ajustes_en', const PantallaAjustes());
 
@@ -449,7 +481,7 @@ void main() {
       Future<void> tienda(String nombre, Widget pantalla, {Future<void> Function(WidgetTester)? accion}) =>
           capturar(tester, 'tienda_${sufijo}_$nombre', pantalla, accion: accion, escala: 3, soloClaro: true);
       await tienda('1_inicio', const PantallaInicio());
-      await tienda('2_estudio', PantallaEstudio(filtro: FiltroEstudio.unico(idHao), modoNovato: true));
+      await tienda('2_estudio', PantallaEstudio(filtro: FiltroEstudio.unico(idHao)));
       await tienda('3_tonos', const PantallaTonos(nivel: 1));
       await tienda('4_lectura', PantallaLectura(libro: libro, capitulos: capitulos, indice: 0));
       await tienda('5_desde_cero', const PantallaLeccion(indice: 3), accion: (t) async {

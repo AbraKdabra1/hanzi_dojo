@@ -319,10 +319,7 @@ class FichaCaracterLectura extends StatelessWidget {
                       navegador.pop();
                       navegador.push(
                         MaterialPageRoute<void>(
-                          builder: (_) => PantallaEstudio(
-                            filtro: FiltroEstudio.unico(c.id),
-                            modoNovato: true,
-                          ),
+                          builder: (_) => PantallaEstudio(filtro: FiltroEstudio.unico(c.id)),
                         ),
                       );
                     },

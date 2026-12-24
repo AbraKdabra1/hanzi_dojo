@@ -6,17 +6,17 @@
 //   (pantalla_estadisticas.dart), y desde ahí los logros.
 // - Al volver de estudiar: aplica el protector de racha si hace falta, avisa
 //   si cumpliste la meta y muestra los logros nuevos (fase 6).
-// - Una lista de cristal (widgets/tarjeta_vidrio.dart, PanelCristal), cada
-//   renglón con lo que te toca en una línea. El que sigue va en el acento:
-//     写 Estudiar  → repasos pendientes y nuevos de hoy (pantalla_modo.dart)
-//     练 Practicar → palabras por repasar; tonos, escucha… (pantalla_practica.dart)
+// - «Continuar», el único botón en el acento: lo que toca hoy, ya decidido y
+//   mezclado (pantalla_sesion.dart). Dice cuánto es y cuánto tardarás.
+// - Debajo, una lista de cristal (widgets/tarjeta_vidrio.dart, PanelCristal)
+//   para cuando quieras otra cosa:
+//     练 Practicar → escribir por nivel, tonos, escucha… (pantalla_practica.dart)
 //     读 Leer      → por dónde ibas (pantalla_biblioteca.dart)
 // - Ajustes, con un punto si hay una versión nueva.
 // - La primera vez, tras el tutorial: «¿Nunca has estudiado chino?». Si
-//   eliges empezar desde cero, 始 «Chino desde cero» va primero en la lista y
-//   Estudiar, Practicar y Leer tienen candado hasta terminar las seis
-//   lecciones (o desbloquearlas ya); ver pantalla_desde_cero.dart y
-//   datos/desde_cero.dart.
+//   eliges empezar desde cero, «Continuar» te lleva a las lecciones y
+//   Practicar y Leer tienen candado hasta terminar las seis (o
+//   desbloquearlas ya); ver pantalla_desde_cero.dart y datos/desde_cero.dart.
 // - Fondo: rama de ciruelo en flor que se mece con el viento y suelta pétalos
 //   (ver fondo_tinta.dart y painters/rama_ciruelo.dart).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -28,8 +28,9 @@ import 'package:flutter/material.dart';
 import '../datos/datos_app.dart';
 import '../datos/desde_cero.dart';
 import '../datos/modelos.dart';
+import '../datos/repositorio_diario.dart';
 import '../datos/repositorio_habito.dart';
-import '../datos/repositorio_practica.dart';
+import '../datos/sesion_diaria.dart';
 import '../helpers/actualizaciones.dart';
 import '../helpers/habito.dart';
 import '../tema.dart';
@@ -44,8 +45,8 @@ import 'pantalla_bienvenida.dart';
 import 'pantalla_biblioteca.dart';
 import 'pantalla_desde_cero.dart';
 import 'pantalla_estadisticas.dart';
-import 'pantalla_modo.dart';
 import 'pantalla_practica.dart';
+import 'pantalla_sesion.dart';
 import '../idioma.dart';
 
 class PantallaInicio extends StatefulWidget {
@@ -56,14 +57,8 @@ class PantallaInicio extends StatefulWidget {
 }
 
 class _PantallaInicioState extends State<PantallaInicio> {
-  /// Repasos de escritura pendientes (null = cargando), nuevos de hoy y el
-  /// límite diario de nuevos.
-  int? _repasos;
-  int _nuevosHoy = 0;
-  int _meta = 0;
-
-  /// Palabras de vocabulario por repasar (Practicar).
-  int _palabras = 0;
+  /// Lo que toca hoy (null = cargando).
+  PlanDiario? _plan;
 
   /// Por dónde ibas leyendo (null = aún nada).
   (Libro, int)? _lectura;
@@ -125,11 +120,8 @@ class _PantallaInicioState extends State<PantallaInicio> {
       }
     }
     final cubiertos = await repo.aplicarProtector();
-    final repasos = await repo.repasosPendientes();
-    final palabras = await repo.palabrasPendientes();
+    final plan = await repo.planDelDia();
     final lectura = await repo.ultimaLectura();
-    final nuevos = await repo.nuevosHoy();
-    final meta = await repo.limiteNuevosPorDia();
     final hoy = await repo.actividadHoy();
     final metaDiaria = await repo.metaDiaria();
     final racha = await repo.rachaConProtector();
@@ -145,11 +137,8 @@ class _PantallaInicioState extends State<PantallaInicio> {
     if (!mounted) return;
     final ayer = DateTime.now().subtract(const Duration(days: 1));
     setState(() {
-      _repasos = repasos;
-      _palabras = palabras;
+      _plan = plan;
       _lectura = lectura;
-      _nuevosHoy = nuevos;
-      _meta = meta;
       _hoy = hoy;
       _metaDiaria = metaDiaria;
       _racha = racha.actual;
@@ -162,7 +151,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
       final estudiar = await festejarDesbloqueo(context);
       if (!mounted) return;
       if (estudiar) {
-        _ir(const PantallaModo()); // al volver se carga (y avisa) lo demás
+        _ir(const PantallaSesion()); // al volver se carga (y avisa) lo demás
         return;
       }
     }
@@ -223,8 +212,8 @@ class _PantallaInicioState extends State<PantallaInicio> {
     _cargarResumen(); // al volver, actualizar el resumen del día
   }
 
-  /// Estudiar, Leer o Practicar: con candado mientras cursas «Chino desde
-  /// cero» se explica por qué y se ofrece seguir (o desbloquear ya).
+  /// Leer o Practicar: con candado mientras cursas «Chino desde cero» se
+  /// explica por qué y se ofrece seguir (o desbloquear ya).
   void _abrir(Widget pantalla) {
     if (_bloqueado) {
       _mostrarCandado();
@@ -257,9 +246,9 @@ class _PantallaInicioState extends State<PantallaInicio> {
               const SizedBox(height: 8),
               Text(
                 faltan == 1
-                    ? tr('Te falta 1 lección (unos {0} minutos). Al terminarla se abren Estudiar, Leer y Practicar.',
+                    ? tr('Te falta 1 lección (unos {0} minutos). Al terminarla se abre todo lo demás.',
                         [minutosDesdeCero(_lecciones)])
-                    : tr('Te faltan {0} de {1} lecciones (unos {2} minutos). Al terminarlas se abren Estudiar, Leer y Practicar.',
+                    : tr('Te faltan {0} de {1} lecciones (unos {2} minutos). Al terminarlas se abre todo lo demás.',
                         [faltan, total, minutosDesdeCero(_lecciones)]),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 15, color: c.suave, height: 1.4),
@@ -299,22 +288,23 @@ class _PantallaInicioState extends State<PantallaInicio> {
     }
   }
 
-  /// «12 repasos · 5 nuevos» (o «Todo al día»).
-  String get _textoEstudiar {
-    final repasos = _repasos ?? 0;
-    final nuevos = math.max(0, _meta - _nuevosHoy);
-    final partes = [
+  /// «12 repasos · 5 nuevos · unos 8 min» (o «Todo al día»).
+  String get _textoContinuar {
+    if (_enLecciones) {
+      return tr('Chino desde cero · {0} de {1}', [_lecciones.length, DesdeCeroRepositorio.totalLecciones]);
+    }
+    final plan = _plan ?? PlanDiario.vacio;
+    if (plan.alDia) return tr('Todo al día por hoy');
+    final repasos = plan.repasos.length, nuevos = plan.nuevos.length;
+    return [
       if (repasos > 0) repasos == 1 ? tr('1 repaso') : tr('{0} repasos', [repasos]),
       if (nuevos > 0) nuevos == 1 ? tr('1 nuevo') : tr('{0} nuevos', [nuevos]),
-    ];
-    return partes.isEmpty ? tr('Todo al día por hoy') : partes.join(' · ');
+      tr('unos {0} min', [plan.minutos]),
+    ].join(' · ');
   }
 
-  String get _textoPracticar => switch (_palabras) {
-        0 => tr('Tonos, escucha y vocabulario'),
-        1 => tr('1 palabra por repasar'),
-        final n => tr('{0} palabras por repasar', [n]),
-      };
+  /// Aún cursas «Chino desde cero»: es lo que toca.
+  bool get _enLecciones => _ruta?.enInicio ?? false;
 
   String get _textoLeer {
     final lectura = _lectura;
@@ -324,47 +314,20 @@ class _PantallaInicioState extends State<PantallaInicio> {
     return tr('{0} · capítulo {1}', [libro.titulo, math.min(capitulo + 1, libro.capitulos)]);
   }
 
-  /// Lo que toca ahora, en orden: las lecciones, escribir, las palabras y, con
-  /// todo al día, leer.
-  _Toca? get _sigue {
-    if (_repasos == null) return null; // aún cargando
-    if (_ruta?.enInicio ?? false) return _Toca.desdeCero;
-    if (_repasos! > 0 || _meta > _nuevosHoy) return _Toca.estudiar;
-    return _palabras > 0 ? _Toca.practicar : _Toca.leer;
-  }
-
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
     final pista = _bloqueado ? tr('Se abre al terminar «Chino desde cero»') : null;
-    final sigue = _sigue;
-    // Con candado, cada renglón dice para qué sirve (aún no hay nada
-    // pendiente); al tocarlo se explica cuánto falta.
+    // Queda algo por hacer hoy: el botón va en el acento. Al día, en tinta y
+    // sin insistir; lo que sigue entonces es leer.
+    final pendiente = _enLecciones || !(_plan?.alDia ?? true);
+    // Con candado, cada renglón dice para qué sirve; al tocarlo se explica
+    // cuánto falta.
     final filas = <Widget>[
-      // Mientras cursas «Chino desde cero», va primero: es lo que toca.
-      if (_ruta?.enInicio ?? false)
-        FilaLista(
-          hanzi: '始',
-          titulo: tr('Chino desde cero'),
-          detalle: tr('{0} de {1} lecciones', [_lecciones.length, DesdeCeroRepositorio.totalLecciones]),
-          avance: _lecciones.length / DesdeCeroRepositorio.totalLecciones,
-          sigue: sigue == _Toca.desdeCero,
-          onTap: () => _ir(const PantallaDesdeCero()),
-        ),
-      FilaLista(
-        hanzi: '写',
-        titulo: tr('Estudiar'),
-        detalle: _bloqueado ? tr('Escribe trazo a trazo') : _textoEstudiar,
-        sigue: sigue == _Toca.estudiar,
-        bloqueado: _bloqueado,
-        pista: pista,
-        onTap: () => _abrir(const PantallaModo()),
-      ),
       FilaLista(
         hanzi: '练',
         titulo: tr('Practicar'),
-        detalle: _bloqueado ? tr('Tonos, escucha y vocabulario') : _textoPracticar,
-        sigue: sigue == _Toca.practicar,
+        detalle: tr('Escribir, tonos, escucha y más'),
         bloqueado: _bloqueado,
         pista: pista,
         onTap: () => _abrir(const PantallaPractica()),
@@ -373,7 +336,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
         hanzi: '读',
         titulo: tr('Leer'),
         detalle: _bloqueado ? tr('Cuentos y leyendas con audio') : _textoLeer,
-        sigue: sigue == _Toca.leer,
+        sigue: _plan != null && !pendiente,
         bloqueado: _bloqueado,
         pista: pista,
         onTap: () => _abrir(const PantallaBiblioteca()),
@@ -421,12 +384,20 @@ class _PantallaInicioState extends State<PantallaInicio> {
                   child: Column(
                     children: [
                       _ResumenDelDia(
-                        cargado: _repasos != null,
+                        cargado: _plan != null,
                         racha: _racha,
                         protegida: _protegida,
                         hoy: _hoy,
                         metaDiaria: _metaDiaria,
                         onTap: () => _ir(const PantallaEstadisticas()),
+                      ),
+                      const SizedBox(height: 14),
+                      _BotonContinuar(
+                        detalle: _plan == null ? '' : _textoContinuar,
+                        pendiente: pendiente,
+                        onTap: _plan == null
+                            ? null
+                            : () => _ir(_enLecciones ? const PantallaDesdeCero() : const PantallaSesion()),
                       ),
                       const SizedBox(height: 14),
                       PanelCristal(child: ListaFilas(filas: filas)),
@@ -450,8 +421,57 @@ class _PantallaInicioState extends State<PantallaInicio> {
   }
 }
 
-/// El renglón que va en el acento.
-enum _Toca { desdeCero, estudiar, practicar, leer }
+/// «Continuar» y cuánto es. En el acento si hay algo pendiente.
+class _BotonContinuar extends StatelessWidget {
+  const _BotonContinuar({required this.detalle, required this.pendiente, required this.onTap});
+
+  final String detalle;
+  final bool pendiente;
+
+  /// null mientras carga.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colores;
+    final texto = pendiente ? c.textoAcento : c.tinta;
+    return Material(
+      color: pendiente ? c.acento : c.tarjeta,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: pendiente ? BorderSide.none : BorderSide(color: c.bordeLienzo, width: 1.2),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 72),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(tr('Continuar'),
+                          style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: texto)),
+                      const SizedBox(height: 2),
+                      Text(detalle, style: TextStyle(fontSize: 13.5, height: 1.3, color: texto)),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Icon(Icons.arrow_forward_rounded, color: texto),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Lo que llevas hoy de tu meta (anillo) y tu racha, en cristal. Al tocarlo,
 /// «Mi progreso».

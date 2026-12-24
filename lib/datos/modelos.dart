@@ -15,23 +15,26 @@
 import 'dart:convert';
 import 'dart:ui' show Offset;
 import '../idioma.dart';
+import 'srs.dart' show Memoria;
 
-/// Progreso del usuario con un carácter (tabla `progreso` de progreso.db).
+/// Progreso del usuario con un carácter, una palabra o una frase (tablas
+/// `progreso*` de progreso.db).
 class Progreso {
   const Progreso({
     required this.intervaloDias,
-    required this.factor,
     required this.aciertosSeguidos,
     required this.vecesVisto,
     required this.proximoRepaso,
+    this.memoria,
+    this.ultimaVez,
   });
 
   /// Días que faltaban entre el último repaso y el siguiente.
   final int intervaloDias;
 
-  /// Factor de facilidad de SM-2 (mínimo 1.3). Más alto = el intervalo
-  /// crece más rápido porque el carácter te resulta fácil.
-  final double factor;
+  /// Lo que FSRS sabe de tu memoria (null si aún no lo has practicado: por
+  /// ejemplo, una palabra que agregaste desde «Leer»).
+  final Memoria? memoria;
 
   /// Repasos seguidos calificados como "Medio" o "Fácil".
   final int aciertosSeguidos;
@@ -42,6 +45,9 @@ class Progreso {
   /// Cuándo toca volver a repasarlo.
   final DateTime proximoRepaso;
 
+  /// Cuándo lo practicaste por última vez.
+  final DateTime? ultimaVez;
+
   /// Se considera "dominado" cuando el siguiente repaso está a 3 semanas o más.
   bool get dominado => intervaloDias >= 21;
 
@@ -50,15 +56,27 @@ class Progreso {
   static Progreso? desdeFila(Map<String, Object?> f) {
     final visto = f['p_veces_visto'] as int?;
     if (visto == null) return null;
+    final s = (f['p_estabilidad'] as num?)?.toDouble();
+    final d = (f['p_dificultad'] as num?)?.toDouble();
     return Progreso(
       intervaloDias: f['p_intervalo'] as int? ?? 0,
-      factor: (f['p_factor'] as num?)?.toDouble() ?? 2.5,
+      memoria: s == null || d == null ? null : Memoria(s, d),
       aciertosSeguidos: f['p_aciertos_seguidos'] as int? ?? 0,
       vecesVisto: visto,
       proximoRepaso: DateTime.fromMillisecondsSinceEpoch(
           ((f['p_proximo_repaso'] as int?) ?? 0) * 1000),
+      ultimaVez: switch (f['p_ultima_vez']) {
+        final int t => DateTime.fromMillisecondsSinceEpoch(t * 1000),
+        _ => null,
+      },
     );
   }
+
+  /// Las columnas que lee [desdeFila], para un SELECT donde la tabla de
+  /// progreso tiene el alias `p`.
+  static const columnas = 'p.intervalo AS p_intervalo, p.estabilidad AS p_estabilidad, '
+      'p.dificultad AS p_dificultad, p.aciertos_seguidos AS p_aciertos_seguidos, '
+      'p.veces_visto AS p_veces_visto, p.proximo_repaso AS p_proximo_repaso, p.ultima_vez AS p_ultima_vez';
 }
 
 /// Un carácter chino con todos sus datos.
@@ -342,7 +360,7 @@ class DetallePractica {
   const DetallePractica({
     this.duracion = Duration.zero,
     this.fallos = const [],
-    this.modoNovato = true,
+    this.conSilueta = true,
   });
 
   /// Tiempo desde que apareció la tarjeta hasta que la calificaste.
@@ -351,7 +369,7 @@ class DetallePractica {
   /// Los trazos que fallaste, en orden (un trazo puede aparecer varias veces).
   final List<FalloTrazo> fallos;
 
-  final bool modoNovato;
+  final bool conSilueta;
 
   int get errores => fallos.length;
   int get alReves => fallos.where((f) => f.alReves).length;

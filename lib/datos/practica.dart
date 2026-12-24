@@ -16,6 +16,7 @@ import 'dart:math';
 import '../helpers/pinyin_entrada.dart';
 import 'audio.dart';
 import 'modelos.dart';
+import 'sesion_repaso.dart';
 import 'srs.dart';
 import '../idioma.dart';
 
@@ -35,14 +36,14 @@ class TipoEjercicio {
   /// Escribir el pinyin de una palabra.
   static const pinyin = 'pinyin';
 
-  /// Repaso de vocabulario (resultado = q de SM-2).
+  /// Repaso de vocabulario (resultado = 0, 3 o 5: Difícil, Medio o Fácil).
   static const palabra = 'palabra';
 
   /// Preguntas de comprensión de Leer ('cuentos-para-ninos:2:1' → la opción
   /// elegida, en el orden de la base).
   static const comprension = 'comprension';
 
-  /// Frases esenciales (resultado = q de SM-2; elemento = id de la frase).
+  /// Frases esenciales (resultado = 0, 3 o 5: Difícil, Medio o Fácil; elemento = id de la frase).
   static const frase = 'frase';
 
   static String nombre(String tipo) => switch (tipo) {
@@ -313,62 +314,39 @@ abstract class FuentePalabras {
   Future<bool> quedanPalabrasNuevas(int nivel);
 }
 
-enum FinSesionPalabras { completo, limiteDiario }
-
-/// Igual que SesionEstudio (sesion_estudio.dart), pero con palabras:
-///   1. Lo calificado "Difícil" vuelve a salir tras unas tarjetas.
-///   2. Repasos vencidos de cualquier nivel (tu vocabulario).
-///   3. Palabras nuevas del nivel elegido, hasta el límite diario.
-class SesionPalabras {
+/// Igual que SesionEstudio (sesion_estudio.dart), pero con palabras: los
+/// repasos vencidos son de cualquier nivel (es tu vocabulario) y las nuevas,
+/// de [nivel].
+class SesionPalabras extends SesionRepaso<Palabra> {
   SesionPalabras(this.fuente, this.nivel);
 
   final FuentePalabras fuente;
   final int nivel;
 
-  static const tarjetasAntesDeReaprender = 3;
+  int _duracionMs = 0;
 
-  bool ignorarLimite = false;
-  int _mostradas = 0;
-  int nuevas = 0;
-  int repasadas = 0;
-  final Map<int, int> _reaprender = {};
-  FinSesionPalabras? fin;
+  @override
+  int idDe(Palabra p) => p.id;
+  @override
+  bool esNuevo(Palabra p) => p.progreso == null;
+  @override
+  Future<Palabra?> buscar(int id) => fuente.palabra(id);
+  @override
+  Future<Palabra?> pedir({required bool permitirNuevos, required Set<int> excluir}) =>
+      fuente.siguientePalabra(nivel: nivel, permitirNuevas: permitirNuevos, excluir: excluir);
+  @override
+  Future<void> guardar(Palabra p, Calificacion calificacion) =>
+      fuente.registrarPalabra(p, calificacion, duracionMs: _duracionMs);
+  @override
+  Future<int> nuevosHoy() => fuente.nuevasPalabrasHoy();
+  @override
+  Future<int> limiteNuevos() => fuente.limitePalabrasPorDia();
+  @override
+  Future<bool> quedanNuevos() => fuente.quedanPalabrasNuevas(nivel);
 
-  Future<Palabra?> siguiente() async {
-    final listo = _reaprender.entries.where((e) => e.value <= _mostradas).map((e) => e.key).firstOrNull;
-    if (listo != null) {
-      _reaprender.remove(listo);
-      return fuente.palabra(listo);
-    }
-    final permitirNuevas = ignorarLimite || await fuente.nuevasPalabrasHoy() < await fuente.limitePalabrasPorDia();
-    final p = await fuente.siguientePalabra(
-        nivel: nivel, permitirNuevas: permitirNuevas, excluir: _reaprender.keys.toSet());
-    if (p != null) return p;
-    if (_reaprender.isNotEmpty) {
-      final id = _reaprender.keys.first;
-      _reaprender.remove(id);
-      return fuente.palabra(id);
-    }
-    fin = !permitirNuevas && await fuente.quedanPalabrasNuevas(nivel)
-        ? FinSesionPalabras.limiteDiario
-        : FinSesionPalabras.completo;
-    return null;
-  }
-
-  Future<void> responder(Palabra p, Calificacion calificacion, {int duracionMs = 0}) async {
-    if (p.progreso == null) {
-      nuevas++;
-    } else {
-      repasadas++;
-    }
-    await fuente.registrarPalabra(p, calificacion, duracionMs: duracionMs);
-    _mostradas++;
-    if (!calificacion.aprobado) _reaprender[p.id] = _mostradas + tarjetasAntesDeReaprender;
-  }
-
-  void estudiarMas() {
-    ignorarLimite = true;
-    fin = null;
+  Future<void> responder(Palabra p, Calificacion calificacion, {int duracionMs = 0}) {
+    _duracionMs = duracionMs;
+    return calificar(p, calificacion);
   }
 }
 

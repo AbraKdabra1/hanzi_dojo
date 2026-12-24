@@ -23,7 +23,6 @@ Caracter _car(int id, {bool visto = false}) => Caracter(
       progreso: visto
           ? Progreso(
               intervaloDias: 1,
-              factor: 2.5,
               aciertosSeguidos: 1,
               vecesVisto: 1,
               proximoRepaso: DateTime(2000),
@@ -50,7 +49,7 @@ class FuenteFalsa implements FuenteSesion {
   }
 
   @override
-  Future<Caracter?> caracter(int id) async => _car(id, visto: true);
+  Future<Caracter?> caracter(int id) async => _car(id, visto: !_pendientes.contains(id));
 
   @override
   Future<void> registrarRespuesta(Caracter c, Calificacion calificacion,
@@ -71,19 +70,52 @@ void main() {
   test('"Difícil" vuelve a salir después de 3 tarjetas', () async {
     final fuente = FuenteFalsa(nuevos: 10);
     final sesion = SesionEstudio(fuente, const FiltroEstudio.nivel(1));
-    final vistos = <int>[];
-    for (int i = 0; i < 6; i++) {
+    final vistos = <String>[];
+    var preguntas = 0;
+    for (int i = 0; i < 10; i++) {
       final c = (await sesion.siguiente())!;
-      vistos.add(c.id);
-      await sesion.responder(c, i == 0 ? Calificacion.dificil : Calificacion.facil);
+      vistos.add('${sesion.conocer ? '+' : ''}${c.id}');
+      if (sesion.conocer) {
+        sesion.conocido(c);
+      } else {
+        await sesion.responder(c, preguntas++ == 0 ? Calificacion.dificil : Calificacion.facil);
+      }
     }
-    // 1 (difícil), 2, 3, 4 y entonces vuelve el 1.
-    expect(vistos.take(5), [1, 2, 3, 4, 1]);
+    // Cada nuevo se enseña (+) y tres tarjetas después se pregunta. El 1 se
+    // contesta mal y vuelve otra vez, también tras tres tarjetas.
+    expect(vistos, ['+1', '+2', '+3', '+4', '1', '2', '3', '4', '1', '+5']);
+  });
+
+  test('lo que solo se enseñó no se guarda ni cuenta, pero sí llena el límite', () async {
+    final fuente = FuenteFalsa(nuevos: 5, limite: 2);
+    final sesion = SesionEstudio(fuente, const FiltroEstudio.nivel(1));
+    for (int i = 0; i < 2; i++) {
+      final c = await sesion.siguiente();
+      expect(sesion.conocer, isTrue);
+      sesion.conocido(c!);
+    }
+    expect(fuente.respuestas, isEmpty);
+    expect(sesion.nuevos, 0);
+    // Con los 2 del día ya enseñados no entra un tercero: se preguntan ya.
+    expect((await sesion.siguiente())!.id, 1);
+    expect(sesion.conocer, isFalse);
+  });
+
+  test('la silueta: las primeras veces, y de memoria en cuanto te sale', () {
+    Progreso con(int aciertos) => Progreso(
+        intervaloDias: 1, aciertosSeguidos: aciertos, vecesVisto: 3, proximoRepaso: DateTime(2000));
+    expect(conSiluetaPara(null), isTrue);
+    expect(conSiluetaPara(null, recienVisto: true), isFalse); // recién enseñado
+    expect(conSiluetaPara(con(0)), isTrue); // lo fallaste: regresa
+    expect(conSiluetaPara(con(1)), isFalse);
   });
 
   test('al llegar al límite diario termina con limiteDiario y "estudiar más" sigue', () async {
     final fuente = FuenteFalsa(nuevos: 5, limite: 2);
     final sesion = SesionEstudio(fuente, const FiltroEstudio.nivel(1));
+    for (int i = 0; i < 2; i++) {
+      sesion.conocido((await sesion.siguiente())!);
+    }
     for (int i = 0; i < 2; i++) {
       await sesion.responder((await sesion.siguiente())!, Calificacion.facil);
     }
@@ -96,16 +128,18 @@ void main() {
 
   test('sin nada pendiente termina con completo', () async {
     final sesion = SesionEstudio(FuenteFalsa(nuevos: 1), const FiltroEstudio.nivel(1));
+    sesion.conocido((await sesion.siguiente())!);
     await sesion.responder((await sesion.siguiente())!, Calificacion.facil);
     expect(await sesion.siguiente(), isNull);
     expect(sesion.fin, FinSesion.completo);
-    expect(sesion.nuevasEnSesion, 1);
+    expect(sesion.nuevos, 1);
   });
 
   test('práctica de un solo carácter: se muestra una vez', () async {
     final sesion = SesionEstudio(FuenteFalsa(nuevos: 3), const FiltroEstudio.unico(2));
     final c = await sesion.siguiente();
     expect(c, isNotNull);
+    expect(sesion.conocer, isFalse); // se escribe y se califica, sin más pasos
     await sesion.responder(c!, Calificacion.dificil);
     expect(await sesion.siguiente(), isNull);
     expect(sesion.fin, FinSesion.unicoTerminado);

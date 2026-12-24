@@ -6,7 +6,8 @@ que escribes. Suena casi como 美字 (měizì), "letra bonita".
 
 App (Flutter) para **aprender a escribir caracteres chinos** trazo por
 trazo, en Android, iPhone/iPad y el navegador. Revisa cada trazo mientras escribes, programa los repasos con repetición
-espaciada (SM-2) y permite estudiar **por nivel HSK** o **por radical**.
+espaciada (FSRS) y cada día te da ya decidido qué sigue: se abre, se toca
+**Continuar** y listo. También se puede practicar **por nivel HSK** o **por radical**.
 
 Es **software libre** (GPL-3.0): gratis, sin anuncios, sin cuentas y sin
 rastreo. Funciona sin internet; solo se conecta, si tú lo aceptas, para
@@ -22,16 +23,17 @@ avisarte de versiones nuevas.
 | Función | Detalle |
 |---|---|
 | Chino desde cero | Seis lecciones cortas e interactivas para quien nunca ha estudiado chino: qué es un hanzi, de dónde vienen, los trazos y su orden, el pinyin, los tonos y las primeras palabras. |
-| Estudio por nivel | HSK 1 a 6 y 7-9 (lista oficial HSK 3.0). |
+| Continuar | Una sola sesión que mezcla caracteres para escribir, palabras para reconocer y frases: lo que estás por olvidar y algo nuevo de cada cosa. Lo nuevo primero se enseña y unas tarjetas después se pregunta. El inicio dice cuánto es y cuánto tardarás; el ritmo sale de tu meta diaria. |
+| Escribir por nivel | HSK 1 a 6 y 7-9 (lista oficial HSK 3.0). |
 | Estudio por radical | Los 214 radicales Kangxi; cada uno muestra su familia de caracteres agrupada por nivel. |
 | Búsqueda | Por carácter, pinyin sin tonos (`hao`, `nv`) o significado en español/inglés. |
 | Buscar dibujando | Botón del lápiz junto a la búsqueda. Dibuja un carácter que no sabes leer y la app sugiere los más parecidos de los 3,000 HSK con cada trazo (compara la forma y el orden de tus trazos, sin internet). |
 | Orden de trazos | En el estudio, «Más» → «Orden de trazos» anima el carácter trazo por trazo, con el número de cada trazo; se puede repetir. |
-| Modo novato / experto | Novato: silueta gris y pista del trazo. Experto: cuadrícula vacía. Se elige en Estudiar y la app lo recuerda. |
+| Silueta | La silueta gris y la pista del trazo aparecen solas la primera vez y cuando lo fallas; en cuanto te sale, escribes de memoria. Si no lo recuerdas, un botón la muestra. |
 | Revisión de trazos | Compara tu trazo con el correcto (DTW) y revisa el sentido: si va al revés te lo dice y muestra por dónde empieza. Si fallas, el trazo se pinta de rojo y se borra. |
 | Ajuste caligráfico | Cada trazo correcto se transforma, con un rebote de resorte, en la forma exacta del pincel (kaishu). Se puede apagar en Ajustes. |
-| Repetición espaciada | SM-2. Calificas "Difícil / Medio / Fácil"; la app sugiere una según tus errores. Lo "Difícil" vuelve a salir a las 3 tarjetas. |
-| Límite diario | Nuevos por día configurable (5 a 50, 15 por defecto) en Ajustes. |
+| Repetición espaciada | FSRS-6, para caracteres, palabras y frases: calcula cuánto recuerdas cada cosa y la vuelve a mostrar cuando estás por olvidarla (90 % de recuerdo). Calificas "Difícil / Medio / Fácil"; la app sugiere una según tus errores y tu soltura. Lo "Difícil" vuelve a salir a las 3 tarjetas. |
+| Límite diario | La meta diaria marca cuánto hay de nuevo. Al practicar por nivel, nuevos por día configurable (5 a 50, 15 por defecto) en Ajustes. |
 | Ejemplos | 1 o 2 oraciones por carácter con pinyin y traducción al español. |
 | Leer | Libros graduados por nivel HSK con pinyin encima de cada carácter (se puede ocultar), traducción por párrafo, voz y nombres propios subrayados. Toca un carácter para ver su ficha, practicar su escritura o mandar la palabra completa al repaso de vocabulario. 🎧 lee el capítulo entero en voz alta resaltando lo que suena: con la voz en chino del teléfono si la tiene (de corrido, más natural) o con las grabaciones; con pausa y velocidad de 0.6× a 1.5×. Al final de cada capítulo, tres preguntas de comprensión. Marca los capítulos que terminas. |
 | Mis libros | Agrega tus propios textos: TXT (UTF-8, UTF-16 o GBK), EPUB sin DRM o texto pegado. La app los parte en capítulos, calcula el pinyin y estima su nivel HSK. Se quedan solo en el teléfono (no van en el respaldo). Los caracteres tradicionales se consultan como simplificados. |
@@ -236,8 +238,12 @@ lib/
 │   ├── logros.dart               Los logros y cuánto llevas de cada uno
 │   ├── practica.dart             Palabra, preguntas, entrenador de tonos y sesión de vocabulario
 │   ├── examen.dart               Simulacros HSK y examen de ubicación (armar y calificar)
-│   ├── sesion_estudio.dart       Orden de las tarjetas en una sesión (repasos, nuevos, "Difícil")
-│   ├── srs.dart                  Algoritmo SM-2
+│   ├── sesion_diaria.dart        «Continuar»: qué entra en el día, cómo se mezcla y cómo avanza la ronda
+│   ├── repositorio_diario.dart   Consultas de «Continuar»: repasos vencidos y lo nuevo de hoy
+│   ├── sesion_repaso.dart        Orden de las tarjetas al practicar un solo tema (repasos, nuevos, "Difícil")
+│   ├── sesion_estudio.dart       Esa sesión, con caracteres, y cuándo se ve la silueta
+│   ├── srs.dart                  Algoritmo FSRS-6
+│   ├── repaso.dart               Guarda cada repaso y pasa a FSRS lo que venía de SM-2
 │   ├── respaldo.dart             Exportar / importar el progreso (.meizi)
 │   ├── registro_errores.dart     Errores guardados en el teléfono (informe)
 │   ├── importar_libro.dart       Mis libros: TXT/EPUB → capítulos, pinyin y nivel
@@ -263,6 +269,8 @@ lib/
 ├── widgets/
 │   ├── simbolo.dart              Caracteres en lugar de emojis: símbolo, sello y renglón de lista
 │   ├── lienzo_escritura.dart     El lienzo donde escribes (eventos táctiles crudos)
+│   ├── tarjeta_escribir.dart, tarjeta_palabra.dart, tarjeta_frase.dart
+│   │                             Las tarjetas de estudio (en «Continuar» y en la práctica)
 │   ├── texto_lectura.dart        Párrafo con pinyin encima y ficha del carácter tocado
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
 │   ├── fondo_tinta.dart          Fondo de papel; en el inicio la rama se mece ~30 s y se apaga
@@ -271,7 +279,7 @@ lib/
 │   ├── preguntas_comprension.dart Preguntas al final de cada capítulo de «Leer»
 │   ├── apoyo.dart                Apoyar el proyecto (donativo voluntario; oculto en Google Play)
 │   └── comunes.dart, …           Piezas de interfaz reutilizables
-└── screens/                      Inicio, modo, selección, radicales, familia,
+└── screens/                      Inicio, sesión («Continuar»), selección, radicales, familia,
                                   estudio, estadísticas, ajustes, errores, créditos,
                                   biblioteca, libro y lectura («Leer»), práctica,
                                   tonos, escucha, vocabulario y pinyin, simulacros y
@@ -282,7 +290,7 @@ herramientas_datos/               Scripts de Python que arman la base (ver arrib
 herramientas/crear_llave_firma.ps1  Crea la llave de firma de lanzamiento (Windows)
 fastlane/metadata/android/        Ficha de tienda (F-Droid, AppGallery): textos, ícono, capturas
 docs/                             Publicar, privacidad y receta de F-Droid
-test/                             Pruebas: SM-2, sesión, trazos, caligrafía, base de datos real,
+test/                             Pruebas: FSRS, sesión, trazos, caligrafía, base de datos real,
                                   historial, respaldo, informe de errores, lector, práctica,
                                   exámenes, reconocedor e idioma (que no falte ningún texto en inglés)
 ```

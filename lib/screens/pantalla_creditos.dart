@@ -71,6 +71,11 @@ class PantallaCreditos extends StatelessWidget {
       'CC BY-SA',
     ),
     (
+      tr('Calendario de repasos'),
+      tr('FSRS-6, de Open Spaced Repetition (github.com/open-spaced-repetition): fórmulas y parámetros publicados, escritos de nuevo para la app.'),
+      'MIT',
+    ),
+    (
       tr('Tipografía'),
       tr('Noto Sans SC (Google), recortada a los caracteres de la app.'),
       tr('SIL Open Font License 1.1'),

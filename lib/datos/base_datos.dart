@@ -24,6 +24,9 @@
 //        cubrió el protector de racha)
 //   7  + progreso_frases (repaso espaciado de las frases esenciales; por el
 //        id fijo de cada frase, que no es un número de fila)
+//   8  + estabilidad y dificultad en las tres tablas de repaso: el calendario
+//        pasó de SM-2 a FSRS (ver srs.dart). Se calculan de tu historial al
+//        abrir la app, con un respaldo antes (ver _pasarAFsrs)
 //
 // Se abre una sola conexión a progreso.db y se "adjunta" contenido.db con el
 // alias `c`. Así una misma consulta puede unir ambas:
@@ -42,6 +45,9 @@ import 'package:sqflite/sqflite.dart';
 
 import '../plataforma/almacen.dart';
 import '../plataforma/navegador.dart';
+import 'registro_errores.dart';
+import 'repaso.dart';
+import 'respaldo.dart';
 import 'version_contenido.dart';
 
 /// Carga los bytes de la base de contenido empaquetada en la app.
@@ -70,7 +76,10 @@ class BaseDatos {
 
   static const _archivoContenido = 'contenido.db';
   static const _archivoProgreso = 'progreso.db';
-  static const _versionEsquemaProgreso = 7;
+  static const _versionEsquemaProgreso = 8;
+
+  /// Tu progreso tal como estaba antes de pasar a FSRS.
+  static const archivoAntesFsrs = 'respaldo_antes_fsrs.${Respaldo.extension}';
 
   /// Abre (y si hace falta, prepara) las bases de datos.
   ///
@@ -115,7 +124,25 @@ class BaseDatos {
     if (!adjunta) {
       await db.execute('ATTACH DATABASE ? AS c', [rutaContenido]);
     }
+    await _pasarAFsrs(db, dir);
     return BaseDatos._(db, dir);
+  }
+
+  /// Quien viene de una versión con SM-2: guarda una copia de su progreso y
+  /// calcula la memoria de FSRS de lo que ya practicó. Una sola vez; después
+  /// no hay nada que completar.
+  static Future<void> _pasarAFsrs(Database db, String dir) async {
+    try {
+      if (!await faltaMemoria(db)) return;
+      final copia = p.join(dir, archivoAntesFsrs);
+      if (!await Almacen.existe(copia)) await Almacen.escribir(copia, await Respaldo.exportar(db));
+      await db.transaction(completarMemoria);
+    } catch (e, pila) {
+      // (Por ejemplo, sin espacio para la copia.) La app abre igual: cada
+      // repaso deduce lo que falta (guardarRepaso) y esto se reintenta en el
+      // siguiente arranque.
+      await RegistroErrores.registrar('Paso a FSRS', e, pila);
+    }
   }
 
   /// ¿La conexión ya tiene adjunta la base de contenido como `c`?
@@ -138,7 +165,9 @@ class BaseDatos {
       CREATE TABLE progreso (
         caracter          TEXT PRIMARY KEY,
         intervalo         INTEGER NOT NULL DEFAULT 0,   -- días entre repasos
-        factor            REAL    NOT NULL DEFAULT 2.5, -- factor de facilidad SM-2
+        factor            REAL    NOT NULL DEFAULT 2.5, -- de SM-2; ya no cambia
+        estabilidad       REAL,                         -- FSRS: días hasta 90 % de recuerdo
+        dificultad        REAL,                         -- FSRS: 1 a 10
         aciertos_seguidos INTEGER NOT NULL DEFAULT 0,
         veces_visto       INTEGER NOT NULL DEFAULT 0,
         proximo_repaso    INTEGER NOT NULL DEFAULT 0,   -- segundos Unix
@@ -172,6 +201,20 @@ class BaseDatos {
     if (anterior < 5) await _crearPractica(db);
     if (anterior < 6) await _crearHabito(db);
     if (anterior < 7) await _crearFrases(db);
+    if (anterior < 8) {
+      for (final t in TablaRepaso.values) {
+        await _agregarColumna(db, t.tabla, 'estabilidad');
+        await _agregarColumna(db, t.tabla, 'dificultad');
+      }
+    }
+  }
+
+  /// Agrega una columna REAL si la tabla no la tiene (las que se acaban de
+  /// crear en esta misma actualización ya la traen).
+  static Future<void> _agregarColumna(Database db, String tabla, String columna) async {
+    final columnas = await db.rawQuery('PRAGMA table_info($tabla)');
+    if (columnas.isEmpty || columnas.any((c) => c['name'] == columna)) return;
+    await db.execute('ALTER TABLE $tabla ADD COLUMN $columna REAL');
   }
 
   /// Frases esenciales: repaso espaciado de cada frase, igual que el de las
@@ -182,6 +225,8 @@ class BaseDatos {
         frase             INTEGER PRIMARY KEY,          -- c.frases.id
         intervalo         INTEGER NOT NULL DEFAULT 0,
         factor            REAL    NOT NULL DEFAULT 2.5,
+        estabilidad       REAL,
+        dificultad        REAL,
         aciertos_seguidos INTEGER NOT NULL DEFAULT 0,
         veces_visto       INTEGER NOT NULL DEFAULT 0,
         proximo_repaso    INTEGER NOT NULL DEFAULT 0,   -- segundos Unix
@@ -218,6 +263,8 @@ class BaseDatos {
         palabra           TEXT PRIMARY KEY,
         intervalo         INTEGER NOT NULL DEFAULT 0,
         factor            REAL    NOT NULL DEFAULT 2.5,
+        estabilidad       REAL,
+        dificultad        REAL,
         aciertos_seguidos INTEGER NOT NULL DEFAULT 0,
         veces_visto       INTEGER NOT NULL DEFAULT 0,
         proximo_repaso    INTEGER NOT NULL DEFAULT 0,   -- segundos Unix
@@ -233,7 +280,7 @@ class BaseDatos {
         tipo        TEXT    NOT NULL,             -- tono | tonos_palabra | escucha | pinyin | palabra
         elemento    TEXT    NOT NULL,             -- qué se preguntó: 'ma3', '图书馆'…
         momento     INTEGER NOT NULL,             -- segundos Unix
-        resultado   INTEGER NOT NULL,             -- 1 acierto, 0 error (palabra: q de SM-2)
+        resultado   INTEGER NOT NULL,             -- 1 acierto, 0 error (palabra y frase: 0, 3 o 5)
         respuesta   TEXT    NOT NULL DEFAULT '',  -- lo que contestaste ('2', 'ni3hao3'…)
         duracion_ms INTEGER NOT NULL DEFAULT 0
       )
@@ -299,11 +346,11 @@ class BaseDatos {
         caracter     TEXT    NOT NULL,
         momento      INTEGER NOT NULL,             -- segundos Unix
         duracion_ms  INTEGER NOT NULL,             -- de que apareció la tarjeta a calificarla
-        calificacion INTEGER NOT NULL,             -- q de SM-2: 0 difícil, 3 medio, 5 fácil
+        calificacion INTEGER NOT NULL,             -- 0 difícil, 3 medio, 5 fácil
         errores      INTEGER NOT NULL,             -- trazos fallados (incluye al revés)
         al_reves     INTEGER NOT NULL,             -- de esos, cuántos fueron al revés
         fallos       TEXT    NOT NULL DEFAULT '',  -- qué trazos: "0,3r,3" (r = al revés)
-        modo_novato  INTEGER NOT NULL,             -- 1 novato, 0 experto
+        modo_novato  INTEGER NOT NULL,             -- 1 con la silueta a la vista, 0 de memoria
         nuevo        INTEGER NOT NULL,             -- 1 si era la primera vez
         intervalo    INTEGER NOT NULL              -- días hasta el siguiente repaso
       )

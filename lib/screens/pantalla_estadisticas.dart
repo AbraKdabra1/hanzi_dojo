@@ -7,7 +7,7 @@
 //   · Calendario de los últimos 4 meses: cada cuadrito es un día; más tinta =
 //     más repasos. Hoy lleva el borde del acento. Al tocarlo dice cuántos.
 //   · Últimos 7 días: barras con los repasos de cada día.
-//   · Precisión: repasos sin ningún trazo fallado (novato y experto).
+//   · Precisión: repasos sin ningún trazo fallado (con silueta y de memoria).
 //   · Los caracteres que más te cuestan, con un botón para practicarlos.
 //   · Los trazos que más fallas, dibujados en rojo dentro de su carácter.
 //   · Práctica con audio: aciertos por ejercicio y qué tonos confundes.
@@ -101,7 +101,7 @@ class _PantallaEstadisticasState extends State<PantallaEstadisticas> {
   Future<void> _practicar(Caracter c) async {
     await Navigator.push(
       context,
-      MaterialPageRoute<void>(builder: (_) => PantallaEstudio(filtro: FiltroEstudio.unico(c.id), modoNovato: true)),
+      MaterialPageRoute<void>(builder: (_) => PantallaEstudio(filtro: FiltroEstudio.unico(c.id))),
     );
     _cargar();
   }
@@ -549,8 +549,8 @@ class _VistaPrecision extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           [
-            if (p.novato != null) tr('Novato: {0}', [pct(p.novato!)]),
-            if (p.experto != null) tr('Experto: {0}', [pct(p.experto!)]),
+            if (p.deMemoria != null) tr('De memoria: {0}', [pct(p.deMemoria!)]),
+            if (p.conSilueta != null) tr('Con silueta: {0}', [pct(p.conSilueta!)]),
             tr('{0} repasos', [p.repasos]),
           ].join(' · '),
           style: TextStyle(fontSize: 12, color: context.colores.suave),

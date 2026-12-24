@@ -23,6 +23,7 @@ import 'package:hanzi_dojo/datos/respaldo.dart';
 import 'package:hanzi_dojo/datos/srs.dart';
 import 'package:hanzi_dojo/helpers/sensaciones.dart';
 import 'package:hanzi_dojo/screens/pantalla_ejercicio_frases.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_frase.dart';
 import 'package:hanzi_dojo/screens/pantalla_frases.dart';
 import 'package:hanzi_dojo/screens/pantalla_practica.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
@@ -113,8 +114,8 @@ void main() {
     expect(elegirRonda(saludos, azar, ahora: hoy, cantidad: 3), saludos.take(3));
 
     final a = saludos[0];
-    await repo.registrarFrase(a, Calificacion.facil, respuesta: '你好', duracionMs: 4000, ahora: hoy);
-    await repo.registrarFrase(saludos[1], Calificacion.facil, ahora: hoy.add(const Duration(days: 5)));
+    await repo.registrarFrase(a, Calificacion.medio, respuesta: '你好', duracionMs: 4000, ahora: hoy);
+    await repo.registrarFrase(saludos[1], Calificacion.medio, ahora: hoy.add(const Duration(days: 5)));
 
     // Hoy no toca ninguna: primero las nuevas y al final las ya vistas.
     var ronda =
@@ -129,14 +130,14 @@ void main() {
     expect(await repo.frasesPendientes(ahora: despues), 1);
     ronda = elegirRonda(await repo.frases(), azar, ahora: despues, cantidad: 2);
     expect(ronda, [a, saludos[2]]);
-    expect(ronda.first.progreso!.intervaloDias, 1);
+    expect(ronda.first.progreso!.intervaloDias, 2);
     expect(ronda.first.progreso!.vecesVisto, 1);
 
     // Cada práctica queda en ejercicios.
     final ejercicios =
         await base.db.query('ejercicios', where: 'tipo = ?', whereArgs: [TipoEjercicio.frase], orderBy: 'id');
     expect(ejercicios.map((e) => e['elemento']), ['${a.id}', '${saludos[1].id}']);
-    expect(ejercicios.first['resultado'], Calificacion.facil.q);
+    expect(ejercicios.first['resultado'], Calificacion.medio.q);
     expect(ejercicios.first['respuesta'], '你好');
   });
 
@@ -243,7 +244,7 @@ void main() {
     });
 
     test('bien a la primera es Fácil; si no, Difícil', () {
-      expect(calificacionFrase(bien: true), Calificacion.facil);
+      expect(calificacionFrase(bien: true), Calificacion.medio);
       expect(calificacionFrase(bien: false), Calificacion.dificil);
     });
   });
@@ -282,7 +283,7 @@ void main() {
     });
 
     testWidgets('escuchar y elegir: al contestar se ve la frase y se guarda el repaso', (tester) async {
-      await mostrar(tester, const PantallaEjercicioFrases(modo: ModoFrases.escuchar, situacion: Situacion.saludos));
+      await mostrar(tester, const PantallaEjercicioFrases(modo: ModoFrase.escuchar, situacion: Situacion.saludos));
       expect(find.text('1 / 10'), findsOneWidget); // saludos tiene 11: la ronda es de 10
       await tester.tap(find.text('¡Hola!')); // la primera nueva: 你好！
       await esperar(tester);
@@ -294,7 +295,7 @@ void main() {
     });
 
     testWidgets('armar la frase: en orden está bien; al revés, no', (tester) async {
-      await mostrar(tester, const PantallaEjercicioFrases(modo: ModoFrases.armar, situacion: Situacion.saludos));
+      await mostrar(tester, const PantallaEjercicioFrases(modo: ModoFrase.armar, situacion: Situacion.saludos));
       expect(find.text('¡Hola!'), findsOneWidget);
       // Tocar una ficha puesta la regresa.
       await tester.tap(find.text('你'));
@@ -324,7 +325,7 @@ void main() {
           () => base.db.query('ejercicios', columns: ['elemento', 'resultado'], orderBy: 'id'));
       expect(ejercicios, [
         {'elemento': '1', 'resultado': Calificacion.dificil.q},
-        {'elemento': '2', 'resultado': Calificacion.facil.q},
+        {'elemento': '2', 'resultado': Calificacion.medio.q},
       ]);
     });
 

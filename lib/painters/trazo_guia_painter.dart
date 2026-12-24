@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// trazo_guia_painter.dart — Animación del trazo correcto (modo novato)
+// trazo_guia_painter.dart — Animación del trazo correcto
 //
-// Cuando te equivocas en modo novato, una línea recorre el trazo que tocaba,
+// Cuando te equivocas, una línea recorre el trazo que tocaba,
 // de inicio a fin, con una flecha que indica por dónde empezar.
 // [progreso] va de 0.0 a 1.0 y lo mueve un AnimationController.
 // Los puntos ya vienen en píxeles del lienzo (GeometriaLienzo.trazoALienzo).
@@ -105,7 +105,7 @@ class TrazoGuiaPainter extends CustomPainter {
       canvas.drawCircle(puntoActual, 4, paintPunta);
     }
 
-    // Flecha de dirección al inicio (modo novato: indica por dónde empezar)
+    // Flecha de dirección al inicio: indica por dónde empezar
     if (progreso < 0.15) {
       _dibujarFlecha(canvas, puntos.first, puntos[1]);
     }

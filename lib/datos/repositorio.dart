@@ -22,6 +22,7 @@ import 'base_datos.dart';
 import 'estadisticas.dart';
 import 'importar_libro.dart';
 import 'modelos.dart';
+import 'repaso.dart';
 import 'srs.dart';
 import '../idioma.dart';
 
@@ -97,10 +98,7 @@ class Repositorio {
       'x.significado_es, x.significado_en, x.nivel_hsk, x.nivel_escritura, x.radical, '
       'x.num_trazos, x.es_forma_radical';
 
-  // Columnas de progreso con prefijo p_ (las lee Progreso.desdeFila).
-  static const _progreso = 'p.intervalo AS p_intervalo, p.factor AS p_factor, '
-      'p.aciertos_seguidos AS p_aciertos_seguidos, p.veces_visto AS p_veces_visto, '
-      'p.proximo_repaso AS p_proximo_repaso';
+  static const _progreso = Progreso.columnas;
 
   static const _desde = 'FROM c.caracteres x LEFT JOIN progreso p ON p.caracter = x.caracter';
 
@@ -164,11 +162,7 @@ class Repositorio {
   }
 
   /// Guarda el resultado de practicar un carácter: actualiza su repaso
-  /// espaciado y agrega una fila al historial con [detalle].
-  ///
-  /// El estado anterior se lee de la base DENTRO de la transacción (no de
-  /// [c].progreso, que es una foto de cuando se cargó la tarjeta): si mientras
-  /// tanto practicaste el mismo carácter en otra pantalla, no se pisa ese avance.
+  /// espaciado (repaso.dart) y agrega una fila al historial con [detalle].
   Future<void> registrarRespuesta(
     Caracter c,
     Calificacion calificacion, {
@@ -177,49 +171,7 @@ class Repositorio {
   }) async {
     final t = ahora ?? DateTime.now();
     await _db.transaction((txn) async {
-      final filas = await txn.rawQuery(
-        'SELECT intervalo, factor, aciertos_seguidos FROM progreso WHERE caracter = ?',
-        [c.caracter],
-      );
-      final anterior = filas.isEmpty ? null : filas.first;
-      final estado = EstadoSrs(
-        intervaloDias: anterior?['intervalo'] as int? ?? 0,
-        factor: (anterior?['factor'] as num?)?.toDouble() ?? EstadoSrs.factorInicial,
-        aciertosSeguidos: anterior?['aciertos_seguidos'] as int? ?? 0,
-      ).calificar(calificacion);
-      final proximo = _segundos(estado.proximoRepaso(t));
-
-      // Se actualiza la fila si existe; si no, se crea. (No se usa "UPSERT"
-      // porque el SQLite de Android anterior a la versión 11 no lo soporta.)
-      if (anterior != null) {
-        await txn.rawUpdate('''
-          UPDATE progreso SET intervalo = ?, factor = ?, aciertos_seguidos = ?,
-                 veces_visto = veces_visto + 1, proximo_repaso = ?, ultima_vez = ?
-          WHERE caracter = ?
-        ''', [
-          estado.intervaloDias,
-          estado.factor,
-          estado.aciertosSeguidos,
-          proximo,
-          _segundos(t),
-          c.caracter,
-        ]);
-      } else {
-        await txn.rawInsert('''
-          INSERT INTO progreso (caracter, intervalo, factor, aciertos_seguidos, veces_visto,
-                                proximo_repaso, primera_vez, ultima_vez)
-          VALUES (?, ?, ?, ?, 1, ?, ?, ?)
-        ''', [
-          c.caracter,
-          estado.intervaloDias,
-          estado.factor,
-          estado.aciertosSeguidos,
-          proximo,
-          _segundos(t),
-          _segundos(t),
-        ]);
-      }
-
+      final (:estado, :nuevo) = await guardarRepaso(txn, TablaRepaso.caracteres, c.caracter, calificacion, t);
       await txn.rawInsert('''
         INSERT INTO historial (caracter, momento, duracion_ms, calificacion, errores, al_reves,
                                fallos, modo_novato, nuevo, intervalo)
@@ -232,8 +184,8 @@ class Repositorio {
         detalle.errores,
         detalle.alReves,
         FalloTrazo.escribirLista(detalle.fallos),
-        detalle.modoNovato ? 1 : 0,
-        anterior == null ? 1 : 0,
+        detalle.conSilueta ? 1 : 0,
+        nuevo ? 1 : 0,
         estado.intervaloDias,
       ]);
     });
@@ -313,19 +265,19 @@ class Repositorio {
       FROM historial WHERE momento >= ? GROUP BY modo_novato
     ''', [desde]);
     var repasos = 0, limpios = 0;
-    double? novato, experto;
+    double? conSilueta, deMemoria;
     for (final f in filas) {
       final n = f['n'] as int;
       final l = f['limpios'] as int? ?? 0;
       repasos += n;
       limpios += l;
       if (f['modo_novato'] == 1) {
-        novato = l / n;
+        conSilueta = l / n;
       } else {
-        experto = l / n;
+        deMemoria = l / n;
       }
     }
-    return Precision(repasos: repasos, limpios: limpios, novato: novato, experto: experto);
+    return Precision(repasos: repasos, limpios: limpios, conSilueta: conSilueta, deMemoria: deMemoria);
   }
 
   /// Cuántos repasos hay en el historial.
@@ -655,11 +607,6 @@ class Repositorio {
 
   /// ¿Los trazos correctos se acomodan en su forma caligráfica? (Activo por defecto.)
   Future<bool> ajusteCaligrafico() async => await base.leerAjuste('ajuste_caligrafico') != '0';
-
-  /// Novato (con silueta) o experto: lo último que elegiste en Estudiar.
-  Future<bool> modoNovato() async => await base.leerAjuste('modo_novato') != '0';
-
-  Future<void> guardarModoNovato(bool novato) => base.guardarAjuste('modo_novato', novato ? '1' : '0');
 
   /// ¿Vibrar al trazar? (Activo por defecto.)
   Future<bool> vibracion() async => await base.leerAjuste('vibracion') != '0';

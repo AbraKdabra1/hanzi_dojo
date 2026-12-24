@@ -125,8 +125,6 @@ const textosEn = <String, String>{
       'Automatic',
   'Tu hábito':
       'Your habit',
-  'Meta diaria: cuántos repasos y ejercicios quieres hacer al día. La ves como un anillo en el inicio.':
-      'Daily goal: how many reviews and exercises you want to do each day. It shows as a ring on the home screen.',
   'Recordatorio diario':
       'Daily reminder',
   'Un aviso al día, solo si aún no cumples tu meta.':
@@ -137,8 +135,6 @@ const textosEn = <String, String>{
       'Change time ({0})',
   'Caracteres nuevos por día':
       'New characters per day',
-  'Al llegar a este número, la sesión te ofrece parar o seguir. Entre 10 y 20 es un buen ritmo para no acumular repasos.':
-      'When you reach this number, the session offers to stop or continue. 10 to 20 is a good pace to keep reviews from piling up.',
   'Práctica con audio':
       'Audio practice',
   'Voz lenta':
@@ -465,10 +461,6 @@ const textosEn = <String, String>{
       'Today: {0} reviews in {1} min.',
   '{0} de tus repasos sin ningún trazo fallado':
       '{0} of your reviews with no missed strokes',
-  'Novato: {0}':
-      'Beginner: {0}',
-  'Experto: {0}':
-      'Expert: {0}',
   '{0} trazos fallados en promedio · {1}':
       '{0} missed strokes on average · {1}',
   '{0} · trazo {1}{2}':
@@ -479,10 +471,6 @@ const textosEn = <String, String>{
       'Missed {0} times{1}',
   ' ({0} al revés)':
       ' ({0} backwards)',
-  'Novato':
-      'Beginner',
-  'Experto':
-      'Expert',
   'Reportar un error en este carácter':
       'Report an error in this character',
   'Carácter {0} ({1}) · {2}':
@@ -551,8 +539,6 @@ const textosEn = <String, String>{
       'Settings and credits',
   'Practicar':
       'Practice',
-  'Hoy llevas {0} de {1}. {2} repasos pendientes. Racha de {3} días.':
-      'Today: {0} of {1}. {2} reviews pending. {3}-day streak.',
   'Meta de hoy cumplida':
       'Today\'s goal reached',
   'Hoy: {0} de {1}':
@@ -677,10 +663,6 @@ const textosEn = <String, String>{
       'GitHub opens the project\'s form already filled in; to send it you need an account (it\'s free). If you don\'t have one, copy the report and send it however you like.',
   'Niveles HSK':
       'HSK levels',
-  'Modo novato':
-      'Beginner mode',
-  'Modo experto':
-      'Expert mode',
   'Buscar: 好, hao, bueno…':
       'Search: 好, hao, good…',
   '{0} dominados':
@@ -977,8 +959,6 @@ const textosEn = <String, String>{
       'Another mock exam',
   'Tu nivel para empezar':
       'Your starting level',
-  'Quedó elegido para la práctica con audio. Para escribir, elige este nivel en Estudiar › Niveles HSK.':
-      'It\'s now selected for audio practice. For writing, choose this level in Study › HSK levels.',
   'Listo':
       'Done',
   'Simulacro HSK':
@@ -995,8 +975,6 @@ const textosEn = <String, String>{
       'All 3,000 HSK 3.0 characters, with recordings by native speakers. Free, ad-free and offline.',
   'Escribe con el dedo':
       'Write with your finger',
-  'La app revisa cada trazo: la forma, el orden y la dirección. En modo novato ves la silueta y, si te equivocas, cómo va el trazo; en modo experto escribes de memoria.':
-      'The app checks every stroke: its shape, order and direction. In beginner mode you see the outline and, if you slip, how the stroke goes; in expert mode you write from memory.',
   'Repasos a tiempo':
       'Timely reviews',
   'Meta diaria':
@@ -1112,8 +1090,6 @@ const textosEn = <String, String>{
       'Days with activity: {0}',
   'Repasos: {0} · caracteres distintos: {1}':
       'Reviews: {0} · different characters: {1}',
-  'Sin errores: {0} · en modo novato: {1}':
-      'Without mistakes: {0} · in beginner mode: {1}',
   'Tiempo escribiendo: {0} min':
       'Time writing: {0} min',
   'Práctica: {0}':
@@ -1130,8 +1106,6 @@ const textosEn = <String, String>{
       'backwards',
   'novato':
       'beginner',
-  'experto':
-      'expert',
   'Errores de la app: {0}':
       'App errors: {0}',
   'Resumen de la beta · Meizi Hanzi':
@@ -1202,8 +1176,6 @@ const textosEn = <String, String>{
   'Tu teléfono no tiene voz en chino, así que Leer usa las grabaciones de hablantes nativos. Si instalas una (Ajustes del teléfono › Texto a voz), se usará aquí.':
       'Your phone has no Chinese voice, so Read uses the native speaker recordings. If you install one (phone Settings › Text-to-speech), it will be used here.',
   // Beta 3: Chino desde cero
-  'Chino desde cero · {0}/{1}':
-      'Chinese from zero · {0}/{1}',
   '¿Qué es un hanzi?':
       'What is a hanzi?',
   'Por qué el chino no tiene alfabeto y cuántos caracteres hace falta saber.':
@@ -1516,16 +1488,10 @@ const textosEn = <String, String>{
       '"No": the top horizontal, the left diagonal, the vertical and the dot.',
   '¡Ya tienes las bases!':
       'You have the basics!',
-  'Sigue en Estudiar, en modo novato y nivel 1: la app te enseña cada carácter con su silueta y te avisa cuándo repasarlo. En Practicar entrenas los tonos y en Leer hay cuentos cortos con audio.':
-      'Continue in Study, beginner mode and level 1: the app teaches each character with its outline and tells you when to review it. In Practice you train tones, and in Read there are short stories with audio.',
   'Chino desde cero':
       'Chinese from zero',
-  '¡Terminaste las seis! Ya sabes qué es un hanzi, cómo se escribe y cómo suena. Ahora sigue en Estudiar, en modo novato y nivel 1.':
-      'You finished all six! You know what a hanzi is, how it is written and how it sounds. Now continue in Study, beginner mode and level 1.',
   '¿Nunca has estudiado chino? Empieza aquí: seis lecciones cortas, de unos minutos cada una, para entender lo básico antes de escribir.':
       'Never studied Chinese? Start here: six short lessons, a few minutes each, to understand the basics before you write.',
-  'Ir a Estudiar':
-      'Go to Study',
   'Paso {0} de {1}':
       'Step {0} of {1}',
   'Atrás':
@@ -1563,10 +1529,6 @@ const textosEn = <String, String>{
       'chosen',
   'Primero, «Chino desde cero»':
       'First, “Chinese from zero”',
-  'Te falta 1 lección (unos {0} minutos). Al terminarla se abren Estudiar, Leer y Practicar.':
-      '1 lesson to go (about {0} minutes). Finish it to unlock Study, Read and Practice.',
-  'Te faltan {0} de {1} lecciones (unos {2} minutos). Al terminarlas se abren Estudiar, Leer y Practicar.':
-      '{0} of {1} lessons to go (about {2} minutes). Finish them to unlock Study, Read and Practice.',
   'Seguir con las lecciones':
       'Continue the lessons',
   'Ya sé lo básico: desbloquear todo':
@@ -1579,18 +1541,12 @@ const textosEn = <String, String>{
       'Never studied Chinese before?',
   'Empieza desde cero: {0} lecciones cortas (unos {1} minutos en total) te explican lo básico antes de escribir.':
       'Start from scratch: {0} short lessons (about {1} minutes in all) explain the basics before you write.',
-  'Estudiar, Leer y Practicar se abren al terminarlas. ¿Ya sabes algo de chino? Omítelo: las lecciones quedan al final de Ajustes.':
-      'Study, Read and Practice unlock when you finish them. Already know some Chinese? Skip it: the lessons stay at the end of Settings.',
   'Empezar desde cero':
       'Start from scratch',
   '¡Terminaste «Chino desde cero»!':
       'You finished “Chinese from zero”!',
-  'Ya se abrieron Estudiar, Leer y Practicar. Empieza por Estudiar, en modo novato y nivel 1. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.':
-      'Study, Read and Practice are now unlocked. Start with Study, in beginner mode and level 1. The lessons stay at the end of Settings in case you want to review them.',
   'Después':
       'Later',
-  'Al terminarlas se abren Estudiar, Leer y Practicar.':
-      'Finish them to unlock Study, Read and Practice.',
   'Repasa las seis lecciones cuando quieras':
       'Review the six lessons whenever you like',
   'Qué es un hanzi, el pinyin y los tonos, para quien empieza':
@@ -1606,8 +1562,6 @@ const textosEn = <String, String>{
       'You finished {0}: pick another',
   '{0} · capítulo {1}':
       '{0} · chapter {1}',
-  '{0} de {1} lecciones':
-      '{0} of {1} lessons',
   'Hoy llevas {0} de {1}. Racha de {2} días.':
       'Today: {0} of {1}. {2}-day streak.',
   'Frases esenciales':
@@ -1682,16 +1636,8 @@ const textosEn = <String, String>{
   '{0} · pregunta {1}: {2} ({3})':
       '{0} · question {1}: {2} ({3})',
   // Fase 1, «Calma»: una línea por renglón
-  '1 palabra por repasar':
-      '1 word to review',
-  '{0} palabras por repasar':
-      '{0} words to review',
-  'Tonos, escucha y vocabulario':
-      'Tones, listening and vocabulary',
   'Cuentos y leyendas con audio':
       'Tales and legends with audio',
-  'Escribe trazo a trazo':
-      'Write stroke by stroke',
   'Racha: 1 día':
       'Streak: 1 day',
   'Racha: {0} días':
@@ -1700,8 +1646,6 @@ const textosEn = <String, String>{
       'Settings: a new version is available',
   'Lo básico para hablar':
       'The basics for speaking',
-  '{0} por repasar hoy':
-      '{0} to review today',
   'Oye una sílaba y elige su tono':
       'Hear a syllable, pick its tone',
   'Oye una palabra y elige cuál es':
@@ -1718,12 +1662,6 @@ const textosEn = <String, String>{
       'Find out where to start',
   'Mantén presionado un botón de sonido para oírlo más lento.':
       'Press and hold any sound button to hear it slower.',
-  'Ves la silueta del carácter y, si te equivocas, cómo va el trazo.':
-      'You see the character\'s outline and, if you slip, how the stroke goes.',
-  'Escribes de memoria, sin silueta.':
-      'You write from memory, with no outline.',
-  'Los 3,000 caracteres, por nivel':
-      'The 3,000 characters, by level',
   'Los 214 y sus familias':
       'All 214 and their families',
   'Más':
@@ -1747,4 +1685,88 @@ const textosEn = <String, String>{
       'Serious',
   'Intensa':
       'Intense',
+  'Al practicar por nivel, la sesión te ofrece parar al llegar a este número. También es el tope de «Continuar».':
+      'When you practice by level, the session offers to stop at this number. It also caps “Continue”.',
+  'Al terminarlas se abre todo lo demás.':
+      'Finish them to unlock everything else.',
+  'Aprender algo más':
+      'Learn something more',
+  'Avance de la ronda':
+      'Round progress',
+  'Chino desde cero · {0} de {1}':
+      'Chinese from scratch · {0} of {1}',
+  'Con silueta: {0}':
+      'With outline: {0}',
+  'Continuar':
+      'Continue',
+  'De memoria: {0}':
+      'From memory: {0}',
+  'Desde ahora toca «Continuar»: cada día la app te enseña algo nuevo y te repasa lo que estás por olvidar. En Practicar entrenas los tonos y en Leer hay cuentos cortos con audio.':
+      'From now on, tap “Continue”: every day the app teaches you something new and reviews what you are about to forget. Practice trains your tones, and Read has short stories with audio.',
+  'Desde hoy, lo nuevo de «Continuar» y la práctica salen de este nivel. Se cambia en Ajustes.':
+      'From today, new items in “Continue” and practice come from this level. You can change it in Settings.',
+  'Escribir':
+      'Write',
+  'Escribir por nivel':
+      'Write by level',
+  'Escribir, tonos, escucha y más':
+      'Writing, tones and listening',
+  'Escríbelo de memoria':
+      'Write it from memory',
+  'Frase':
+      'Phrase',
+  'Hoy':
+      'Today',
+  'La app revisa cada trazo: la forma, el orden y la dirección. Las primeras veces ves la silueta; en cuanto te sale, escribes de memoria.':
+      'The app checks every stroke: shape, order and direction. At first you see the outline; once you get it right, you write from memory.',
+  'Listo por hoy':
+      'Done for today',
+  'Lo demás se abre al terminarlas. ¿Ya sabes algo de chino? Omítelo: las lecciones quedan al final de Ajustes.':
+      'Finish them to unlock the rest. Already know some Chinese? Skip them: the lessons stay at the end of Settings.',
+  'Lo nuevo es de este nivel (al terminarlo, sigue el otro):':
+      'New items come from this level (then from the next one):',
+  'Lo que viste hoy vuelve cuando estés por olvidarlo.':
+      'What you saw today comes back when you are about to forget it.',
+  'Los 3,000 del HSK, y buscar':
+      '3,000 characters, and search',
+  'Meta diaria: cuántas tarjetas quieres hacer al día. También marca cuánto te da de nuevo «Continuar».':
+      'Daily goal: how many cards you want to do a day. It also sets how much new material “Continue” gives you.',
+  'No lo recuerdo: ver la silueta':
+      'I don’t remember: show the outline',
+  'Nuevo':
+      'New',
+  'Nuevo: escríbelo sobre la silueta':
+      'New: write it over the outline',
+  'Palabra':
+      'Word',
+  'Quedan unos {0} min para hoy. Puedes seguir o volver más tarde.':
+      'About {0} min left for today. Keep going, or come back later.',
+  'Repaso':
+      'Review',
+  'Ronda terminada':
+      'Round finished',
+  'Seguir':
+      'Keep going',
+  'Te falta 1 lección (unos {0} minutos). Al terminarla se abre todo lo demás.':
+      '1 lesson left (about {0} minutes). Finish it to unlock everything else.',
+  'Te faltan {0} de {1} lecciones (unos {2} minutos). Al terminarlas se abre todo lo demás.':
+      '{0} of {1} lessons left (about {2} minutes). Finish them to unlock everything else.',
+  'Ya se abrió todo. Desde ahora, «Continuar» te da lo que toca cada día. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.':
+      'Everything is unlocked. From now on, “Continue” gives you what’s due each day. The lessons stay at the end of Settings, in case you want to review them.',
+  'en {0} años':
+      'in {0} years',
+  'unos {0} min':
+      'about {0} min',
+  '¡Terminaste las seis! Ya sabes qué es un hanzi, cómo se escribe y cómo suena. Ahora toca «Continuar»: la app te va dando lo que sigue.':
+      'You finished all six! You know what a hanzi is, how it’s written and how it sounds. Now tap “Continue”: the app gives you what comes next.',
+  'Sin errores: {0} · con silueta: {1}':
+      'No mistakes: {0} · with outline: {1}',
+  'con silueta':
+      'with outline',
+  'de memoria':
+      'from memory',
+  'Calendario de repasos':
+      'Review schedule',
+  'FSRS-6, de Open Spaced Repetition (github.com/open-spaced-repetition): fórmulas y parámetros publicados, escritos de nuevo para la app.':
+      'FSRS-6, by Open Spaced Repetition (github.com/open-spaced-repetition): published formulas and parameters, rewritten for the app.',
 };

@@ -171,9 +171,10 @@ List<Frase> elegirRonda(List<Frase> frases, Random azar, {required DateTime ahor
   return [...vencidas, ...nuevas, ...otras].take(cantidad).toList();
 }
 
-/// Cómo se califica una respuesta: bien a la primera, Fácil; si no, Difícil
+/// Cómo se califica una respuesta: bien a la primera, Medio (con opciones o
+/// fichas a la vista, acertar no demuestra que sea fácil); si no, Difícil
 /// (vuelve mañana).
-Calificacion calificacionFrase({required bool bien}) => bien ? Calificacion.facil : Calificacion.dificil;
+Calificacion calificacionFrase({required bool bien}) => bien ? Calificacion.medio : Calificacion.dificil;
 
 /// «Escuchar y elegir»: suena la frase y se elige qué significa.
 class PreguntaFrase {

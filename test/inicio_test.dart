@@ -1,5 +1,5 @@
-// El inicio: la lista de cristal dice lo que toca en cada renglón y lleva a
-// su pantalla, el resumen del día lleva a «Mi progreso» y el engrane avisa si
+// El inicio: «Continuar» dice cuánto toca hoy y lleva a la sesión; la lista de
+// cristal, cada renglón a su pantalla; el resumen del día lleva a «Mi progreso» y el engrane avisa si
 // hay una versión nueva. (La pregunta de «Chino desde cero» y los candados están en
 // desde_cero_test.dart.)
 //   flutter test test/inicio_test.dart
@@ -13,14 +13,20 @@ import 'package:hanzi_dojo/datos/base_datos.dart';
 import 'package:hanzi_dojo/datos/datos_app.dart';
 import 'package:hanzi_dojo/datos/desde_cero.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
+import 'package:hanzi_dojo/datos/repositorio_diario.dart';
+import 'package:hanzi_dojo/datos/repositorio_frases.dart';
 import 'package:hanzi_dojo/datos/repositorio_habito.dart';
+import 'package:hanzi_dojo/datos/repositorio_practica.dart';
+import 'package:hanzi_dojo/datos/srs.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
 import 'package:hanzi_dojo/helpers/energia.dart';
 import 'package:hanzi_dojo/helpers/sensaciones.dart';
 import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
 import 'package:hanzi_dojo/screens/pantalla_biblioteca.dart';
 import 'package:hanzi_dojo/screens/pantalla_estadisticas.dart';
+import 'package:hanzi_dojo/screens/pantalla_desde_cero.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
+import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
 import 'package:hanzi_dojo/widgets/aviso_version.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
 import 'package:hanzi_dojo/widgets/simbolo.dart';
@@ -79,24 +85,25 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   }
 
-  /// El renglón marcado con el acento (uno solo).
-  String marcado(WidgetTester tester) =>
-      tester.widgetList<FilaLista>(find.byType(FilaLista)).singleWhere((f) => f.sigue).titulo;
+  /// Los renglones marcados con el acento.
+  List<String> marcados(WidgetTester tester) =>
+      [for (final f in tester.widgetList<FilaLista>(find.byType(FilaLista))) if (f.sigue) f.titulo];
 
-  testWidgets('cada renglón dice lo que toca y lleva a su pantalla', (tester) async {
-    final (libro, nuevos) = (await tester.runAsync(() async {
+  testWidgets('«Continuar» dice cuánto toca y abre la sesión; Leer, por dónde ibas', (tester) async {
+    final (libro, plan) = (await tester.runAsync(() async {
       final libro = (await repo.libros()).firstWhere((l) => l.capitulos > 1);
       await base.db.insert('lectura', {'libro': libro.clave, 'capitulo': 1, 'momento': 1790000000});
-      return (libro, await repo.limiteNuevosPorDia());
+      return (libro, await repo.planDelDia());
     }))!;
     await mostrarInicio(tester);
 
-    expect(find.text('Estudiar'), findsOneWidget);
-    expect(find.text('$nuevos nuevos'), findsOneWidget); // aún sin repasos pendientes
-    expect(find.text('Tonos, escucha y vocabulario'), findsOneWidget);
+    expect(find.text('Continuar'), findsOneWidget);
+    // Aún sin repasos pendientes.
+    expect(find.text('${plan.nuevos.length} nuevos · unos ${plan.minutos} min'), findsOneWidget);
+    expect(find.text('Escribir, tonos, escucha y más'), findsOneWidget);
     expect(find.text('${libro.titulo} · capítulo 2'), findsOneWidget);
-    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(4)); // con el resumen del día
-    expect(marcado(tester), 'Estudiar'); // hay nuevos por escribir
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(3)); // con el resumen del día
+    expect(marcados(tester), isEmpty); // el acento es de «Continuar»
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     expect(find.text('Chino desde cero'), findsNothing); // lo omitió: está en Ajustes
     // Cristal de verdad: el fondo se desenfoca detrás del resumen y la lista.
@@ -105,13 +112,27 @@ void main() {
     await tester.tap(find.text('Leer'));
     await esperar(tester);
     expect(find.byType(PantallaBiblioteca), findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator)).pop();
+    await esperar(tester);
+    await tester.tap(find.text('Continuar'));
+    await esperar(tester);
+    expect(find.byType(PantallaSesion), findsOneWidget);
     await cerrar(tester);
   });
 
-  testWidgets('con los nuevos de hoy hechos, lo que sigue es leer', (tester) async {
-    await tester.runAsync(() => repo.guardarLimiteNuevosPorDia(0));
+  testWidgets('con todo al día, lo que sigue es leer', (tester) async {
+    await tester.runAsync(() async {
+      await repo.guardarLimiteNuevosPorDia(0);
+      await repo.guardarLimitePalabrasPorDia(0);
+      // Las frases de hoy ya las viste.
+      final plan = await repo.planDelDia();
+      for (final e in plan.nuevos) {
+        await repo.registrarFrase((await repo.frase(e.id))!, Calificacion.medio);
+      }
+    });
     await mostrarInicio(tester);
-    expect(marcado(tester), 'Leer');
+    expect(find.text('Todo al día por hoy'), findsOneWidget);
+    expect(marcados(tester), ['Leer']);
     await cerrar(tester);
   });
 
@@ -156,27 +177,25 @@ void main() {
   testWidgets('con el ahorro de batería, el cristal no desenfoca', (tester) async {
     Energia.ahorro.value = true;
     await mostrarInicio(tester);
-    expect(find.text('Estudiar'), findsOneWidget);
+    expect(find.text('Continuar'), findsOneWidget);
     expect(find.byType(BackdropFilter), findsNothing);
     await cerrar(tester);
   });
 
-  testWidgets('desde cero: va primero en la lista, con su avance', (tester) async {
+  testWidgets('desde cero: «Continuar» son las lecciones', (tester) async {
     await tester.runAsync(() async {
       await repo.elegirDesdeCero(true);
       await repo.terminarLeccion(0);
       await repo.terminarLeccion(1);
     });
     await mostrarInicio(tester);
-    final desdeCero = tester.getTopLeft(find.text('Chino desde cero')).dy;
-    expect(desdeCero, lessThan(tester.getTopLeft(find.text('Estudiar')).dy));
-    expect(find.text('2 de 6 lecciones'), findsOneWidget);
-    expect(find.byType(LinearProgressIndicator), findsOneWidget);
-    // Con candado: dicen para qué sirven, no lo pendiente.
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNWidgets(3));
-    expect(find.text('Escribe trazo a trazo'), findsOneWidget);
-    expect(marcado(tester), 'Chino desde cero');
+    expect(find.text('Chino desde cero · 2 de 6'), findsOneWidget);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsNWidgets(2));
+    expect(marcados(tester), isEmpty);
     expect(find.textContaining('nuevos'), findsNothing);
+    await tester.tap(find.text('Continuar'));
+    await esperar(tester);
+    expect(find.byType(PantallaDesdeCero), findsOneWidget);
     await cerrar(tester);
   });
 }

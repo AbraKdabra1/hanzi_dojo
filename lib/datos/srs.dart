@@ -1,33 +1,41 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// srs.dart — Repaso espaciado con el algoritmo SM-2
+// srs.dart — Cuándo toca volver a ver algo (FSRS-6)
 //
-// Idea: cada vez que practicas un carácter lo calificas. Si te costó, vuelve
-// pronto; si fue fácil, se aleja cada vez más (1 día, 6 días, ~15, ~40…).
+// Idea: cada vez que practicas algo lo calificas. Con eso la app estima dos
+// números de tu memoria y calcula cuándo estás por olvidarlo:
+//   · estabilidad: días que tardas en bajar a 90 % de probabilidad de
+//     recordarlo. Crece con cada acierto, más cuanto más cerca estabas de
+//     olvidarlo.
+//   · dificultad: de 1 (fácil) a 10 (difícil).
+// El siguiente repaso cae el día en que la probabilidad llega a [Fsrs.retencion].
 //
-// SM-2 original (Piotr Woźniak, 1987), tal como se usa aquí:
-//   - Calificación q de 0 a 5. Aquí: Difícil = 0, Medio = 3, Fácil = 5.
-//   - Si q < 3: se reinicia la racha (siguiente repaso mañana) y el factor
-//     NO cambia. Además la sesión lo vuelve a mostrar en unos minutos
-//     (ver sesion_estudio.dart).
-//   - Si q >= 3: intervalo = 1 día la 1.ª vez, 6 días la 2.ª y después
-//     intervalo anterior × factor.
-//     factor' = factor + 0.1 − (5 − q) × (0.08 + (5 − q) × 0.02), mínimo 1.3.
+// FSRS (Free Spaced Repetition Scheduler) es de Jarrett Ye y Open Spaced
+// Repetition. Aquí van sus fórmulas y sus valores por defecto de la versión 6,
+// comprobados con los casos de prueba de py-fsrs (test/srs_test.dart). Hasta
+// la 2.2 la app usaba SM-2; ver repaso.dart para el cambio.
 //
 // Todo aquí es cálculo puro (sin base de datos) para poder probarlo.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import 'dart:math' as math;
+
 import '../idioma.dart';
+import 'modelos.dart' show Progreso;
 
-/// Botones que ves al terminar un carácter.
+/// Botones que ves al terminar una tarjeta.
 enum Calificacion {
-  dificil(0, 'Difícil'),
-  medio(3, 'Medio'),
-  facil(5, 'Fácil');
+  dificil(0, 1, 'Difícil'),
+  medio(3, 3, 'Medio'),
+  facil(5, 4, 'Fácil');
 
-  const Calificacion(this.q, this._etiqueta);
+  const Calificacion(this.q, this.grado, this._etiqueta);
 
-  /// Valor q de SM-2.
+  /// Como se guarda en el historial (0, 3 o 5: la escala de SM-2, para que los
+  /// repasos de antes y los de ahora se lean igual).
   final int q;
+
+  /// Como la usa FSRS: 1 no lo recordé, 3 lo recordé, 4 fue muy fácil.
+  final int grado;
   final String _etiqueta;
 
   /// Nombre del botón en el idioma de la interfaz.
@@ -36,46 +44,158 @@ enum Calificacion {
   /// true si cuenta como "lo recordé".
   bool get aprobado => q >= 3;
 
-  /// Calificación sugerida según los errores de trazo que tuviste.
-  static Calificacion sugerida(int errores) => switch (errores) {
-        0 => Calificacion.facil,
-        1 || 2 => Calificacion.medio,
-        _ => Calificacion.dificil,
-      };
+  /// Calificación sugerida al escribir un carácter de [trazos] trazos.
+  ///
+  /// Con la silueta a la vista nunca es "Fácil": copiar no demuestra que lo
+  /// recuerdes. De memoria, "Fácil" pide cero errores y además soltura.
+  static Calificacion sugerida(
+    int errores, {
+    int trazos = 0,
+    Duration duracion = Duration.zero,
+    bool conSilueta = false,
+  }) {
+    if (errores > 2) return dificil;
+    if (errores > 0 || conSilueta) return medio;
+    final suelto = Duration(milliseconds: 4000 + 1500 * trazos);
+    return duracion <= suelto ? facil : medio;
+  }
 }
 
-/// Estado de repaso de un carácter.
-class EstadoSrs {
-  const EstadoSrs({
-    this.intervaloDias = 0,
-    this.factor = factorInicial,
-    this.aciertosSeguidos = 0,
-  });
+/// Lo que FSRS sabe de tu memoria de una cosa.
+class Memoria {
+  const Memoria(this.estabilidad, this.dificultad);
 
-  static const double factorInicial = 2.5;
-  static const double factorMinimo = 1.3;
+  final double estabilidad;
+  final double dificultad;
+
+  @override
+  String toString() => 'Memoria(S: $estabilidad, D: $dificultad)';
+}
+
+/// Las fórmulas de FSRS-6, con sus valores por defecto.
+abstract final class Fsrs {
+  /// Los 21 parámetros por defecto de FSRS-6.
+  static const pesos = [
+    0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, //
+    0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, //
+    1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
+  ];
+
+  /// Con qué probabilidad de recordarlo toca repasar.
+  static const retencion = 0.9;
+
+  static const estabilidadMinima = 0.001;
+
+  /// Ningún repaso se aleja más de esto (diez años).
+  static const intervaloMaximo = 3650;
+
+  static final double _caida = -pesos[20];
+  static final double _factor = math.pow(0.9, 1 / _caida) - 1;
+
+  /// Probabilidad de recordar algo de estabilidad [s] tras [dias] días.
+  static double recuerdo(num dias, double s) =>
+      math.pow(1 + _factor * math.max(0, dias) / s, _caida).toDouble();
+
+  /// Días hasta que la probabilidad baja a [retencion].
+  static int intervalo(double s) =>
+      (s / _factor * (math.pow(retencion, 1 / _caida) - 1)).round().clamp(1, intervaloMaximo);
+
+  static double _acotar(double s) => math.max(s, estabilidadMinima);
+
+  static double _dificultadInicial(int grado) => pesos[4] - math.exp(pesos[5] * (grado - 1)) + 1;
+
+  /// La primera vez que contestas.
+  static Memoria primera(int grado) =>
+      Memoria(_acotar(pesos[grado - 1]), _dificultadInicial(grado).clamp(1, 10).toDouble());
+
+  /// Después de contestar otra vez, [dias] días (de calendario) después.
+  static Memoria siguiente(Memoria m, int grado, int dias) {
+    final double s;
+    if (dias < 1) {
+      s = _mismoDia(m.estabilidad, grado);
+    } else {
+      final r = recuerdo(dias, m.estabilidad);
+      s = grado == 1 ? _trasOlvidar(m, r) : _trasRecordar(m, r, grado);
+    }
+    return Memoria(_acotar(s), _dificultad(m.dificultad, grado));
+  }
+
+  static double _dificultad(double d, int grado) {
+    final cambio = -pesos[6] * (grado - 3);
+    final conFreno = d + (10 - d) / 9 * cambio;
+    return (pesos[7] * _dificultadInicial(4) + (1 - pesos[7]) * conFreno).clamp(1, 10).toDouble();
+  }
+
+  static double _trasRecordar(Memoria m, double r, int grado) =>
+      m.estabilidad *
+      (1 +
+          math.exp(pesos[8]) *
+              (11 - m.dificultad) *
+              math.pow(m.estabilidad, -pesos[9]) *
+              (math.exp((1 - r) * pesos[10]) - 1) *
+              (grado == 2 ? pesos[15] : 1) *
+              (grado == 4 ? pesos[16] : 1));
+
+  static double _trasOlvidar(Memoria m, double r) => math.min(
+        pesos[11] *
+            math.pow(m.dificultad, -pesos[12]) *
+            (math.pow(m.estabilidad + 1, pesos[13]) - 1) *
+            math.exp((1 - r) * pesos[14]),
+        m.estabilidad / math.exp(pesos[17] * pesos[18]),
+      );
+
+  static double _mismoDia(double s, int grado) {
+    final aumento = math.exp(pesos[17] * (grado - 3 + pesos[18])) * math.pow(s, -pesos[19]);
+    return s * (grado >= 2 ? math.max(aumento, 1.0) : aumento);
+  }
+
+  /// La memoria que corresponde a un estado de SM-2 (cuando no hay historial
+  /// con qué calcularla): se da por hecho que SM-2 acertaba con 90 %.
+  static Memoria desdeSm2({required int intervaloDias, required double factor}) {
+    final s = math.max(intervaloDias, 1).toDouble();
+    final d = 11 - (factor - 1) / (math.exp(pesos[8]) * math.pow(s, -pesos[9]) * (math.exp(0.1 * pesos[10]) - 1));
+    return Memoria(s, d.clamp(1, 10).toDouble());
+  }
+}
+
+/// Días de calendario entre dos momentos (hora local): de las 23:00 a las 8:00
+/// del día siguiente es 1.
+int diasEntre(DateTime desde, DateTime hasta) =>
+    DateTime.utc(hasta.year, hasta.month, hasta.day).difference(DateTime.utc(desde.year, desde.month, desde.day)).inDays;
+
+/// Estado de repaso de un carácter, una palabra o una frase.
+class EstadoSrs {
+  const EstadoSrs({this.intervaloDias = 0, this.aciertosSeguidos = 0, this.memoria, this.ultimaVez});
+
+  /// El de [p]; vacío si nunca lo has practicado.
+  EstadoSrs.de(Progreso? p)
+      : this(
+          intervaloDias: p?.intervaloDias ?? 0,
+          aciertosSeguidos: p?.aciertosSeguidos ?? 0,
+          memoria: p?.memoria,
+          ultimaVez: p?.ultimaVez,
+        );
 
   final int intervaloDias;
-  final double factor;
   final int aciertosSeguidos;
 
+  /// null si aún no hay ningún repaso.
+  final Memoria? memoria;
+  final DateTime? ultimaVez;
+
   /// Aplica una calificación y devuelve el nuevo estado.
-  EstadoSrs calificar(Calificacion c) {
-    if (!c.aprobado) {
-      // Falló: vuelve a empezar la racha; el factor se conserva (SM-2 original).
-      return EstadoSrs(intervaloDias: 1, factor: factor, aciertosSeguidos: 0);
-    }
-    final int intervalo = switch (aciertosSeguidos) {
-      0 => 1,
-      1 => 6,
-      _ => (intervaloDias * factor).round(),
-    };
-    final int d = 5 - c.q;
-    final double nuevoFactor = factor + 0.1 - d * (0.08 + d * 0.02);
+  EstadoSrs calificar(Calificacion c, DateTime ahora) {
+    final anterior = memoria;
+    final nueva = anterior == null
+        ? Fsrs.primera(c.grado)
+        : Fsrs.siguiente(anterior, c.grado, ultimaVez == null ? 0 : math.max(0, diasEntre(ultimaVez!, ahora)));
     return EstadoSrs(
-      intervaloDias: intervalo,
-      factor: nuevoFactor < factorMinimo ? factorMinimo : nuevoFactor,
-      aciertosSeguidos: aciertosSeguidos + 1,
+      // Lo que no recordaste vuelve mañana pase lo que pase (y además en unos
+      // minutos: ver sesion_estudio.dart).
+      intervaloDias: c.aprobado ? Fsrs.intervalo(nueva.estabilidad) : 1,
+      aciertosSeguidos: c.aprobado ? aciertosSeguidos + 1 : 0,
+      memoria: nueva,
+      ultimaVez: ahora,
     );
   }
 
@@ -85,4 +205,16 @@ class EstadoSrs {
   /// no hasta las 21:00. (DateTime acomoda solo "día 32" al mes siguiente.)
   DateTime proximoRepaso(DateTime ahora) =>
       DateTime(ahora.year, ahora.month, ahora.day + intervaloDias);
+}
+
+/// "mañana", "en 6 días"… cuándo vuelve algo con [progreso] si lo calificas
+/// con [c].
+String cuandoVuelve(Progreso? progreso, Calificacion c, DateTime ahora) {
+  if (!c.aprobado) return tr('otra vez hoy');
+  final d = EstadoSrs.de(progreso).calificar(c, ahora).intervaloDias;
+  if (d <= 1) return tr('mañana');
+  if (d < 30) return tr('en {0} días', [d]);
+  final meses = (d / 30).round();
+  if (meses < 24) return meses <= 1 ? tr('en un mes') : tr('en {0} meses', [meses]);
+  return tr('en {0} años', [(d / 365).round()]);
 }

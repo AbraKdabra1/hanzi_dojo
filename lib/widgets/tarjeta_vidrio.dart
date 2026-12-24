@@ -16,7 +16,7 @@
 //
 // PanelCristal (abajo) es la excepción: cristal de verdad, con el fondo
 // desenfocado, solo para las dos piezas del inicio (el resumen del día y la
-// lista Estudiar · Practicar · Leer). Son dos, no se desplazan y detrás solo
+// lista Practicar · Leer). Son dos, no se desplazan y detrás solo
 // se mueve la rama; con el ahorro de batería activado la rama se queda quieta
 // y el panel deja el desenfoque (se ve como TarjetaVidrio, un poco más opaco).
 // ─────────────────────────────────────────────────────────────────────────────

@@ -5,22 +5,22 @@
 // repositorio.dart. Tablas:
 //   c.palabras         → vocabulario HSK (contenido, solo lectura)
 //   c.caracteres       → sílabas para el entrenador de tonos
-//   progreso_palabras  → repaso espaciado de cada palabra (SM-2, por texto)
+//   progreso_palabras  → repaso espaciado de cada palabra (por texto)
 //   ejercicios         → cada respuesta de tonos, escucha, pinyin y vocabulario
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'package:sqflite/sqflite.dart';
 
+import 'modelos.dart' show Progreso;
 import 'practica.dart';
+import 'repaso.dart';
 import 'repositorio.dart';
 import 'srs.dart';
 
 const _columnasPalabra = 'w.id, w.palabra, w.forma, w.pinyin, w.pinyin_num, w.clase, w.nivel_hsk, '
     'w.significado_es, w.significado_en, w.audio';
 
-const _progresoPalabra = 'p.intervalo AS p_intervalo, p.factor AS p_factor, '
-    'p.aciertos_seguidos AS p_aciertos_seguidos, p.veces_visto AS p_veces_visto, '
-    'p.proximo_repaso AS p_proximo_repaso';
+const _progresoPalabra = Progreso.columnas;
 
 const _desdePalabras = 'FROM c.palabras w LEFT JOIN progreso_palabras p ON p.palabra = w.palabra';
 
@@ -126,7 +126,7 @@ extension PracticaRepositorio on Repositorio {
   }
 
   // ═══════════════════════════════════════════════════════════════════════
-  // Repaso de vocabulario (SM-2, igual que los caracteres)
+  // Repaso de vocabulario (igual que los caracteres)
   // ═══════════════════════════════════════════════════════════════════════
 
   Future<Palabra?> palabra(int id) async {
@@ -170,32 +170,11 @@ extension PracticaRepositorio on Repositorio {
     return filas.isNotEmpty;
   }
 
-  /// Guarda cómo te fue con una palabra (SM-2) y lo anota en ejercicios.
+  /// Guarda cómo te fue con una palabra y lo anota en ejercicios.
   Future<void> registrarPalabra(Palabra p, Calificacion calificacion, {int duracionMs = 0, DateTime? ahora}) async {
     final t = ahora ?? DateTime.now();
     await _bd.transaction((txn) async {
-      final filas = await txn.rawQuery(
-          'SELECT intervalo, factor, aciertos_seguidos FROM progreso_palabras WHERE palabra = ?', [p.palabra]);
-      final anterior = filas.isEmpty ? null : filas.first;
-      final estado = EstadoSrs(
-        intervaloDias: anterior?['intervalo'] as int? ?? 0,
-        factor: (anterior?['factor'] as num?)?.toDouble() ?? EstadoSrs.factorInicial,
-        aciertosSeguidos: anterior?['aciertos_seguidos'] as int? ?? 0,
-      ).calificar(calificacion);
-      final proximo = _segundos(estado.proximoRepaso(t));
-      if (anterior != null) {
-        await txn.rawUpdate('''
-          UPDATE progreso_palabras SET intervalo = ?, factor = ?, aciertos_seguidos = ?,
-                 veces_visto = veces_visto + 1, proximo_repaso = ?, ultima_vez = ?
-          WHERE palabra = ?
-        ''', [estado.intervaloDias, estado.factor, estado.aciertosSeguidos, proximo, _segundos(t), p.palabra]);
-      } else {
-        await txn.rawInsert('''
-          INSERT INTO progreso_palabras (palabra, intervalo, factor, aciertos_seguidos, veces_visto,
-                                         proximo_repaso, primera_vez, ultima_vez)
-          VALUES (?, ?, ?, ?, 1, ?, ?, ?)
-        ''', [p.palabra, estado.intervaloDias, estado.factor, estado.aciertosSeguidos, proximo, _segundos(t), _segundos(t)]);
-      }
+      await guardarRepaso(txn, TablaRepaso.palabras, p.palabra, calificacion, t);
       await txn.insert('ejercicios', {
         'tipo': TipoEjercicio.palabra,
         'elemento': p.palabra,

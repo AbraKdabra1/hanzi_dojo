@@ -22,8 +22,7 @@ import 'pantalla_estudio.dart';
 import '../idioma.dart';
 
 class PantallaSeleccion extends StatefulWidget {
-  const PantallaSeleccion({super.key, required this.modoNovato});
-  final bool modoNovato;
+  const PantallaSeleccion({super.key});
 
   @override
   State<PantallaSeleccion> createState() => _PantallaSeleccionState();
@@ -79,7 +78,7 @@ class _PantallaSeleccionState extends State<PantallaSeleccion> {
   Future<void> _estudiar(FiltroEstudio filtro) async {
     await Navigator.push(
       context,
-      MaterialPageRoute<void>(builder: (_) => PantallaEstudio(filtro: filtro, modoNovato: widget.modoNovato)),
+      MaterialPageRoute<void>(builder: (_) => PantallaEstudio(filtro: filtro)),
     );
     _cargar();
   }
@@ -90,7 +89,6 @@ class _PantallaSeleccionState extends State<PantallaSeleccion> {
       child: Scaffold(
         appBar: BarraSuperior(
           titulo: tr('Niveles HSK'),
-          subtitulo: widget.modoNovato ? tr('Modo novato') : tr('Modo experto'),
         ),
         body: Column(
           children: [

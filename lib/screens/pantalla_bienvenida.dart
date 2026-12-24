@@ -162,7 +162,7 @@ class _PantallaBienvenidaState extends State<PantallaBienvenida> {
                               ),
                       ),
                       titulo: tr('Escribe con el dedo'),
-                      texto: tr('La app revisa cada trazo: la forma, el orden y la dirección. En modo novato ves la silueta y, si te equivocas, cómo va el trazo; en modo experto escribes de memoria.'),
+                      texto: tr('La app revisa cada trazo: la forma, el orden y la dirección. Las primeras veces ves la silueta; en cuanto te sale, escribes de memoria.'),
                     ),
                     _Pagina(
                       dibujo: Wrap(
@@ -332,7 +332,7 @@ class _Tarjeta extends StatelessWidget {
   }
 }
 
-/// La última pantalla: escribir 人 en el lienzo de verdad, en modo novato.
+/// La última pantalla: escribir 人 en el lienzo de verdad, con silueta.
 class _PrimerCaracter extends StatelessWidget {
   const _PrimerCaracter({required this.caracter, required this.escrito, required this.onEscrito});
 
@@ -383,7 +383,7 @@ class _PrimerCaracter extends StatelessWidget {
                         caracter: ren.caracter,
                         trazosSvg: ren.trazosSvg,
                         medianas: ren.medianas,
-                        modoNovato: true,
+                        conSilueta: true,
                         onCompletado: (_) => onEscrito(),
                       ),
               ),

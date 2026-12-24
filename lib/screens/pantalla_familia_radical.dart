@@ -21,10 +21,9 @@ import 'pantalla_estudio.dart';
 import '../idioma.dart';
 
 class PantallaFamiliaRadical extends StatefulWidget {
-  const PantallaFamiliaRadical({super.key, required this.numero, required this.modoNovato});
+  const PantallaFamiliaRadical({super.key, required this.numero});
 
   final int numero;
-  final bool modoNovato;
 
   @override
   State<PantallaFamiliaRadical> createState() => _PantallaFamiliaRadicalState();
@@ -57,7 +56,7 @@ class _PantallaFamiliaRadicalState extends State<PantallaFamiliaRadical> {
   Future<void> _abrir(FiltroEstudio filtro) async {
     await Navigator.push(
       context,
-      MaterialPageRoute<void>(builder: (_) => PantallaEstudio(filtro: filtro, modoNovato: widget.modoNovato)),
+      MaterialPageRoute<void>(builder: (_) => PantallaEstudio(filtro: filtro)),
     );
     _cargar(); // al volver, refrescar el avance
   }

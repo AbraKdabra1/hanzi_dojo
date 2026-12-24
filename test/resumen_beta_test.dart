@@ -27,7 +27,7 @@ TrazoReportado _trazo(String c, {int indice = 0, bool alReves = false}) => Trazo
       caracter: c,
       indice: indice,
       alReves: alReves,
-      modoNovato: true,
+      conSilueta: true,
       momento: DateTime(2026, 10, 9, 20),
       puntos: const [Offset(300, 780), Offset(250, 500), Offset(120, 300)],
     );
@@ -59,7 +59,7 @@ void main() {
       expect(otra.caracter, '人');
       expect(otra.indice, 1);
       expect(otra.alReves, isTrue);
-      expect(otra.modoNovato, isTrue);
+      expect(otra.conSilueta, isTrue);
       expect(otra.momento, t.momento);
       expect(otra.puntos, t.puntos);
       expect(otra.textoPuntos, '300,780 250,500 120,300');
@@ -139,7 +139,7 @@ void main() {
       expect(d.repasos, 4);
       expect(d.distintos, 3);
       expect(d.sinErrores, 3);
-      expect(d.novato, 3);
+      expect(d.conSilueta, 3);
       expect(d.minutos, 2);
       expect(d.ejercicios, {'escucha': 1, 'tono': 2});
       expect(d.capitulos, 1);
@@ -160,10 +160,10 @@ void main() {
       expect(texto, contains('Comentario: El tutorial me gustó'));
       expect(texto, contains('Días con actividad: 2 (8/10 → 10/10)'));
       expect(texto, contains('Repasos: 4 · caracteres distintos: 3'));
-      expect(texto, contains('Sin errores: 75 % · en modo novato: 75 %'));
+      expect(texto, contains('Sin errores: 75 % · con silueta: 75 %'));
       expect(texto, contains('Práctica: Escucha 1 · Tonos (sílabas) 2'));
       expect(texto, contains('Lectura: 1 capítulos'));
-      expect(texto, contains('· 人 #1 (al revés, novato): 300,780 250,500 120,300'));
+      expect(texto, contains('· 人 #1 (al revés, con silueta): 300,780 250,500 120,300'));
       expect(texto, contains('Errores de la app: 1'));
       expect(texto, contains('Voz ×2: No se pudo tocar'));
       expect(texto, isNot(contains('línea 2')));
@@ -172,7 +172,7 @@ void main() {
     test('sin actividad tampoco truena', () async {
       final texto = ResumenBeta.texto(await repo.datosResumen(), dispositivo: 'x', errores: const []);
       expect(texto, contains('Días con actividad: 0'));
-      expect(texto, contains('Sin errores: — · en modo novato: —'));
+      expect(texto, contains('Sin errores: — · con silueta: —'));
       expect(texto, contains('Práctica: —'));
       expect(texto, isNot(contains('Trazos que la app marcó mal')));
       expect(texto, contains('Desde cero: — · lecciones: 0 de 6'));

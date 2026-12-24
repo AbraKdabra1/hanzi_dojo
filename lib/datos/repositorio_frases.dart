@@ -4,7 +4,7 @@
 // Se agregan al Repositorio como extensión, igual que repositorio_practica.dart.
 // Tablas:
 //   c.frases         → las frases (contenido, solo lectura)
-//   progreso_frases  → repaso espaciado de cada frase (SM-2, por su id fijo)
+//   progreso_frases  → repaso espaciado de cada frase (por su id fijo)
 //   ejercicios       → cada vez que practicas una frase (tipo 'frase')
 //
 // Son pocas frases (menos de cien), así que se leen todas con su avance y
@@ -14,16 +14,16 @@
 import 'package:sqflite/sqflite.dart';
 
 import 'frases.dart';
+import 'modelos.dart' show Progreso;
 import 'practica.dart';
+import 'repaso.dart';
 import 'repositorio.dart';
 import 'srs.dart';
 
 const _columnasFrase = 'f.id, f.situacion, f.orden, f.chino, f.pinyin, f.silabas, f.palabras, '
     'f.espanol, f.ingles, f.nota, f.nivel_hsk';
 
-const _progresoFrase = 'p.intervalo AS p_intervalo, p.factor AS p_factor, '
-    'p.aciertos_seguidos AS p_aciertos_seguidos, p.veces_visto AS p_veces_visto, '
-    'p.proximo_repaso AS p_proximo_repaso';
+const _progresoFrase = Progreso.columnas;
 
 const _desdeFrases = 'FROM c.frases f LEFT JOIN progreso_frases p ON p.frase = f.id';
 
@@ -51,13 +51,17 @@ extension FrasesRepositorio on Repositorio {
     return _frasesEnOrden(filas);
   }
 
+  /// Las que nunca has practicado, en el orden de la app.
+  Future<List<Frase>> frasesSinPracticar() async =>
+      [for (final f in await frases()) if (f.progreso == null) f];
+
   Future<Frase?> frase(int id) async {
     final filas =
         await _bd.rawQuery('SELECT $_columnasFrase, $_progresoFrase $_desdeFrases WHERE f.id = ?', [id]);
     return _frasesEnOrden(filas).firstOrNull;
   }
 
-  /// Guarda cómo te fue con una frase (SM-2) y lo anota en ejercicios.
+  /// Guarda cómo te fue con una frase y lo anota en ejercicios.
   /// [respuesta]: lo que contestaste, si el ejercicio lo pide.
   Future<void> registrarFrase(
     Frase f,
@@ -68,28 +72,7 @@ extension FrasesRepositorio on Repositorio {
   }) async {
     final t = ahora ?? DateTime.now();
     await _bd.transaction((txn) async {
-      final filas = await txn.rawQuery(
-          'SELECT intervalo, factor, aciertos_seguidos FROM progreso_frases WHERE frase = ?', [f.id]);
-      final anterior = filas.firstOrNull;
-      final estado = EstadoSrs(
-        intervaloDias: anterior?['intervalo'] as int? ?? 0,
-        factor: (anterior?['factor'] as num?)?.toDouble() ?? EstadoSrs.factorInicial,
-        aciertosSeguidos: anterior?['aciertos_seguidos'] as int? ?? 0,
-      ).calificar(calificacion);
-      final proximo = _segundos(estado.proximoRepaso(t));
-      if (anterior != null) {
-        await txn.rawUpdate('''
-          UPDATE progreso_frases SET intervalo = ?, factor = ?, aciertos_seguidos = ?,
-                 veces_visto = veces_visto + 1, proximo_repaso = ?, ultima_vez = ?
-          WHERE frase = ?
-        ''', [estado.intervaloDias, estado.factor, estado.aciertosSeguidos, proximo, _segundos(t), f.id]);
-      } else {
-        await txn.rawInsert('''
-          INSERT INTO progreso_frases (frase, intervalo, factor, aciertos_seguidos, veces_visto,
-                                       proximo_repaso, primera_vez, ultima_vez)
-          VALUES (?, ?, ?, ?, 1, ?, ?, ?)
-        ''', [f.id, estado.intervaloDias, estado.factor, estado.aciertosSeguidos, proximo, _segundos(t), _segundos(t)]);
-      }
+      await guardarRepaso(txn, TablaRepaso.frases, f.id, calificacion, t);
       await txn.insert('ejercicios', {
         'tipo': TipoEjercicio.frase,
         'elemento': '${f.id}',

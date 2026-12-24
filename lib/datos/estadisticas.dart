@@ -70,14 +70,15 @@ class TrazoFallado {
 
 /// Porcentaje de repasos sin ningún trazo fallado.
 class Precision {
-  const Precision({required this.repasos, required this.limpios, required this.novato, required this.experto});
+  const Precision({required this.repasos, required this.limpios, required this.conSilueta, required this.deMemoria});
 
   final int repasos;
   final int limpios;
 
-  /// Fracción sin errores en cada modo (null si no hay repasos en ese modo).
-  final double? novato;
-  final double? experto;
+  /// Fracción sin errores con la silueta a la vista y de memoria (null si no
+  /// hay repasos así).
+  final double? conSilueta;
+  final double? deMemoria;
 
   double? get total => repasos == 0 ? null : limpios / repasos;
 }

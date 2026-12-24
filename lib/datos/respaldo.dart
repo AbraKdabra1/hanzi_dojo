@@ -13,7 +13,7 @@
 //     "formato":   "hanzi-dojo-respaldo",
 //     "version":   1,
 //     "creado":    "2026-09-30T21:40:00.000",
-//     "progreso":  [ {"caracter": "好", "intervalo": 6, "factor": 2.5, …}, … ],
+//     "progreso":  [ {"caracter": "好", "intervalo": 6, "estabilidad": 6.2, …}, … ],
 //     "historial": [ {"caracter": "好", "momento": 1790000000, …}, … ],
 //     "lectura":   [ {"libro": "cuentos-para-ninos", "capitulo": 1, "momento": …}, … ],
 //     "progreso_palabras": [ {"palabra": "爸爸", "intervalo": 6, …}, … ],
@@ -29,6 +29,10 @@
 // es fijo (el archivo de frases nunca lo cambia ni lo reutiliza). Es un formato abierto:
 // cualquiera puede descomprimirlo (gunzip) y leerlo.
 //
+// `estabilidad` y `dificultad` (el calendario FSRS) no vienen en los respaldos
+// de antes de la 2.3: al importarlos se calculan del historial que traen. Una
+// versión anterior de la app las ignora, así que también lee los nuevos.
+//
 // Importar REEMPLAZA tu progreso actual. Antes se guarda una copia de lo que
 // tenías (respaldo_previo.hanzidojo) para poder deshacerlo.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -43,6 +47,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../plataforma/almacen.dart';
 import 'base_datos.dart';
+import 'repaso.dart';
 import '../idioma.dart';
 
 /// El archivo no es un respaldo válido (el mensaje se muestra al usuario).
@@ -70,29 +75,36 @@ class DatosRespaldo {
   });
 
   final DateTime? creado;
-  final List<Map<String, Object>> progreso;
-  final List<Map<String, Object>> historial;
+  final List<Map<String, Object?>> progreso;
+  final List<Map<String, Object?>> historial;
 
   /// Capítulos leídos en «Leer».
-  final List<Map<String, Object>> lectura;
+  final List<Map<String, Object?>> lectura;
 
   /// Repaso del vocabulario y respuestas de los ejercicios con audio.
-  final List<Map<String, Object>> progresoPalabras;
-  final List<Map<String, Object>> ejercicios;
+  final List<Map<String, Object?>> progresoPalabras;
+  final List<Map<String, Object?>> ejercicios;
 
   /// Repaso de las frases esenciales.
-  final List<Map<String, Object>> progresoFrases;
+  final List<Map<String, Object?>> progresoFrases;
 
   /// Logros desbloqueados y días cubiertos por el protector de racha.
-  final List<Map<String, Object>> logros;
-  final List<Map<String, Object>> protecciones;
+  final List<Map<String, Object?>> logros;
+  final List<Map<String, Object?>> protecciones;
   final Map<String, String> ajustes;
 
   int get caracteres => progreso.length;
   int get repasos => historial.length;
 }
 
-enum _Tipo { texto, entero, real }
+enum _Tipo {
+  texto,
+  entero,
+  real,
+
+  /// Puede faltar (o ser null).
+  realOpcional,
+}
 
 class Respaldo {
   Respaldo._();
@@ -119,6 +131,8 @@ class Respaldo {
     'caracter': _Tipo.texto,
     'intervalo': _Tipo.entero,
     'factor': _Tipo.real,
+    'estabilidad': _Tipo.realOpcional,
+    'dificultad': _Tipo.realOpcional,
     'aciertos_seguidos': _Tipo.entero,
     'veces_visto': _Tipo.entero,
     'proximo_repaso': _Tipo.entero,
@@ -143,6 +157,8 @@ class Respaldo {
     'palabra': _Tipo.texto,
     'intervalo': _Tipo.entero,
     'factor': _Tipo.real,
+    'estabilidad': _Tipo.realOpcional,
+    'dificultad': _Tipo.realOpcional,
     'aciertos_seguidos': _Tipo.entero,
     'veces_visto': _Tipo.entero,
     'proximo_repaso': _Tipo.entero,
@@ -154,6 +170,8 @@ class Respaldo {
     'frase': _Tipo.entero,
     'intervalo': _Tipo.entero,
     'factor': _Tipo.real,
+    'estabilidad': _Tipo.realOpcional,
+    'dificultad': _Tipo.realOpcional,
     'aciertos_seguidos': _Tipo.entero,
     'veces_visto': _Tipo.entero,
     'proximo_repaso': _Tipo.entero,
@@ -287,7 +305,7 @@ class Respaldo {
     );
   }
 
-  static List<Map<String, Object>> _filas(Object? lista, Map<String, _Tipo> columnas, String que) {
+  static List<Map<String, Object?>> _filas(Object? lista, Map<String, _Tipo> columnas, String que) {
     final error = RespaldoInvalido(tr('El respaldo está dañado ({0}).', [tr(que)]));
     if (lista is! List) throw error;
     return [
@@ -299,12 +317,13 @@ class Respaldo {
     ];
   }
 
-  static Object _valor(Object? v, _Tipo tipo, RespaldoInvalido error) => switch (tipo) {
+  static Object? _valor(Object? v, _Tipo tipo, RespaldoInvalido error) => switch (tipo) {
         _Tipo.texto when v is String => v,
         _Tipo.entero when v is int => v,
         // Otro programa pudo escribir 6.0 en vez de 6.
         _Tipo.entero when v is double && v == v.roundToDouble() => v.toInt(),
-        _Tipo.real when v is num => v.toDouble(),
+        _Tipo.real || _Tipo.realOpcional when v is num => v.toDouble(),
+        _Tipo.realOpcional when v == null => null,
         _ => throw error,
       };
 
@@ -376,6 +395,9 @@ class Respaldo {
         lote.insert('ajustes', {'clave': key, 'valor': value}, conflictAlgorithm: ConflictAlgorithm.replace);
       }
       await lote.commit(noResult: true);
+      // Un respaldo de cuando la app usaba SM-2 trae el historial, pero no la
+      // memoria de FSRS.
+      await completarMemoria(txn);
     });
   }
 }

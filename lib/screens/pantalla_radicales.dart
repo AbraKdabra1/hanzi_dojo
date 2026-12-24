@@ -24,8 +24,7 @@ import 'pantalla_familia_radical.dart';
 import '../idioma.dart';
 
 class PantallaRadicales extends StatefulWidget {
-  const PantallaRadicales({super.key, required this.modoNovato});
-  final bool modoNovato;
+  const PantallaRadicales({super.key});
 
   @override
   State<PantallaRadicales> createState() => _PantallaRadicalesState();
@@ -122,7 +121,6 @@ class _PantallaRadicalesState extends State<PantallaRadicales> {
                           label: Text(tr('Estudiar')),
                           onPressed: () => _ir(PantallaEstudio(
                             filtro: const FiltroEstudio.radicales(),
-                            modoNovato: widget.modoNovato,
                           )),
                         ),
                       ],
@@ -142,7 +140,7 @@ class _PantallaRadicalesState extends State<PantallaRadicales> {
                         final r = _filtrados[i];
                         return _CeldaRadical(
                           radical: r,
-                          onTap: () => _ir(PantallaFamiliaRadical(numero: r.numero, modoNovato: widget.modoNovato)),
+                          onTap: () => _ir(PantallaFamiliaRadical(numero: r.numero)),
                         );
                       },
                     ),

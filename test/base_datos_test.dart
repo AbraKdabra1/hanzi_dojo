@@ -96,7 +96,7 @@ void main() {
   test('un repaso de 1 día vence desde el inicio del día siguiente', () async {
     final c = (await repo.siguiente(const FiltroEstudio.nivel(1), permitirNuevos: true))!;
     final noche = DateTime(2026, 3, 10, 21, 0);
-    await repo.registrarRespuesta(c, Calificacion.medio, ahora: noche); // intervalo: 1 día
+    await repo.registrarRespuesta(c, Calificacion.dificil, ahora: noche); // intervalo: 1 día
 
     expect(await repo.repasosPendientes(ahora: DateTime(2026, 3, 10, 23, 59)), 0);
     final manana = DateTime(2026, 3, 11, 8, 0);
@@ -107,10 +107,13 @@ void main() {
 
   test('calificar con una tarjeta "vieja" parte del progreso guardado', () async {
     final c = (await repo.siguiente(const FiltroEstudio.nivel(1), permitirNuevos: true))!;
-    await repo.registrarRespuesta(c, Calificacion.facil); // 1.er acierto: 1 día
-    await repo.registrarRespuesta(c, Calificacion.facil); // misma foto de la tarjeta: 2.º acierto
+    final dia = DateTime(2026, 3, 10, 20);
+    await repo.registrarRespuesta(c, Calificacion.medio, ahora: dia); // 1.er acierto: 2 días
+    // Misma foto de la tarjeta, dos días después: 2.º acierto.
+    await repo.registrarRespuesta(c, Calificacion.medio, ahora: dia.add(const Duration(days: 2)));
     final guardado = (await repo.caracter(c.id))!.progreso!;
-    expect(guardado.intervaloDias, 6);
+    expect(guardado.intervaloDias, 11);
+    expect(guardado.aciertosSeguidos, 2);
     expect(guardado.vecesVisto, 2);
   });
 

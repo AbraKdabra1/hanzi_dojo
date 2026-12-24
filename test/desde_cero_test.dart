@@ -24,7 +24,7 @@ import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
 import 'package:hanzi_dojo/screens/pantalla_biblioteca.dart';
 import 'package:hanzi_dojo/screens/pantalla_desde_cero.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
-import 'package:hanzi_dojo/screens/pantalla_modo.dart';
+import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
 import 'package:hanzi_dojo/screens/pantalla_reporte.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
 import 'package:hanzi_dojo/widgets/lienzo_escritura.dart';
@@ -230,7 +230,7 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
-  testWidgets('la lista marca las terminadas y ofrece Estudiar al acabar', (tester) async {
+  testWidgets('la lista marca las terminadas y ofrece Continuar al acabar', (tester) async {
     await tester.runAsync(() async {
       for (var i = 0; i < DesdeCeroRepositorio.totalLecciones - 1; i++) {
         await repo.terminarLeccion(i);
@@ -239,11 +239,11 @@ void main() {
     // Alta, para que quepan las seis (la lista solo arma lo que se ve).
     await mostrar(tester, const PantallaDesdeCero(), alto: 1600);
     expect(find.byIcon(Icons.check_rounded), findsNWidgets(DesdeCeroRepositorio.totalLecciones - 1));
-    expect(find.text('Ir a Estudiar'), findsNothing);
+    expect(find.text('Continuar'), findsNothing);
 
     await tester.runAsync(() => repo.terminarLeccion(DesdeCeroRepositorio.totalLecciones - 1));
     await mostrar(tester, const PantallaDesdeCero(key: ValueKey(2)), alto: 1600);
-    expect(find.text('Ir a Estudiar'), findsOneWidget);
+    expect(find.text('Continuar'), findsOneWidget);
   });
 
   /// El inicio hace muchas consultas (y pasa de pantalla en pantalla).
@@ -269,13 +269,13 @@ void main() {
     await esperarInicio(tester);
     // Va directo a las lecciones.
     expect(find.byType(PantallaDesdeCero), findsOneWidget);
-    expect(find.text('Al terminarlas se abren Estudiar, Leer y Practicar.'), findsOneWidget);
+    expect(find.text('Al terminarlas se abre todo lo demás.'), findsOneWidget);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.enCurso);
 
     Navigator.of(tester.element(find.byType(PantallaDesdeCero))).pop();
     await esperarInicio(tester);
-    expect(find.text('0 de 6 lecciones'), findsOneWidget);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsNWidgets(3)); // Estudiar, Leer, Practicar
+    expect(find.text('Chino desde cero · 0 de 6'), findsOneWidget);
+    expect(find.byIcon(Icons.lock_outline_rounded), findsNWidgets(2)); // Practicar y Leer
 
     // Con candado no se abre: explica por qué.
     await tester.tap(find.text('Leer'));
@@ -286,7 +286,7 @@ void main() {
     await tester.tap(find.text('Ya sé lo básico: desbloquear todo'));
     await esperarInicio(tester);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-    expect(find.text('0 de 6 lecciones'), findsNothing);
+    expect(find.textContaining('Chino desde cero'), findsNothing);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.omitida);
     await cerrar(tester);
   });
@@ -297,7 +297,7 @@ void main() {
     await esperarInicio(tester);
     await tester.tap(find.text('Omitir'));
     await esperarInicio(tester);
-    expect(find.text('Estudiar'), findsOneWidget);
+    expect(find.text('Continuar'), findsOneWidget);
     expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
     expect(find.textContaining('Chino desde cero'), findsNothing);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.omitida);
@@ -322,7 +322,7 @@ void main() {
     await cerrar(tester);
   });
 
-  testWidgets('la lista festeja la última lección y lleva a Estudiar', (tester) async {
+  testWidgets('la lista festeja la última lección y lleva a la sesión de hoy', (tester) async {
     await tester.runAsync(() async {
       await repo.elegirDesdeCero(true);
       await terminarTodas();
@@ -330,9 +330,9 @@ void main() {
     await mostrar(tester, const PantallaDesdeCero(), alto: 1600);
     await esperarInicio(tester);
     expect(find.text('¡Terminaste «Chino desde cero»!'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Ir a Estudiar').last);
+    await tester.tap(find.widgetWithText(FilledButton, 'Continuar').last);
     await esperarInicio(tester);
-    expect(find.byType(PantallaModo), findsOneWidget);
+    expect(find.byType(PantallaSesion), findsOneWidget);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.terminada);
     await cerrar(tester);
   });

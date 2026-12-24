@@ -3,6 +3,18 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 2.3.0
+
+**Una sola sesión.** Abres la app, tocas «Continuar» y ya no hay que elegir nada.
+
+- **Continuar**: una ronda corta que mezcla caracteres para escribir, palabras para reconocer y frases. Trae lo que estás por olvidar y algo nuevo de cada cosa; los caracteres nuevos salen de las palabras de ese mismo día. El inicio dice cuánto es y cuánto tardarás. El ritmo sale de tu meta diaria, y el nivel se elige en Ajustes o con el examen de ubicación.
+- **Lo nuevo primero se enseña y unas tarjetas después se pregunta**, en lugar de preguntarte de entrada algo que nunca habías visto.
+- **Los repasos llegan mejor calculados**: el calendario ahora es FSRS, que estima cuánto recuerdas de cada cosa. Tus repasos pendientes conservan su fecha. Tu historial se aprovecha para el cálculo y, antes de convertirlo, la app guarda una copia. Los respaldos anteriores se siguen importando completos.
+- **La silueta aparece sola**: la primera vez y cuando fallas; en cuanto te sale, escribes de memoria. Ya no hay modo novato ni experto. Si te atoras, «No lo recuerdo: ver la silueta».
+- **La calificación sugerida toma en cuenta tu soltura**: «Fácil» es sin errores, de memoria y sin pensarlo mucho; copiar sobre la silueta cuenta como «Medio».
+- **Practicar** reúne lo demás: escribir por nivel, radicales, frases, vocabulario, tonos, escucha, pinyin y simulacros.
+- «Al revés: empieza donde inicia la flecha» ya no tapa la flecha.
+
 ## 2.2.0
 
 **Calma.** La app hace lo mismo con mucho menos ruido en la pantalla.

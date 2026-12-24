@@ -29,6 +29,8 @@ import 'pantalla_escucha.dart';
 import 'pantalla_examen.dart';
 import 'pantalla_frases.dart';
 import 'pantalla_pinyin.dart';
+import 'pantalla_radicales.dart';
+import 'pantalla_seleccion.dart';
 import 'pantalla_tonos.dart';
 import 'pantalla_vocabulario.dart';
 import '../idioma.dart';
@@ -43,13 +45,10 @@ class PantallaPractica extends StatefulWidget {
 class _PantallaPracticaState extends State<PantallaPractica> {
   int _nivel = 1;
 
-  /// Palabras por repasar hoy.
-  int _pendientes = 0;
   AvancePalabras? _avance;
   int? _mejorSimulacro;
 
-  /// Frases esenciales: por repasar hoy, practicadas y total.
-  int _frasesPendientes = 0;
+  /// Frases esenciales: practicadas y total.
   (int, int)? _avanceFrases;
 
   @override
@@ -61,18 +60,14 @@ class _PantallaPracticaState extends State<PantallaPractica> {
   Future<void> _cargar() async {
     final repo = DatosApp.de(context);
     final nivel = await repo.nivelPractica();
-    final pendientes = await repo.palabrasPendientes();
     final avance = await repo.avancePalabras();
     final simulacros = await repo.mejoresSimulacros();
-    final frasesPendientes = await repo.frasesPendientes();
     final avanceFrases = await repo.avanceFrases();
     if (!mounted) return;
     setState(() {
       _nivel = nivel;
-      _pendientes = pendientes;
       _avance = avance.where((a) => a.nivel == nivel).firstOrNull;
       _mejorSimulacro = simulacros[nivel];
-      _frasesPendientes = frasesPendientes;
       _avanceFrases = (
         avanceFrases.fold(0, (n, a) => n + a.estudiadas),
         avanceFrases.fold(0, (n, a) => n + a.total),
@@ -91,8 +86,6 @@ class _PantallaPracticaState extends State<PantallaPractica> {
     _cargar();
   }
 
-  static String _porRepasar(int n) => tr('{0} por repasar hoy', [n]);
-
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
@@ -104,10 +97,21 @@ class _PantallaPracticaState extends State<PantallaPractica> {
           children: [
             TarjetaFilas(filas: [
               FilaLista(
+                hanzi: '写',
+                titulo: tr('Escribir por nivel'),
+                detalle: tr('Los 3,000 del HSK, y buscar'),
+                onTap: () => _ir(const PantallaSeleccion()),
+              ),
+              FilaLista(
+                hanzi: '部',
+                titulo: tr('Radicales Kangxi'),
+                detalle: tr('Los 214 y sus familias'),
+                onTap: () => _ir(const PantallaRadicales()),
+              ),
+              FilaLista(
                 hanzi: '说',
                 titulo: tr('Frases esenciales'),
-                detalle: _frasesPendientes > 0 ? _porRepasar(_frasesPendientes) : tr('Lo básico para hablar'),
-                sigue: _frasesPendientes > 0,
+                detalle: tr('Lo básico para hablar'),
                 dato: switch (_avanceFrases) {
                   (final practicadas, final total) when total > 0 => '$practicadas / $total',
                   _ => null,
@@ -134,8 +138,7 @@ class _PantallaPracticaState extends State<PantallaPractica> {
               FilaLista(
                 hanzi: '词',
                 titulo: tr('Vocabulario'),
-                detalle: _pendientes > 0 ? _porRepasar(_pendientes) : tr('Las palabras del nivel'),
-                sigue: _pendientes > 0 && _frasesPendientes == 0,
+                detalle: tr('Las palabras del nivel'),
                 dato: switch (_avance) {
                   final a? => '${a.estudiadas} / ${a.total}',
                   _ => null,

@@ -76,7 +76,7 @@ void main() {
 
     app.main();
     // La primera vez copia la base de contenido (~43 MB) y abre el tutorial.
-    bool listo() => _texto('Estudiar', 'Study').evaluate().isNotEmpty || _texto('Omitir', 'Skip').evaluate().isNotEmpty;
+    bool listo() => _texto('Continuar', 'Continue').evaluate().isNotEmpty || _texto('Omitir', 'Skip').evaluate().isNotEmpty;
     for (var i = 0; i < 90 && !listo(); i++) {
       await _esperar(tester, 1);
     }
@@ -98,15 +98,22 @@ void main() {
       await tester.tap(_texto('Omitir', 'Skip'));
       await _esperar(tester, 2);
     }
-    expect(_texto('Estudiar', 'Study'), findsOneWidget);
+    expect(_texto('Continuar', 'Continue'), findsOneWidget);
     await _esperar(tester, 3);
     await captura('01_inicio');
 
-    // Estudiar → modo → niveles.
-    await tester.tap(_texto('Estudiar', 'Study'));
+    // La sesión de hoy: la primera tarjeta enseña algo nuevo.
+    await tester.tap(_texto('Continuar', 'Continue'));
+    await _esperar(tester, 3);
+    await captura('02_sesion');
+    expect(_texto('Nuevo', 'New'), findsOneWidget);
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await _esperar(tester, 2);
-    await captura('02_modo');
-    await tester.tap(_texto('Niveles HSK', 'HSK levels'));
+
+    // Practicar → niveles.
+    await tester.tap(_texto('Practicar', 'Practice'));
+    await _esperar(tester, 2);
+    await tester.tap(_texto('Escribir por nivel', 'Write by level'));
     await _esperar(tester, 3);
     await captura('03_niveles');
 

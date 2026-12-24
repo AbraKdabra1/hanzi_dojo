@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hanzi_dojo/datos/base_datos.dart';
 import 'package:hanzi_dojo/datos/estadisticas.dart';
 import 'package:hanzi_dojo/datos/practica.dart';
+import 'package:hanzi_dojo/datos/sesion_repaso.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
 import 'package:hanzi_dojo/datos/repositorio_practica.dart';
 import 'package:hanzi_dojo/datos/respaldo.dart';
@@ -206,27 +207,31 @@ void main() {
       expect(silabas.every((s) => s.tono >= 1 && s.tono <= 4), isTrue);
     });
 
-    test('repaso de palabras: sesión, SM-2 y límite diario', () async {
+    test('repaso de palabras: sesión, calendario y límite diario', () async {
       final hoy = DateTime.now();
       await repo.guardarLimitePalabrasPorDia(2);
       final sesion = SesionPalabras(FuentePalabrasRepositorio(repo), 1);
       final a = await sesion.siguiente();
       expect(a, isNotNull);
       expect(a!.progreso, isNull);
-      await sesion.responder(a, Calificacion.facil);
+      expect(sesion.conocer, isTrue); // las dos nuevas primero se enseñan
+      sesion.conocido(a);
       final b = await sesion.siguiente();
-      await sesion.responder(b!, Calificacion.dificil);
+      sesion.conocido(b!);
+      expect((await sesion.siguiente())!.id, a.id);
+      await sesion.responder(a, Calificacion.medio);
+      expect((await sesion.siguiente())!.id, b.id);
+      await sesion.responder(b, Calificacion.dificil);
       expect(await repo.nuevasPalabrasHoy(), 2);
-      // Límite alcanzado: lo "Difícil" de hace un momento ya vence hoy (mañana
-      // en SM-2 = inicio de mañana), así que no sale; termina por el límite.
+      // La difícil vuelve en la misma sesión, ya no como nueva.
       final c = await sesion.siguiente();
-      if (c != null) {
-        expect(c.id, b.id); // solo podría volver la difícil
-      } else {
-        expect(sesion.fin, FinSesionPalabras.limiteDiario);
-      }
+      expect(c!.id, b.id);
+      expect(sesion.conocer, isFalse);
+      await sesion.responder(c, Calificacion.medio);
+      expect(await sesion.siguiente(), isNull);
+      expect(sesion.fin, FinSesion.limiteDiario);
       final guardada = await repo.palabra(a.id);
-      expect(guardada!.progreso!.intervaloDias, 1);
+      expect(guardada!.progreso!.intervaloDias, 2);
       expect(await repo.palabrasPendientes(ahora: hoy.add(const Duration(days: 2))), 2);
       final avance = await repo.avancePalabras();
       expect(avance.firstWhere((x) => x.nivel == 1).estudiadas, 2);

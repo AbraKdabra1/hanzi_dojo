@@ -3,10 +3,10 @@
 //
 // Capas (de abajo hacia arriba), cada una en su propio RepaintBoundary para
 // que solo se repinte la que cambia:
-//   1. Cuadrícula 米字格 y silueta gris del carácter (la silueta solo en modo
-//      novato), dibujadas una vez en imagen (capa_fija.dart).
+//   1. Cuadrícula 米字格 y silueta gris del carácter (si no es de memoria),
+//      dibujadas una vez en imagen (capa_fija.dart).
 //   3. Pista roja del trazo esperado al equivocarte   (un instante)
-//   4. Animación del trazo correcto (modo novato)
+//   4. Animación del trazo correcto (con silueta, o si fue al revés)
 //   5. Destello verde al acertar
 //   6. Tu tinta                                       (cada punto del dedo)
 //   7. Aviso "al revés"                               (un instante)
@@ -57,7 +57,7 @@ class LienzoEscritura extends StatefulWidget {
     required this.caracter,
     required this.trazosSvg,
     required this.medianas,
-    required this.modoNovato,
+    required this.conSilueta,
     required this.onCompletado,
     this.ajusteCaligrafico = true,
     this.onTrazoRechazado,
@@ -70,9 +70,9 @@ class LienzoEscritura extends StatefulWidget {
   final List<String> trazosSvg;
   final List<List<Offset>> medianas;
 
-  /// Novato: muestra la silueta del carácter y anima el trazo correcto
-  /// cuando te equivocas. Experto: sin silueta ni animación.
-  final bool modoNovato;
+  /// true: muestra la silueta del carácter y anima el trazo correcto cuando te
+  /// equivocas. false: de memoria, sin silueta ni animación.
+  final bool conSilueta;
 
   /// Se llama al completar todos los trazos, con el número de errores.
   final ValueChanged<int> onCompletado;
@@ -269,8 +269,8 @@ class LienzoEscrituraState extends State<LienzoEscritura>
       Sensaciones.trazoMal();
       final alReves = resultado == ResultadoTrazo.alReves;
       // Al revés, la animación del trazo correcto se muestra también en modo
-      // experto: es la forma más clara de enseñar por dónde empieza.
-      final mostrarGuia = widget.modoNovato || alReves;
+      // de memoria: es la forma más clara de enseñar por dónde empieza.
+      final mostrarGuia = widget.conSilueta || alReves;
       _fallos.add(FalloTrazo(_siguienteTrazo, alReves: alReves));
       widget.onTrazoRechazado?.call(
         _siguienteTrazo,
@@ -329,6 +329,11 @@ class LienzoEscrituraState extends State<LienzoEscritura>
 
   // ── Dibujo ───────────────────────────────────────────────────────────────
 
+  /// ¿El trazo que toca empieza en la mitad de arriba del lienzo?
+  bool get _empiezaArriba =>
+      _siguienteTrazo < _medianasLienzo.length &&
+      _medianasLienzo[_siguienteTrazo].first.dy < _tamano.height / 2;
+
   @override
   Widget build(BuildContext context) {
     final colores = context.colores;
@@ -356,10 +361,10 @@ class LienzoEscrituraState extends State<LienzoEscritura>
             // (painters/capa_fija.dart): menos batería al practicar.
             RepaintBoundary(
               child: CapaFija(
-                clave: (widget.modoNovato, _contornos, colores.oscuro),
+                clave: (widget.conSilueta, _contornos, colores.oscuro),
                 pintor: PintoresJuntos([
                   GridPainter(color: colores.cuadricula),
-                  if (widget.modoNovato) FondoCaracterPainter(_contornos, color: colores.silueta),
+                  if (widget.conSilueta) FondoCaracterPainter(_contornos, color: colores.silueta),
                 ]),
               ),
             ),
@@ -392,8 +397,11 @@ class LienzoEscrituraState extends State<LienzoEscritura>
               ),
             ),
             RepaintBoundary(child: CustomPaint(painter: PincelPainter(_tinta, color: colores.trazo))),
+            // En la orilla contraria a donde empieza el trazo: que no tape
+            // justo la flecha de la que habla.
             Positioned(
-              top: 10,
+              top: _empiezaArriba ? null : 10,
+              bottom: _empiezaArriba ? 10 : null,
               left: 0,
               right: 0,
               child: IgnorePointer(
@@ -411,7 +419,7 @@ class LienzoEscrituraState extends State<LienzoEscritura>
   }
 }
 
-/// Pastilla "Al revés" que aparece arriba del lienzo.
+/// Pastilla "Al revés" que aparece en una orilla del lienzo.
 class _AvisoAlReves extends StatelessWidget {
   const _AvisoAlReves();
 

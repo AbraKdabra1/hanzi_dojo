@@ -56,7 +56,7 @@ void main() {
         detalle: DetallePractica(
           duracion: Duration(seconds: 5 + i),
           fallos: i.isEven ? const [] : const [FalloTrazo(1), FalloTrazo(2, alReves: true)],
-          modoNovato: i.isEven,
+          conSilueta: i.isEven,
         ),
       );
       hechos.add(c);
@@ -75,7 +75,7 @@ void main() {
         detalle: const DetallePractica(
           duracion: Duration(seconds: 12, milliseconds: 300),
           fallos: [FalloTrazo(0), FalloTrazo(3, alReves: true), FalloTrazo(3)],
-          modoNovato: false,
+          conSilueta: false,
         ),
       );
       await repo.registrarRespuesta(c, Calificacion.facil, ahora: momento.add(const Duration(days: 1)));
@@ -92,7 +92,7 @@ void main() {
       expect(primera['fallos'], '0,3r,3');
       expect(primera['modo_novato'], 0);
       expect(primera['nuevo'], 1);
-      expect(primera['intervalo'], 1);
+      expect(primera['intervalo'], 2);
       // El segundo repaso ya no es "nuevo".
       expect(filas.last['nuevo'], 0);
       expect(await repo.totalRepasos(), 2);

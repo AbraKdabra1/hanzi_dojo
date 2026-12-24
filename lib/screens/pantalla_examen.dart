@@ -22,6 +22,7 @@ import '../datos/audio.dart';
 import '../datos/datos_app.dart';
 import '../datos/examen.dart';
 import '../datos/modelos.dart';
+import '../datos/repositorio_diario.dart';
 import '../datos/repositorio_practica.dart';
 import '../idioma.dart';
 import '../tema.dart';
@@ -190,6 +191,7 @@ class _PantallaExamenState extends State<PantallaExamen> {
       repo.registrarEjercicio(Examen.tipo, Examen.elementoUbicacion,
           correcto: true, respuesta: '$nivel', duracionMs: _reloj.elapsedMilliseconds);
       repo.guardarNivelPractica(nivel);
+      repo.guardarNivelDiario(nivel);
     } else {
       final nota = Examen.calificacion(_aciertos, _preguntas.length);
       repo.registrarEjercicio(Examen.tipo, Examen.elementoSimulacro(widget.nivel!),
@@ -513,7 +515,7 @@ class _PantallaExamenState extends State<PantallaExamen> {
                   style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: c.tinta)),
               const SizedBox(height: 8),
               Text(
-                tr('Quedó elegido para la práctica con audio. Para escribir, elige este nivel en Estudiar › Niveles HSK.'),
+                tr('Desde hoy, lo nuevo de «Continuar» y la práctica salen de este nivel. Se cambia en Ajustes.'),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: c.suave, height: 1.35),
               ),

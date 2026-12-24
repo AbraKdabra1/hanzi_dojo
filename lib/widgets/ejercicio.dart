@@ -298,9 +298,12 @@ class ResumenRonda extends StatelessWidget {
 
 /// Fila de niveles HSK para elegir con qué practicar.
 class SelectorNivel extends StatelessWidget {
-  const SelectorNivel({super.key, required this.nivel, required this.onCambio});
+  const SelectorNivel({super.key, required this.nivel, required this.onCambio, this.margen = 16});
 
   final int nivel;
+
+  /// Aire a los lados (dentro de una tarjeta, 0).
+  final double margen;
   final ValueChanged<int> onCambio;
 
   @override
@@ -308,7 +311,7 @@ class SelectorNivel extends StatelessWidget {
     final c = context.colores;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: EdgeInsets.symmetric(horizontal: margen),
       child: Row(
         children: [
           for (var n = 1; n <= 7; n++)

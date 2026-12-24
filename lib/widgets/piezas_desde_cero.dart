@@ -774,7 +774,7 @@ class OrdenHanzi extends StatelessWidget {
       );
 }
 
-/// Escribir un carácter en el lienzo, en modo novato (con silueta y guía).
+/// Escribir un carácter en el lienzo, con silueta y guía.
 class EscribirHanzi extends StatefulWidget {
   const EscribirHanzi({super.key, required this.caracter});
 
@@ -828,7 +828,7 @@ class _EscribirHanziState extends State<EscribirHanzi> {
                   caracter: car.caracter,
                   trazosSvg: car.trazosSvg,
                   medianas: car.medianas,
-                  modoNovato: true,
+                  conSilueta: true,
                   onCompletado: (_) {
                     Sensaciones.respuesta(true);
                     setState(() => _listo = true);
@@ -839,7 +839,7 @@ class _EscribirHanziState extends State<EscribirHanzi> {
                       caracter: car.caracter,
                       indice: indice,
                       alReves: alReves,
-                      modoNovato: true,
+                      conSilueta: true,
                       momento: DateTime.now(),
                       puntos: TrazoReportado.simplificar(puntos),
                     );

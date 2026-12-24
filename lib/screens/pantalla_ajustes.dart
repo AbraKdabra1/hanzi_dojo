@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import '../datos/datos_app.dart';
 import '../datos/desde_cero.dart';
 import '../datos/registro_errores.dart';
+import '../datos/repositorio_diario.dart';
 import '../datos/repositorio_habito.dart';
 import '../datos/repositorio_practica.dart';
 import '../datos/respaldo.dart';
@@ -35,6 +36,7 @@ import '../widgets/apoyo.dart';
 import '../widgets/aviso_version.dart';
 import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
+import '../widgets/ejercicio.dart' show SelectorNivel;
 import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import '../tema.dart';
@@ -70,6 +72,9 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
   bool? _vozTelefono;
   bool _hayVozChina = false;
   int? _metaDiaria;
+
+  /// De qué nivel es lo nuevo de «Continuar».
+  int? _nivelDiario;
 
   /// Hora del recordatorio (null = apagado).
   (int, int)? _recordatorio;
@@ -112,6 +117,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
     final vibracion = await repo.vibracion();
     final sonidoPincel = await repo.sonidoPincel();
     final metaDiaria = await repo.metaDiaria();
+    final nivelDiario = await repo.nivelDiario();
     final recordatorio = await repo.recordatorio();
     final caracterDia = await repo.caracterDia();
     final previo = await Respaldo.hayRespaldoPrevio(repo.base);
@@ -130,6 +136,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
         _vibracion = vibracion;
         _sonidoPincel = sonidoPincel;
         _metaDiaria = metaDiaria;
+        _nivelDiario = nivelDiario;
         _recordatorio = recordatorio;
         _caracterDia = caracterDia;
         _hayPrevio = previo;
@@ -422,7 +429,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
                   Text(tr('Tu hábito'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text(
-                    tr('Meta diaria: cuántos repasos y ejercicios quieres hacer al día. La ves como un anillo en el inicio.'),
+                    tr('Meta diaria: cuántas tarjetas quieres hacer al día. También marca cuánto te da de nuevo «Continuar».'),
                     style: TextStyle(fontSize: 13, color: context.colores.suave, height: 1.3),
                   ),
                   const SizedBox(height: 10),
@@ -449,6 +456,19 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
                           DatosApp.de(context).guardarMetaDiaria(elegido.first);
                         },
                       ),
+                    ),
+                  const SizedBox(height: 16),
+                  Text(tr('Lo nuevo es de este nivel (al terminarlo, sigue el otro):'),
+                      style: TextStyle(fontSize: 13, color: context.colores.suave, height: 1.3)),
+                  const SizedBox(height: 6),
+                  if (_nivelDiario != null)
+                    SelectorNivel(
+                      nivel: _nivelDiario!,
+                      margen: 0,
+                      onCambio: (nivel) {
+                        setState(() => _nivelDiario = nivel);
+                        DatosApp.de(context).guardarNivelDiario(nivel);
+                      },
                     ),
                   // En la versión web no hay avisos programados (el navegador
                   // no puede despertar a la app a una hora).
@@ -511,7 +531,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text(
-                    tr('Al llegar a este número, la sesión te ofrece parar o seguir. Entre 10 y 20 es un buen ritmo para no acumular repasos.'),
+                    tr('Al practicar por nivel, la sesión te ofrece parar al llegar a este número. También es el tope de «Continuar».'),
                     style: TextStyle(fontSize: 13, color: context.colores.suave, height: 1.3),
                   ),
                   if (limite != null)

@@ -11,7 +11,7 @@
 //
 // La primera vez, al terminar el tutorial, PantallaComenzarDesdeCero pregunta
 // «¿Nunca has estudiado chino?». Si eliges empezar desde cero, las lecciones
-// van en el inicio y Estudiar, Leer y Practicar tienen candado hasta que las
+// son lo que toca en «Continuar» y Leer y Practicar tienen candado hasta que las
 // termines (festejarDesbloqueo); si lo omites, quedan al final de Ajustes.
 // Qué elegiste y qué terminaste: datos/desde_cero.dart.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -29,7 +29,7 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/piezas_desde_cero.dart';
 import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
-import 'pantalla_modo.dart';
+import 'pantalla_sesion.dart';
 
 /// Un paso de una lección: título, explicación y algo que hacer.
 class PasoLeccion {
@@ -334,13 +334,13 @@ List<Leccion> leccionesDesdeCero() => [
           ),
           PasoLeccion(
             titulo: tr('¡Ya tienes las bases!'),
-            texto: tr('Sigue en Estudiar, en modo novato y nivel 1: la app te enseña cada carácter con su silueta y te avisa cuándo repasarlo. En Practicar entrenas los tonos y en Leer hay cuentos cortos con audio.'),
+            texto: tr('Desde ahora toca «Continuar»: cada día la app te enseña algo nuevo y te repasa lo que estás por olvidar. En Practicar entrenas los tonos y en Leer hay cuentos cortos con audio.'),
             contenido: Wrap(
               alignment: WrapAlignment.center,
               spacing: 10,
               runSpacing: 10,
               children: [
-                _Pastilla(hanzi: '写', texto: tr('Estudiar')),
+                _Pastilla(hanzi: '习', texto: tr('Continuar')),
                 _Pastilla(hanzi: '练', texto: tr('Practicar')),
                 _Pastilla(hanzi: '读', texto: tr('Leer')),
               ],
@@ -453,7 +453,7 @@ class PantallaComenzarDesdeCero extends StatelessWidget {
                                   const SizedBox(width: 6),
                                   Expanded(
                                     child: Text(
-                                      tr('Estudiar, Leer y Practicar se abren al terminarlas. ¿Ya sabes algo de chino? Omítelo: las lecciones quedan al final de Ajustes.'),
+                                      tr('Lo demás se abre al terminarlas. ¿Ya sabes algo de chino? Omítelo: las lecciones quedan al final de Ajustes.'),
                                       style: TextStyle(fontSize: 13.5, color: c.suave, height: 1.4),
                                     ),
                                   ),
@@ -505,7 +505,7 @@ class PantallaComenzarDesdeCero extends StatelessWidget {
   }
 }
 
-/// «¡Terminaste Chino desde cero!»: ya se abrió todo. true = ir a Estudiar.
+/// «¡Terminaste Chino desde cero!»: ya se abrió todo. true = empezar la sesión.
 Future<bool> festejarDesbloqueo(BuildContext context) async {
   final c = context.colores;
   final ir = await showDialog<bool>(
@@ -513,12 +513,12 @@ Future<bool> festejarDesbloqueo(BuildContext context) async {
     builder: (contexto) => AlertDialog(
       title: Text(tr('¡Terminaste «Chino desde cero»!')),
       content: Text(
-        tr('Ya se abrieron Estudiar, Leer y Practicar. Empieza por Estudiar, en modo novato y nivel 1. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.'),
+        tr('Ya se abrió todo. Desde ahora, «Continuar» te da lo que toca cada día. Las lecciones quedan al final de Ajustes, por si quieres repasarlas.'),
         style: TextStyle(fontSize: 15, color: c.suave, height: 1.4),
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(contexto, false), child: Text(tr('Después'))),
-        FilledButton(onPressed: () => Navigator.pop(contexto, true), child: Text(tr('Ir a Estudiar'))),
+        FilledButton(onPressed: () => Navigator.pop(contexto, true), child: Text(tr('Continuar'))),
       ],
     ),
   );
@@ -557,7 +557,7 @@ class _PantallaDesdeCeroState extends State<PantallaDesdeCero> {
     if (!desbloqueado) return;
     final estudiar = await festejarDesbloqueo(context);
     if (!mounted || !estudiar) return;
-    Navigator.pushReplacement(context, MaterialPageRoute<void>(builder: (_) => const PantallaModo()));
+    Navigator.pushReplacement(context, MaterialPageRoute<void>(builder: (_) => const PantallaSesion()));
   }
 
   Future<void> _abrir(int i) async {
@@ -587,7 +587,7 @@ class _PantallaDesdeCeroState extends State<PantallaDesdeCero> {
                       children: [
                         Text(
                           todas
-                              ? tr('¡Terminaste las seis! Ya sabes qué es un hanzi, cómo se escribe y cómo suena. Ahora sigue en Estudiar, en modo novato y nivel 1.')
+                              ? tr('¡Terminaste las seis! Ya sabes qué es un hanzi, cómo se escribe y cómo suena. Ahora toca «Continuar»: la app te va dando lo que sigue.')
                               : tr('¿Nunca has estudiado chino? Empieza aquí: seis lecciones cortas, de unos minutos cada una, para entender lo básico antes de escribir.'),
                           style: TextStyle(fontSize: 14, color: c.suave, height: 1.4),
                         ),
@@ -600,7 +600,7 @@ class _PantallaDesdeCeroState extends State<PantallaDesdeCero> {
                               const SizedBox(width: 6),
                               Expanded(
                                 child: Text(
-                                  tr('Al terminarlas se abren Estudiar, Leer y Practicar.'),
+                                  tr('Al terminarlas se abre todo lo demás.'),
                                   style: TextStyle(fontSize: 14, color: c.tinta, fontWeight: FontWeight.w600, height: 1.35),
                                 ),
                               ),
@@ -615,10 +615,10 @@ class _PantallaDesdeCeroState extends State<PantallaDesdeCero> {
                     FilledButton.icon(
                       onPressed: () => Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute<void>(builder: (_) => const PantallaModo()),
+                        MaterialPageRoute<void>(builder: (_) => const PantallaSesion()),
                       ),
-                      icon: const Icon(Icons.edit_rounded),
-                      label: Text(tr('Ir a Estudiar')),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(tr('Continuar')),
                     ),
                   ],
                   const SizedBox(height: 12),

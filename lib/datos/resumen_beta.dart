@@ -32,7 +32,7 @@ class TrazoReportado {
     required this.caracter,
     required this.indice,
     required this.alReves,
-    required this.modoNovato,
+    required this.conSilueta,
     required this.momento,
     required this.puntos,
   });
@@ -47,7 +47,7 @@ class TrazoReportado {
 
   /// La app dijo «al revés» (si no, solo «incorrecto»).
   final bool alReves;
-  final bool modoNovato;
+  final bool conSilueta;
   final DateTime momento;
 
   /// Tu trazo en coordenadas de make-me-a-hanzi (1024 × 1024, Y hacia arriba).
@@ -68,7 +68,7 @@ class TrazoReportado {
         'c': caracter,
         'i': indice,
         'r': alReves ? 1 : 0,
-        'n': modoNovato ? 1 : 0,
+        'n': conSilueta ? 1 : 0,
         't': momento.millisecondsSinceEpoch ~/ 1000,
         'p': [for (final p in puntos) [p.dx.round(), p.dy.round()]],
       };
@@ -87,7 +87,7 @@ class TrazoReportado {
       caracter: c,
       indice: i,
       alReves: j['r'] == 1,
-      modoNovato: j['n'] == 1,
+      conSilueta: j['n'] == 1,
       momento: DateTime.fromMillisecondsSinceEpoch(t * 1000),
       puntos: puntos,
     );
@@ -104,7 +104,7 @@ class DatosResumen {
     required this.repasos,
     required this.distintos,
     required this.sinErrores,
-    required this.novato,
+    required this.conSilueta,
     required this.minutos,
     required this.ejercicios,
     required this.capitulos,
@@ -127,9 +127,9 @@ class DatosResumen {
   final int repasos;
   final int distintos;
 
-  /// Repasos sin ningún trazo fallado / hechos en modo novato.
+  /// Repasos sin ningún trazo fallado / hechos con la silueta a la vista.
   final int sinErrores;
-  final int novato;
+  final int conSilueta;
 
   /// Minutos escribiendo (de que aparece la tarjeta a calificarla).
   final int minutos;
@@ -215,7 +215,7 @@ extension ResumenBetaRepositorio on Repositorio {
       repasos: h['repasos'] as int,
       distintos: h['distintos'] as int,
       sinErrores: h['sin_errores'] as int,
-      novato: h['novato'] as int,
+      conSilueta: h['novato'] as int,
       minutos: ((h['ms'] as int) / 60000).round(),
       ejercicios: ejercicios,
       capitulos: await contar('SELECT count(*) FROM lectura'),
@@ -280,7 +280,7 @@ class ResumenBeta {
       ..writeln('· ${tr('Días con actividad: {0}', [d.dias.length])}'
           '${d.dias.isEmpty ? '' : ' (${dia(d.dias.first)} → ${dia(d.dias.last)})'}')
       ..writeln('· ${tr('Repasos: {0} · caracteres distintos: {1}', [d.repasos, d.distintos])}')
-      ..writeln('· ${tr('Sin errores: {0} · en modo novato: {1}', [pct(d.sinErrores, d.repasos), pct(d.novato, d.repasos)])}')
+      ..writeln('· ${tr('Sin errores: {0} · con silueta: {1}', [pct(d.sinErrores, d.repasos), pct(d.conSilueta, d.repasos)])}')
       ..writeln('· ${tr('Tiempo escribiendo: {0} min', [d.minutos])}');
 
     final practica = d.ejercicios.isEmpty
@@ -299,7 +299,7 @@ class ResumenBeta {
       for (final t in d.trazos) {
         final como = [
           if (t.alReves) tr('al revés'),
-          t.modoNovato ? tr('novato') : tr('experto'),
+          t.conSilueta ? tr('con silueta') : tr('de memoria'),
         ].join(', ');
         b.writeln('· ${t.caracter} #${t.indice + 1} ($como): ${t.textoPuntos}');
       }

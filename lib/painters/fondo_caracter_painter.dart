@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// fondo_caracter_painter.dart — Silueta gris del carácter (modo novato)
+// fondo_caracter_painter.dart — Silueta gris del carácter
 //
 // Dibuja todos los trazos del carácter en gris muy claro, como plantilla
 // para calcar. Recibe los Path ya interpretados (CacheTrazos), así que solo

@@ -23,6 +23,7 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import '../idioma.dart';
+import '../widgets/tarjeta_frase.dart' show ModoFrase;
 import 'pantalla_ejercicio_frases.dart';
 
 class PantallaFrases extends StatefulWidget {
@@ -49,7 +50,7 @@ class _PantallaFrasesState extends State<PantallaFrases> {
     if (mounted) setState(() => _frases = frases);
   }
 
-  Future<void> _practicar(ModoFrases modo) async {
+  Future<void> _practicar(ModoFrase modo) async {
     await Navigator.push(
       context,
       MaterialPageRoute<void>(builder: (_) => PantallaEjercicioFrases(modo: modo, situacion: _situacion)),
@@ -151,12 +152,12 @@ class _SelectorSituacion extends StatelessWidget {
 class _Ejercicios extends StatelessWidget {
   const _Ejercicios({required this.onPracticar});
 
-  final ValueChanged<ModoFrases> onPracticar;
+  final ValueChanged<ModoFrase> onPracticar;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
-    Widget tarjeta(String hanzi, String titulo, String texto, ModoFrases modo) => Expanded(
+    Widget tarjeta(String hanzi, String titulo, String texto, ModoFrase modo) => Expanded(
           child: TarjetaVidrio(
             onTap: () => onPracticar(modo),
             relleno: const EdgeInsets.all(14),
@@ -179,9 +180,9 @@ class _Ejercicios extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            tarjeta('听', tr('Escuchar y elegir'), tr('Oye la frase y elige qué significa.'), ModoFrases.escuchar),
+            tarjeta('听', tr('Escuchar y elegir'), tr('Oye la frase y elige qué significa.'), ModoFrase.escuchar),
             const SizedBox(width: 12),
-            tarjeta('组', tr('Armar la frase'), tr('Ordena las palabras para decirla en chino.'), ModoFrases.armar),
+            tarjeta('组', tr('Armar la frase'), tr('Ordena las palabras para decirla en chino.'), ModoFrase.armar),
           ],
         ),
       ),

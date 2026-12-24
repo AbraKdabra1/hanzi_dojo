@@ -32,7 +32,7 @@ enum RutaDesdeCero {
   /// Terminaste las seis.
   terminada;
 
-  /// Estudiar, Leer y Practicar con candado.
+  /// Leer y Practicar con candado.
   bool get bloquea => this == enCurso;
 
   /// Las lecciones se ven en el inicio (si no, al final de Ajustes).

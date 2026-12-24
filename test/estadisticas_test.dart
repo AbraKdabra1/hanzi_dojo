@@ -93,7 +93,7 @@ void main() {
       await repo.registrarRespuesta(wo, Calificacion.dificil,
           ahora: ayer,
           detalle: const DetallePractica(
-              duracion: Duration(seconds: 30), fallos: [FalloTrazo(2, alReves: true), FalloTrazo(2)], modoNovato: false));
+              duracion: Duration(seconds: 30), fallos: [FalloTrazo(2, alReves: true), FalloTrazo(2)], conSilueta: false));
       await repo.registrarRespuesta(wo, Calificacion.medio,
           ahora: hoy, detalle: const DetallePractica(duracion: Duration(seconds: 20), fallos: [FalloTrazo(2)]));
       await repo.registrarRespuesta(hao, Calificacion.facil,
@@ -119,8 +119,8 @@ void main() {
       final p = await repo.precision();
       expect(p.repasos, 3);
       expect(p.limpios, 1);
-      expect(p.experto, 0);
-      expect(p.novato, 0.5);
+      expect(p.deMemoria, 0);
+      expect(p.conSilueta, 0.5);
     });
   });
 }
