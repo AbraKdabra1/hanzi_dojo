@@ -4,8 +4,9 @@
 // Lo corre .github/workflows/web.yml con Playwright, sobre la app ya
 // compilada y servida en http://localhost:8000/hanzi_dojo/. En cada
 // navegador:
-//   1. Primera vez: descarga y guarda la base; espera el botón "Estudiar".
-//   2. Capturas del inicio, la elección de modo y los niveles.
+//   1. Primera vez: descarga y guarda la base; espera el botón "Continuar".
+//   2. Capturas del camino, el primer paso de la unidad 1, Repasar y los
+//      niveles para escribir.
 //   3. Que el audio se pueda tocar (Ogg en Chrome; en Safari, CAF), y en
 //      Chrome que un clic de verdad haga sonar una sílaba por el reproductor
 //      que la app desbloquea en el primer toque (plataforma/reproductor.dart).
@@ -136,17 +137,17 @@ for (const [nombre, tipo, dispositivo, extra] of navegadores) {
     }
     throw new Error(`No encontré "${texto}"`);
   };
-  // El renglón «Estudiar» del inicio se lee entero («Estudiar 15 nuevos»):
-  // botón cuyo nombre empieza con Estudiar (o el texto suelto, por si acaso).
-  const botonEstudiar = () =>
-    pagina.getByRole('button', { name: /(^|\n)\s*Estudiar/ }).or(pagina.getByText('Estudiar', { exact: true })).first();
+  // El botón del camino se lee entero («Continuar Unidad 1: Oír»).
+  const botonContinuar = () => pagina.getByRole('button', { name: /^\s*Continuar/ }).first();
+  // Las pantallas que se abren encima tapan las cuatro pestañas.
+  const otraPantalla = () => pagina.getByRole('tablist').waitFor({ state: 'hidden', timeout: 15000 });
 
   const abrir = async (paso, limite) => {
     const inicio = Date.now();
     await pagina.goto(url.href, { waitUntil: 'load' });
-    await botonEstudiar().waitFor({ timeout: limite });
+    await botonContinuar().waitFor({ timeout: limite });
     const segundos = ((Date.now() - inicio) / 1000).toFixed(1);
-    anotar(`${paso}: "Estudiar" a los ${segundos} s`);
+    anotar(`${paso}: "Continuar" a los ${segundos} s`);
     resumen.push(`${nombre} · ${paso}: ${segundos} s`);
     await pagina.waitForTimeout(3000); // la rama del ciruelo termina de crecer
   };
@@ -180,19 +181,23 @@ for (const [nombre, tipo, dispositivo, extra] of navegadores) {
     await tocar('Omitir');
     // Que se vea el inicio y que «visto» quede guardado antes de recargar
     // (WebKit a veces recargaba antes de que IndexedDB terminara de escribir).
-    await botonEstudiar().waitFor({ timeout: 60000 });
+    await botonContinuar().waitFor({ timeout: 60000 });
     await pagina.waitForTimeout(2000);
     await abrir('primera vez', 240000);
     await captura('01_inicio');
     await esperarGuardado();
   });
-  await paso('estudiar', async () => {
-    await tocar('Estudiar');
-    await captura('02_modo');
-    await tocar('Soy novato');
-    await captura('03_niveles');
-    await tocar('Niveles HSK');
-    await captura('04_hsk');
+  await paso('pantallas', async () => {
+    await tocar('Continuar');
+    await otraPantalla();
+    await captura('02_paso');
+    await abrir('de vuelta al camino', 90000);
+    await pagina.getByRole('tab', { name: 'Repasar' }).first().click({ timeout: 15000 });
+    await pagina.waitForTimeout(2500);
+    await captura('03_repasar');
+    await tocar('Escribir por nivel');
+    await otraPantalla();
+    await captura('04_niveles');
   });
   await paso('audio', async () => {
     const audio = await pagina.evaluate(async () => {
@@ -255,10 +260,13 @@ for (const [nombre, tipo, dispositivo, extra] of navegadores) {
     // Dar tiempo a que el service worker termine de guardar.
     await pagina.waitForTimeout(3000);
     await contexto.setOffline(true);
-    await nuevaPagina();
-    await abrir('sin internet', 90000);
-    await captura('06_sin_internet');
-    await contexto.setOffline(false);
+    try {
+      await nuevaPagina();
+      await abrir('sin internet', 90000);
+      await captura('06_sin_internet');
+    } finally {
+      await contexto.setOffline(false); // si falla, que no arrastre a lo que sigue
+    }
   });
 
   await paso('descarga', async () => {

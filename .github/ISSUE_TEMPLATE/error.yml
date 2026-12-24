@@ -20,7 +20,7 @@ body:
     attributes:
       label: ¿Cómo hacer que vuelva a pasar? (opcional)
       placeholder: |
-        1. Abrir Estudiar → HSK 2
+        1. Abrir Repasar → Escribir por nivel → HSK 2
         2. Escribir el primer trazo al revés
         3. …
   - type: input
