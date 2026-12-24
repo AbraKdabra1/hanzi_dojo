@@ -237,6 +237,8 @@ extension PracticaRepositorio on Repositorio {
         TipoEjercicio.tonosPalabra,
         TipoEjercicio.escucha,
         TipoEjercicio.pinyin,
+        TipoEjercicio.decirTono,
+        TipoEjercicio.pares,
         TipoEjercicio.comprension,
       ])
         ResumenEjercicio(

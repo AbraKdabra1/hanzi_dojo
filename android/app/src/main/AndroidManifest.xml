@@ -7,6 +7,12 @@
          el usuario lo acepta, una vez al día se pregunta a GitHub cuál es la
          versión más reciente. No se envía nada sobre el usuario. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Grabar tu voz para compararla con la nativa (Microfono.kt). Se pide la
+         primera vez que tocas el botón de grabar. La grabación está solo en la
+         memoria y no sale del teléfono. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Los teléfonos y tabletas sin micrófono también pueden instalarla. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <application
         android:label="Meizi Hanzi"

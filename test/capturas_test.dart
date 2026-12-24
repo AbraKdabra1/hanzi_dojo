@@ -23,6 +23,7 @@ import 'package:hanzi_dojo/datos/camino.dart';
 import 'package:hanzi_dojo/datos/datos_app.dart';
 import 'package:hanzi_dojo/datos/desde_cero.dart';
 import 'package:hanzi_dojo/datos/logros.dart';
+import 'package:hanzi_dojo/datos/pares.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
 import 'package:hanzi_dojo/datos/repositorio_camino.dart';
 import 'package:hanzi_dojo/datos/repositorio_habito.dart';
@@ -30,38 +31,41 @@ import 'package:hanzi_dojo/datos/repositorio_practica.dart';
 import 'package:hanzi_dojo/datos/resumen_beta.dart';
 import 'package:hanzi_dojo/datos/srs.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
+import 'package:hanzi_dojo/idioma.dart';
 import 'package:hanzi_dojo/painters/geometria.dart';
 import 'package:hanzi_dojo/painters/rama_ciruelo.dart';
+import 'package:hanzi_dojo/plataforma/microfono.dart';
 import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
 import 'package:hanzi_dojo/screens/pantalla_bateria.dart';
 import 'package:hanzi_dojo/screens/pantalla_biblioteca.dart';
 import 'package:hanzi_dojo/screens/pantalla_bienvenida.dart';
+import 'package:hanzi_dojo/screens/pantalla_buscar_dibujo.dart';
 import 'package:hanzi_dojo/screens/pantalla_compartir.dart';
 import 'package:hanzi_dojo/screens/pantalla_creditos.dart';
 import 'package:hanzi_dojo/screens/pantalla_desde_cero.dart';
 import 'package:hanzi_dojo/screens/pantalla_errores.dart';
-import 'package:hanzi_dojo/screens/pantalla_estadisticas.dart';
-import 'package:hanzi_dojo/screens/pantalla_buscar_dibujo.dart';
 import 'package:hanzi_dojo/screens/pantalla_escucha.dart';
-import 'package:hanzi_dojo/screens/pantalla_examen.dart';
+import 'package:hanzi_dojo/screens/pantalla_estadisticas.dart';
 import 'package:hanzi_dojo/screens/pantalla_estudio.dart';
+import 'package:hanzi_dojo/screens/pantalla_examen.dart';
 import 'package:hanzi_dojo/screens/pantalla_familia_radical.dart';
 import 'package:hanzi_dojo/screens/pantalla_frases.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
 import 'package:hanzi_dojo/screens/pantalla_lectura.dart';
 import 'package:hanzi_dojo/screens/pantalla_libro.dart';
 import 'package:hanzi_dojo/screens/pantalla_logros.dart';
+import 'package:hanzi_dojo/screens/pantalla_pares.dart';
 import 'package:hanzi_dojo/screens/pantalla_paso.dart';
-import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
 import 'package:hanzi_dojo/screens/pantalla_pinyin.dart';
 import 'package:hanzi_dojo/screens/pantalla_practica.dart';
 import 'package:hanzi_dojo/screens/pantalla_radicales.dart';
 import 'package:hanzi_dojo/screens/pantalla_resumen_beta.dart';
 import 'package:hanzi_dojo/screens/pantalla_seleccion.dart';
+import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
 import 'package:hanzi_dojo/screens/pantalla_tonos.dart';
+import 'package:hanzi_dojo/screens/pantalla_tu_tono.dart';
 import 'package:hanzi_dojo/screens/pantalla_unidad.dart';
 import 'package:hanzi_dojo/screens/pantalla_vocabulario.dart';
-import 'package:hanzi_dojo/idioma.dart';
 import 'package:hanzi_dojo/tema.dart';
 import 'package:hanzi_dojo/widgets/boton_voz.dart';
 import 'package:hanzi_dojo/widgets/ejercicio.dart';
@@ -405,6 +409,26 @@ void main() {
         accion: (t) => t.tap(find.text('3.º tono'), warnIfMissed: false));
     await capturar(tester, '12b_tonos_palabras', const PantallaTonos(nivel: 2),
         accion: (t) => t.tap(find.text('Palabras'), warnIfMissed: false));
+    // «Tu tono» con una voz de mentira: primero se ve sin grabar, luego bien y mal.
+    var tonoDicho = 0;
+    final mic = MicrofonoDeMentira(() => voz(tonoDe(tonoDicho)));
+    Microfono.actual = mic;
+    Future<void> Function(WidgetTester) decir({required bool bien}) => (t) async {
+          final silaba = t.widget<PinyinPorTonos>(find.byType(PinyinPorTonos)).silabas.first;
+          final tono = int.parse(silaba[silaba.length - 1]);
+          tonoDicho = bien ? tono : (tono == 4 ? 2 : 4);
+          await t.tap(find.byIcon(Icons.mic_rounded));
+          for (var i = 0; i < 20; i++) {
+            await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
+            await t.pump(const Duration(milliseconds: 100));
+          }
+        };
+    await capturar(tester, '12c_tu_tono', const PantallaTuTono(nivel: 1));
+    await capturar(tester, '12d_tu_tono_bien', const PantallaTuTono(nivel: 1), accion: decir(bien: true));
+    await capturar(tester, '12e_tu_tono_otro', const PantallaTuTono(nivel: 1), accion: decir(bien: false));
+    await capturar(tester, '12f_pares', const PantallaPares(contraste: Contraste.zhJ));
+    await capturar(tester, '12g_pares_contestada', const PantallaPares(contraste: Contraste.zhJ),
+        accion: (t) async => t.tap(find.byType(BotonOpcion).first));
     await capturar(tester, '13_escucha', const PantallaEscucha(nivel: 1));
     await capturar(tester, '14_vocabulario', const PantallaVocabulario(nivel: 1), accion: (t) async {
       // Lo nuevo primero se enseña; a las tres tarjetas se pregunta.

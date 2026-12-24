@@ -1,6 +1,6 @@
 # Aviso de privacidad de Meizi Hanzi
 
-*Vigente desde octubre de 2026.*
+*Vigente desde diciembre de 2026.*
 
 Meizi Hanzi es una app gratuita y de código abierto (GPL-3.0) para aprender a
 escribir caracteres chinos. **No recopila, no envía y no vende ningún dato.**
@@ -16,6 +16,20 @@ Todo se guarda **solo en tu teléfono**, en la carpeta privada de la app:
   si quieres reportar un problema.
 
 Nadie más tiene acceso a esa información, ni siquiera quien hizo la app.
+
+## Tu voz
+
+En «Tu tono», en «Sonidos parecidos» y al decir los diálogos del camino puedes
+grabarte. Es opcional: todo se puede hacer sin grabar nada.
+
+- El micrófono se abre **solo cuando tocas el botón de grabar** y se cierra
+  cuando te callas, cuando lo tocas otra vez o si sales de la app.
+- La grabación se queda **en la memoria del teléfono**: la app la analiza ahí
+  mismo, te la deja oír y la borra al pasar a la siguiente. No se guarda en
+  ningún archivo, no se envía a nadie y no va en los respaldos ni en los
+  reportes de problemas.
+- Lo único que se guarda es el resultado, como en los demás ejercicios: qué
+  palabra era, si salió el tono y a cuál se pareció.
 
 ## Internet
 
@@ -50,6 +64,7 @@ app no envía nada: si donas o no, y cuánto, solo lo sabe PayPal.
 |---|---|
 | Notificaciones | Solo si activas el recordatorio diario o el carácter del día. |
 | Ejecutar al iniciar el teléfono | Volver a programar el recordatorio después de reiniciar. |
+| Micrófono | Grabarte para comparar tu pronunciación, solo cuando tocas el botón de grabar (ver «Tu voz»). Se pide la primera vez que lo tocas; si dices que no, lo demás funciona igual. |
 | Internet | Solo el aviso de versión nueva, si lo aceptas (ver arriba). |
 | Ver el estado de la red | Lo incluye el reproductor de audio de Android que usa la app; la app no lo usa (todo su audio viene dentro de ella). |
 
@@ -74,7 +89,8 @@ los datos del sitio, o quitar el ícono de la pantalla de inicio en iPhone, lo
 borra. Como es una página web, la sirve GitHub Pages, que recibe la dirección
 IP de quien la abre, y el motor de Flutter descarga de Google Fonts su
 tipografía base y las letras poco comunes que la app no trae. Tu progreso
-nunca sale del navegador.
+nunca sale del navegador, y tu voz tampoco: el navegador te pide permiso para
+el micrófono y la grabación se analiza en la misma página.
 
 La página de descarga (https://abrakdabra1.github.io/hanzi_dojo/descargar/)
 también la sirve GitHub Pages. Al abrirla pregunta a GitHub cuál es la versión

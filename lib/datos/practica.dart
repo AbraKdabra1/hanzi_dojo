@@ -36,6 +36,13 @@ class TipoEjercicio {
   /// Escribir el pinyin de una palabra.
   static const pinyin = 'pinyin';
 
+  /// «Tu tono»: decir una palabra ('ni3 hao3' → el tono al que se pareció cada
+  /// sílaba: '2 3'). La voz no se guarda.
+  static const decirTono = 'decir_tono';
+
+  /// «Sonidos parecidos»: oír una sílaba y elegir entre dos ('zhi1' → 'ji1').
+  static const pares = 'pares';
+
   /// Repaso de vocabulario (resultado = 0, 3 o 5: Difícil, Medio o Fácil).
   static const palabra = 'palabra';
 
@@ -51,6 +58,8 @@ class TipoEjercicio {
         tonosPalabra => tr('Tonos (palabras)'),
         escucha => tr('Escucha'),
         pinyin => tr('Pinyin'),
+        decirTono => tr('Tu tono'),
+        pares => tr('Sonidos parecidos'),
         palabra => tr('Vocabulario'),
         comprension => tr('Comprensión'),
         frase => tr('Frases esenciales'),

@@ -258,6 +258,7 @@ class ResumenRonda extends StatelessWidget {
     required this.total,
     required this.onOtraRonda,
     this.detalle,
+    this.deHablar = false,
   });
 
   final int aciertos;
@@ -267,15 +268,18 @@ class ResumenRonda extends StatelessWidget {
   /// Texto extra (p. ej. qué tono confundiste más en esta ronda).
   final String? detalle;
 
+  /// Lo que se entrenó fue la voz, no el oído.
+  final bool deHablar;
+
   @override
   Widget build(BuildContext context) {
     final fraccion = total == 0 ? 0.0 : aciertos / total;
     // 优, 良 y 中 son las notas de la escuela en China; 练, practicar.
     final (simbolo, titulo) = switch (fraccion) {
-      >= 0.9 => ('优', tr('¡Excelente oído!')),
+      >= 0.9 => ('优', deHablar ? tr('¡Qué bien suenas!') : tr('¡Excelente oído!')),
       >= 0.7 => ('良', tr('¡Muy bien!')),
       >= 0.5 => ('中', tr('Vas por buen camino')),
-      _ => ('练', tr('Cada ronda entrena el oído')),
+      _ => ('练', deHablar ? tr('Cada ronda entrena la voz') : tr('Cada ronda entrena el oído')),
     };
     return MensajeCentrado(
       simbolo: simbolo,

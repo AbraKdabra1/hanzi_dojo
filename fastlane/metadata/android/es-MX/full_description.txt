@@ -1,16 +1,21 @@
-<b>Meizi Hanzi · 梅字</b> es una app gratuita y de código abierto para aprender a <b>escribir caracteres chinos</b> trazo por trazo, con los 3,000 caracteres de la lista oficial <b>HSK 3.0</b>.
+<b>Meizi Hanzi · 梅字</b> es una app gratuita y de código abierto para aprender <b>chino desde cero</b>: a oírlo, leerlo, hablarlo y <b>escribirlo trazo por trazo</b>, con los 3,000 caracteres de la lista oficial <b>HSK 3.0</b>.
+
+<b>Un camino claro</b>
+• Una rama de ciruelo con una flor por unidad: diálogo, palabras, gramática, escritura y una prueba corta.
+• «Continuar» te da cada día lo que estás por olvidar y el paso que sigue. Sin vidas, sin ligas y sin candados.
 
 <b>Escribe</b>
 • La app revisa cada trazo mientras escribes: la forma, el orden y el sentido.
-• Modo novato con silueta y pistas, o modo experto de memoria.
+• La silueta aparece sola la primera vez y cuando fallas; en cuanto te sale, escribes de memoria.
 • Cada trazo correcto se acomoda con un rebote suave en la forma exacta del pincel.
-• Repaso espaciado (SM-2): cada carácter vuelve justo cuando lo ibas a olvidar.
+• Repaso espaciado (FSRS): cada carácter vuelve justo cuando lo ibas a olvidar.
 • Estudia por nivel HSK o por los 214 radicales Kangxi y sus familias.
 • Mira el orden de trazos animado, o dibuja un carácter que no sabes leer para encontrarlo.
 
 <b>Escucha y habla</b>
 • Grabaciones de hablantes nativos (sílabas y ~8,500 palabras) que funcionan sin internet.
-• Entrenador de tonos, ejercicio de escucha y escritura de pinyin.
+• Grábate y mira tu tono dibujado sobre el de un nativo: la app te dice si salió. Tu voz nunca sale del teléfono.
+• Entrenador de tonos, sonidos parecidos (zh y j, sh y x…), ejercicio de escucha y escritura de pinyin.
 • Vocabulario con repaso espaciado: unas 10,900 palabras HSK con significado en español.
 • Simulacros HSK con tiempo y un examen de ubicación para saber por dónde empezar.
 

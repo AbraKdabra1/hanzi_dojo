@@ -12,6 +12,7 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
 import android.provider.OpenableColumns
+import android.provider.Settings
 import android.view.Display
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -48,6 +49,11 @@ import java.io.File
  *     día en la pantalla de bloqueo (CaracterDiario.kt; ambos piden el permiso
  *     de notificaciones en Android 13+), actualizar el widget y compartir la
  *     imagen de progreso.
+ *
+ *  4. Micrófono (canal "hanzi_dojo/microfono", ver
+ *     lib/plataforma/microfono.dart y Microfono.kt): grabar tu voz para
+ *     compararla con la nativa. El permiso se pide la primera vez que tocas
+ *     el botón de grabar; sin él, todo lo demás funciona igual.
  */
 class MainActivity : FlutterActivity() {
 
@@ -57,6 +63,8 @@ class MainActivity : FlutterActivity() {
         const val CANAL_ARCHIVOS = "hanzi_dojo/archivos"
         const val CANAL_ENERGIA = "hanzi_dojo/energia"
         const val CANAL_HABITO = "hanzi_dojo/habito"
+        const val CANAL_MICROFONO = "hanzi_dojo/microfono"
+        const val PEDIR_MICROFONO = 4104
         const val PEDIR_NOTIFICACIONES = 4103
         const val PEDIR_GUARDAR = 4101
         const val PEDIR_ABRIR = 4102
@@ -80,6 +88,64 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { llamada, resultado -> atenderEnergia(llamada, resultado) }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_HABITO)
             .setMethodCallHandler { llamada, resultado -> atenderHabito(llamada, resultado) }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CANAL_MICROFONO)
+            .setMethodCallHandler { llamada, resultado -> atenderMicrofono(llamada, resultado) }
+    }
+
+    // ── Micrófono ───────────────────────────────────────────────────────────
+
+    private val microfono = Microfono()
+
+    /** Respuesta pendiente mientras se pide el permiso del micrófono. */
+    private var pendienteMicrofono: MethodChannel.Result? = null
+    private var maximoMs = 12000
+
+    private fun atenderMicrofono(llamada: MethodCall, resultado: MethodChannel.Result) {
+        try {
+            when (llamada.method) {
+                "empezar" -> {
+                    maximoMs = llamada.argument<Int>("maximoMs") ?: 12000
+                    when {
+                        checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED ->
+                            resultado.success(abrirMicrofono())
+                        pendienteMicrofono != null -> resultado.success("sinPermiso") // ya se está preguntando
+                        else -> {
+                            pendienteMicrofono = resultado
+                            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), PEDIR_MICROFONO)
+                        }
+                    }
+                }
+                "nivel" -> resultado.success(microfono.nivel())
+                "terminar" -> resultado.success(microfono.terminar())
+                "cancelar" -> {
+                    microfono.cancelar()
+                    resultado.success(null)
+                }
+                "tocar" -> {
+                    microfono.tocar(llamada.argument<ByteArray>("pcm") ?: ByteArray(0), llamada.argument<Int>("tasa") ?: 16000)
+                    resultado.success(null)
+                }
+                "callar" -> {
+                    microfono.callar()
+                    resultado.success(null)
+                }
+                "abrirAjustes" -> {
+                    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+                    resultado.success(true)
+                }
+                else -> resultado.notImplemented()
+            }
+        } catch (e: Exception) {
+            resultado.error("microfono", e.message, null)
+        }
+    }
+
+    private fun abrirMicrofono() = if (microfono.empezar(maximoMs)) "grabando" else "noDisponible"
+
+    /** Con la app en segundo plano el micrófono nunca se queda abierto. */
+    override fun onStop() {
+        microfono.cerrar()
+        super.onStop()
     }
 
     // ── Hábito ──────────────────────────────────────────────────────────────
@@ -146,6 +212,13 @@ class MainActivity : FlutterActivity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == PEDIR_MICROFONO) {
+            val espera = pendienteMicrofono ?: return
+            pendienteMicrofono = null
+            val si = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
+            espera.success(if (si) abrirMicrofono() else "sinPermiso")
+            return
+        }
         if (requestCode != PEDIR_NOTIFICACIONES) return
         val resultado = pendientePermiso ?: return
         val accion = alConceder

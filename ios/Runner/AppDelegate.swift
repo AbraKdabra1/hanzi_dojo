@@ -12,6 +12,8 @@
 //                        pantalla de inicio todavía no existe en iOS.)
 //   hanzi_dojo/energia   modo de bajo consumo y batería. Los 120 Hz los
 //                        maneja iOS solo (ProMotion, ver Info.plist).
+//   hanzi_dojo/microfono grabar tu voz para compararla con la nativa. Solo en
+//                        la memoria: no se escribe ni se manda a ningún lado.
 //
 // Recordatorio: iOS no deja revisar la base a la hora del aviso (Android sí),
 // así que se programan los avisos de los próximos 14 días y, cada vez que se
@@ -19,6 +21,7 @@
 // hoy se quita.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import AVFoundation
 import Flutter
 import SQLite3
 import UIKit
@@ -60,6 +63,8 @@ final class HanziDojoNativo: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
       .setMethodCallHandler { llamada, resultado in instancia.habito(llamada, resultado) }
     FlutterMethodChannel(name: "hanzi_dojo/energia", binaryMessenger: mensajero)
       .setMethodCallHandler { llamada, resultado in instancia.energia(llamada, resultado) }
+    FlutterMethodChannel(name: "hanzi_dojo/microfono", binaryMessenger: mensajero)
+      .setMethodCallHandler { llamada, resultado in instancia.atenderMicrofono(llamada, resultado) }
     // Se queda viva mientras viva el registro (los canales la retienen).
     registrar.publish(instancia)
   }
@@ -288,6 +293,62 @@ final class HanziDojoNativo: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
     }
   }
 
+  // ── Micrófono ─────────────────────────────────────────────────────────────
+
+  private let microfono = Microfono()
+
+  private func atenderMicrofono(_ llamada: FlutterMethodCall, _ resultado: @escaping FlutterResult) {
+    let args = llamada.arguments as? [String: Any] ?? [:]
+    switch llamada.method {
+    case "empezar":
+      let maximoMs = args["maximoMs"] as? Int ?? 12000
+      AVAudioSession.sharedInstance().requestRecordPermission { permitido in
+        DispatchQueue.main.async {
+          guard permitido else {
+            resultado("sinPermiso")
+            return
+          }
+          resultado(self.microfono.empezar(maximoMs: maximoMs) ? "grabando" : "noDisponible")
+        }
+      }
+
+    case "nivel":
+      resultado(microfono.nivel())
+
+    case "terminar":
+      guard let (pcm, tasa) = microfono.terminar() else {
+        resultado(nil)
+        return
+      }
+      let grabado: [String: Any] = ["pcm": FlutterStandardTypedData(bytes: pcm), "tasa": tasa]
+      resultado(grabado)
+
+    case "cancelar":
+      microfono.cancelar()
+      resultado(nil)
+
+    case "tocar":
+      if let pcm = (args["pcm"] as? FlutterStandardTypedData)?.data {
+        microfono.tocar(pcm, tasa: args["tasa"] as? Int ?? 16000)
+      }
+      resultado(nil)
+
+    case "callar":
+      microfono.callar()
+      resultado(nil)
+
+    case "abrirAjustes":
+      guard let url = URL(string: UIApplication.openSettingsURLString) else {
+        resultado(false)
+        return
+      }
+      UIApplication.shared.open(url, options: [:]) { ok in resultado(ok) }
+
+    default:
+      resultado(FlutterMethodNotImplemented)
+    }
+  }
+
   // ── Energía ───────────────────────────────────────────────────────────────
 
   private func energia(_ llamada: FlutterMethodCall, _ resultado: @escaping FlutterResult) {
@@ -316,6 +377,124 @@ final class HanziDojoNativo: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
     default:
       resultado(FlutterMethodNotImplemented)
     }
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// Micrófono, como Microfono.kt
+// ═════════════════════════════════════════════════════════════════════════════
+
+final class Microfono {
+  private var motor: AVAudioEngine?
+  private var reproductor: AVAudioPlayer?
+  /// El micrófono entrega desde su propio hilo.
+  private let candado = NSLock()
+  private var muestras: [Int16] = []
+  private var pico: Float = 0
+  private var tasa = 48000
+
+  /// Abre el micrófono (el permiso ya está dado). false si no se pudo.
+  func empezar(maximoMs: Int) -> Bool {
+    cancelar()
+    callar()
+    let sesion = AVAudioSession.sharedInstance()
+    do {
+      // Mientras graba, la sesión deja oír y grabar; al terminar vuelve al modo
+      // de siempre (helpers/grabaciones.dart).
+      // .measurement: la voz tal cual, sin que el sistema le ajuste el volumen.
+      try sesion.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .allowBluetooth])
+      try sesion.setActive(true)
+      let nuevo = AVAudioEngine()
+      let entrada = nuevo.inputNode
+      let formato = entrada.outputFormat(forBus: 0)
+      guard formato.sampleRate > 0, formato.channelCount > 0 else {
+        volverALoDeSiempre()
+        return false
+      }
+      tasa = Int(formato.sampleRate)
+      let tope = tasa * maximoMs / 1000
+      entrada.installTap(onBus: 0, bufferSize: 2048, format: formato) { [weak self] trozo, _ in
+        guard let self = self, let canal = trozo.floatChannelData?[0] else { return }
+        self.candado.lock()
+        defer { self.candado.unlock() }
+        for i in 0..<Int(trozo.frameLength) {
+          let v = max(-1, min(1, canal[i]))
+          self.pico = max(self.pico, abs(v))
+          if self.muestras.count < tope { self.muestras.append(Int16(v * 32767)) }
+        }
+      }
+      nuevo.prepare()
+      try nuevo.start()
+      motor = nuevo
+      return true
+    } catch {
+      volverALoDeSiempre()
+      return false
+    }
+  }
+
+  func nivel() -> Double {
+    candado.lock()
+    defer { candado.unlock() }
+    let v = pico
+    pico = 0
+    return Double(v)
+  }
+
+  /// Lo que se grabó (16 bits, una pista) y a cuántas muestras por segundo.
+  func terminar() -> (Data, Int)? {
+    guard motor != nil else { return nil }
+    soltar()
+    candado.lock()
+    defer { candado.unlock() }
+    let datos = muestras.withUnsafeBufferPointer { Data(buffer: $0) }
+    muestras = []
+    return (datos, tasa)
+  }
+
+  func cancelar() {
+    soltar()
+    candado.lock()
+    muestras = []
+    candado.unlock()
+  }
+
+  private func soltar() {
+    guard let abierto = motor else { return }
+    motor = nil
+    abierto.inputNode.removeTap(onBus: 0)
+    abierto.stop()
+    volverALoDeSiempre()
+  }
+
+  /// Lo mismo que AudioSessionConfiguration.speech() en grabaciones.dart.
+  private func volverALoDeSiempre() {
+    try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [])
+  }
+
+  func tocar(_ pcm: Data, tasa: Int) {
+    callar()
+    reproductor = try? AVAudioPlayer(data: Microfono.wav(pcm, tasa: tasa))
+    reproductor?.play()
+  }
+
+  func callar() {
+    reproductor?.stop()
+    reproductor = nil
+  }
+
+  /// AVAudioPlayer pide un archivo; con este encabezado, los datos en memoria
+  /// ya lo parecen.
+  private static func wav(_ pcm: Data, tasa: Int) -> Data {
+    var d = Data()
+    func texto(_ s: String) { d.append(contentsOf: s.utf8) }
+    func n32(_ n: Int) { withUnsafeBytes(of: UInt32(n).littleEndian) { d.append(contentsOf: $0) } }
+    func n16(_ n: Int) { withUnsafeBytes(of: UInt16(n).littleEndian) { d.append(contentsOf: $0) } }
+    texto("RIFF"); n32(36 + pcm.count); texto("WAVE")
+    texto("fmt "); n32(16); n16(1); n16(1); n32(tasa); n32(tasa * 2); n16(2); n16(16)
+    texto("data"); n32(pcm.count)
+    d.append(pcm)
+    return d
   }
 }
 

@@ -26,7 +26,7 @@ avisarte de versiones nuevas.
 |---|---|
 | Cuatro pestañas | 路 **Camino** (lo que toca), 习 **Repasar** (los repasos de hoy y la práctica libre), 读 **Leer** y 我 **Yo** (tu avance, los logros y los ajustes). |
 | El camino | Una rama de ciruelo con una flor por unidad: botón cerrado, flor abierta y, si la estás olvidando, un pétalo caído. Sin candados: se puede entrar a cualquiera. HSK 1 son 25 unidades con las 300 palabras y los 70 puntos de gramática del examen nuevo, y un diálogo en cada una. |
-| Una unidad | Seis pasos cortos: **Oír** un diálogo, **Palabras** nuevas, **Armar** oraciones con su gramática, **Escribir** algunos caracteres, **Decir** el diálogo en voz alta y la **Prueba**, que abre la flor con 8 de 10. Quien ya la sabe hace la prueba y la salta. Lo que fallas vuelve a salir. |
+| Una unidad | Seis pasos cortos: **Oír** un diálogo, **Palabras** nuevas, **Armar** oraciones con su gramática, **Escribir** algunos caracteres, **Decir** el diálogo en voz alta (si quieres, te grabas y te comparas) y la **Prueba**, que abre la flor con 8 de 10. Quien ya la sabe hace la prueba y la salta. Lo que fallas vuelve a salir. |
 | Chino desde cero | El principio de la rama: seis lecciones cortas e interactivas para quien nunca ha estudiado chino: qué es un hanzi, de dónde vienen, los trazos y su orden, el pinyin, los tonos y las primeras palabras. |
 | Continuar | Primero, lo que estás por olvidar (caracteres, palabras y frases en una sola sesión); después, el paso que sigue de tu unidad. Terminado el camino, agrega algo nuevo de tu nivel cada día; el ritmo sale de tu meta diaria. |
 | Escribir por nivel | HSK 1 a 6 y 7-9 (lista oficial HSK 3.0). |
@@ -44,6 +44,8 @@ avisarte de versiones nuevas.
 | Mis libros | Agrega tus propios textos: TXT (UTF-8, UTF-16 o GBK), EPUB sin DRM o texto pegado. La app los parte en capítulos, calcula el pinyin y estima su nivel HSK. Se quedan solo en el teléfono (no van en el respaldo). Los caracteres tradicionales se consultan como simplificados. |
 | Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. En oraciones largas usa la voz del teléfono si la tiene. |
 | Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~10,900 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
+| Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
+| Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte de oído. |
 | Simulacro HSK | Al final de la rama y en Repasar. El de HSK 1 tiene el tamaño del examen nuevo: 20 preguntas de escucha y 20 de lectura en 32 minutos (los tipos de pregunta son de la app, no los oficiales). Los demás niveles, 30 preguntas en 12 minutos. No dice si acertaste hasta el final; se aprueba con 60 y se recuerda tu mejor calificación. |
 | Examen de ubicación | En Repasar. Cinco preguntas por nivel, de HSK 1 hacia arriba, hasta encontrar el nivel por el que te conviene empezar: las unidades de los niveles de abajo se dan por sabidas. |
 | Meta diaria | Ajustes → Tu hábito: 10, 20, 40 o 60 repasos y ejercicios al día. Arriba del camino se ve como un anillo que se llena; al cumplirla, la app lo celebra. |
@@ -107,6 +109,19 @@ que se copia al teléfono la primera vez (por eso la app abre rápido).
 | Vocabulario | Las palabras de la lista oficial HSK 3.0 (hsk30), con su pinyin partido por carácter y significado en español (traducido de CC-CEDICT, todos los niveles) | Cada palabra tiene una sílaba válida por carácter y su significado en español |
 | Preguntas de comprensión | Escritas para Meizi Hanzi en español e inglés (`herramientas_datos/fuentes/libros/preguntas.json`); las opciones se barajan de forma fija al construir la base | 3 por capítulo, con 4 opciones distintas en cada idioma |
 | Pronunciación (audio) | [audio-cmn](https://github.com/hugolpz/audio-cmn): 1,707 sílabas (voz de Chen Wang) y 8,569 palabras HSK (voz de Yue Tan), en `assets/audio/` (Opus, ~23 MB) | `test/audio_test.dart`: cada palabra de la lista tiene su archivo |
+
+### Las curvas de tono
+
+`herramientas_datos/tonos/` prepara lo que usa «Tu tono»: `decodificar.py` saca el
+sonido de las grabaciones nativas (con un navegador; no hace falta ffmpeg) y
+`entrenar.dart` calcula sus curvas con el mismo código que la app
+(`lib/helpers/tono_voz.dart`), aprende a distinguir los tonos y escribe
+`lib/datos/modelo_tonos.dart` y `fuentes/curvas_tono.tsv`.
+
+Medido con grabaciones nativas que no vio al aprender: en una sílaba acierta el
+95 % y solo marca mal el 2.5 % de las que estaban bien; en palabras de dos
+sílabas marca mal el 4 %. **No está medido con estudiantes de verdad**, y por
+eso, cuando no está claro, la app lo dice en vez de calificar.
 
 ### El camino
 
@@ -263,6 +278,9 @@ lib/
 │   ├── examen.dart               Simulacros HSK y examen de ubicación (armar y calificar)
 │   ├── camino.dart               El camino: unidades, sus seis pasos y qué sale en cada uno
 │   ├── repositorio_camino.dart   Consultas del camino y tu avance
+│   ├── pares.dart                «Sonidos parecidos»: qué sonidos se comparan y sus parejas
+│   ├── repositorio_hablar.dart   Consultas de «Tu tono» y «Sonidos parecidos»
+│   ├── modelo_tonos.dart         (generado) cómo distinguir los tonos
 │   ├── desde_cero.dart           Qué lecciones de «Chino desde cero» terminaste
 │   ├── sesion_diaria.dart        «Continuar»: qué entra en el día, cómo se mezcla y cómo avanza la ronda
 │   ├── repositorio_diario.dart   Consultas de «Continuar»: repasos vencidos y lo nuevo de hoy
@@ -284,6 +302,8 @@ lib/
 │   ├── archivos.dart             Diálogos "Guardar como" / "Abrir" de Android
 │   ├── energia.dart              Batería: 120 Hz bajo demanda, ahorro de batería, medir consumo
 │   ├── zip_simple.dart           Lector mínimo de ZIP (para EPUB)
+│   ├── tono_voz.dart             De tu voz a su curva de tono
+│   ├── juez_tono.dart            A qué tono se parece esa curva
 │   ├── pinyin_entrada.dart       Lee el pinyin que escribes (números, acentos, sin tono)
 │   ├── habito.dart               Recordatorio, widget y compartir (canal con Android)
 │   ├── reconocedor.dart          Buscar dibujando: qué caracteres se parecen a lo que dibujaste
@@ -300,6 +320,8 @@ lib/
 │   │                             Las tarjetas de estudio (en «Continuar» y en la práctica)
 │   ├── texto_lectura.dart        Párrafo con pinyin encima y ficha del carácter tocado
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
+│   ├── grabador.dart             El botón de grabar: se detiene solo cuando te callas
+│   ├── grafica_tono.dart         Tu tono dibujado sobre el nativo
 │   ├── tarjeta_dialogo.dart, tarjeta_gramatica.dart, tarjeta_pregunta.dart
 │   │                             Las de una unidad del camino
 │   ├── fondo_tinta.dart          Fondo de papel; al abrirse una flor la rama se mece ~30 s y se apaga
@@ -308,14 +330,16 @@ lib/
 │   ├── preguntas_comprension.dart Preguntas al final de cada capítulo de «Leer»
 │   ├── apoyo.dart                Apoyar el proyecto (donativo voluntario; oculto en Google Play)
 │   └── comunes.dart, …           Piezas de interfaz reutilizables
+├── plataforma/                   Lo que cambia entre Android, iPhone y la web (archivos, sonido, micrófono)
 └── screens/                      Inicio (las cuatro pestañas), camino, unidad, paso, Chino desde
                                   cero, sesión («Continuar»), selección, radicales, familia,
                                   estudio, estadísticas, ajustes, errores, créditos,
                                   biblioteca, libro y lectura («Leer»), práctica,
-                                  tonos, escucha, vocabulario y pinyin, simulacros y
+                                  tonos, tu tono, sonidos parecidos, escucha, vocabulario y pinyin, simulacros y
                                   ubicación, buscar dibujando, logros y compartir
 android/app/src/main/kotlin/…/MainActivity.kt   Archivos (guardar/abrir), energía (tasa de refresco, batería) y hábito
 android/app/src/main/kotlin/…/Habito.kt         Recordatorio diario, widget de inicio y compartir imagen
+android/app/src/main/kotlin/…/Microfono.kt      Graba tu voz en la memoria (nunca en un archivo)
 herramientas_datos/               Scripts de Python que arman la base (ver arriba) y el ícono
 herramientas/crear_llave_firma.ps1  Crea la llave de firma de lanzamiento (Windows)
 fastlane/metadata/android/        Ficha de tienda (F-Droid, AppGallery): textos, ícono, capturas

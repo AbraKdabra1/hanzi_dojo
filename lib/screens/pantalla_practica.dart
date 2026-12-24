@@ -33,11 +33,13 @@ import '../widgets/simbolo.dart';
 import 'pantalla_escucha.dart';
 import 'pantalla_examen.dart';
 import 'pantalla_frases.dart';
+import 'pantalla_pares.dart';
 import 'pantalla_pinyin.dart';
 import 'pantalla_radicales.dart';
 import 'pantalla_seleccion.dart';
 import 'pantalla_sesion.dart';
 import 'pantalla_tonos.dart';
+import 'pantalla_tu_tono.dart';
 import 'pantalla_vocabulario.dart';
 import '../idioma.dart';
 
@@ -153,6 +155,12 @@ class _PantallaPracticaState extends State<PantallaPractica> {
                 onTap: () => _ir(const PantallaRadicales()),
               ),
               FilaLista(
+                hanzi: '音',
+                titulo: tr('Sonidos parecidos'),
+                detalle: tr('zh y j, sh y x, b y p…'),
+                onTap: () => _ir(const PantallaPares()),
+              ),
+              FilaLista(
                 hanzi: '说',
                 titulo: tr('Frases esenciales'),
                 detalle: tr('Lo básico para hablar'),
@@ -172,6 +180,12 @@ class _PantallaPracticaState extends State<PantallaPractica> {
                 titulo: tr('Tonos'),
                 detalle: tr('Oye una sílaba y elige su tono'),
                 onTap: () => _ir(PantallaTonos(nivel: _nivel)),
+              ),
+              FilaLista(
+                hanzi: '声',
+                titulo: tr('Tu tono'),
+                detalle: tr('Dilo y mira cómo te salió'),
+                onTap: () => _ir(PantallaTuTono(nivel: _nivel)),
               ),
               FilaLista(
                 hanzi: '听',

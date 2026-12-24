@@ -32,6 +32,8 @@ Qué comprueba:
        de tono al hablar), está en la base y su sílaba tiene grabación.
    12. El camino: las unidades cubren la lista del examen y el temario de
        gramática, y cada oración usa solo lo ya enseñado (ver camino.py).
+   13. Curvas de tono: 20 puntos cada una, solo de palabras de una o dos
+       sílabas con grabación, y suficientes en cada nivel para practicar.
 """
 
 import csv
@@ -365,6 +367,18 @@ def main():
                   "(COALESCE(breve_es, '') = '' OR COALESCE(breve_en, '') = '')")
     if sin_glosa:
         error(f"Palabras del camino sin glosa corta: {[p for (p,) in sin_glosa][:10]}")
+
+    # 7 ter. Curvas de tono ────────────────────────────────────────────────
+    malas = q("SELECT w.palabra FROM curvas c JOIN palabras w ON w.id = c.palabra_id "
+              "WHERE length(c.puntos) != 20 OR w.audio = 0 OR length(w.palabra) > 2")
+    if malas:
+        error(f"Curvas de tono que no sirven: {[p for (p,) in malas][:10]}")
+    for largo in (1, 2):
+        for nivel in range(1, 8):
+            n = q("SELECT count(*) FROM curvas c JOIN palabras w ON w.id = c.palabra_id "
+                  f"WHERE length(w.palabra) = {largo} AND w.nivel_hsk <= {nivel}")[0][0]
+            if n < 60:
+                error(f"Solo {n} palabras de {largo} sílaba(s) con curva de tono hasta el nivel {nivel}")
 
     # 8. Versión ──────────────────────────────────────────────────────────
     version_db = q("SELECT valor FROM meta WHERE clave = 'version'")[0][0]

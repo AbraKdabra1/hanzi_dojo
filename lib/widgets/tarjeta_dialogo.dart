@@ -5,7 +5,9 @@
 //                    El pinyin y la traducción se pueden quitar y poner.
 //   TarjetaDecir   → te toca un papel: la otra persona suena sola y tú dices
 //                    tus líneas en voz alta; luego oyes cómo suena y sigues o
-//                    la repites. La app no te escucha: te comparas tú.
+//                    la repites. Si quieres, te grabas: oyes tu voz y enseguida
+//                    la nativa. Te comparas tú; la app no califica (en una frase
+//                    entera, la entonación mueve los tonos).
 //
 // Con la voz del teléfono, la segunda persona habla un poco más grave.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -13,10 +15,13 @@
 import 'package:flutter/material.dart';
 
 import '../datos/camino.dart';
+import '../helpers/tono_voz.dart';
 import '../idioma.dart';
+import '../plataforma/microfono.dart';
 import '../tema.dart';
 import 'boton_voz.dart';
 import 'ejercicio.dart';
+import 'grabador.dart';
 
 /// Quién habla primero va a la izquierda; los demás, a la derecha.
 bool _esPrimera(List<OracionCamino> dialogo, OracionCamino linea) => linea.quien == dialogo.first.quien;
@@ -171,6 +176,13 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
   bool _comparada = false;
   bool _sonando = false;
 
+  /// Tu voz en esta línea, si te grabaste.
+  VozGrabada? _voz;
+
+  /// En una frase se hacen pausas: se espera más que con una palabra.
+  late final Grabador _grabador =
+      Grabador(onVoz: _alGrabar, pausa: const Duration(milliseconds: 1300));
+
   bool get _termino => _i >= widget.dialogo.length;
 
   bool _mia(int i) => widget.papel == null || widget.dialogo[i].quien == widget.papel;
@@ -183,11 +195,25 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
 
   @override
   void dispose() {
+    _grabador.dispose();
     Voz.detener();
     super.dispose();
   }
 
+  Future<void> _alGrabar(VozGrabada voz) async {
+    setState(() => _voz = voz);
+    await _oirMia();
+    if (mounted && !_comparada) await _comparar();
+  }
+
+  Future<void> _oirMia() async {
+    await Voz.detener();
+    await Microfono.actual.tocar(paraOir(_voz!));
+  }
+
   Future<void> _suena(int i) async {
+    await Microfono.actual.callar();
+    if (!mounted) return;
     setState(() => _sonando = true);
     await _decir(widget.dialogo, widget.dialogo[i]);
     if (mounted) setState(() => _sonando = false);
@@ -213,6 +239,7 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
     setState(() {
       _i++;
       _comparada = false;
+      _voz = null;
     });
     _seguir();
   }
@@ -252,11 +279,25 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
             ),
           ),
         ),
+        AvisoMicrofono(grabador: _grabador),
+        if (_voz != null && !_termino)
+          TextButton.icon(
+            onPressed: _oirMia,
+            icon: const Icon(Icons.volume_up_outlined, size: 20),
+            label: Text(tr('Oír la mía')),
+          ),
         SizedBox(
           height: 24,
-          child: Text(
-            _termino || !meToca ? '' : (_comparada ? tr('¿Sonó parecido?') : tr('Te toca: dila en voz alta')),
-            style: TextStyle(fontSize: 14, color: c.suave),
+          child: ListenableBuilder(
+            listenable: _grabador,
+            builder: (context, _) => Text(
+              _termino || !meToca
+                  ? ''
+                  : _grabador.grabando
+                      ? tr('Te escucho…')
+                      : (_comparada ? tr('¿Sonó parecido?') : tr('Te toca: dila en voz alta')),
+              style: TextStyle(fontSize: 14, color: c.suave),
+            ),
           ),
         ),
         Padding(
@@ -270,14 +311,31 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
                 else if (_comparada) ...[
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: () => setState(() => _comparada = false),
+                      onPressed: () => setState(() {
+                        _comparada = false;
+                        _voz = null;
+                      }),
                       child: Text(tr('Otra vez'), style: const TextStyle(fontSize: 16)),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(child: _boton(tr('Sí, seguir'), _siguiente)),
-                ] else
+                ] else ...[
+                  if (meToca)
+                    ListenableBuilder(
+                      listenable: _grabador,
+                      builder: (context, _) => IconButton.outlined(
+                        tooltip: _grabador.grabando ? tr('Terminar de grabar') : tr('Grabar tu voz'),
+                        onPressed: _grabador.tocar,
+                        iconSize: 24,
+                        padding: const EdgeInsets.all(12),
+                        icon: Icon(_grabador.grabando ? Icons.stop_rounded : Icons.mic_rounded,
+                            color: _grabador.grabando ? c.acento : c.tinta),
+                      ),
+                    ),
+                  const SizedBox(width: 10),
                   Expanded(child: _boton(tr('Ya la dije: comparar'), meToca ? _comparar : null)),
+                ],
               ],
             ),
           ),

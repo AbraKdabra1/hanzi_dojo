@@ -3,6 +3,15 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 3.1.0
+
+**Hablar.** La app ya te escucha, sin internet y sin que tu voz salga del teléfono.
+
+- **Tu tono**: oyes una palabra, la dices y ves tu curva dibujada sobre la de un nativo. La app te dice, sílaba por sílaba, si salió el tono o a cuál se pareció, y qué hacer con la voz. Funciona igual con voces graves y agudas. Palabras de una o dos sílabas; el tercer tono seguido de otro tercero se juzga como se dice de verdad (nǐ hǎo suena ní hǎo). Cuando no está claro, lo dice en vez de adivinar.
+- **Sonidos parecidos**: los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una sílaba, eliges cuál fue, lees cómo se pone la boca y te grabas para compararte de oído. Empieza en el que más fallas.
+- **Grábate al decir los diálogos** del camino: suena tu voz y enseguida la nativa. Es opcional.
+- **El micrófono** se pide la primera vez que tocas el botón de grabar. La grabación vive en la memoria mientras la comparas y nunca se guarda ni se envía ([aviso de privacidad](docs/privacidad.md)).
+
 ## 3.0.0
 
 **El camino.** Meizi Hanzi ya enseña chino completo, no solo a escribirlo. Empieza con HSK 1.

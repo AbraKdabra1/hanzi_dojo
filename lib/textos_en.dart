@@ -1849,4 +1849,100 @@ const textosEn = <String, String>{
       'Which words and grammar belong to each level of the new exam: tables from github.com/ofou/hsk, © 2021 Shawky. The dialogues, examples and explanations were written for the app, with the help of AI.',
   '• 120 Hz solo cuando hace falta (modo automático).\n• La rama solo se anima al abrirse una flor: a 30 cuadros por segundo, 30 segundos, y se apaga sola.\n• Nada se anima ni corre con otra pantalla encima o con la app en segundo plano.\n• Al escribir, la cuadrícula y la silueta se dibujan una sola vez.\n• El sonido suelta el reproductor al terminar.':
       '• 120 Hz only when needed (automatic mode).\n• The branch only animates when a flower opens: at 30 frames per second, for 30 seconds, then it stops on its own.\n• Nothing animates or runs while another screen is on top or the app is in the background.\n• When writing, the grid and the outline are drawn only once.\n• Sound releases the player when it finishes.',
+  '-n: termina con la punta de la lengua detrás de los dientes. -ng: termina con la lengua atrás, como en «tango» justo antes de la g.':
+      '-n: finish with the tip of your tongue behind your teeth, as in "sin". -ng: finish with the back of your tongue raised, as in "sing".',
+  'Abrir los ajustes del teléfono':
+      'Open phone settings',
+  'Alto y parejo, como si sostuvieras una nota.':
+      'High and level, as if holding a note.',
+  'Bájala hasta el fondo y quédate abajo; al final sube un poco.':
+      'Drop it to the bottom and stay low; rise a little at the end.',
+  'Cada ronda entrena la voz':
+      'Every round trains your voice',
+  'Corta y sin fuerza.':
+      'Short and light.',
+  'Curva del tono nativo':
+      'Native tone curve',
+  'Di las dos y compárate':
+      'Say both and compare',
+  'Dilo otra vez':
+      'Say it again',
+  'Dilo y mira cómo te salió':
+      'Say it and see how it went',
+  'Dos sílabas':
+      'Two syllables',
+  'Déjala caer de golpe, como al decir «¡ya!».':
+      'Let it fall sharply, like a firm "No!"',
+  'Grabar tu voz':
+      'Record your voice',
+  'Igual que zh y j, pero con un soplo de aire. ch: la lengua hacia atrás. q: la lengua plana y los labios como en una sonrisa.':
+      'Like zh and j, but with a puff of air. ch: tongue curled back. q: tongue flat, lips as in a smile.',
+  'La diferencia es el aire. Pon la mano frente a la boca: con p, t y k se siente un soplo; con b, d y g, no.':
+      'The difference is the air. Hold your hand in front of your mouth: p, t and k give a puff; b, d and g don\'t.',
+  'La tuya':
+      'Yours',
+  'Nativa':
+      'Native',
+  'No distinguí tu voz del ruido. Prueba en un lugar más callado.':
+      'I couldn\'t tell your voice from the noise. Try somewhere quieter.',
+  'No se pudo usar el micrófono. Puede que otra app lo esté usando.':
+      'Couldn\'t use the microphone. Another app may be using it.',
+  'No te oí. Acerca el teléfono y dilo con más fuerza.':
+      'I didn\'t hear you. Bring the phone closer and speak up.',
+  'Oye, mira cómo se mueve la voz y repite.':
+      'Listen, watch how the voice moves, and repeat.',
+  'Oír la mía':
+      'Hear mine',
+  'Para grabarte hace falta el permiso del micrófono. Tu voz no sale del teléfono: se compara aquí y se borra.':
+      'Recording needs the microphone permission. Your voice never leaves the phone: it\'s compared here and then erased.',
+  'Saltar':
+      'Skip',
+  'Sonidos parecidos':
+      'Similar sounds',
+  'Sonidos parecidos · {0}':
+      'Similar sounds · {0}',
+  'Sonidos parecidos · {0} ({1})':
+      'Similar sounds · {0} ({1})',
+  'Sube, como cuando preguntas «¿qué?».':
+      'Goes up, like when you ask "What?"',
+  'Te escucho…':
+      'Listening…',
+  'Terminar de grabar':
+      'Stop recording',
+  'Toca y dilo':
+      'Tap and say it',
+  'Tu curva de tono sobre la nativa':
+      'Your tone curve over the native one',
+  'Tu tono':
+      'Your tone',
+  'Tu tono · {0}':
+      'Your tone · {0}',
+  'Tu tono · {0} ({1})':
+      'Your tone · {0} ({1})',
+  'Una sílaba':
+      'One syllable',
+  'r: la lengua hacia atrás, sin vibrar ni tocar el paladar. l: como en español.':
+      'r: tongue curled back, close to the roof of your mouth without touching it. l: as in English "let".',
+  'sh: la lengua hacia atrás, como al pedir silencio. x: la lengua plana, tocando los dientes de abajo, y los labios como en una sonrisa.':
+      'sh: tongue curled back, close to English "sh". x: tongue flat, touching your lower teeth, lips as in a smile.',
+  'tono neutro':
+      'the neutral tone',
+  'z: como «ts», sin soplo. c: como «ts», con un soplo de aire.':
+      'z: like the "ds" in "kids", no puff. c: like the "ts" in "cats", with a puff of air.',
+  'zh y j, sh y x, b y p…':
+      'zh and j, sh and x, b and p…',
+  'zh: la punta de la lengua hacia atrás, sin tocar los dientes. j: la lengua plana, tocando los dientes de abajo, y los labios como en una sonrisa.':
+      'zh: tip of the tongue curled back, away from your teeth. j: tongue flat, touching your lower teeth, lips as in a smile.',
+  '{0} y {1}':
+      '{0} and {1}',
+  '{0}: no se distingue bien; es {1}':
+      '{0}: hard to tell; it\'s {1}',
+  '{0}: sonó a {1}; es {2}':
+      '{0}: sounded like {1}; it\'s {2}',
+  '¡Ese es!':
+      'That\'s it!',
+  '¡Qué bien suenas!':
+      'You sound great!',
+  'ü: di «i» y, sin mover la lengua, junta los labios como para decir «u».':
+      'ü: say "ee" and, without moving your tongue, round your lips as if to say "oo".',
 };

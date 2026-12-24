@@ -30,6 +30,8 @@ Qué fuente aporta qué:
                      frases/frases_esenciales.tsv → Practicar «Frases esenciales»
                      camino/hskN.txt + palabras_hskN.tsv → «El camino»
                      (unidades, gramática y diálogos; ver camino.py)
+                     curvas_tono.tsv            → «Tu tono» (la curva de cada
+                     palabra grabada; ver tonos/entrenar.dart)
     OpenCC          TSCharacters.txt → tradicional → simplificado (para
                                        consultar caracteres de libros propios)
     Python (stdlib)  códec gb18030    → tabla para leer archivos TXT en GBK
@@ -73,6 +75,7 @@ LISTA_AUDIO_PALABRAS = os.path.join(RAIZ, "assets", "audio", "palabras.txt")
 LISTA_SILABAS = os.path.join(RAIZ, "assets", "audio", "silabas.txt")
 OPENCC_TS = os.path.join(FUENTES, "opencc", "TSCharacters.txt")
 FRASES = os.path.join(FUENTES, "frases", "frases_esenciales.tsv")
+CURVAS = os.path.join(FUENTES, "curvas_tono.tsv")
 
 # Situaciones de las frases esenciales, en el orden en que se muestran.
 SITUACIONES = ("saludos", "cortesia", "presentarse", "comunicarse",
@@ -669,7 +672,30 @@ CREATE TABLE oraciones (
     ingles       TEXT    NOT NULL
 );
 CREATE INDEX idx_oraciones_unidad ON oraciones (unidad_id, gramatica_id, orden);
+
+-- La curva del tono de las palabras grabadas de una o dos sílabas
+-- (fuentes/curvas_tono.tsv): 20 puntos, un byte cada uno (décimas de semitono
+-- + 128). Ver lib/helpers/tono_voz.dart.
+CREATE TABLE curvas (
+    palabra_id INTEGER PRIMARY KEY REFERENCES palabras (id),
+    puntos     BLOB NOT NULL
+);
 """
+
+
+def filas_de_curvas(palabras):
+    """La curva de cada palabra que la tiene; su grabación se llama como sus caracteres en hexadecimal."""
+    por_grabacion = {"palabras/" + "-".join(f"{ord(c):x}" for c in f["palabra"]): f["id"]
+                     for f in palabras if f["audio"]}
+    filas = []
+    with open(CURVAS, encoding="utf-8") as f:
+        for linea in f:
+            if linea.startswith("#") or not linea.strip():
+                continue
+            grabacion, puntos = linea.rstrip("\n").split("\t")
+            if grabacion in por_grabacion:
+                filas.append({"palabra_id": por_grabacion[grabacion], "puntos": bytes.fromhex(puntos)})
+    return filas
 
 
 def leer_tradicional():
@@ -1138,6 +1164,8 @@ def construir():
     problemas += problemas_camino
     for tabla, registros in tablas_camino.items():
         insertar(tabla, registros)
+    filas_curvas = filas_de_curvas(filas_palabras)
+    insertar("curvas", filas_curvas)
     insertar("decodificacion", [{"nombre": "gbk", "tabla": tabla_gbk()}])
 
     # Versión = huella del contenido: si cambia cualquier dato, cambia la
@@ -1150,7 +1178,7 @@ def construir():
                              ("palabras", "id"), ("frases", "id"),
                              ("unidades", "id"), ("unidad_palabras", "unidad_id, orden"),
                              ("unidad_caracteres", "unidad_id, orden"),
-                             ("gramatica", "id"), ("oraciones", "id")):
+                             ("gramatica", "id"), ("oraciones", "id"), ("curvas", "palabra_id")):
         for fila in con.execute(f"SELECT * FROM {tabla} ORDER BY {orden_sql}"):
             huella.update(repr(fila).encode("utf-8"))
     version = huella.hexdigest()[:12]
@@ -1193,6 +1221,7 @@ def construir():
           f"{sum(f['audio'] for f in filas_palabras)}")
     print(f"  frases esenciales: {len(filas_frases)}")
     print("  camino: " + ", ".join(f"{len(r)} {t.replace('_', ' ')}" for t, r in tablas_camino.items()))
+    print(f"  curvas de tono: {len(filas_curvas)}")
     if problemas:
         print(f"  avisos ({len(problemas)}):")
         for p in problemas[:30]:

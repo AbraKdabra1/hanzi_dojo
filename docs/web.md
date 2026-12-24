@@ -46,6 +46,9 @@ es táctil.
   **Importar** en el otro lado. Conviene exportar de vez en cuando.
 - Las pronunciaciones son las mismas grabaciones; la voz de "leer en voz
   alta" es la del navegador.
+- Para grabarte («Tu tono», «Sonidos parecidos», decir los diálogos) el
+  navegador pide permiso para usar el micrófono. Si dijiste que no, se cambia
+  en los permisos del sitio (el ícono a la izquierda de la dirección).
 
 ## Actualizaciones
 
