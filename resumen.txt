@@ -1,0 +1,4 @@
+commit: 256802ec998ba6199b9ecb4abdaac3776cedf95d
+rama: fase6-hsk-4-a-9
+ipa: success
+simulador: success
