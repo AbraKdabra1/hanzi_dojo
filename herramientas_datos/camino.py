@@ -9,7 +9,9 @@ Lo usa construir_db.py, que llena estas tablas de contenido.db:
     unidades          una fila por unidad (una flor de la rama)
     unidad_palabras   qué palabras enseña cada una, en orden
     gramatica         los puntos de gramática de cada unidad
-    oraciones         los ejemplos de cada punto y las líneas del diálogo
+    oraciones         los ejemplos de cada punto, las líneas del diálogo y la
+                      lectura
+    preguntas_lectura las preguntas de cada lectura
     unidad_caracteres qué caracteres se escriben a mano en cada una
 
 Archivos en herramientas_datos/fuentes/camino/:
@@ -20,7 +22,8 @@ Archivos en herramientas_datos/fuentes/camino/:
 Qué se revisa (lo que falle sale como aviso al construir y como error al
 validar):
     · las unidades enseñan todas las palabras de la lista, una sola vez;
-    · cada unidad tiene de 10 a 25 palabras, gramática y un diálogo;
+    · cada unidad tiene de 8 a 25 palabras, gramática y un diálogo; desde
+      HSK 2, además, una lectura con sus preguntas;
     · están todos los puntos de gramática del temario;
     · cada oración usa solo palabras de su unidad o de las anteriores;
     · el pinyin de cada oración cuadra con sus caracteres.
@@ -37,10 +40,17 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA = os.path.join(RAIZ, "herramientas_datos", "fuentes", "camino")
 
 # Puntos de gramática del temario que cubre cada nivel del camino.
-PUNTOS = {1: range(1, 71)}
+PUNTOS = {1: range(1, 71), 2: range(71, 149), 3: range(149, 245)}
 NIVELES = tuple(PUNTOS)
 
-MIN_PALABRAS, MAX_PALABRAS = 10, 25
+# Desde este nivel cada unidad trae una lectura corta.
+PRIMERO_CON_LECTURA = 2
+
+MIN_PALABRAS, MAX_PALABRAS = 8, 25
+
+# A mano, en HSK 1, no más de estos por unidad: los que sobran son los de
+# HSK 2, donde el temario no agrega ninguno.
+A_MANO_AL_EMPEZAR = 3
 _HAN = re.compile("[㐀-鿿]+")
 
 
@@ -53,8 +63,18 @@ def ruta_palabras(nivel):
 
 
 def leer_escritura():
+    """{nivel del camino desde el que se practican: [caracteres]}."""
     with open(os.path.join(CARPETA, "escritura.txt"), encoding="utf-8") as f:
-        return [c for l in f if not l.startswith("#") for c in l.strip()]
+        lineas = [l.strip().split(" | ") for l in f if l.strip() and not l.startswith("#")]
+    return {int(nivel): list(caracteres) for nivel, caracteres in lineas}
+
+
+def otras_lecturas():
+    """
+    Las que enseña la gramática (líneas con &): {(chino, pinyin)}. Son las de
+    un carácter que la lista ya trae con otra: 还 huán, además de hái.
+    """
+    return {(chino, py) for n in NIVELES for u in leer_unidades(n)["unidades"] for chino, py in u["extras"].items()}
 
 
 def _campos(linea, cuantos, donde):
@@ -88,12 +108,14 @@ def leer_unidades(nivel):
                 num, caracter, tes, ten, mes, men = _campos(resto, 6, donde)
                 unidades.append({
                     "numero": int(num), "caracter": caracter, "titulo_es": tes, "titulo_en": ten,
-                    "meta_es": mes, "meta_en": men, "palabras": [], "extras": [], "gramatica": [],
-                    "dialogo_es": "", "dialogo_en": "", "dialogo": []})
+                    "meta_es": mes, "meta_en": men, "palabras": [], "extras": {}, "gramatica": [],
+                    "dialogo_es": "", "dialogo_en": "", "dialogo": [],
+                    "lectura_es": None, "lectura_en": None, "lectura": [], "preguntas": []})
             elif marca == "+":
                 unidades[-1]["palabras"] += resto.split()
             elif marca == "&":
-                unidades[-1]["extras"].append(_campos(resto, 2, donde)[0])
+                chino, py = _campos(resto, 2, donde)
+                unidades[-1]["extras"][chino] = py
             elif marca == "#":
                 if not unidades or " | " not in resto:
                     continue                     # comentario
@@ -110,6 +132,18 @@ def leer_unidades(nivel):
                 unidades[-1]["dialogo_es"], unidades[-1]["dialogo_en"] = _campos(resto, 2, donde)
             elif marca == ">":
                 unidades[-1]["dialogo"].append(_campos(resto, 5, donde))
+            elif marca == ":":
+                unidades[-1]["lectura_es"], unidades[-1]["lectura_en"] = _campos(resto, 2, donde)
+            elif marca == ".":
+                unidades[-1]["lectura"].append(_campos(resto, 4, donde))
+            elif marca == "?":
+                pes, pen, *opciones = _campos(resto, 5, donde)
+                parejas = [o.split(" / ") for o in opciones]
+                if any(len(p) != 2 for p in parejas):
+                    raise SystemExit(f"{donde}: cada opción va como «español / inglés»")
+                unidades[-1]["preguntas"].append({
+                    "pregunta_es": pes, "pregunta_en": pen,
+                    "opciones_es": [p[0].strip() for p in parejas], "opciones_en": [p[1].strip() for p in parejas]})
             else:
                 raise SystemExit(f"{donde}: no se entiende la línea «{linea}»")
     return {"personas": personas, "nombres": nombres, "unidades": unidades}
@@ -153,14 +187,16 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
     [partir]: (chino, pinyin) → (sílabas por carácter, palabras) o None.
     Devuelve ({tabla: filas}, problemas).
     """
-    tablas = {"unidades": [], "unidad_palabras": [], "gramatica": [], "oraciones": [], "unidad_caracteres": []}
+    tablas = {"unidades": [], "unidad_palabras": [], "gramatica": [], "oraciones": [], "preguntas_lectura": [],
+              "unidad_caracteres": []}
     problemas, conocidas = [], set()
     # A mano: los del temario, en la primera unidad cuyas palabras los usan o,
-    # para que a todas les toque un poco (3 o 4), en las que siguen.
-    por_escribir, en_espera = set(leer_escritura()), []
-    escritos = 0
+    # para que a todas las de un nivel les toque lo mismo, en las que siguen.
+    # Los de un nivel nuevo que ya se conocían van primero.
+    escritura, por_escribir, en_espera = leer_escritura(), set(), []
+    enseñados = []                       # los caracteres de las palabras vistas, en orden
 
-    def oracion(unidad_id, gramatica_id, orden, quien, quien_pinyin, campos, donde):
+    def oracion(unidad_id, gramatica_id, orden, quien, quien_pinyin, campos, donde, lectura=0):
         chino, pinyin, es, en = campos
         falta = se_puede_leer(chino, conocidas)
         if falta:
@@ -172,6 +208,7 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
         silabas, trozos = partida
         tablas["oraciones"].append({
             "id": len(tablas["oraciones"]) + 1, "unidad_id": unidad_id, "gramatica_id": gramatica_id,
+            "lectura": lectura,
             "orden": orden, "quien": quien, "quien_pinyin": quien_pinyin, "chino": chino, "pinyin": pinyin,
             "silabas": json.dumps(silabas, ensure_ascii=False),
             "palabras": json.dumps(trozos, ensure_ascii=False),
@@ -182,7 +219,15 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
         conocidas |= set(curso["nombres"])
         lista = [f["palabra"] for f in leer_tsv(ruta_palabras(nivel), ["palabra", "es", "en"])]
         vistas, puntos = [], set()
-        en_nivel = len({c for u in curso["unidades"] for p in u["palabras"] for c in p} & por_escribir)
+        por_escribir |= set(escritura.get(nivel, []))
+        for c in enseñados:
+            if c in por_escribir:
+                por_escribir.remove(c)
+                en_espera.append(c)
+        en_nivel = len(en_espera) + len({c for u in curso["unidades"] for p in u["palabras"] for c in p} & por_escribir)
+        if nivel == 1:
+            en_nivel = min(en_nivel, A_MANO_AL_EMPEZAR * len(curso["unidades"]))
+        escritos = 0
         for u in curso["unidades"]:
             donde = f"camino {nivel}-{u['numero']}"
             unidad_id = nivel * 100 + u["numero"]
@@ -190,11 +235,15 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
                 "id": unidad_id, "nivel": nivel, "numero": u["numero"], "caracter": u["caracter"],
                 "titulo_es": u["titulo_es"], "titulo_en": u["titulo_en"],
                 "meta_es": u["meta_es"], "meta_en": u["meta_en"],
-                "dialogo_es": u["dialogo_es"], "dialogo_en": u["dialogo_en"]})
+                "dialogo_es": u["dialogo_es"], "dialogo_en": u["dialogo_en"],
+                "lectura_es": u["lectura_es"], "lectura_en": u["lectura_en"]})
             if not MIN_PALABRAS <= len(u["palabras"]) <= MAX_PALABRAS:
                 problemas.append(f"{donde}: tiene {len(u['palabras'])} palabras")
             if not u["gramatica"] or len(u["dialogo"]) < 5:
                 problemas.append(f"{donde}: le falta gramática o diálogo")
+            if nivel >= PRIMERO_CON_LECTURA and (
+                    not u["lectura_es"] or len(u["lectura"]) < 4 or len(u["preguntas"]) < 2):
+                problemas.append(f"{donde}: le falta la lectura o sus preguntas")
             for orden, palabra in enumerate(u["palabras"], start=1):
                 vistas.append(palabra)
                 if palabra not in palabras_id:
@@ -203,6 +252,7 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
                 tablas["unidad_palabras"].append(
                     {"unidad_id": unidad_id, "orden": orden, "palabra_id": palabras_id[palabra]})
             conocidas |= set(u["palabras"]) | set(u["extras"])
+            enseñados += "".join(u["palabras"])
             for c in "".join(u["palabras"]):
                 if c in por_escribir:
                     por_escribir.remove(c)
@@ -229,6 +279,16 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
                 if quien not in curso["personas"]:
                     problemas.append(f"{donde}: no se sabe quién es «{quien}»")
                 oracion(unidad_id, None, orden, quien, curso["personas"].get(quien, ""), linea, donde)
+            for orden, linea in enumerate(u["lectura"], start=1):
+                oracion(unidad_id, None, orden, "", "", linea, donde, lectura=1)
+            for orden, p in enumerate(u["preguntas"], start=1):
+                if any(len(set(p[k])) != 3 for k in ("opciones_es", "opciones_en")):
+                    problemas.append(f"{donde}: «{p['pregunta_es']}» necesita tres opciones distintas")
+                tablas["preguntas_lectura"].append({
+                    "id": len(tablas["preguntas_lectura"]) + 1, "unidad_id": unidad_id, "orden": orden,
+                    "pregunta_es": p["pregunta_es"], "pregunta_en": p["pregunta_en"],
+                    "opciones_es": json.dumps(p["opciones_es"], ensure_ascii=False),
+                    "opciones_en": json.dumps(p["opciones_en"], ensure_ascii=False)})
 
         if sorted(vistas) != sorted(lista):
             problemas.append(f"camino HSK {nivel}: faltan {sorted(set(lista) - set(vistas))}, sobran "
@@ -236,4 +296,6 @@ def filas_del_camino(palabras_id, caracteres_id, partir, leer_tsv):
         if puntos != set(PUNTOS[nivel]):
             problemas.append(f"camino HSK {nivel}: puntos de gramática que faltan "
                              f"{sorted(set(PUNTOS[nivel]) - puntos)} o sobran {sorted(puntos - set(PUNTOS[nivel]))}")
+    if por_escribir or en_espera:
+        problemas.append(f"camino: caracteres que nadie escribe a mano: {sorted(por_escribir)} {en_espera}")
     return tablas, problemas

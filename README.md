@@ -6,7 +6,7 @@ que escribes. Suena casi como 美字 (měizì), "letra bonita".
 
 App (Flutter) para **aprender chino desde cero**, y a escribirlo trazo por
 trazo, en Android, iPhone/iPad y el navegador. Un camino de unidades cortas
-(por ahora, HSK 1 completo) enseña a oír, leer, armar oraciones, escribir y
+(por ahora, HSK 1, 2 y 3) enseña a oír, leer, armar oraciones, escribir y
 hablar; los repasos se programan con repetición espaciada (FSRS). Se abre, se
 toca **Continuar** y listo. También se puede practicar **por nivel HSK** o
 **por radical**.
@@ -25,8 +25,8 @@ avisarte de versiones nuevas.
 | Función | Detalle |
 |---|---|
 | Cuatro pestañas | 路 **Camino** (lo que toca), 习 **Repasar** (los repasos de hoy y la práctica libre), 读 **Leer** y 我 **Yo** (tu avance, los logros y los ajustes). |
-| El camino | Una rama de ciruelo con una flor por unidad: botón cerrado, flor abierta y, si la estás olvidando, un pétalo caído. Sin candados: se puede entrar a cualquiera. HSK 1 son 25 unidades con las 300 palabras y los 70 puntos de gramática del examen nuevo, y un diálogo en cada una. |
-| Una unidad | Seis pasos cortos: **Oír** un diálogo, **Palabras** nuevas, **Armar** oraciones con su gramática, **Escribir** algunos caracteres, **Decir** el diálogo en voz alta (si quieres, te grabas y te comparas) y la **Prueba**, que abre la flor con 8 de 10. Quien ya la sabe hace la prueba y la salta. Lo que fallas vuelve a salir. |
+| El camino | Una rama de ciruelo con una flor por unidad: botón cerrado, flor abierta y, si la estás olvidando, un pétalo caído. Sin candados: se puede entrar a cualquiera. De HSK 1 a 3 son 80 unidades (25, 20 y 35) con las 1,000 palabras y los 244 puntos de gramática del examen nuevo, y un diálogo en cada una. |
+| Una unidad | Pasos cortos: **Oír** un diálogo, **Palabras** nuevas, **Armar** oraciones con su gramática, **Escribir** algunos caracteres (y, desde HSK 2, oraciones con el teclado), **Decir** el diálogo en voz alta (si quieres, te grabas y te comparas), **Leer** un texto corto (desde HSK 2) y la **Prueba**, que abre la flor con 8 de 10. Quien ya la sabe hace la prueba y la salta. Lo que fallas vuelve a salir. |
 | Chino desde cero | El principio de la rama: seis lecciones cortas e interactivas para quien nunca ha estudiado chino: qué es un hanzi, de dónde vienen, los trazos y su orden, el pinyin, los tonos y las primeras palabras. |
 | Continuar | Primero, lo que estás por olvidar (caracteres, palabras y frases en una sola sesión); después, el paso que sigue de tu unidad. Terminado el camino, agrega algo nuevo de tu nivel cada día; el ritmo sale de tu meta diaria. |
 | Escribir por nivel | HSK 1 a 6 y 7-9 (lista oficial HSK 3.0). |
@@ -46,7 +46,8 @@ avisarte de versiones nuevas.
 | Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~10,900 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
 | Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
 | Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte de oído. |
-| Simulacro HSK | Al final de la rama y en Repasar. El de HSK 1 tiene el tamaño del examen nuevo: 20 preguntas de escucha y 20 de lectura en 32 minutos (los tipos de pregunta son de la app, no los oficiales). Los demás niveles, 30 preguntas en 12 minutos. No dice si acertaste hasta el final; se aprueba con 60 y se recuerda tu mejor calificación. |
+| Escribir con teclado | En Repasar. Suena una oración de las unidades que ya empezaste y la escribes en chino con el teclado del teléfono; sin teclado chino, con fichas. |
+| Simulacro HSK | Al final de cada nivel de la rama y en Repasar. Los de HSK 1, 2 y 3 tienen el tamaño del examen nuevo: 40 preguntas en 32 minutos, 60 en 55 y 70 en 78, con escucha, lectura y, desde HSK 2, escritura (los tipos de pregunta son de la app, no los oficiales). Al terminar se ofrece una parte oral que no cuenta. Los demás niveles, 30 preguntas en 12 minutos. No dice si acertaste hasta el final; se aprueba con 60 y se recuerda tu mejor calificación. |
 | Examen de ubicación | En Repasar. Cinco preguntas por nivel, de HSK 1 hacia arriba, hasta encontrar el nivel por el que te conviene empezar: las unidades de los niveles de abajo se dan por sabidas. |
 | Meta diaria | Ajustes → Tu hábito: 10, 20, 40 o 60 repasos y ejercicios al día. Arriba del camino se ve como un anillo que se llena; al cumplirla, la app lo celebra. |
 | Recordatorio | Ajustes → Tu hábito: un aviso al día a la hora que elijas, solo si todavía no cumples tu meta. Lo programa Android (sin servicios de Google: funciona en Huawei) y sobrevive a reinicios. |
@@ -128,18 +129,22 @@ eso, cuando no está claro, la app lo dice en vez de calificar.
 `herramientas_datos/fuentes/camino/` es lo que se edita, y `camino.py` lo mete
 en la base (el formato está explicado al principio de ese archivo):
 
-- `hsk1.txt`: las 25 unidades: sus palabras, la gramática con sus ejemplos y el
-  diálogo, en español e inglés.
-- `palabras_hsk1.tsv`: las 300 palabras con una traducción corta en cada idioma.
-- `escritura.txt`: los 100 caracteres que se piden a mano en HSK 1 y 2 (en el
-  camino entran 95: 3 a 5 por unidad).
+- `hsk1.txt`, `hsk2.txt` y `hsk3.txt`: las unidades: sus palabras, la gramática
+  con sus ejemplos, el diálogo y, desde HSK 2, la lectura con sus preguntas, en
+  español e inglés.
+- `palabras_hsk1.tsv`, `palabras_hsk2.tsv` y `palabras_hsk3.tsv`: las palabras
+  con una traducción corta en cada idioma (300, 197 y 491: las que se escriben
+  igual que otra ya enseñada, como 长 zhǎng, las explica la gramática).
+- `escritura.txt`: los 250 caracteres que se piden a mano hasta HSK 3.
 
-`validar_db.py` revisa que estén las 300 palabras y los 70 puntos de gramática,
-que cada oración use solo palabras ya vistas y que su pinyin cuadre. Qué palabras
-y qué puntos lleva cada nivel sale de las tablas del examen nuevo transcritas en
-[ofou/hsk](https://github.com/ofou/hsk) (MIT). El orden, los diálogos, los
-ejemplos y las explicaciones están escritos para Meizi Hanzi, con ayuda de IA, y
-**falta que los revise alguien de lengua materna china**.
+`validar_db.py` revisa que estén todas las palabras y los 244 puntos de
+gramática, que cada oración use solo palabras ya vistas y que su pinyin cuadre.
+Qué lleva cada nivel sale de las tablas del examen nuevo transcritas en
+[ofou/hsk](https://github.com/ofou/hsk) (MIT), y las palabras y los caracteres
+de estos tres niveles se cotejaron con el PDF oficial (《HSK 考试大纲》,
+chinesetest.cn). El orden, los diálogos, las lecturas, los ejemplos y las
+explicaciones están escritos para Meizi Hanzi, con ayuda de IA, y **falta que
+los revise alguien de lengua materna china**.
 
 ### Los libros de «Leer»
 
@@ -276,7 +281,7 @@ lib/
 │   ├── logros.dart               Los logros y cuánto llevas de cada uno
 │   ├── practica.dart             Palabra, preguntas, entrenador de tonos y sesión de vocabulario
 │   ├── examen.dart               Simulacros HSK y examen de ubicación (armar y calificar)
-│   ├── camino.dart               El camino: unidades, sus seis pasos y qué sale en cada uno
+│   ├── camino.dart               El camino: unidades, sus pasos y qué sale en cada uno
 │   ├── repositorio_camino.dart   Consultas del camino y tu avance
 │   ├── pares.dart                «Sonidos parecidos»: qué sonidos se comparan y sus parejas
 │   ├── repositorio_hablar.dart   Consultas de «Tu tono» y «Sonidos parecidos»
@@ -316,13 +321,15 @@ lib/
 ├── widgets/
 │   ├── simbolo.dart              Caracteres en lugar de emojis: símbolo, sello y renglón de lista
 │   ├── lienzo_escritura.dart     El lienzo donde escribes (eventos táctiles crudos)
+│   ├── lienzo_libre.dart         Un cuadro sin guía: buscar dibujando y la parte escrita del simulacro
 │   ├── tarjeta_escribir.dart, tarjeta_palabra.dart, tarjeta_frase.dart
 │   │                             Las tarjetas de estudio (en «Continuar» y en la práctica)
 │   ├── texto_lectura.dart        Párrafo con pinyin encima y ficha del carácter tocado
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
 │   ├── grabador.dart             El botón de grabar: se detiene solo cuando te callas
 │   ├── grafica_tono.dart         Tu tono dibujado sobre el nativo
-│   ├── tarjeta_dialogo.dart, tarjeta_gramatica.dart, tarjeta_pregunta.dart
+│   ├── tarjeta_dialogo.dart, tarjeta_gramatica.dart, tarjeta_pregunta.dart,
+│   │   tarjeta_lectura.dart, tarjeta_teclado.dart
 │   │                             Las de una unidad del camino
 │   ├── fondo_tinta.dart          Fondo de papel; al abrirse una flor la rama se mece ~30 s y se apaga
 │   ├── ejercicio.dart            Piezas de los ejercicios (opciones, curva de cada tono, resumen)
@@ -335,8 +342,9 @@ lib/
                                   cero, sesión («Continuar»), selección, radicales, familia,
                                   estudio, estadísticas, ajustes, errores, créditos,
                                   biblioteca, libro y lectura («Leer»), práctica,
-                                  tonos, tu tono, sonidos parecidos, escucha, vocabulario y pinyin, simulacros y
-                                  ubicación, buscar dibujando, logros y compartir
+                                  tonos, tu tono, sonidos parecidos, escucha, vocabulario y pinyin, escribir con
+                                  teclado, simulacros (y su parte oral) y ubicación, buscar dibujando, logros y
+                                  compartir
 android/app/src/main/kotlin/…/MainActivity.kt   Archivos (guardar/abrir), energía (tasa de refresco, batería) y hábito
 android/app/src/main/kotlin/…/Habito.kt         Recordatorio diario, widget de inicio y compartir imagen
 android/app/src/main/kotlin/…/Microfono.kt      Graba tu voz en la memoria (nunca en un archivo)

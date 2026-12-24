@@ -11,7 +11,7 @@ import 'package:hanzi_dojo/plataforma/microfono.dart';
 /// dice). Sin camino pendiente, «Continuar» da además cosas nuevas por nivel.
 Future<void> terminarCamino(BaseDatos base, {int hasta = 999}) => base.db.execute('''
       INSERT INTO progreso_unidades (unidad, pasos, terminada, saltada, ultima_vez)
-      SELECT id, 63, 1790000000 + id, 0, 1790000000 + id FROM c.unidades WHERE id <= $hasta
+      SELECT id, 127, 1790000000 + id, 0, 1790000000 + id FROM c.unidades WHERE id <= $hasta
     ''');
 
 /// Una voz de mentira que sigue [tono] (semitonos alrededor de [centro] Hz, con

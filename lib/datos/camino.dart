@@ -6,7 +6,8 @@
 // cualquier unidad, y saltarla si apruebas su prueba.
 //
 //   Unidad     → una flor de la rama y lo que llevas de ella.
-//   PasoUnidad → los seis pasos: oír, palabras, armar, escribir, decir, prueba.
+//   PasoUnidad → los pasos: oír, palabras, armar, escribir, decir, leer (desde
+//                HSK 2) y la prueba.
 //   Camino     → todas, y cuál sigue.
 //   ContenidoUnidad → lo que se aprende en una; armarPaso y armarPrueba lo
 //                vuelven las fichas de cada paso.
@@ -31,6 +32,7 @@ enum PasoUnidad {
   armar(4, '句'),
   escribir(8, '写'),
   decir(16, '说'),
+  leer(64, '读'),
   prueba(32, '考');
 
   const PasoUnidad(this.bit, this.hanzi);
@@ -44,18 +46,24 @@ enum PasoUnidad {
         armar => tr('Armar'),
         escribir => tr('Escribir'),
         decir => tr('Decir'),
+        leer => tr('Leer'),
         prueba => tr('Prueba'),
       };
 
-  String get detalle => switch (this) {
+  String detalleEn(Unidad u) => switch (this) {
         oir => tr('Un diálogo corto y de qué hablan'),
         palabras => tr('Palabras nuevas, poco a poco'),
         armar => tr('Gramática y oraciones'),
+        escribir when u.nivel >= nivelConTeclado => tr('A mano y con el teclado'),
         escribir => tr('Algunos caracteres, a mano'),
         decir => tr('El diálogo en voz alta'),
+        leer => tr('Un texto corto y sus preguntas'),
         prueba => tr('Diez preguntas para abrir la flor'),
       };
 }
+
+/// Desde este nivel también se escribe con el teclado, como en el examen.
+const nivelConTeclado = 2;
 
 class Unidad {
   const Unidad({
@@ -67,6 +75,7 @@ class Unidad {
     required this.tituloEn,
     required this.metaEs,
     required this.metaEn,
+    this.conLectura = false,
     this.pasos = 0,
     this.terminada = false,
     this.saltada = false,
@@ -85,6 +94,9 @@ class Unidad {
   /// El que la representa.
   final String caracter;
   final String tituloEs, tituloEn, metaEs, metaEn;
+
+  /// Trae un texto para leer.
+  final bool conLectura;
 
   /// Los pasos terminados (un bit cada uno).
   final int pasos;
@@ -114,7 +126,10 @@ class Unidad {
 
   bool hecho(PasoUnidad p) => pasos & p.bit != 0;
 
-  int get hechos => PasoUnidad.values.where(hecho).length;
+  /// Los pasos que tiene, en orden.
+  List<PasoUnidad> get susPasos => [for (final p in PasoUnidad.values) if (p != PasoUnidad.leer || conLectura) p];
+
+  int get hechos => susPasos.where(hecho).length;
 
   /// La flor está abierta.
   bool get abierta => terminada || yaSabida;
@@ -126,7 +141,7 @@ class Unidad {
   bool get olvidandose => terminada && (recuerdo ?? 1) < recuerdoMinimo;
 
   /// El paso que sigue (null: ya los hiciste todos).
-  PasoUnidad? get siguiente => PasoUnidad.values.where((p) => !hecho(p)).firstOrNull;
+  PasoUnidad? get siguiente => susPasos.where((p) => !hecho(p)).firstOrNull;
 }
 
 class Camino {
@@ -162,7 +177,8 @@ class Camino {
 // Lo que se aprende en una unidad
 // ═══════════════════════════════════════════════════════════════════════════
 
-/// Una oración del camino: un ejemplo de gramática o una línea del diálogo.
+/// Una oración del camino: un ejemplo de gramática, una línea del diálogo o
+/// una parte de la lectura.
 class OracionCamino extends Oracion {
   const OracionCamino({
     required super.id,
@@ -216,16 +232,50 @@ class PuntoGramatica {
   String get explicacion => Idioma.ingles ? explicacionEn : explicacionEs;
 }
 
+/// Un texto corto con sus preguntas.
+class LecturaCamino {
+  const LecturaCamino({required this.unidad, required this.titulo, required this.oraciones, required this.preguntas});
+
+  final int unidad;
+  final String titulo;
+  final List<OracionCamino> oraciones;
+
+  /// La primera opción de cada una es la correcta: ver [revuelta].
+  final List<PreguntaComprension> preguntas;
+
+  /// Todo seguido.
+  String get chino => oraciones.map((o) => o.chino).join();
+  String get pinyin => oraciones.map((o) => o.pinyin).join(' ');
+  String get traduccion => oraciones.map((o) => o.traduccion).join(' ');
+  List<String> get silabas => [for (final o in oraciones) ...o.silabas];
+
+  /// [p] con sus opciones en otro orden.
+  static PreguntaComprension revuelta(PreguntaComprension p, Random azar) {
+    final orden = [for (var i = 0; i < p.opcionesEs.length; i++) i]..shuffle(azar);
+    return PreguntaComprension(
+      id: p.id,
+      preguntaEs: p.preguntaEs,
+      preguntaEn: p.preguntaEn,
+      opcionesEs: [for (final i in orden) p.opcionesEs[i]],
+      opcionesEn: [for (final i in orden) p.opcionesEn[i]],
+      correcta: orden.indexOf(p.correcta),
+    );
+  }
+}
+
 class ContenidoUnidad {
   const ContenidoUnidad({
+    required this.nivel,
     required this.palabras,
     required this.anteriores,
     required this.gramatica,
     required this.dialogo,
     required this.tituloDialogo,
     required this.caracteres,
+    this.lectura,
   });
 
+  final int nivel;
   final List<Palabra> palabras;
 
   /// Las de unidades anteriores: para los distractores.
@@ -236,6 +286,9 @@ class ContenidoUnidad {
 
   /// Los que se escriben a mano.
   final List<Caracter> caracteres;
+
+  /// null en HSK 1.
+  final LecturaCamino? lectura;
 
   List<OracionCamino> get ejemplos => [for (final g in gramatica) ...g.ejemplos];
 
@@ -360,6 +413,34 @@ class FichaEscribir extends Ficha {
   bool get sePregunta => !conocer;
 }
 
+/// Una oración que se oye y se escribe con el teclado.
+class FichaTeclado extends Ficha {
+  const FichaTeclado(this.oracion, this.otras);
+  final OracionCamino oracion;
+
+  /// Para armarla con fichas, si el teléfono no tiene teclado chino.
+  final List<OracionCamino> otras;
+
+  @override
+  bool get sePregunta => true;
+}
+
+/// El texto de la unidad, para leerlo con calma.
+class FichaLectura extends Ficha {
+  const FichaLectura(this.lectura);
+  final LecturaCamino lectura;
+}
+
+/// Una pregunta sobre el texto, que sigue a la vista.
+class FichaComprension extends Ficha {
+  const FichaComprension(this.lectura, this.pregunta);
+  final LecturaCamino lectura;
+  final PreguntaComprension pregunta;
+
+  @override
+  bool get sePregunta => true;
+}
+
 /// El diálogo, para decir tu parte en voz alta.
 class FichaDecir extends Ficha {
   const FichaDecir(this.papel);
@@ -370,6 +451,9 @@ class FichaDecir extends Ficha {
 
 /// Cuántas palabras nuevas se enseñan antes de preguntarlas.
 const palabrasPorTanda = 4;
+
+/// Cuántas oraciones se escriben con el teclado en cada unidad.
+const oracionesConTeclado = 3;
 
 /// Preguntas de la prueba y cuántas hay que acertar.
 const preguntasDePrueba = 10;
@@ -382,8 +466,9 @@ List<Ficha> armarPaso(PasoUnidad paso, ContenidoUnidad u, Random azar) => switch
       PasoUnidad.oir => _oir(u, azar),
       PasoUnidad.palabras => _palabras(u, azar),
       PasoUnidad.armar => _armar(u, azar),
-      PasoUnidad.escribir => _escribir(u),
+      PasoUnidad.escribir => _escribir(u, azar),
       PasoUnidad.decir => [for (final quien in _papeles(u)) FichaDecir(quien)],
+      PasoUnidad.leer => _leer(u, azar),
       PasoUnidad.prueba => armarPrueba(u, azar),
     };
 
@@ -435,14 +520,29 @@ List<Ficha> _armar(ContenidoUnidad u, Random azar) => [
     ];
 
 /// Primero se copian todos; después se preguntan. Los que ya escribías solo
-/// se preguntan.
-List<Ficha> _escribir(ContenidoUnidad u) {
+/// se preguntan. Desde HSK 2, además, tres oraciones con el teclado.
+List<Ficha> _escribir(ContenidoUnidad u, Random azar) {
   bool sabido(Caracter c) => (c.progreso?.vecesVisto ?? 0) > 0;
+  final paraTeclear = {for (final o in u.oraciones) if (seTeclea(o)) o.chino: o}.values;
   return [
     for (final c in u.caracteres) if (!sabido(c)) FichaEscribir(c, conocer: true),
     for (final c in u.caracteres) FichaEscribir(c),
+    if (u.nivel >= nivelConTeclado)
+      for (final o in _alAzar(paraTeclear, azar).take(oracionesConTeclado)) FichaTeclado(o, u.oraciones),
   ];
 }
+
+/// Ni tan corta que no enseñe ni tan larga que se olvide al escribirla.
+bool seTeclea(Oracion o) => o.palabras.length >= 3 && o.palabras.length <= 8;
+
+/// El texto y luego sus preguntas.
+List<Ficha> _leer(ContenidoUnidad u, Random azar) => switch (u.lectura) {
+      final l? => [
+          FichaLectura(l),
+          for (final p in l.preguntas) FichaComprension(l, LecturaCamino.revuelta(p, azar)),
+        ],
+      null => const [],
+    };
 
 /// A quién le toca decir en cada vuelta: con dos personas, primero una y
 /// luego la otra.

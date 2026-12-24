@@ -354,11 +354,13 @@ def main():
             error(f"La tabla {tabla} no coincide con sus archivos: vuelve a construir la base")
     fuera_de_hsk.clear()
     pinyin_de = dict(q("SELECT palabra, pinyin FROM palabras WHERE nivel_examen IS NOT NULL"))
+    otras = camino.otras_lecturas()
     for oid, unidad, *resto in q("SELECT id, unidad_id, chino, silabas, palabras, espanol, ingles FROM oraciones"):
         revisar_oracion(f"Oración {oid} (unidad {unidad})", *resto)
         for p in json.loads(resto[2]):
             oficial_py = pinyin_de.get(p["chino"])
-            if oficial_py and oficial_py.lower().replace(" ", "") != p["pinyin"].lower():
+            if (oficial_py and oficial_py.lower().replace(" ", "") != p["pinyin"].lower()
+                    and (p["chino"], p["pinyin"]) not in otras):
                 error(f"Oración {oid} (unidad {unidad}): «{p['chino']}» dice «{p['pinyin']}» "
                       f"y en la lista es «{oficial_py}»")
     if fuera_de_hsk:

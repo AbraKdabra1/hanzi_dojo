@@ -3,6 +3,17 @@
 Todas las versiones de Meizi Hanzi. El flujo de lanzamiento toma de aquí las
 notas de cada versión (la sección `## X.Y.Z`).
 
+## 3.2.0
+
+**HSK 2 y 3.** El camino llega hasta HSK 3: 80 unidades, las 1,000 palabras y los 244 puntos de gramática de los tres primeros niveles del examen nuevo.
+
+- **55 unidades más**: 20 de HSK 2 y 35 de HSK 3, cada una con su diálogo, su gramática y su prueba. Al terminar un nivel sigue el otro, sin tocar nada.
+- **Leer**, un paso nuevo desde HSK 2: un texto corto, solo en chino, y dos preguntas. Si una oración no se entiende, tócala: suena y se ve qué dice.
+- **Escribir con el teclado**: oyes una oración y la escribes en chino, como en el examen. Está en el paso «Escribir» desde HSK 2 y, para practicar más, en Repasar. Si tu teléfono no tiene teclado chino, la app dice cómo ponerlo o te deja hacerla con fichas.
+- **Simulacros de HSK 2 y 3 con el tamaño del examen nuevo**: 60 preguntas en 55 minutos y 70 en 78. Traen textos cortos para oír y leer, y una parte escrita: poner palabras en orden y escribir a mano el carácter que falta.
+- **Parte oral** al terminar un simulacro de HSK 1 a 3: cinco oraciones en voz alta. No cuenta para la calificación.
+- Los 250 caracteres que el examen pide a mano hasta HSK 3 están repartidos en las unidades.
+
 ## 3.1.0
 
 **Hablar.** La app ya te escucha, sin internet y sin que tu voz salga del teléfono.

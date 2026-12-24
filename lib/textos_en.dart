@@ -1945,4 +1945,56 @@ const textosEn = <String, String>{
       'You sound great!',
   'ü: di «i» y, sin mover la lengua, junta los labios como para decir «u».':
       'ü: say "ee" and, without moving your tongue, round your lips as if to say "oo".',
+  'A mano y con el teclado':
+      'By hand and with the keyboard',
+  'Cinco oraciones en voz alta. No cuenta':
+      'Five sentences out loud. Not scored',
+  'Después, escribe el pinyin sin tonos y toca los caracteres que quieras. Los nombres pueden cambiar según tu teléfono.':
+      'Then type the pinyin without tones and tap the characters you want. The names may differ on your phone.',
+  'En Ajustes, busca «Teclados», toca «Añadir nuevo teclado» y elige «Chino simplificado» con «Pinyin».':
+      'In Settings, search for "Keyboards", tap "Add New Keyboard" and choose "Chinese, Simplified" with "Pinyin".',
+  'En los ajustes de idioma y teclado del sistema, agrega «Chino simplificado» con «Pinyin».':
+      'In your system\'s language and keyboard settings, add "Chinese (Simplified)" with "Pinyin".',
+  'En los ajustes del teclado (en Gboard, el engrane), abre «Idiomas», agrega «Chino (simplificado)» y elige «Pinyin».':
+      'In your keyboard\'s settings (in Gboard, the gear), open "Languages", add "Chinese (Simplified)" and choose "Pinyin".',
+  'Entendido':
+      'Got it',
+  'Escribe a mano el carácter que falta':
+      'Write the missing character by hand',
+  'Escribir con teclado':
+      'Type on the keyboard',
+  'Escribiste:':
+      'You typed:',
+  'Escríbela en chino':
+      'Type it in Chinese',
+  'Eso está en letras: cambia a tu teclado chino.':
+      'Those are letters: switch to your Chinese keyboard.',
+  'Faltaba: {0}':
+      'Missing: {0}',
+  'Léelo sin ayuda. Si una oración no se entiende, tócala.':
+      'Read it without help. If a sentence isn\'t clear, tap it.',
+  'Otras cinco':
+      'Another five',
+  'Oye una oración y escríbela':
+      'Hear a sentence and type it',
+  'Parte oral':
+      'Speaking part',
+  'Pon las palabras en orden':
+      'Put the words in order',
+  'Poner el teclado chino':
+      'Add the Chinese keyboard',
+  'Por ahora, con fichas':
+      'Use word tiles for now',
+  'Se escribe así:':
+      'It\'s written like this:',
+  'Sigue HSK {0}, unidad {1}: {2}.':
+      'Next is HSK {0}, unit {1}: {2}.',
+  'Un texto corto y sus preguntas':
+      'A short text and its questions',
+  'Ya lo leí':
+      'I\'ve read it',
+  '¡Así se escribe!':
+      'That\'s how it\'s written!',
+  '¿No tienes teclado chino?':
+      'No Chinese keyboard?',
 };

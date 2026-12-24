@@ -3,8 +3,9 @@
 //
 // Va sacando las fichas que arma datos/camino.dart (armarPaso), una por
 // pantalla: el diálogo, una palabra nueva, una pregunta, un punto de
-// gramática, una oración, un carácter o tu parte del diálogo. Lo que fallas
-// vuelve a salir unas fichas después; en la prueba, no: ahí se cuenta.
+// gramática, una oración, un carácter, tu parte del diálogo o la lectura. Lo
+// que fallas vuelve a salir unas fichas después; en la prueba, no: ahí se
+// cuenta.
 //
 // Cada respuesta se guarda en cuanto la das. El paso cuenta como hecho al
 // llegar al final; si sales antes, se vuelve a empezar (son cortos).
@@ -36,8 +37,10 @@ import '../widgets/tarjeta_dialogo.dart';
 import '../widgets/tarjeta_escribir.dart';
 import '../widgets/tarjeta_frase.dart';
 import '../widgets/tarjeta_gramatica.dart';
+import '../widgets/tarjeta_lectura.dart';
 import '../widgets/tarjeta_palabra.dart';
 import '../widgets/tarjeta_pregunta.dart';
+import '../widgets/tarjeta_teclado.dart';
 
 class PantallaPaso extends StatefulWidget {
   const PantallaPaso({super.key, required this.unidad, required this.paso});
@@ -65,6 +68,9 @@ class _PantallaPasoState extends State<PantallaPaso> {
   Key _clave = UniqueKey();
   bool? _bien;
   bool _guardando = false;
+
+  /// Sin teclado chino: las oraciones por escribir se arman con fichas.
+  bool _conFichas = false;
 
   /// En la prueba: aciertos y lo que fallaste.
   int _aciertos = 0;
@@ -196,8 +202,10 @@ class _PantallaPasoState extends State<PantallaPaso> {
       FichaPalabra(:final palabra) => palabra.palabra,
       FichaPregunta(:final pregunta) => pregunta.objetivo.palabra,
       FichaGramatica(:final punto) => punto.estructura,
-      FichaOracion(:final oracion) => oracion.chino,
+      FichaOracion(:final oracion) || FichaTeclado(:final oracion) => oracion.chino,
       FichaEscribir(:final caracter) => caracter.caracter,
+      FichaLectura(:final lectura) => lectura.titulo,
+      FichaComprension(:final pregunta) => pregunta.pregunta,
       FichaDialogo() || FichaDecir() => tr('el diálogo'),
       null => '',
     };
@@ -277,6 +285,29 @@ class _PantallaPasoState extends State<PantallaPaso> {
           onContestada: (bien, _, ms) => _oracionContestada(oracion, bien, ms),
           onSiguiente: _avanzar,
         ),
+      FichaTeclado(:final oracion, :final otras) when _conFichas => TarjetaFrase(
+          frase: oracion,
+          todas: otras,
+          modo: ModoFrase.armar,
+          onContestada: (bien, _, ms) => _oracionContestada(oracion, bien, ms),
+          onSiguiente: _avanzar,
+        ),
+      FichaTeclado(:final oracion) => TarjetaTeclado(
+          frase: oracion,
+          onContestada: (bien, _, ms) => _oracionContestada(oracion, bien, ms),
+          onSiguiente: _avanzar,
+          onConFichas: () => setState(() => _conFichas = true),
+        ),
+      FichaLectura(:final lectura) => TarjetaLectura(lectura: lectura, onSiguiente: _avanzar),
+      FichaComprension(:final lectura, :final pregunta) => TarjetaComprension(
+          lectura: lectura,
+          pregunta: pregunta,
+          onContestada: (bien, ms) {
+            _bien = bien;
+            _repo.anotarEnCamino('lectura:${lectura.unidad}:${pregunta.id}', correcto: bien, duracionMs: ms);
+          },
+          onSiguiente: _avanzar,
+        ),
       FichaEscribir(:final caracter, :final conocer) => TarjetaEscribir(
           caracter: caracter,
           radical: _radicales[caracter.id],
@@ -328,7 +359,9 @@ class _PantallaPasoState extends State<PantallaPaso> {
           if (haySiguiente)
             mismaUnidad
                 ? tr('Sigue «{0}». Puedes parar aquí: no se pierde nada.', [pasoSiguiente.nombre])
-                : tr('Sigue la unidad {0}: {1}.', [sigue.numero, sigue.titulo]),
+                : sigue.nivel == widget.unidad.nivel
+                    ? tr('Sigue la unidad {0}: {1}.', [sigue.numero, sigue.titulo])
+                    : tr('Sigue HSK {0}, unidad {1}: {2}.', [sigue.nivel, sigue.numero, sigue.titulo]),
         ].join('\n\n'),
         acciones: [
           OutlinedButton(onPressed: salir, child: Text(tr('Terminar'))),

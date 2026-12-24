@@ -192,15 +192,18 @@ class FilaLista extends StatelessWidget {
 
 /// [ListaFilas] dentro de una tarjeta.
 class TarjetaFilas extends StatelessWidget {
-  const TarjetaFilas({super.key, required this.filas});
+  const TarjetaFilas({super.key, required this.filas, this.margen = 16});
 
   final List<Widget> filas;
+
+  /// A los lados.
+  final double margen;
 
   static const _radio = 18.0;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: EdgeInsets.symmetric(horizontal: margen),
         child: TarjetaVidrio(
           radio: _radio,
           relleno: EdgeInsets.zero,

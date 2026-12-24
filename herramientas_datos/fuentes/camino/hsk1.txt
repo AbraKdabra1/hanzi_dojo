@@ -103,7 +103,7 @@
 > 安安 | 谢谢！ | xièxie! | ¡Gracias! | Thank you!
 > 李老师 | 你喝茶吗？ | nǐ hē chá ma? | ¿Tomas té? | Do you drink tea?
 > 安安 | 对不起，我不喝茶。 | duìbuqǐ, wǒ bù hē chá. | Perdón, no tomo té. | Sorry, I don't drink tea.
-> 李老师 | 没关系，请喝水。 | méi guānxi, qǐng hē shuǐ. | No pasa nada, toma agua. | That's all right, have some water.
+> 李老师 | 没关系，请喝水。 | méiguānxi, qǐng hē shuǐ. | No pasa nada, toma agua. | That's all right, have some water.
 > 安安 | 谢谢老师！ | xièxie lǎoshī! | ¡Gracias, profesora! | Thank you, teacher!
 > 李老师 | 不客气。 | bù kèqi. | De nada. | You're welcome.
 
@@ -588,7 +588,7 @@
 > 小高 | 火车几点到？ | huǒchē jǐ diǎn dào? | ¿A qué hora llega? | What time does it arrive?
 > 安安 | 下午两点到。你会开车吗？ | xiàwǔ liǎng diǎn dào. nǐ huì kāichē ma? | A las dos de la tarde. ¿Sabes manejar? | At two in the afternoon. Can you drive?
 > 小高 | 会，我没有车。 | huì, wǒ méiyǒu chē. | Sí, pero no tengo coche. | Yes, but I don't have a car.
-> 安安 | 没关系，明天上午见！ | méi guānxi, míngtiān shàngwǔ jiàn! | No importa, ¡nos vemos mañana en la mañana! | Never mind, see you tomorrow morning!
+> 安安 | 没关系，明天上午见！ | méiguānxi, míngtiān shàngwǔ jiàn! | No importa, ¡nos vemos mañana en la mañana! | Never mind, see you tomorrow morning!
 
 @ 23 | 了 | Lo que hiciste | What you did | Contar lo que hiciste ayer y lo que no | Say what you did yesterday and what you didn't
 + 早饭 午饭 晚饭 白天 早 晚 再 一半 看见 听见

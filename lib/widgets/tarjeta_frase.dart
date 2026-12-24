@@ -197,7 +197,7 @@ class _TarjetaFraseState extends State<TarjetaFrase> {
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 250),
               child: contestada
-                  ? _Solucion(key: const ValueKey('solucion'), frase: pregunta.objetivo)
+                  ? SolucionFrase(key: const ValueKey('solucion'), frase: pregunta.objetivo)
                   : Text(tr('¿Qué significa?'),
                       key: const ValueKey('pregunta'), style: TextStyle(fontSize: 16, color: c.suave)),
             ),
@@ -225,11 +225,6 @@ class _TarjetaFraseState extends State<TarjetaFrase> {
     final c = context.colores;
     final armar = _armar!;
     final resultado = _resultado;
-    final colorZona = switch (resultado) {
-      true => ColoresRespuesta.bien(context),
-      false => ColoresRespuesta.mal(context),
-      null => c.bordeLienzo,
-    };
     return Column(
       children: [
         const SizedBox(height: 20),
@@ -238,43 +233,13 @@ class _TarjetaFraseState extends State<TarjetaFrase> {
         const SizedBox(height: 4),
         Text(tr('¿Cómo se dice en chino?'), style: TextStyle(fontSize: 13, color: c.suave)),
         const SizedBox(height: 16),
-        // Lo que vas armando: toca una ficha para quitarla.
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          width: double.infinity,
-          constraints: const BoxConstraints(minHeight: 80),
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: c.tarjeta,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: colorZona, width: resultado == null ? 1.2 : 2),
-          ),
-          child: _puestas.isEmpty
-              ? Center(
-                  child: Text(tr('Toca las palabras en orden'), style: TextStyle(fontSize: 13, color: c.tenue)),
-                )
-              : Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final i in _puestas)
-                      _Ficha(pieza: armar.fichas[i], onTap: resultado == null ? () => _tocarFicha(i) : null),
-                  ],
-                ),
+        FichasParaOrdenar(
+          fichas: armar.fichas,
+          puestas: _puestas,
+          resultado: resultado,
+          onTocar: resultado == null ? _tocarFicha : null,
         ),
-        const SizedBox(height: 16),
-        if (resultado == null)
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (var i = 0; i < armar.fichas.length; i++)
-                if (!_puestas.contains(i)) _Ficha(pieza: armar.fichas[i], onTap: () => _tocarFicha(i)),
-            ],
-          )
-        else ...[
+        if (resultado != null) ...[
           Text(resultado ? tr('¡Así se dice!') : tr('Se dice así:'),
               style: TextStyle(
                 fontSize: 15,
@@ -282,7 +247,7 @@ class _TarjetaFraseState extends State<TarjetaFrase> {
                 color: resultado ? ColoresRespuesta.bien(context) : ColoresRespuesta.mal(context),
               )),
           const SizedBox(height: 8),
-          _Solucion(frase: armar.objetivo),
+          SolucionFrase(frase: armar.objetivo),
           const SizedBox(height: 8),
           BotonVoz(texto: armar.objetivo.chino, pinyin: armar.objetivo.silabas),
         ],
@@ -291,9 +256,72 @@ class _TarjetaFraseState extends State<TarjetaFrase> {
   }
 }
 
+/// Fichas para poner en orden: arriba las que vas poniendo, abajo las que
+/// quedan. Tocar una la pasa de un lado al otro.
+class FichasParaOrdenar extends StatelessWidget {
+  const FichasParaOrdenar(
+      {super.key, required this.fichas, required this.puestas, required this.onTocar, this.resultado});
+
+  final List<PalabraFrase> fichas;
+
+  /// Posiciones en [fichas], en el orden en que se pusieron.
+  final List<int> puestas;
+
+  /// null cuando ya se comprobó: no se mueven, y las que sobran no se ven.
+  final ValueChanged<int>? onTocar;
+  final bool? resultado;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colores;
+    final tocar = onTocar;
+    Widget lista(Iterable<int> cuales) => Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final i in cuales) _Ficha(pieza: fichas[i], onTap: tocar == null ? null : () => tocar(i)),
+          ],
+        );
+    return Column(
+      children: [
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 80),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: c.tarjeta,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: switch (resultado) {
+                true => ColoresRespuesta.bien(context),
+                false => ColoresRespuesta.mal(context),
+                null => c.bordeLienzo,
+              },
+              width: resultado == null ? 1.2 : 2,
+            ),
+          ),
+          child: puestas.isEmpty
+              ? Center(
+                  child: Text(tr('Toca las palabras en orden'), style: TextStyle(fontSize: 13, color: c.tenue)),
+                )
+              : lista(puestas),
+        ),
+        const SizedBox(height: 16),
+        if (tocar != null)
+          lista([
+            for (var i = 0; i < fichas.length; i++)
+              if (!puestas.contains(i)) i,
+          ]),
+      ],
+    );
+  }
+}
+
 /// La frase completa: chino, pinyin y traducción.
-class _Solucion extends StatelessWidget {
-  const _Solucion({super.key, required this.frase});
+class SolucionFrase extends StatelessWidget {
+  const SolucionFrase({super.key, required this.frase});
 
   final Oracion frase;
 

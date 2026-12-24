@@ -38,6 +38,7 @@ import 'pantalla_pinyin.dart';
 import 'pantalla_radicales.dart';
 import 'pantalla_seleccion.dart';
 import 'pantalla_sesion.dart';
+import 'pantalla_teclado.dart';
 import 'pantalla_tonos.dart';
 import 'pantalla_tu_tono.dart';
 import 'pantalla_vocabulario.dart';
@@ -147,6 +148,12 @@ class _PantallaPracticaState extends State<PantallaPractica> {
                 titulo: tr('Escribir por nivel'),
                 detalle: tr('Los 3,000 del HSK, y buscar'),
                 onTap: () => _ir(const PantallaSeleccion()),
+              ),
+              FilaLista(
+                hanzi: '打',
+                titulo: tr('Escribir con teclado'),
+                detalle: tr('Oye una oración y escríbela'),
+                onTap: () => _ir(const PantallaTeclado()),
               ),
               FilaLista(
                 hanzi: '部',

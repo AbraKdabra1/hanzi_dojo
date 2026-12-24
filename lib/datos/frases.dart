@@ -250,6 +250,20 @@ class ArmarFrase {
     return dicho == piezas.join() || dicho == otroOrden(piezas)?.join();
   }
 
+  static final _noChino = RegExp(r'[^\p{Script=Han}]', unicode: true);
+
+  /// Los caracteres chinos de [texto], sin espacios ni signos.
+  static String soloChino(String texto) => texto.replaceAll(_noChino, '');
+
+  /// ¿Lo que se tecleó dice [o]? Los signos no cuentan, y 他, 她 y 它 suenan
+  /// igual: vale cualquiera.
+  static bool bienTecleada(Oracion o, String texto) {
+    String igualar(String t) => t.replaceAll(RegExp('[她它]'), '他');
+    final dicho = igualar(soloChino(texto));
+    final piezas = [for (final p in o.palabras) igualar(p.chino)];
+    return dicho == piezas.join() || dicho == otroOrden(piezas)?.join();
+  }
+
   static const _momentos = {
     '今天', '明天', '昨天', '现在', '今年', '明年', '去年', '早上', '上午', '中午', '下午', '晚上', '白天', '星期天', //
   };

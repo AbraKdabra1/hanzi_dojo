@@ -2,8 +2,9 @@
 // repositorio_camino.dart — Consultas del camino
 //
 // Se agregan al Repositorio como extensión. Tablas:
-//   c.unidades, c.unidad_palabras, c.unidad_caracteres, c.gramatica y
-//   c.oraciones  → el contenido (solo lectura; ver herramientas_datos/camino.py)
+//   c.unidades, c.unidad_palabras, c.unidad_caracteres, c.gramatica,
+//   c.oraciones y c.preguntas_lectura → el contenido (solo lectura; ver
+//   herramientas_datos/camino.py)
 //   progreso_unidades → qué pasos hiciste y cuáles terminaste
 // Las palabras y los caracteres que se aprenden aquí van a las tablas de
 // repaso de siempre: no hay dos calendarios.
@@ -56,6 +57,7 @@ extension CaminoRepositorio on Repositorio {
           tituloEn: f['titulo_en'] as String,
           metaEs: f['meta_es'] as String,
           metaEn: f['meta_en'] as String,
+          conLectura: f['lectura_es'] != null,
           pasos: f['pasos'] as int? ?? 0,
           terminada: (f['terminada'] as int? ?? 0) > 0,
           saltada: (f['saltada'] as int? ?? 0) == 1,
@@ -97,11 +99,14 @@ extension CaminoRepositorio on Repositorio {
     final palabras = await palabrasDeUnidades(unidad, unidad);
     final gramatica = await _bd.rawQuery('SELECT * FROM c.gramatica WHERE unidad_id = ? ORDER BY orden', [unidad]);
     final oraciones = await _bd.rawQuery('SELECT * FROM c.oraciones WHERE unidad_id = ? ORDER BY orden', [unidad]);
-    List<OracionCamino> de(int? punto) =>
-        [for (final o in oraciones) if (o['gramatica_id'] == punto) OracionCamino.desdeFila(o)];
+    List<OracionCamino> de(int? punto) => [
+          for (final o in oraciones)
+            if (o['gramatica_id'] == punto && o['lectura'] == 0) OracionCamino.desdeFila(o),
+        ];
     final caracteres = await _bd
         .rawQuery('SELECT caracter_id AS id FROM c.unidad_caracteres WHERE unidad_id = ? ORDER BY orden', [unidad]);
     return ContenidoUnidad(
+      nivel: fila['nivel'] as int,
       palabras: palabras,
       anteriores: await palabrasDeUnidades(0, unidad - 1),
       gramatica: [
@@ -119,8 +124,34 @@ extension CaminoRepositorio on Repositorio {
       dialogo: de(null),
       tituloDialogo: fila[Idioma.ingles ? 'dialogo_en' : 'dialogo_es'] as String,
       caracteres: [for (final c in caracteres) ?await caracter(c['id'] as int)],
+      lectura: (await _lecturas('u.id = ?', unidad)).firstOrNull,
     );
   }
+
+  Future<List<LecturaCamino>> _lecturas(String donde, int valor) async {
+    final unidades = await _bd.rawQuery(
+        'SELECT u.id, u.lectura_es, u.lectura_en FROM c.unidades u WHERE u.lectura_es IS NOT NULL AND $donde ORDER BY u.id',
+        [valor]);
+    final oraciones = await _bd.rawQuery(
+        'SELECT o.* FROM c.oraciones o JOIN c.unidades u ON u.id = o.unidad_id WHERE o.lectura = 1 AND $donde ORDER BY o.id',
+        [valor]);
+    final preguntas = await _bd.rawQuery(
+        'SELECT p.*, 0 AS correcta FROM c.preguntas_lectura p JOIN c.unidades u ON u.id = p.unidad_id WHERE $donde '
+        'ORDER BY p.id',
+        [valor]);
+    return [
+      for (final u in unidades)
+        LecturaCamino(
+          unidad: u['id'] as int,
+          titulo: u[Idioma.ingles ? 'lectura_en' : 'lectura_es'] as String,
+          oraciones: [for (final o in oraciones) if (o['unidad_id'] == u['id']) OracionCamino.desdeFila(o)],
+          preguntas: [for (final p in preguntas) if (p['unidad_id'] == u['id']) PreguntaComprension.desdeFila(p)],
+        ),
+    ];
+  }
+
+  /// Los textos de un nivel (para el simulacro).
+  Future<List<LecturaCamino>> lecturasDelCamino(int nivel) => _lecturas('u.nivel = ?', nivel);
 
   /// Las palabras de las unidades [desde] a [hasta], en el orden del camino.
   Future<List<Palabra>> palabrasDeUnidades(int desde, int hasta) async {
@@ -134,12 +165,43 @@ extension CaminoRepositorio on Repositorio {
     return filas.map(Palabra.desdeFila).toList();
   }
 
-  /// Todas las oraciones de los niveles hasta [nivel] (para el simulacro).
+  /// Las oraciones de un nivel, sin las de sus textos (para el simulacro).
   Future<List<OracionCamino>> oracionesDelCamino(int nivel) async {
     final filas = await _bd.rawQuery(
-        'SELECT o.* FROM c.oraciones o JOIN c.unidades u ON u.id = o.unidad_id WHERE u.nivel = ? ORDER BY o.id',
+        'SELECT o.* FROM c.oraciones o JOIN c.unidades u ON u.id = o.unidad_id '
+        'WHERE u.nivel = ? AND o.lectura = 0 ORDER BY o.id',
         [nivel]);
     return filas.map(OracionCamino.desdeFila).toList();
+  }
+
+  /// Los caracteres que se escriben a mano hasta [nivel].
+  Future<Set<String>> caracteresAMano(int nivel) async {
+    final filas = await _bd.rawQuery('''
+      SELECT k.caracter FROM c.unidad_caracteres x
+      JOIN c.unidades u ON u.id = x.unidad_id
+      JOIN c.caracteres k ON k.id = x.caracter_id
+      WHERE u.nivel <= ?
+    ''', [nivel]);
+    return {for (final f in filas) f['caracter'] as String};
+  }
+
+  /// Oraciones para escribir con el teclado, al azar: de las unidades que ya
+  /// empezaste o das por sabidas (si aún no hay, de la primera).
+  Future<List<OracionCamino>> oracionesParaTeclear(int cuantas) async {
+    final filas = await _bd.rawQuery('''
+      SELECT o.* FROM c.oraciones o
+      JOIN c.unidades u ON u.id = o.unidad_id
+      LEFT JOIN progreso_unidades p ON p.unidad = u.id
+      WHERE u.nivel < ? OR p.pasos > 0 OR u.id = (SELECT MIN(id) FROM c.unidades)
+      ORDER BY RANDOM()
+    ''', [await nivelDiario()]);
+    final porTexto = <String, OracionCamino>{};
+    for (final f in filas) {
+      if (porTexto.length >= cuantas) break;
+      final o = OracionCamino.desdeFila(f);
+      if (seTeclea(o)) porTexto.putIfAbsent(o.chino, () => o);
+    }
+    return porTexto.values.toList();
   }
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -154,7 +216,11 @@ extension CaminoRepositorio on Repositorio {
       final antes = fila?['pasos'] as int? ?? 0;
       final terminada = fila?['terminada'] as int? ?? 0;
       final abre = paso == PasoUnidad.prueba && terminada == 0;
-      final demas = PasoUnidad.values.where((p) => p != PasoUnidad.prueba);
+      final conLectura = (await txn.rawQuery(
+              'SELECT 1 FROM c.unidades WHERE id = ? AND lectura_es IS NOT NULL', [unidad]))
+          .isNotEmpty;
+      final demas = PasoUnidad.values
+          .where((p) => p != PasoUnidad.prueba && (p != PasoUnidad.leer || conLectura));
       await txn.insert(
         'progreso_unidades',
         {

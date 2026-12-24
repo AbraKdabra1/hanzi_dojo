@@ -624,7 +624,9 @@ CREATE TABLE unidades (
     meta_es    TEXT    NOT NULL,         -- lo que se puede hacer al terminarla
     meta_en    TEXT    NOT NULL,
     dialogo_es TEXT    NOT NULL,         -- título del diálogo
-    dialogo_en TEXT    NOT NULL
+    dialogo_en TEXT    NOT NULL,
+    lectura_es TEXT,                     -- título de su lectura; NULL si no trae (HSK 1)
+    lectura_en TEXT
 );
 
 CREATE TABLE unidad_palabras (
@@ -656,11 +658,13 @@ CREATE TABLE gramatica (
 );
 CREATE INDEX idx_gramatica_unidad ON gramatica (unidad_id, orden);
 
--- Ejemplos de la gramática (gramatica_id) y líneas del diálogo (gramatica_id NULL).
+-- Ejemplos de la gramática (gramatica_id), líneas del diálogo (gramatica_id
+-- NULL) y oraciones de la lectura (gramatica_id NULL y lectura 1).
 CREATE TABLE oraciones (
     id           INTEGER PRIMARY KEY,
     unidad_id    INTEGER NOT NULL REFERENCES unidades (id),
     gramatica_id INTEGER REFERENCES gramatica (id),
+    lectura      INTEGER NOT NULL,
     orden        INTEGER NOT NULL,
     quien        TEXT    NOT NULL,       -- quién habla en el diálogo; '' en los ejemplos
     quien_pinyin TEXT    NOT NULL,
@@ -672,6 +676,18 @@ CREATE TABLE oraciones (
     ingles       TEXT    NOT NULL
 );
 CREATE INDEX idx_oraciones_unidad ON oraciones (unidad_id, gramatica_id, orden);
+
+-- Lo que se pregunta de cada lectura.
+CREATE TABLE preguntas_lectura (
+    id          INTEGER PRIMARY KEY,
+    unidad_id   INTEGER NOT NULL REFERENCES unidades (id),
+    orden       INTEGER NOT NULL,
+    pregunta_es TEXT    NOT NULL,
+    pregunta_en TEXT    NOT NULL,
+    opciones_es TEXT    NOT NULL,        -- JSON: tres; la primera es la correcta (la app las revuelve)
+    opciones_en TEXT    NOT NULL
+);
+CREATE INDEX idx_preguntas_lectura ON preguntas_lectura (unidad_id, orden);
 
 -- La curva del tono de las palabras grabadas de una o dos sílabas
 -- (fuentes/curvas_tono.tsv): 20 puntos, un byte cada uno (décimas de semitono
@@ -1178,7 +1194,8 @@ def construir():
                              ("palabras", "id"), ("frases", "id"),
                              ("unidades", "id"), ("unidad_palabras", "unidad_id, orden"),
                              ("unidad_caracteres", "unidad_id, orden"),
-                             ("gramatica", "id"), ("oraciones", "id"), ("curvas", "palabra_id")):
+                             ("gramatica", "id"), ("oraciones", "id"), ("preguntas_lectura", "id"),
+                             ("curvas", "palabra_id")):
         for fila in con.execute(f"SELECT * FROM {tabla} ORDER BY {orden_sql}"):
             huella.update(repr(fila).encode("utf-8"))
     version = huella.hexdigest()[:12]

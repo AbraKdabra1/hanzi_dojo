@@ -1,6 +1,6 @@
-// El camino: el contenido de las 25 unidades de HSK 1 (que toda pregunta tenga
-// una sola respuesta y todo suene), cuál toca, cómo se terminan y se saltan,
-// el pétalo caído, el respaldo, la migración, y una unidad entera en pantalla.
+// El camino: el contenido de sus unidades (que toda pregunta tenga una sola
+// respuesta y todo suene), cuál toca, cómo se terminan y se saltan, el pétalo
+// caído, el respaldo, la migración, y una unidad entera en pantalla.
 //   flutter test test/camino_test.dart
 
 import 'dart:io';
@@ -13,6 +13,7 @@ import 'package:hanzi_dojo/datos/audio.dart';
 import 'package:hanzi_dojo/datos/base_datos.dart';
 import 'package:hanzi_dojo/datos/camino.dart';
 import 'package:hanzi_dojo/datos/datos_app.dart';
+import 'package:hanzi_dojo/datos/examen.dart';
 import 'package:hanzi_dojo/datos/frases.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
 import 'package:hanzi_dojo/datos/repositorio_camino.dart';
@@ -31,8 +32,10 @@ import 'package:hanzi_dojo/widgets/tarjeta_dialogo.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_escribir.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_frase.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_gramatica.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_lectura.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_palabra.dart';
 import 'package:hanzi_dojo/widgets/tarjeta_pregunta.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_teclado.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -65,14 +68,42 @@ void main() {
   });
 
   group('El contenido', () {
-    test('25 unidades con las 300 palabras, 70 puntos de gramática y 25 diálogos', () async {
+    // Lo que pide el temario en cada nivel. Las 3 y 9 palabras que faltan de
+    // HSK 2 y 3 (过 guò, 还 huán, 长 zhǎng…) se escriben igual que otras y las
+    // enseña la gramática.
+    const temario = {
+      1: (unidades: 25, palabras: 300, puntos: (1, 70), letras: 75),
+      2: (unidades: 20, palabras: 197, puntos: (71, 148), letras: 25),
+      3: (unidades: 35, palabras: 491, puntos: (149, 244), letras: 150),
+    };
+
+    test('cada nivel trae todas sus palabras, su gramática, sus diálogos y sus lecturas', () async {
       final camino = await repo.camino();
-      expect(camino.unidades.map((u) => u.id), [for (var i = 101; i <= 125; i++) i]);
-      final palabras = <String>{}, puntos = <int>{};
-      var letras = 0;
+      expect(camino.niveles, temario.keys);
+      expect(camino.unidades.map((u) => u.id), [
+        for (final MapEntry(key: n, value: t) in temario.entries)
+          for (var i = 1; i <= t.unidades; i++) n * 100 + i,
+      ]);
+      final palabras = <String>{};
+      final deNivel = {for (final n in temario.keys) n: 0}, letras = {...deNivel};
       for (final u in camino.unidades) {
         final c = await repo.contenidoDeUnidad(u.id);
-        expect(c.palabras.length, inInclusiveRange(10, 14), reason: u.titulo);
+        expect(c.palabras.length, inInclusiveRange(8, 17), reason: u.titulo);
+        deNivel[u.nivel] = deNivel[u.nivel]! + c.palabras.length;
+        letras[u.nivel] = letras[u.nivel]! + c.caracteres.length;
+        expect(u.conLectura, u.nivel >= 2, reason: u.titulo);
+        expect(c.lectura != null, u.conLectura, reason: u.titulo);
+        if (c.lectura case final l?) {
+          expect(l.titulo, isNotEmpty);
+          expect(l.oraciones.length, greaterThanOrEqualTo(4), reason: u.titulo);
+          expect(l.preguntas, hasLength(FormatoExamen.preguntasPorTexto), reason: u.titulo);
+          expect(l.silabas.length, l.chino.length, reason: u.titulo);
+          expect(c.oraciones.toSet().intersection(l.oraciones.toSet()), isEmpty);
+          for (final p in l.preguntas) {
+            expect(p.opcionesEs.toSet(), hasLength(3), reason: p.preguntaEs);
+            expect(p.opcionesEn.toSet(), hasLength(3), reason: p.preguntaEn);
+          }
+        }
         expect(palabras.intersection({for (final p in c.palabras) p.palabra}), isEmpty, reason: u.titulo);
         palabras.addAll(c.palabras.map((p) => p.palabra));
         expect(c.palabras.every((p) => p.breveEs!.isNotEmpty && p.breveEn!.isNotEmpty), isTrue, reason: u.titulo);
@@ -80,26 +111,32 @@ void main() {
         expect(c.gramatica.every((g) => g.ejemplos.length >= 2), isTrue, reason: u.titulo);
         expect(c.dialogo.length, greaterThanOrEqualTo(4), reason: u.titulo);
         expect(c.dialogo.every((l) => l.quien.isNotEmpty && l.quienPinyin.isNotEmpty), isTrue);
-        expect(c.caracteres.length, inInclusiveRange(3, 5), reason: u.titulo);
+        expect(c.caracteres.length, inInclusiveRange(1, 5), reason: u.titulo);
         expect(c.caracteres.every((x) => x.trazosSvgJson != null && x.nivelEscritura != null), isTrue, reason: u.titulo);
-        letras += c.caracteres.length;
         // Quien va siguiéndolo solo conoce lo anterior: los distractores salen
         // de ahí.
         expect(c.anteriores.length, palabras.length - c.palabras.length);
       }
-      expect(palabras, hasLength(300));
-      expect(letras, 95);
-      for (final f in await base.db.rawQuery('SELECT puntos FROM c.gramatica')) {
-        puntos.addAll((f['puntos'] as String).split(RegExp('[ ,]+')).where((x) => x.isNotEmpty).map(int.parse));
+      for (final MapEntry(key: n, value: t) in temario.entries) {
+        expect(deNivel[n], t.palabras, reason: 'HSK $n');
+        expect(letras[n], t.letras, reason: 'HSK $n');
+        final filas = await base.db.rawQuery(
+            'SELECT g.puntos FROM c.gramatica g JOIN c.unidades u ON u.id = g.unidad_id WHERE u.nivel = ?', [n]);
+        expect({
+          for (final f in filas) ...(f['puntos'] as String).split(' ').where((x) => x.isNotEmpty).map(int.parse),
+        }, {
+          for (var i = t.puntos.$1; i <= t.puntos.$2; i++) i,
+        });
       }
-      expect(puntos, {for (var i = 1; i <= 70; i++) i});
+      expect(await repo.caracteresAMano(2), hasLength(100));
+      expect(await repo.caracteresAMano(3), hasLength(250));
     });
 
     test('en todos los pasos, cada pregunta tiene una sola respuesta', () async {
       final azar = Random(3);
       for (final u in (await repo.camino()).unidades) {
         final c = await repo.contenidoDeUnidad(u.id);
-        for (final paso in PasoUnidad.values) {
+        for (final paso in u.susPasos) {
           for (var vuelta = 0; vuelta < 4; vuelta++) {
             final fichas = armarPaso(paso, c, azar);
             final donde = '${u.titulo} · ${paso.name}';
@@ -120,12 +157,21 @@ void main() {
                 case FichaOracion(:final oracion, :final otras):
                   final a = ArmarFrase.armar(oracion, otras, azar);
                   expect(a.esCorrecta(oracion.palabras), isTrue, reason: '$donde ${oracion.chino}');
+                case FichaTeclado(:final oracion):
+                  expect(ArmarFrase.bienTecleada(oracion, oracion.chino), isTrue, reason: '$donde ${oracion.chino}');
+                case FichaComprension(:final lectura, :final pregunta):
+                  final original = lectura.preguntas.firstWhere((p) => p.id == pregunta.id);
+                  expect(pregunta.opcionesEs[pregunta.correcta], original.opcionesEs.first);
+                  expect(pregunta.opcionesEn[pregunta.correcta], original.opcionesEn.first);
                 default:
               }
             }
             if (paso == PasoUnidad.prueba) {
               expect(fichas, hasLength(preguntasDePrueba), reason: donde);
               expect(fichas.every((f) => f.sePregunta), isTrue, reason: donde);
+            }
+            if (paso == PasoUnidad.escribir) {
+              expect(fichas.whereType<FichaTeclado>(), hasLength(u.nivel >= 2 ? oracionesConTeclado : 0), reason: donde);
             }
           }
         }
@@ -151,7 +197,7 @@ void main() {
       bool cabal(String texto, PlanLectura plan) => plan.caracteres - plan.cubiertos <= '儿'.allMatches(texto).length;
       for (final u in (await repo.camino()).unidades) {
         final c = await repo.contenidoDeUnidad(u.id);
-        for (final o in c.oraciones) {
+        for (final o in [...c.oraciones, ...?c.lectura?.oraciones]) {
           expect(o.silabas.length, o.chino.runes.length, reason: o.chino);
           expect(o.palabras.map((x) => x.chino).join(), o.chino.replaceAll(RegExp(r'[^\p{Script=Han}]', unicode: true), ''));
           final plan = Audio.planDeLectura(o.chino,
@@ -206,6 +252,40 @@ void main() {
       // La que ya practicabas conserva su fecha; las demás vuelven más tarde.
       expect(palabras.first.progreso!.vecesVisto, 1);
       expect(palabras[1].progreso!.proximoRepaso.isAfter(palabras.first.progreso!.proximoRepaso), isTrue);
+    });
+
+    test('la lectura cuenta solo en las unidades que la traen', () async {
+      final sinPrueba = [for (final x in PasoUnidad.values) if (x != PasoUnidad.prueba) x];
+      await hacer(201, sinPrueba);
+      var u = (await repo.unidadActual())!;
+      expect((u.id, u.hechos, u.susPasos.length, u.siguiente), (201, 6, 7, PasoUnidad.prueba));
+      await hacer(201, [PasoUnidad.prueba]);
+      // Sin la lectura, la 202 queda como saltada; con todo, la 201 no.
+      await hacer(202, [for (final x in PasoUnidad.values) if (x != PasoUnidad.leer) x]);
+      final camino = await repo.camino(ahora: hoy);
+      expect(camino.unidades.firstWhere((u) => u.id == 201).saltada, isFalse);
+      expect(camino.unidades.firstWhere((u) => u.id == 202).saltada, isTrue);
+      expect(camino.unidades.first.susPasos, isNot(contains(PasoUnidad.leer)));
+      // Al terminar HSK 1 sigue HSK 2.
+      await base.db.delete('progreso_unidades');
+      await terminarCamino(base, hasta: 125);
+      u = (await repo.unidadActual())!;
+      expect((u.id, u.siguiente), (201, PasoUnidad.oir));
+    });
+
+    test('para teclear salen oraciones de lo que ya empezaste', () async {
+      Future<Set<int>> unidades() async {
+        final ids = [for (final o in await repo.oracionesParaTeclear(500)) o.id];
+        final filas = await base.db.rawQuery('SELECT DISTINCT unidad_id FROM c.oraciones WHERE id IN (${ids.join(',')})');
+        return {for (final f in filas) f['unidad_id'] as int};
+      }
+
+      expect(await unidades(), {101});
+      await hacer(103, [PasoUnidad.oir]);
+      expect(await unidades(), {101, 103});
+      final diez = await repo.oracionesParaTeclear(10);
+      expect(diez.map((o) => o.chino).toSet(), hasLength(10));
+      expect(diez.every(seTeclea), isTrue);
     });
 
     test('la que dejaste a medias va antes; y al terminar todas ya no toca ninguna', () async {
@@ -288,6 +368,7 @@ void main() {
     Element? ficha() {
       for (final tipo in [
         TarjetaDialogo, TarjetaPalabra, TarjetaPregunta, TarjetaGramatica, TarjetaFrase, TarjetaEscribir, TarjetaDecir, //
+        TarjetaTeclado, TarjetaLectura, TarjetaComprension,
       ]) {
         final e = find.byType(tipo).evaluate().firstOrNull;
         if (e != null) return e;
@@ -347,6 +428,12 @@ void main() {
             await tocar(tester, find.text(x).last); // las puestas van arriba
           }
           await tocar(tester, find.text('Comprobar'));
+        case final TarjetaTeclado t:
+          await tester.enterText(find.byType(TextField), bien ? t.frase.chino : '不是');
+          await tester.pump();
+          await tocar(tester, find.text('Comprobar'));
+        case final TarjetaComprension t:
+          await tocar(tester, find.byType(BotonOpcion).at(bien ? t.pregunta.correcta : (t.pregunta.correcta + 1) % 3));
         case TarjetaEscribir():
           tester.widget<LienzoEscritura>(find.byType(LienzoEscritura)).onCompletado(0);
           await tester.pump();
@@ -364,7 +451,7 @@ void main() {
           }
         default:
       }
-      final boton = ['Siguiente', 'Medio'].firstWhere((x) => find.text(x).evaluate().isNotEmpty);
+      final boton = ['Siguiente', 'Medio', 'Ya lo leí'].firstWhere((x) => find.text(x).evaluate().isNotEmpty);
       await tocar(tester, find.text(boton));
       await esperarA(tester, () => ficha() != antes);
     }
@@ -382,34 +469,83 @@ void main() {
       return n;
     }
 
-    testWidgets('una unidad entera, paso por paso, hasta que se abre la flor', (tester) async {
-      final u = (await tester.runAsync(repo.unidadActual))!;
-      await abrir(tester, PantallaPaso(unidad: u, paso: PasoUnidad.oir));
-      for (final paso in PasoUnidad.values) {
-        expect(tester.widget<PantallaPaso>(find.byType(PantallaPaso)).paso, paso);
-        final n = await hastaElFinal(tester);
-        if (paso == PasoUnidad.prueba) {
-          expect(n, preguntasDePrueba);
-          break;
+    for (final nivel in [1, 2]) {
+      testWidgets('HSK $nivel: una unidad entera, paso por paso, hasta que se abre la flor', (tester) async {
+        if (nivel == 2) await tester.runAsync(() => terminarCamino(base, hasta: 125));
+        final u = (await tester.runAsync(repo.unidadActual))!;
+        expect(u.id, nivel * 100 + 1);
+        await abrir(tester, PantallaPaso(unidad: u, paso: PasoUnidad.oir));
+        for (final paso in u.susPasos) {
+          expect(tester.widget<PantallaPaso>(find.byType(PantallaPaso)).paso, paso);
+          final n = await hastaElFinal(tester);
+          if (paso == PasoUnidad.prueba) {
+            expect(n, preguntasDePrueba);
+            break;
+          }
+          expect(find.text('${paso.nombre}: listo'), findsOneWidget);
+          await tocar(tester, find.widgetWithText(FilledButton, 'Seguir'));
+          await tester.pump(const Duration(milliseconds: 500));
         }
-        expect(find.text('${paso.nombre}: listo'), findsOneWidget);
-        await tocar(tester, find.widgetWithText(FilledButton, 'Seguir'));
-        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.text('Se abrió la flor'), findsOneWidget);
+        expect(find.widgetWithText(FilledButton, 'Unidad 2'), findsOneWidget);
+        await tester.runAsync(() async {
+          final hecha = (await repo.camino()).unidades.firstWhere((x) => x.id == u.id);
+          expect((hecha.terminada, hecha.saltada), (true, false));
+          final c = await repo.contenidoDeUnidad(u.id);
+          // Las palabras y los caracteres quedaron en sus repasos, una vez cada uno.
+          expect(c.palabras.every((x) => x.progreso?.vecesVisto == 1), isTrue);
+          expect(c.caracteres.every((x) => x.progreso != null), isTrue);
+        });
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 3));
+      }, timeout: const Timeout(Duration(minutes: 3)));
+    }
+
+    testWidgets('la lectura: al tocar una oración se ve su ayuda', (tester) async {
+      await tester.runAsync(() => terminarCamino(base, hasta: 125));
+      final u = (await tester.runAsync(repo.unidadActual))!;
+      final l = (await tester.runAsync(() => repo.contenidoDeUnidad(u.id)))!.lectura!;
+      await abrir(tester, PantallaPaso(unidad: u, paso: PasoUnidad.leer));
+      await esperarA(tester, () => find.byType(TarjetaLectura).evaluate().isNotEmpty);
+      for (final o in l.oraciones) {
+        expect(find.text(o.chino), findsOneWidget);
+        expect(find.text(o.traduccion), findsNothing);
       }
-      expect(find.text('Se abrió la flor'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, 'Unidad 2'), findsOneWidget);
-      await tester.runAsync(() async {
-        final camino = await repo.camino();
-        expect(camino.unidades.first.terminada, isTrue);
-        expect(camino.unidades.first.saltada, isFalse);
-        final c = await repo.contenidoDeUnidad(101);
-        // Las palabras y los caracteres quedaron en sus repasos, una vez cada uno.
-        expect(c.palabras.every((x) => x.progreso?.vecesVisto == 1), isTrue);
-        expect(c.caracteres.every((x) => x.progreso != null), isTrue);
-      });
+      await tocar(tester, find.text(l.oraciones[1].chino));
+      expect(find.text(l.oraciones[1].traduccion), findsOneWidget);
+      expect(find.text(l.oraciones[1].pinyin), findsOneWidget);
+      expect(find.text(l.oraciones[0].traduccion), findsNothing);
+      await tocar(tester, find.text('Traducción'));
+      expect(find.text(l.oraciones[0].traduccion), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 3));
-    }, timeout: const Timeout(Duration(minutes: 3)));
+    });
+
+    testWidgets('sin teclado chino: avisa si hay letras, explica cómo ponerlo y deja usar fichas', (tester) async {
+      final ronda = (await tester.runAsync(() => repo.oracionesParaTeclear(1)))!;
+      final respuestas = <bool>[];
+      var conFichas = false;
+      await abrir(
+          tester,
+          Scaffold(
+              body: TarjetaTeclado(
+                  frase: ronda.single,
+                  onContestada: (bien, _, _) => respuestas.add(bien),
+                  onSiguiente: () {},
+                  onConFichas: () => conFichas = true)));
+      await tester.enterText(find.byType(TextField), 'ni hao');
+      await tester.pump();
+      await tocar(tester, find.text('Comprobar'));
+      expect(find.text('Eso está en letras: cambia a tu teclado chino.'), findsOneWidget);
+      expect(respuestas, isEmpty);
+      await tocar(tester, find.text('¿No tienes teclado chino?'));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tocar(tester, find.text('Por ahora, con fichas'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(conFichas, isTrue);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 3));
+    });
 
     testWidgets('lo que fallas vuelve a salir', (tester) async {
       final u = (await tester.runAsync(repo.unidadActual))!;
@@ -452,8 +588,8 @@ void main() {
       expect(find.text(c.gramatica.first.explicacion), findsOneWidget);
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pump(const Duration(milliseconds: 500));
-      await tester.scrollUntilVisible(find.text(PasoUnidad.palabras.detalle), -300, scrollable: find.byType(Scrollable).first);
-      await tocar(tester, find.text(PasoUnidad.palabras.detalle));
+      await tester.scrollUntilVisible(find.text(PasoUnidad.palabras.detalleEn(u)), -300, scrollable: find.byType(Scrollable).first);
+      await tocar(tester, find.text(PasoUnidad.palabras.detalleEn(u)));
       await tester.pump(const Duration(milliseconds: 500));
       expect(tester.widget<PantallaPaso>(find.byType(PantallaPaso)).paso, PasoUnidad.palabras);
       await tester.pumpWidget(const SizedBox());

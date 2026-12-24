@@ -5,11 +5,17 @@
 // con 60 de 100. Hay dos formatos:
 //   · Los niveles que ya tienen su camino usan los tamaños y tiempos del examen
 //     nuevo ([formatosNuevos]) y preguntan sus palabras y sus oraciones. HSK 1:
-//     20 de escucha y 20 de lectura. Los tipos de pregunta son nuestros:
-//       escucha → una palabra y su significado; una oración y si la traducción
-//                 es cierta; una oración y su traducción.
-//       lectura → una palabra y su significado; cómo se escribe; una oración y
-//                 su traducción; el hueco de una oración.
+//     20 de escucha y 20 de lectura; HSK 2 y 3 suman 10 de escritura. Los tipos
+//     de pregunta son nuestros:
+//       escucha   → una palabra y su significado; una oración y si la
+//                   traducción es cierta; una oración y su traducción; un texto
+//                   corto y qué dice.
+//       lectura   → una palabra y su significado; cómo se escribe; una oración
+//                   y su traducción; el hueco de una oración; un texto corto.
+//       escritura → poner en orden una oración; escribir a mano el carácter
+//                   que falta, a partir de su pinyin.
+//     El examen de hablar es aparte: aquí es una parte que no cuenta
+//     (pantalla_parte_oral.dart).
 //   · Los demás siguen con el de antes, 30 preguntas de palabras: escucha,
 //     lectura y caracteres (10 de cada una).
 //
@@ -25,17 +31,21 @@ import 'dart:math';
 
 import '../idioma.dart';
 import 'camino.dart';
+import 'frases.dart';
+import 'modelos.dart';
 import 'practica.dart';
 
 enum SeccionExamen {
   escucha,
   lectura,
-  caracteres;
+  caracteres,
+  escritura;
 
   String get nombre => switch (this) {
         SeccionExamen.escucha => tr('Escucha'),
         SeccionExamen.lectura => tr('Lectura'),
         SeccionExamen.caracteres => tr('Caracteres'),
+        SeccionExamen.escritura => tr('Escritura'),
       };
 }
 
@@ -54,10 +64,22 @@ enum ClasePregunta {
   verdad,
 
   /// Una oración con un hueco → la palabra que falta.
-  hueco;
+  hueco,
+
+  /// Un texto corto → la respuesta a una pregunta.
+  texto,
+
+  /// Las palabras de una oración → ponerlas en orden.
+  ordenar,
+
+  /// Una oración con un hueco y su pinyin → el carácter, a mano.
+  trazar;
 
   /// Las opciones van en chino.
   bool get enChino => this == escritura || this == hueco;
+
+  /// No hay opciones: se escribe ([PreguntaExamen.bien] o [PreguntaExamen.mal]).
+  bool get seEscribe => this == ordenar || this == trazar;
 }
 
 class PreguntaExamen {
@@ -69,10 +91,15 @@ class PreguntaExamen {
     required this.silabas,
     required this.pinyin,
     required this.significado,
-    required this.opciones,
-    required this.correcta,
+    this.opciones = const [],
+    this.correcta = bien,
     this.enunciado = '',
+    this.armar,
+    this.caracter = '',
   });
+
+  /// Lo que se anota al contestar una de las que se escriben.
+  static const bien = 0, mal = 1;
 
   /// Una pregunta de palabras: [p] trae la palabra y sus opciones.
   factory PreguntaExamen.dePalabra(SeccionExamen seccion, ClasePregunta clase, Palabra objetivo, List<Palabra> opciones,
@@ -94,7 +121,8 @@ class PreguntaExamen {
   final SeccionExamen seccion;
   final ClasePregunta clase;
 
-  /// Lo que se pregunta: 'palabra:好' u 'oracion:12' (nada sale dos veces).
+  /// Lo que se pregunta: 'palabra:好', 'oracion:12' o 'lectura:201:3' (nada
+  /// sale dos veces).
   final String clave;
 
   /// Lo que suena o se lee, completo.
@@ -106,19 +134,39 @@ class PreguntaExamen {
   final List<String> opciones;
   final int correcta;
 
-  /// verdad: la traducción que se propone. hueco: la oración con su hueco.
+  /// verdad: la traducción que se propone. hueco y trazar: la oración con su
+  /// hueco. texto: la pregunta.
   final String enunciado;
+
+  /// ordenar: sus fichas.
+  final ArmarFrase? armar;
+
+  /// trazar: el que falta.
+  final String caracter;
 
   bool get suena => seccion == SeccionExamen.escucha;
 }
 
 /// Cuántas preguntas y cuánto tiempo.
 class FormatoExamen {
-  const FormatoExamen({required this.escucha, required this.lectura, required this.minutos});
+  const FormatoExamen({
+    required this.escucha,
+    required this.lectura,
+    required this.minutos,
+    this.escritura = 0,
+    this.textosOidos = 0,
+    this.textosLeidos = 0,
+  });
 
-  final int escucha, lectura, minutos;
+  final int escucha, lectura, escritura, minutos;
 
-  int get total => escucha + lectura;
+  /// Cuántos textos cortos, con [preguntasPorTexto] cada uno, hay dentro de la
+  /// escucha y de la lectura.
+  final int textosOidos, textosLeidos;
+
+  static const preguntasPorTexto = 2;
+
+  int get total => escucha + lectura + escritura;
 }
 
 class Examen {
@@ -132,6 +180,8 @@ class Examen {
   /// El examen nuevo, por nivel (los que ya tienen su camino).
   static const formatosNuevos = {
     1: FormatoExamen(escucha: 20, lectura: 20, minutos: 32),
+    2: FormatoExamen(escucha: 25, lectura: 25, escritura: 10, textosOidos: 2, textosLeidos: 3, minutos: 55),
+    3: FormatoExamen(escucha: 30, lectura: 30, escritura: 10, textosOidos: 3, textosLeidos: 4, minutos: 78),
   };
 
   static int preguntasDe(int nivel) => formatosNuevos[nivel]?.total ?? porSeccion * 3;
@@ -163,11 +213,13 @@ class Examen {
     ];
   }
 
-  /// El simulacro del examen nuevo, con las [palabras] y [oraciones] del camino
-  /// de ese nivel. De cada sección, un cuarto son palabras; lo demás, oraciones
-  /// (y en lectura, otro cuarto de caracteres).
+  /// El simulacro del examen nuevo, con las [palabras], [oraciones] y [textos]
+  /// del camino de ese nivel, y los caracteres que ya se escriben a mano
+  /// ([aMano]). De cada sección, quitando los textos, un cuarto son palabras;
+  /// lo demás, oraciones (y en lectura, otro cuarto de caracteres).
   static List<PreguntaExamen> simulacroNuevo(
-      FormatoExamen formato, List<Palabra> palabras, List<OracionCamino> oraciones, Random azar) {
+      FormatoExamen formato, List<Palabra> palabras, List<OracionCamino> oraciones, Random azar,
+      {List<LecturaCamino> textos = const [], Set<String> aMano = const {}}) {
     final preguntables = [for (final p in palabras) if (!p.esParticula) p];
     final tomarPalabras = _SinRepetir<Palabra>(azar, (p) => p.id);
     // Dos oraciones iguales (你好！) cuentan como una.
@@ -182,22 +234,94 @@ class Examen {
         PreguntaCamino.armar(tipo, p, [...palabras]..shuffle(azar), azar).opciones,
         breve: true);
 
+    final tomarTextos = _SinRepetir<LecturaCamino>(azar, (l) => l.unidad);
+    List<PreguntaExamen> deTextos(SeccionExamen s, int cuantos) => [
+          for (final l in tomarTextos(textos, cuantos))
+            for (final p in l.preguntas.take(FormatoExamen.preguntasPorTexto)) _texto(s, l, p, azar),
+        ];
+    final oidos = deTextos(SeccionExamen.escucha, formato.textosOidos);
+    final leidos = deTextos(SeccionExamen.lectura, formato.textosLeidos);
+
     // Escucha: un cuarto de palabras, un cuarto de «¿es cierto?» y la mitad de
     // traducciones.
-    final cuartoE = formato.escucha ~/ 4;
-    final cuartoL = formato.lectura ~/ 4;
+    final sueltasE = formato.escucha - oidos.length, cuartoE = sueltasE ~/ 4;
+    final sueltasL = formato.lectura - leidos.length, cuartoL = sueltasL ~/ 4;
     return [
       for (final p in tomarPalabras([for (final p in preguntables) if (p.audio) p], cuartoE))
         dePalabra(SeccionExamen.escucha, TipoPregunta.oir, p),
       for (final o in tomarOraciones(largas, cuartoE)) _verdad(o, oraciones, azar),
-      for (final o in tomarOraciones(largas, formato.escucha - 2 * cuartoE))
+      for (final o in tomarOraciones(largas, sueltasE - 2 * cuartoE))
         _traduccion(SeccionExamen.escucha, o, oraciones, azar),
+      ...oidos,
       for (final p in tomarPalabras(preguntables, cuartoL)) dePalabra(SeccionExamen.lectura, TipoPregunta.leer, p),
       for (final p in tomarPalabras(preguntables, cuartoL)) dePalabra(SeccionExamen.lectura, TipoPregunta.escoger, p),
       for (final o in tomarOraciones(largas, cuartoL)) _traduccion(SeccionExamen.lectura, o, oraciones, azar),
-      ..._huecos(tomarOraciones, largas, palabras, azar).take(formato.lectura - 3 * cuartoL),
+      ..._huecos(tomarOraciones, largas, palabras, azar).take(sueltasL - 3 * cuartoL),
+      ...leidos,
+      for (final o in tomarOraciones([for (final o in largas) if (o.palabras.length >= 4) o], formato.escritura ~/ 2))
+        _ordenar(o, azar),
+      ..._trazar(tomarOraciones, largas, aMano, azar).take(formato.escritura - formato.escritura ~/ 2),
     ];
   }
+
+  static PreguntaExamen _texto(SeccionExamen seccion, LecturaCamino l, PreguntaComprension p, Random azar) {
+    final q = LecturaCamino.revuelta(p, azar);
+    return PreguntaExamen(
+      seccion: seccion,
+      clase: ClasePregunta.texto,
+      clave: 'lectura:${l.unidad}:${p.id}',
+      chino: l.chino,
+      silabas: l.silabas,
+      pinyin: l.pinyin,
+      significado: l.traduccion,
+      enunciado: q.pregunta,
+      opciones: q.opciones,
+      correcta: q.correcta,
+    );
+  }
+
+  static PreguntaExamen _ordenar(OracionCamino o, Random azar) => PreguntaExamen(
+        seccion: SeccionExamen.escritura,
+        clase: ClasePregunta.ordenar,
+        clave: 'oracion:${o.id}',
+        chino: o.chino,
+        silabas: o.silabas,
+        pinyin: o.pinyin,
+        significado: o.traduccion,
+        armar: ArmarFrase.armar(o, const [], azar, sobrantes: 0),
+      );
+
+  /// Oraciones a las que les falta un carácter de los que se escriben a mano
+  /// ([aMano]), cada uno una vez.
+  static Iterable<PreguntaExamen> _trazar(
+      _SinRepetir<OracionCamino> tomar, List<OracionCamino> oraciones, Set<String> aMano, Random azar) sync* {
+    final usados = <String>{};
+    for (final o in tomar(oraciones, oraciones.length)) {
+      final caben = [
+        for (var i = 0; i < o.chino.length; i++)
+          if (aMano.contains(o.chino[i]) && !usados.contains(o.chino[i]) && o.chino[i].allMatches(o.chino).length == 1) i,
+      ];
+      if (caben.isEmpty) continue;
+      final i = caben[azar.nextInt(caben.length)];
+      usados.add(o.chino[i]);
+      yield PreguntaExamen(
+        seccion: SeccionExamen.escritura,
+        clase: ClasePregunta.trazar,
+        clave: 'oracion:${o.id}',
+        chino: o.chino,
+        silabas: o.silabas,
+        pinyin: o.pinyin,
+        significado: o.traduccion,
+        enunciado: '${o.chino.substring(0, i)}（${o.silabas[i]}）${o.chino.substring(i + 1)}',
+        caracter: o.chino[i],
+      );
+    }
+  }
+
+  /// Un dibujo a mano está bien si el carácter que se pedía queda entre los
+  /// tres más parecidos ([Reconocedor.buscar]): no se castiga la letra, y los
+  /// casi iguales (未, 末) se dan por buenos.
+  static const parecidosQueValen = 3;
 
   /// Para comparar traducciones: sin signos ni mayúsculas.
   static String _simple(String texto) => texto.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N} ]', unicode: true), '').trim();

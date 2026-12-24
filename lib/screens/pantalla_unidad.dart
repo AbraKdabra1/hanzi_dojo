@@ -122,11 +122,11 @@ class _PantallaUnidadState extends State<PantallaUnidad> {
               ),
             TarjetaFilas(
               filas: [
-                for (final p in PasoUnidad.values)
+                for (final p in u.susPasos)
                   FilaLista(
                     hanzi: p.hanzi,
                     titulo: p.nombre,
-                    detalle: p.detalle,
+                    detalle: p.detalleEn(u),
                     sigue: !u.abierta && p == u.siguiente,
                     hecho: u.hecho(p),
                     onTap: () => _paso(p),

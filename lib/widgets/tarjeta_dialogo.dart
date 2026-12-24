@@ -102,13 +102,13 @@ class _TarjetaDialogoState extends State<TarjetaDialogo> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _Interruptor(
+                    InterruptorTexto(
                       texto: tr('Pinyin'),
                       activo: _conPinyin,
                       onCambio: (si) => setState(() => _conPinyin = si),
                     ),
                     const SizedBox(width: 10),
-                    _Interruptor(
+                    InterruptorTexto(
                       texto: tr('Traducción'),
                       activo: _conTraduccion,
                       onCambio: (si) => setState(() => _conTraduccion = si),
@@ -377,7 +377,7 @@ class _Globo extends StatelessWidget {
         child: Column(
           crossAxisAlignment: aLaIzquierda ? CrossAxisAlignment.start : CrossAxisAlignment.end,
           children: [
-            if (conNombre)
+            if (conNombre && linea.quien.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(6, 10, 6, 3),
                 child: Text('${linea.quien} · ${linea.quienPinyin}', style: TextStyle(fontSize: 12.5, color: c.suave)),
@@ -419,8 +419,9 @@ class _Globo extends StatelessWidget {
   }
 }
 
-class _Interruptor extends StatelessWidget {
-  const _Interruptor({required this.texto, required this.activo, required this.onCambio});
+/// Un botón para ver u ocultar algo (pinyin, traducción).
+class InterruptorTexto extends StatelessWidget {
+  const InterruptorTexto({super.key, required this.texto, required this.activo, required this.onCambio});
 
   final String texto;
   final bool activo;

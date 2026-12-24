@@ -55,6 +55,7 @@ import 'package:hanzi_dojo/screens/pantalla_lectura.dart';
 import 'package:hanzi_dojo/screens/pantalla_libro.dart';
 import 'package:hanzi_dojo/screens/pantalla_logros.dart';
 import 'package:hanzi_dojo/screens/pantalla_pares.dart';
+import 'package:hanzi_dojo/screens/pantalla_parte_oral.dart';
 import 'package:hanzi_dojo/screens/pantalla_paso.dart';
 import 'package:hanzi_dojo/screens/pantalla_pinyin.dart';
 import 'package:hanzi_dojo/screens/pantalla_practica.dart';
@@ -62,6 +63,7 @@ import 'package:hanzi_dojo/screens/pantalla_radicales.dart';
 import 'package:hanzi_dojo/screens/pantalla_resumen_beta.dart';
 import 'package:hanzi_dojo/screens/pantalla_seleccion.dart';
 import 'package:hanzi_dojo/screens/pantalla_sesion.dart';
+import 'package:hanzi_dojo/screens/pantalla_teclado.dart';
 import 'package:hanzi_dojo/screens/pantalla_tonos.dart';
 import 'package:hanzi_dojo/screens/pantalla_tu_tono.dart';
 import 'package:hanzi_dojo/screens/pantalla_unidad.dart';
@@ -344,6 +346,37 @@ void main() {
     await capturar(tester, '01f_paso_palabras', paso(PasoUnidad.palabras), accion: (t) => _avanzarHasta(t, TarjetaPregunta));
     await capturar(tester, '01g_paso_armar', paso(PasoUnidad.armar));
     await capturar(tester, '01h_paso_decir', paso(PasoUnidad.decir));
+    final deDos = camino.unidades.firstWhere((u) => u.id == 205);
+    PantallaPaso pasoDeDos(PasoUnidad p) => PantallaPaso(unidad: deDos, paso: p);
+    await capturar(tester, '01i_unidad_hsk2', PantallaUnidad(unidad: deDos));
+    await capturar(tester, '01j_paso_leer', pasoDeDos(PasoUnidad.leer), accion: (t) async {
+      await t.tap(find.byType(InkWell).at(1));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    await capturar(tester, '01k_paso_leer_pregunta', pasoDeDos(PasoUnidad.leer), accion: (t) async {
+      await t.tap(find.text('Ya lo leí'));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    await capturar(tester, '01l_teclado', const PantallaTeclado());
+    await capturar(tester, '01m_teclado_mal', const PantallaTeclado(), accion: (t) async {
+      await t.enterText(find.byType(TextField), '我们不是');
+      await t.pump();
+      await t.tap(find.text('Comprobar'));
+      await t.pump(const Duration(milliseconds: 400));
+    });
+    Future<void> hastaPregunta(WidgetTester t, int n) async {
+      for (var i = 1; i < n; i++) {
+        await t.tap(find.text('No lo sé'));
+        await t.pump();
+      }
+      await t.pump(const Duration(milliseconds: 400));
+    }
+
+    await capturar(tester, '01n_examen_texto', const PantallaExamen.simulacro(nivel: 2), accion: (t) => hastaPregunta(t, 45));
+    await capturar(tester, '01o_examen_ordenar', const PantallaExamen.simulacro(nivel: 2), accion: (t) => hastaPregunta(t, 51));
+    await capturar(tester, '01p_examen_trazar', const PantallaExamen.simulacro(nivel: 2), accion: (t) => hastaPregunta(t, 56));
+    await capturar(tester, '01q_examen_resultado', const PantallaExamen.simulacro(nivel: 2), accion: (t) => hastaPregunta(t, 61));
+    await capturar(tester, '01r_parte_oral', const PantallaParteOral(nivel: 2));
     await tester.runAsync(() async {
       await base.db.delete('progreso_palabras');
       await base.db.delete('progreso_unidades');

@@ -181,11 +181,11 @@ class _PestanaCaminoState extends State<PestanaCamino> {
                     ? EstadoFlor.abierta
                     : (u.id == actual?.id || u.aMedias ? EstadoFlor.boton : EstadoFlor.cerrada),
             toca: u.id == actual?.id,
-            avance: u.abierta ? null : u.hechos / PasoUnidad.values.length,
+            avance: u.abierta ? null : u.hechos / u.susPasos.length,
             detalle: u.olvidandose
                 ? tr('Repásala')
                 : (u.id == actual?.id || u.aMedias
-                    ? tr('{0} de {1} pasos', [u.hechos, PasoUnidad.values.length])
+                    ? tr('{0} de {1} pasos', [u.hechos, u.susPasos.length])
                     : null),
             onTap: () => _ir<void>(PantallaUnidad(unidad: u)),
           ),
