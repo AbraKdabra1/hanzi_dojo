@@ -72,6 +72,9 @@ El mismo enlace en Chrome, Edge o Safari. Se puede escribir con el mouse.
       carácter y qué trazo.
 - [ ] **Si hablas chino**: los diálogos y las explicaciones de gramática. ¿Algo
       suena raro? Toca la bandera 🚩 de esa pantalla.
+- [ ] **Repasar → Tu tono**: grábate y dinos si la curva se parece a cómo
+      hablaste, y qué teléfono usas. Hasta ahora solo se ha probado con
+      grabaciones.
 - [ ] **Al día siguiente**, los repasos que te pida.
 - [ ] **Repasar**: un ejercicio de tonos y uno de escucha.
 - [ ] **Leer**: un capítulo con 🎧 y cambia la velocidad en la barra de abajo.
@@ -114,6 +117,9 @@ GitHub cuál es la versión más reciente. Ver [privacidad.md](privacidad.md).
 
 ## Lo que ya sabemos
 
+- **El chino nuevo no lo ha revisado un hablante nativo**: los diálogos, los
+  textos y la gramática de las unidades pueden tener frases raras. Si ves una,
+  toca la bandera de esa pantalla.
 - **iPhone (versión web):** puede que las pronunciaciones no suenen. Lo
   estamos revisando; si a ti sí te suenan, ¡dinos!
 - **iPhone (versión web):** no hay recordatorio diario ni carácter del día (el

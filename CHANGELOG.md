@@ -5,6 +5,15 @@ notas de cada versión (la sección `## X.Y.Z`).
 
 ## 4.0.0
 
+**Si vienes de la 2.1, esto es lo que cambia.** La app ya no es solo para escribir: enseña chino completo, de cero a HSK 6. Se instala encima y conserva tu progreso; por si acaso, antes guarda un respaldo en Ajustes → Exportar progreso.
+
+- **El camino**: 266 unidades en una rama de ciruelo. En cada una se oye un diálogo, se aprenden sus palabras, se arman oraciones, se habla y se escribe.
+- **«Continuar»**: un solo botón que ya sabe qué te toca, con los repasos de hoy primero.
+- **Pantallas más tranquilas**: menos colores y caracteres en vez de emojis.
+- **Tu tono**, en Repasar: grábate y mira la curva de tu voz junto a la correcta. Tu voz no sale del teléfono. La primera vez pide permiso para usar el micrófono.
+
+**Lo que falta por comprobar.** Un hablante nativo todavía no revisa los diálogos, los textos ni la gramática nuevos: si algo suena raro, repórtalo con la bandera de esa pantalla. «Tu tono» se probó con grabaciones, no con teléfonos de verdad.
+
 **HSK 6, y después lo que a ti te interesa.** 72 unidades más, con las palabras y los 50 puntos de gramática que el examen nuevo agrega en ese nivel, y otras estructuras del chino escrito que ese nivel ya usa. El camino queda completo de HSK 1 a 6: 266 unidades y 5,400 palabras. De ahí en adelante se abre en temas.
 
 - **HSK 7-9, por temas**: los 29 temas del examen nuevo, de la comida a la inteligencia artificial, con dos textos cortos de hoy cada uno. Traen pinyin, voz, traducción, tres preguntas y sus palabras de HSK 7-9, que se pueden practicar al terminar. Sin orden: se empieza por donde se quiera, desde el final del camino o desde Leer. Son una puerta de entrada, no el nivel completo: sus textos usan unas 490 de las 5,600 palabras de HSK 7-9.
