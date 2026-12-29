@@ -250,21 +250,23 @@ void main() {
   });
 
   group('Pantallas', () {
-    Future<void> esperar(WidgetTester tester) async {
-      for (var i = 0; i < 5; i++) {
+    /// Deja que se lean los datos. Con [hasta], sigue esperando a que aparezca:
+    /// en una computadora ocupada, las consultas tardan más.
+    Future<void> esperar(WidgetTester tester, {Finder? hasta}) async {
+      for (var i = 0; i < 5 || (i < 200 && hasta != null && hasta.evaluate().isEmpty); i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
         await tester.pump(const Duration(milliseconds: 200));
       }
     }
 
-    Future<void> mostrar(WidgetTester tester, Widget pantalla) async {
+    Future<void> mostrar(WidgetTester tester, Widget pantalla, {Finder? hasta}) async {
       // Un teléfono chico (360 × 640 dp): nada debe salirse.
       tester.view.physicalSize = const Size(1080, 1920);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (llamada) async => null);
       await tester.pumpWidget(DatosApp(repo: repo, child: MaterialApp(home: pantalla)));
-      await esperar(tester);
+      await esperar(tester, hasta: hasta);
     }
 
     testWidgets('la lista muestra las frases por situación y se puede filtrar', (tester) async {
@@ -330,7 +332,7 @@ void main() {
     });
 
     testWidgets('Practicar empieza con las frases esenciales', (tester) async {
-      await mostrar(tester, const PantallaPractica());
+      await mostrar(tester, const PantallaPractica(), hasta: find.text('0 / $_enArchivo'));
       expect(find.text('Frases esenciales'), findsOneWidget);
       expect(find.text('0 / $_enArchivo'), findsOneWidget);
     });
