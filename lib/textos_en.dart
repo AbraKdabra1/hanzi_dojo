@@ -719,8 +719,6 @@ const textosEn = <String, String>{
       'Show',
   'En la lista oficial: {0}':
       'In the official list: {0}',
-  'No hay grabación de esto y tu teléfono no tiene voz en chino. Puedes instalar una en Ajustes del teléfono › Texto a voz.':
-      'There\'s no recording of this and your phone has no Chinese voice. You can install one in your phone\'s Settings › Text-to-speech.',
   'Escuchar pronunciación (mantén presionado para oírla lento)':
       'Listen to the pronunciation (press and hold to hear it slowly)',
   'Regresar':
@@ -1163,12 +1161,6 @@ const textosEn = <String, String>{
   'Novedades':
       'What\'s new',
   // Beta 3: voz del teléfono al leer
-  'Leer con la voz del teléfono':
-      'Read with the phone\'s voice',
-  'En Leer, los párrafos suenan de corrido con la voz en chino de tu teléfono (más natural). Apágalo para oír las grabaciones de hablantes nativos.':
-      'In Read, paragraphs play smoothly with your phone\'s Chinese voice (more natural). Turn it off to hear the native speaker recordings.',
-  'Tu teléfono no tiene voz en chino, así que Leer usa las grabaciones de hablantes nativos. Si instalas una (Ajustes del teléfono › Texto a voz), se usará aquí.':
-      'Your phone has no Chinese voice, so Read uses the native speaker recordings. If you install one (phone Settings › Text-to-speech), it will be used here.',
   // Beta 3: Chino desde cero
   '¿Qué es un hanzi?':
       'What is a hanzi?',
@@ -2147,4 +2139,54 @@ const textosEn = <String, String>{
       'Install',
   'Reintentar':
       'Try again',
+  'No hay grabación de esto y no sonó ninguna voz en chino. Puedes elegir otra en Ajustes › Voz.':
+      'There is no recording of this and no Chinese voice played. You can choose another one in Settings › Voice.',
+  'Tu teléfono no dejó abrir esa pantalla.':
+      'Your phone didn\'t allow opening that screen.',
+  'La voz de tu teléfono y, si no suena, las grabaciones.':
+      'Your phone\'s voice and, if it doesn\'t play, the recordings.',
+  'La que esté elegida en los ajustes del teléfono.':
+      'The one chosen in your phone\'s settings.',
+  'La que está elegida en los ajustes del teléfono: {0}.':
+      'The one chosen in your phone\'s settings: {0}.',
+  'Está instalada.':
+      'It is installed.',
+  'No está instalada.':
+      'It is not installed.',
+  'Hablantes nativos, palabra por palabra.':
+      'Native speakers, word by word.',
+  'Probando…':
+      'Testing…',
+  'Sonó la voz del teléfono. Si no la oíste, sube el volumen o elige otra.':
+      'The phone\'s voice played. If you didn\'t hear it, turn up the volume or choose another one.',
+  'Sonó la voz de {0}. Si no la oíste, sube el volumen o elige otra.':
+      'The {0} voice played. If you didn\'t hear it, turn up the volume or choose another one.',
+  'Es una app aparte: «Speech Recognition & Synthesis», de Google. Instálala, baja la voz en chino en los ajustes de voz y toca Probar. En algunos teléfonos Huawei puede no funcionar. Mientras tanto suenan las grabaciones.':
+      'It is a separate app: “Speech Recognition & Synthesis”, by Google. Install it, download the Chinese voice in the voice settings and tap Test. It may not work on some Huawei phones. Meanwhile, the recordings play.',
+  'Tu teléfono no tiene ninguna voz instalada. Suenan las grabaciones.':
+      'Your phone has no voice installed. The recordings play instead.',
+  'Esa voz no habla chino. Quizá puedas bajar el chino en los ajustes de voz. Mientras tanto suenan las grabaciones.':
+      'That voice doesn\'t speak Chinese. You may be able to download Chinese in the voice settings. Meanwhile, the recordings play.',
+  'Esa voz no sonó, así que suenan las grabaciones. Toca Probar para intentarlo otra vez.':
+      'That voice didn\'t play, so the recordings play instead. Tap Test to try again.',
+  'La voz del teléfono no contesta, así que suenan las grabaciones. Cierra la app y ábrela para intentarlo otra vez.':
+      'The phone\'s voice isn\'t responding, so the recordings play instead. Close the app and open it to try again.',
+  'Voz':
+      'Voice',
+  'Quién lee las oraciones. Casi todas las palabras sueltas suenan con hablantes nativos.':
+      'Who reads the sentences. Almost all single words play with native speakers.',
+  'Voz del navegador':
+      'Browser voice',
+  'Voz del teléfono':
+      'Phone voice',
+  'Voz de Google':
+      'Google voice',
+  'Solo las grabaciones':
+      'Recordings only',
+  'Probar':
+      'Test',
+  'Ver en Google Play':
+      'View on Google Play',
+  'Ajustes de voz':
+      'Voice settings',
 };

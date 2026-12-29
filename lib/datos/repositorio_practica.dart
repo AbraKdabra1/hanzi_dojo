@@ -11,6 +11,7 @@
 
 import 'package:sqflite/sqflite.dart';
 
+import '../helpers/motor_voz.dart' show FuenteVoz;
 import 'modelos.dart' show Progreso;
 import 'practica.dart';
 import 'repaso.dart';
@@ -298,11 +299,33 @@ extension PracticaRepositorio on Repositorio {
 
   Future<void> guardarVozLenta(bool lenta) => base.guardarAjuste('voz_lenta', lenta ? '1' : '0');
 
-  /// Leer en voz alta con la voz del teléfono cuando tenga chino (por
-  /// defecto sí; ver Voz.leerConVozDelTelefono).
-  Future<bool> vozTelefonoAlLeer() async => await base.leerAjuste('voz_telefono_lectura') != '0';
+  /// Quién lee las oraciones (Ajustes › Voz).
+  Future<FuenteVoz> fuenteVoz() async {
+    final elegida = await base.leerAjuste('voz_fuente');
+    // Hasta la 4.0.0-beta.2 solo se podía apagar la voz del teléfono al leer.
+    if (elegida == null && await base.leerAjuste('voz_telefono_lectura') == '0') return FuenteVoz.grabaciones;
+    return FuenteVoz.desdeTexto(elegida);
+  }
 
-  Future<void> guardarVozTelefonoAlLeer(bool si) => base.guardarAjuste('voz_telefono_lectura', si ? '1' : '0');
+  Future<void> guardarFuenteVoz(FuenteVoz fuente) => base.guardarAjuste('voz_fuente', fuente.name);
+
+  /// Voces del teléfono que no sonaron (ver MotorVoz.mudos): cuándo se anotó
+  /// (segundos) y una por línea. El '-' es la del sistema en iPhone y en la web,
+  /// que no tiene nombre. A la semana se les da otra oportunidad: pudo ser el
+  /// internet, o ya se bajó el chino.
+  Future<Set<String>> vocesMudas({DateTime? ahora}) async {
+    final [cuando, ...voces] = (await base.leerAjuste('voz_muda') ?? '').split('\n');
+    final desde = DateTime.fromMillisecondsSinceEpoch((int.tryParse(cuando) ?? 0) * 1000);
+    if ((ahora ?? DateTime.now()).difference(desde) > const Duration(days: 7)) return {};
+    return {for (final v in voces) v == '-' ? '' : v};
+  }
+
+  Future<void> guardarVocesMudas(Set<String> mudas) => base.guardarAjuste(
+      'voz_muda',
+      [
+        DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        for (final v in mudas) v.isEmpty ? '-' : v,
+      ].join('\n'));
 }
 
 /// Avance del vocabulario en un nivel.

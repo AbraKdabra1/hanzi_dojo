@@ -44,7 +44,7 @@ avisarte de versiones nuevas.
 | Ejemplos | 1 o 2 oraciones por carácter con pinyin y traducción al español. |
 | Leer | Libros graduados por nivel HSK con pinyin encima de cada carácter (se puede ocultar), traducción por párrafo, voz y nombres propios subrayados. Toca un carácter para ver su ficha, practicar su escritura o mandar la palabra completa al repaso de vocabulario. 🎧 lee el capítulo entero en voz alta resaltando lo que suena: con la voz en chino del teléfono si la tiene (de corrido, más natural) o con las grabaciones; con pausa y velocidad de 0.6× a 1.5×. Al final de cada capítulo, tres preguntas de comprensión. Marca los capítulos que terminas. |
 | Mis libros | Agrega tus propios textos: TXT (UTF-8, UTF-16 o GBK), EPUB sin DRM o texto pegado. La app los parte en capítulos, calcula el pinyin y estima su nivel HSK. Se quedan solo en el teléfono (no van en el respaldo). Los caracteres tradicionales se consultan como simplificados. |
-| Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. En oraciones largas usa la voz del teléfono si la tiene. |
+| Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. En oraciones largas usa la voz del teléfono si habla chino, y si no suena vuelve a las grabaciones. En Ajustes → Voz se elige cuál: automática, la del teléfono, la de Google (si está instalada) o solo las grabaciones. |
 | Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~12,100 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
 | Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
 | Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte de oído. |
@@ -329,6 +329,7 @@ lib/
 │   ├── tono_voz.dart             De tu voz a su curva de tono
 │   ├── juez_tono.dart            A qué tono se parece esa curva
 │   ├── pinyin_entrada.dart       Lee el pinyin que escribes (números, acentos, sin tono)
+│   ├── motor_voz.dart            Qué voz del teléfono lee el chino y si de verdad suena
 │   ├── habito.dart               Recordatorio, widget y compartir (canal con Android)
 │   ├── reconocedor.dart          Buscar dibujando: qué caracteres se parecen a lo que dibujaste
 │   ├── sensaciones.dart          Vibración y sonido de pincel
@@ -344,6 +345,7 @@ lib/
 │   ├── tarjeta_escribir.dart, tarjeta_palabra.dart, tarjeta_frase.dart
 │   │                             Las tarjetas de estudio (en «Continuar» y en la práctica)
 │   ├── texto_lectura.dart        Párrafo con pinyin encima y ficha del carácter tocado
+│   ├── ajuste_voz.dart           Ajustes › Voz: elegir quién lee las oraciones y probarlo
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
 │   ├── grabador.dart             El botón de grabar: se detiene solo cuando te callas
 │   ├── grafica_tono.dart         Tu tono dibujado sobre el nativo

@@ -18,6 +18,7 @@ import 'package:flutter/services.dart';
 import '../datos/registro_errores.dart';
 import '../datos/reporte.dart';
 import '../helpers/archivos.dart';
+import '../helpers/motor_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_vidrio.dart';
@@ -83,7 +84,7 @@ class _PantallaReporteState extends State<PantallaReporte> {
         donde: _tipo == TipoReporte.contenido ? _donde.text.trim() : '',
         queEstaMal: _tipo == TipoReporte.contenido ? _queEstaMal : '',
         propuesta: _tipo == TipoReporte.contenido ? _propuesta.text : '',
-        dispositivo: _adjuntarDispositivo ? _info.toString() : '',
+        dispositivo: _adjuntarDispositivo ? '$_info · ${MotorVoz.resumen}' : '',
         errores: _tipo == TipoReporte.error && _adjuntarErrores ? _errores : const [],
       );
 
@@ -189,7 +190,7 @@ class _PantallaReporteState extends State<PantallaReporte> {
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     title: Text(tr('Adjuntar versión de la app y modelo del teléfono')),
-                    subtitle: Text(_info.toString(), style: const TextStyle(fontSize: 11.5)),
+                    subtitle: Text('$_info · ${MotorVoz.resumen}', style: const TextStyle(fontSize: 11.5)),
                     value: _adjuntarDispositivo,
                     onChanged: (v) => setState(() => _adjuntarDispositivo = v),
                   ),

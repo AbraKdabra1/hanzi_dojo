@@ -6,16 +6,19 @@
 //      datos/audio.dart). Funcionan en cualquier teléfono, sin internet.
 //   2. La voz del teléfono (texto a voz, zh-CN). Suena más natural en
 //      oraciones largas, pero muchos teléfonos no la tienen (p. ej. los Huawei
-//      sin Google) o falla.
+//      sin Google) o falla. Cuál se usa se elige en Ajustes › Voz (ver
+//      helpers/motor_voz.dart).
 //
 // Regla: caracteres y palabras → grabaciones. Oraciones → voz del teléfono si
-// funciona; si no, grabaciones palabra por palabra. Si no hay ninguna de las
-// dos, el botón lo dice en vez de quedarse callado.
+// funciona; si no, grabaciones palabra por palabra. Que el teléfono acepte la
+// frase no basta: si no empieza a hablar, o termina en un instante, suenan las
+// grabaciones. Si no hay ninguna de las dos, el botón lo dice en vez de
+// quedarse callado.
 //
-// Leer en voz alta (Leer, párrafo por párrafo): con la voz del teléfono si
-// tiene chino y [Voz.leerConVozDelTelefono] está activo (Ajustes; suena
-// natural, de corrido), resaltando lo que dice si el motor lo informa; si no,
-// con las grabaciones. Pausa, velocidad y detener funcionan con las dos.
+// Leer en voz alta (Leer, párrafo por párrafo): igual, con la voz del teléfono
+// si la hay (suena natural, de corrido), resaltando lo que dice si el motor lo
+// informa; si no, con las grabaciones. Pausa, velocidad y detener funcionan con
+// las dos.
 //
 // Velocidad: Voz.velocidad (1.0 normal; 0.75 con «Voz lenta» en Ajustes). Los
 // ejercicios tienen además un botón 慢 para repetir algo más despacio, y Leer
@@ -45,12 +48,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../datos/audio.dart';
 import '../datos/registro_errores.dart';
 import '../helpers/grabaciones.dart';
+import '../helpers/motor_voz.dart';
 import '../plataforma/reproductor.dart';
 import '../tema.dart';
 import '../idioma.dart';
@@ -61,13 +64,8 @@ enum ResultadoVoz { grabacion, vozDelTelefono, sinSonido }
 class Voz {
   Voz._();
 
-  static final FlutterTts _tts = FlutterTts();
   static AudioPlayer? _reproductor;
   static Future<(Set<String>, Set<String>)>? _listas;
-  static Future<bool>? _ttsChino;
-
-  /// La voz del teléfono avisó un error: en esta sesión ya no se usa.
-  static bool _ttsFallo = false;
 
   /// Cada toque nuevo interrumpe al anterior.
   static int _turno = 0;
@@ -82,13 +80,6 @@ class Voz {
   /// computadora no hay reproductor de audio).
   static bool desactivada = false;
 
-  /// Velocidad y tono a los que quedó configurada la voz del teléfono.
-  static double _velocidadTts = 1.0, _tonoTts = 1.0;
-
-  /// Leer en voz alta con la voz del teléfono cuando tenga chino (Ajustes ›
-  /// Práctica con audio). Si es false, o si no tiene, con las grabaciones.
-  static bool leerConVozDelTelefono = true;
-
   // Estado de la lectura con la voz del teléfono (ver _leerConTelefono).
   static bool _leyendoConTelefono = false;
   static bool _telefonoPausado = false;
@@ -97,8 +88,15 @@ class Voz {
   static Completer<void>? _finFrase;
   static DateTime _inicioFrase = DateTime(2000);
 
-  /// El motor avisó que empezó a hablar la frase actual.
-  static bool _arrancoFrase = false;
+  /// Se completa cuando el motor avisa que empezó a hablar la frase actual.
+  static Completer<void> _arranque = Completer<void>();
+
+  /// El motor avisó un error con la frase actual.
+  static bool _errorFrase = false;
+
+  /// Cuándo avisó que empezaba y cuánto duró (null si no ha avisado).
+  static DateTime? _inicioSonido;
+  static Duration? _duracionFrase;
 
   /// La voz del teléfono no avisa cuándo empieza ni cuándo termina (pasa en
   /// algunos motores y en el simulador de iPhone): sin esos avisos no se
@@ -110,6 +108,15 @@ class Voz {
   /// teléfono se quedó callada.
   static const _silencioDeMasMs = 2500;
 
+  /// Lo que se espera a que la voz del teléfono empiece a hablar.
+  @visibleForTesting
+  static var esperaArranque = const Duration(milliseconds: 2500);
+
+  /// Lo que tarda por lo menos un carácter dicho de verdad (lo normal son unos
+  /// 250 ms). Un motor sin la voz en chino descargada «termina» al instante,
+  /// sin haber dicho nada.
+  static const _minimoPorCaracterMs = 60;
+
   /// Solo para las pruebas automáticas: en vez de sonar, recibe las
   /// grabaciones que tocarían.
   @visibleForTesting
@@ -118,14 +125,9 @@ class Voz {
   /// Solo para las pruebas automáticas: como recién abierta la app.
   @visibleForTesting
   static void olvidarVozDelTelefono() {
-    _ttsChino = null;
-    _ttsFallo = false;
+    MotorVoz.reiniciar();
     _lecturaSinAvisos = false;
   }
-
-  /// Velocidad normal de la voz del teléfono con este motor (Android y iOS
-  /// cuentan distinto; 0.42 se oye un poco más lento que lo normal).
-  static const _tasaTts = 0.42;
 
   static AudioPlayer get _audio => _reproductor ??= AudioPlayer();
 
@@ -158,52 +160,99 @@ class Voz {
         return (palabras, silabas);
       }();
 
-  /// ¿El teléfono tiene voz en chino que funcione? (Ajustes lo muestra.)
-  static Future<bool> hayVozChina() => desactivada ? Future.value(false) : _hayVozChina();
+  /// Elige quién lee las oraciones (Ajustes › Voz).
+  static void elegir(FuenteVoz fuente) {
+    MotorVoz.fuente = fuente;
+    _lecturaSinAvisos = false;
+  }
 
-  static void _terminoFrase() {
+  /// Cómo está la voz elegida en Ajustes › Voz.
+  static Future<EstadoVoz> estado() => desactivada ? Future.value(EstadoVoz.lista) : MotorVoz.revisar();
+
+  static void _terminoFrase({bool cancelada = false}) {
     final fin = _finFrase;
     // El aviso de que se detuvo la frase ANTERIOR puede llegar tarde, cuando
     // la nueva ya empezó: lo que llega en los primeros instantes se ignora
-    // (ninguna frase de verdad dura tan poco).
-    if (DateTime.now().difference(_inicioFrase) < const Duration(milliseconds: 180)) return;
-    if (fin != null && !fin.isCompleted) fin.complete();
+    // (en la web no se distingue de haber terminado).
+    if ((cancelada || kIsWeb) && DateTime.now().difference(_inicioFrase) < const Duration(milliseconds: 180)) return;
+    if (fin != null && !fin.isCompleted) {
+      _duracionFrase = DateTime.now().difference(_inicioSonido ?? _inicioFrase);
+      fin.complete();
+    }
   }
 
-  static Future<bool> _hayVozChina() async {
-    if (_ttsFallo) return false;
-    return _ttsChino ??= () async {
-      try {
-        _tts.setErrorHandler((mensaje) {
-          _ttsFallo = true;
-          debugPrint('Voz del teléfono: $mensaje');
-          final fin = _finFrase;
-          if (fin != null && !fin.isCompleted) fin.complete();
-        });
-        _tts.setCompletionHandler(_terminoFrase);
-        _tts.setCancelHandler(_terminoFrase);
-        _tts.setStartHandler(() => _arrancoFrase = true);
-        final disponible = await _tts.isLanguageAvailable('zh-CN');
-        if (disponible != true) return false;
-        if (Grabaciones.enIos) {
-          // Que suene aunque el interruptor de silencio esté puesto.
-          await _tts.setSharedInstance(true);
-          await _tts.setIosAudioCategory(
-            IosTextToSpeechAudioCategory.playback,
-            [IosTextToSpeechAudioCategoryOptions.duckOthers],
-            IosTextToSpeechAudioMode.spokenAudio,
-          );
-        }
-        final listo = await _tts.setLanguage('zh-CN');
-        await _tts.setSpeechRate(_tasaTts);
-        await _tts.setPitch(1.0);
-        await _tts.setVolume(1.0);
-        return listo == 1 || listo == true;
-      } catch (e, pila) {
-        RegistroErrores.registrar('Voz del teléfono', e, pila);
-        return false;
-      }
-    }();
+  /// Le pide [texto] a la voz del teléfono, ya preparada. false si no lo
+  /// aceptó. Lo que pase después llega a [_arranque], [_finFrase] y
+  /// [_errorFrase].
+  static Future<bool> _pedirFrase(String texto) {
+    MotorVoz.tts
+      ..setStartHandler(() {
+        if (_arranque.isCompleted) return;
+        _inicioSonido = DateTime.now();
+        _arranque.complete();
+      })
+      ..setCompletionHandler(_terminoFrase)
+      ..setCancelHandler(() => _terminoFrase(cancelada: true))
+      ..setErrorHandler((mensaje) {
+        debugPrint('Voz del teléfono: $mensaje');
+        _errorFrase = true;
+        final fin = _finFrase;
+        if (fin != null && !fin.isCompleted) fin.complete();
+      });
+    _finFrase = Completer<void>();
+    _arranque = Completer<void>();
+    _errorFrase = false;
+    _inicioSonido = _duracionFrase = null;
+    _inicioFrase = DateTime.now();
+    return MotorVoz.hablar(texto);
+  }
+
+  /// ¿Terminó la frase actual sin que diera tiempo de decir [texto]?
+  static bool _terminoAlInstante(String texto, double rapidez) {
+    final duracion = _duracionFrase;
+    return duracion != null && duracion < _loMinimo(texto, rapidez);
+  }
+
+  static Duration _loMinimo(String texto, double rapidez) =>
+      Duration(milliseconds: (texto.runes.where(Audio.esHan).length * _minimoPorCaracterMs / rapidez).round());
+
+  /// Dice [texto] con la voz del teléfono y vuelve en cuanto se sabe que
+  /// suena. false si no hay voz o no sonó (hay que usar las grabaciones); true
+  /// también si otro sonido la interrumpió. [definitivo]: ver MotorVoz.callo.
+  static Future<bool> _decirConTelefono(String texto, int turno, double rapidez, {bool definitivo = false}) async {
+    if (!await MotorVoz.listaParaHablar()) return false;
+    if (turno != _turno) return true;
+    await MotorVoz.ajustar(rapidez);
+    if (turno != _turno) return true;
+    final acepto = await _pedirFrase(texto);
+    if (turno != _turno) return true;
+    if (!acepto) {
+      MotorVoz.callo('no aceptó la frase', definitivo: definitivo);
+      return false;
+    }
+    final fin = _finFrase!.future;
+    await Future.any([_arranque.future, fin, Future<void>.delayed(esperaArranque)]);
+    if (turno != _turno) return true;
+    if (_arranque.isCompleted) {
+      await Future.any([fin, Future<void>.delayed(_loMinimo(texto, rapidez))]);
+      if (turno != _turno) return true;
+    }
+    String? motivo;
+    if (_errorFrase) {
+      motivo = 'avisó un error';
+    } else if (_terminoAlInstante(texto, rapidez)) {
+      motivo = 'terminó sin haber hablado';
+    } else if (!_arranque.isCompleted && _duracionFrase == null) {
+      motivo = 'no empezó a hablar';
+    }
+    if (motivo == null) {
+      MotorVoz.sono();
+      return true;
+    }
+    await MotorVoz.callar();
+    if (turno != _turno) return true;
+    MotorVoz.callo(motivo, definitivo: definitivo);
+    return false;
   }
 
   /// Pronuncia [texto]. [pinyin] (opcional) trae una sílaba por runa y
@@ -211,10 +260,14 @@ class Voz {
   /// Termina cuando acaba de sonar (con grabaciones) o en cuanto empieza
   /// (con la voz del teléfono).
   ///
+  /// [probando]: el botón Probar de Ajustes › Voz. Usa la voz elegida aunque
+  /// haya grabaciones; la que no suene se descarta de una vez y se intenta con
+  /// la siguiente.
+  ///
   /// [pinyinPorPalabras] es la alternativa cuando el pinyin viene escrito por
   /// palabras ('wǒ xǐhuan…', como en las oraciones de ejemplo).
   static Future<ResultadoVoz> decir(String texto,
-      {List<String>? pinyin, String? pinyinPorPalabras, double? rapidez}) async {
+      {List<String>? pinyin, String? pinyinPorPalabras, double? rapidez, bool probando = false}) async {
     if (desactivada) return ResultadoVoz.sinSonido;
     final v = rapidez ?? velocidad;
     final turno = ++_turno;
@@ -228,13 +281,16 @@ class Voz {
       final esOracion = plan.grabaciones > 2;
       final grabacionCompleta = plan.completo && !esOracion;
 
-      if (!grabacionCompleta && await _hayVozChina()) {
-        if (turno != _turno) return ResultadoVoz.vozDelTelefono;
-        await _velocidadTelefono(v);
-        final r = await _tts.speak(texto);
-        if (r == 1 || r == true) return ResultadoVoz.vozDelTelefono;
-        _ttsFallo = true;
+      if (probando) {
+        MotorVoz.otraOportunidad();
+        _lecturaSinAvisos = false;
+        while (await MotorVoz.preparar()) {
+          if (await _decirConTelefono(texto, turno, v, definitivo: true)) return ResultadoVoz.vozDelTelefono;
+        }
+      } else if (!grabacionCompleta && await _decirConTelefono(texto, turno, v)) {
+        return ResultadoVoz.vozDelTelefono;
       }
+      if (turno != _turno) return ResultadoVoz.vozDelTelefono; // la interrumpió otro sonido
       if (plan.grabaciones == 0) return ResultadoVoz.sinSonido;
       await _tocar(plan.clips, turno, v);
       return ResultadoVoz.grabacion;
@@ -245,21 +301,11 @@ class Voz {
     }
   }
 
-  static Future<void> _velocidadTelefono(double rapidez, [double tono = 1]) async {
-    if (_tonoTts != tono) {
-      await _tts.setPitch(tono);
-      _tonoTts = tono;
-    }
-    if (_velocidadTts == rapidez) return;
-    await _tts.setSpeechRate(_tasaTts * rapidez);
-    _velocidadTts = rapidez;
-  }
-
   /// Lee en voz alta [texto] (un párrafo) y avisa con [alSonar] qué runas
   /// [inicio, fin) suenan en cada momento; al terminar avisa (-1, -1).
-  /// Con la voz del teléfono si la hay y está activa (ver
-  /// [leerConVozDelTelefono]); si no, con las grabaciones. Devuelve false si
-  /// se interrumpió (otro sonido, detener()).
+  /// Con la voz del teléfono si la hay (la elegida en Ajustes › Voz); si no,
+  /// con las grabaciones. Devuelve false si se interrumpió (otro sonido,
+  /// detener()).
   ///
   /// [tono]: más grave (menos de 1) o más agudo, para distinguir a quienes
   /// hablan en un diálogo; solo con la voz del teléfono.
@@ -275,7 +321,7 @@ class Voz {
     await _detenerSonido();
     try {
       var desde = 0; // la runa donde empiezan las grabaciones
-      if (leerConVozDelTelefono && !_lecturaSinAvisos && await _hayVozChina() && turno == _turno) {
+      if (!_lecturaSinAvisos && await MotorVoz.listaParaHablar() && turno == _turno) {
         final (leido, hasta) = await _leerConTelefono(texto, turno, rapidez ?? velocidad, alSonar, tono);
         if (leido != null) return leido;
         // No arrancó o se quedó callada: con las grabaciones, desde donde iba.
@@ -325,7 +371,7 @@ class Voz {
     _telefonoReiniciar = false;
     _rapidezLectura = rapidez;
     var sono = false;
-    _tts.setProgressHandler((frase, inicio, fin, palabra) {
+    MotorVoz.tts.setProgressHandler((frase, inicio, fin, palabra) {
       if (turno != _turno || !_leyendoConTelefono) return;
       sono = true;
       ultimo = desde + inicio;
@@ -334,31 +380,30 @@ class Voz {
       alSonar(aRuna(desde + inicio), aRuna(desde + fin));
     });
     try {
-      var primera = true;
       while (turno == _turno) {
-        await _velocidadTelefono(_rapidezLectura, tono);
+        await MotorVoz.ajustar(_rapidezLectura, tono);
         final resto = texto.substring(desde);
         if (resto.trim().isEmpty) return (true, 0);
-        final fin = _finFrase = Completer<void>();
-        _inicioFrase = DateTime.now();
-        _arrancoFrase = false;
         var avisoPalabras = false;
         final antes = ultimoAviso;
-        final r = await _tts.speak(resto);
-        if (r != 1 && r != true) {
-          _ttsFallo = true;
-          return (primera ? null : false, 0);
+        if (!await _pedirFrase(resto)) {
+          if (turno != _turno) return (false, 0);
+          MotorVoz.callo('no aceptó la frase');
+          return (null, aRuna(desde));
         }
+        final fin = _finFrase!;
         // Si en unos segundos no avisa ni que empezó, este motor no sirve para
         // leer de corrido (no se sabría cuándo seguir): con las grabaciones.
         final avisoATiempo = await Future.any([
           fin.future.then((_) => true),
-          Future<bool>.delayed(const Duration(seconds: 3), () => false),
+          _arranque.future.then((_) => true),
+          Future<bool>.delayed(esperaArranque, () => false),
         ]);
-        if (!avisoATiempo && !_arrancoFrase && !sono && turno == _turno && !_telefonoPausado) {
+        if (!avisoATiempo && !sono && turno == _turno && !_telefonoPausado) {
           _lecturaSinAvisos = true;
-          await _tts.stop();
-          return (primera ? null : false, 0);
+          await MotorVoz.callar();
+          MotorVoz.callo('no empezó a hablar');
+          return (null, aRuna(desde));
         }
         // Termina (o lo detienen); por si el motor no avisa, un tope generoso.
         // Si venía avisando palabra por palabra y de pronto no dice nada, se
@@ -377,17 +422,22 @@ class Voz {
           }
         }
         if (turno != _turno) return (false, 0);
-        if (_ttsFallo) return (primera && !sono ? null : false, 0);
+        // Avisó un error, o «terminó» sin que diera tiempo de decir nada.
+        final alInstante =
+            !sono && !_telefonoPausado && !_telefonoReiniciar && _terminoAlInstante(resto, _rapidezLectura);
+        if (_errorFrase || alInstante) {
+          MotorVoz.callo(_errorFrase ? 'avisó un error' : 'terminó sin haber hablado');
+          return (null, aRuna(sono ? ultimo : desde));
+        }
         if (callada && !_telefonoPausado && !_telefonoReiniciar) {
           _lecturaSinAvisos = true;
-          await _tts.stop();
+          await MotorVoz.callar();
           if (turno != _turno) return (false, 0);
           // Ya había dicho la última palabra: solo le faltó avisar.
           final falta = texto.substring(finUltimo.clamp(0, texto.length));
           if (!RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(falta)) return (true, 0);
           return (null, aRuna(ultimo));
         }
-        primera = false;
         if (_telefonoPausado) {
           while (_telefonoPausado && turno == _turno) {
             await Future<void>.delayed(const Duration(milliseconds: 120));
@@ -400,6 +450,7 @@ class Voz {
           desde = ultimo;
           continue;
         }
+        MotorVoz.sono();
         return (true, 0);
       }
       return (false, 0);
@@ -407,7 +458,7 @@ class Voz {
       _leyendoConTelefono = false;
       _telefonoPausado = false;
       _finFrase = null;
-      _tts.setProgressHandler((frase, inicio, fin, palabra) {});
+      MotorVoz.tts.setProgressHandler((frase, inicio, fin, palabra) {});
     }
   }
 
@@ -416,7 +467,7 @@ class Voz {
   static Future<void> pausar() async {
     if (_leyendoConTelefono) {
       _telefonoPausado = true;
-      await _tts.stop();
+      await MotorVoz.callar();
       return;
     }
     if (kIsWeb) {
@@ -446,7 +497,7 @@ class Voz {
       _rapidezLectura = rapidez;
       if (!_telefonoPausado) {
         _telefonoReiniciar = true;
-        await _tts.stop();
+        await MotorVoz.callar();
       }
       return;
     }
@@ -590,7 +641,7 @@ class Voz {
   static Future<void> _detenerSonido() async {
     if (kIsWeb) ReproductorWeb.detener();
     await _reproductor?.stop();
-    if (_ttsChino != null) await _tts.stop();
+    await MotorVoz.callar();
   }
 
   /// Calla lo que esté sonando (al salir de una pantalla, por ejemplo).
@@ -634,7 +685,7 @@ class _BotonVozState extends State<BotonVoz> {
         rapidez: lento ? Voz.velocidadLenta : widget.rapidez);
     if (resultado == ResultadoVoz.sinSonido && mounted) {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-        content: Text(tr('No hay grabación de esto y tu teléfono no tiene voz en chino. Puedes instalar una en Ajustes del teléfono › Texto a voz.')),
+        content: Text(tr('No hay grabación de esto y no sonó ninguna voz en chino. Puedes elegir otra en Ajustes › Voz.')),
       ));
     }
     // El resaltado dura al menos un momento (la voz del teléfono no avisa

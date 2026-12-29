@@ -5,6 +5,11 @@ notas de cada versión (la sección `## X.Y.Z`).
 
 ## 4.0.0
 
+**Novedades de la beta 3**
+- **Ya no se queda callada.** En algunos teléfonos, sobre todo Huawei sin servicios de Google, había oraciones y palabras que no sonaban: la voz del teléfono aceptaba leerlas y no decía nada. Ahora, si no empieza a hablar en unos segundos, suenan las grabaciones de la app; y si no contesta, lo demás sigue sonando.
+- **Elige la voz**, en Ajustes → Voz: automática, la del teléfono, la de Google o solo las grabaciones. Al elegir una se oye una frase, y **Probar** dice si sonó o qué le falta. La de Google es una app aparte: hay que instalarla, y en algunos Huawei puede no funcionar.
+- Palabras como 哪儿, 这儿 y 那儿 todavía necesitan la voz del teléfono para oírse completas: sin ella suenan sin la «r» del final.
+
 **Novedades de la beta 2**
 - **Actualizar desde la app** (Android): cuando salga una versión nueva, toca **Actualizar** en Ajustes. Se baja ahí mismo, la app comprueba que sea el archivo oficial y se abre el instalador, sin pasar por el navegador. Si se corta la conexión, sigue desde donde se quedó. Android pide confirmar siempre y, la primera vez, también un permiso.
 - Esta beta todavía se instala como las anteriores. El botón nuevo sirve a partir de la siguiente.

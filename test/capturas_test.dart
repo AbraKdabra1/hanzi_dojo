@@ -32,6 +32,7 @@ import 'package:hanzi_dojo/datos/resumen_beta.dart';
 import 'package:hanzi_dojo/datos/srs.dart';
 import 'package:hanzi_dojo/helpers/actualizaciones.dart';
 import 'package:hanzi_dojo/helpers/instalador.dart';
+import 'package:hanzi_dojo/helpers/motor_voz.dart';
 import 'package:hanzi_dojo/idioma.dart';
 import 'package:hanzi_dojo/painters/geometria.dart';
 import 'package:hanzi_dojo/painters/rama_ciruelo.dart';
@@ -551,6 +552,24 @@ void main() {
     await capturar(tester, '09b_ajustes_versiones', const PantallaAjustes(), accion: (t) async {
       await t.scrollUntilVisible(find.text('Enviar mi opinión'), 300, scrollable: find.byType(Scrollable).first);
     });
+    // La voz de Google en un teléfono que no la tiene (el motor es de mentira).
+    const canalVoz = MethodChannel('flutter_tts');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        canalVoz,
+        (l) async => switch (l.method) {
+              'getEngines' => ['com.huawei.tts'],
+              'getDefaultEngine' => 'com.huawei.tts',
+              _ => 1,
+            });
+    Voz.desactivada = false;
+    Voz.elegir(FuenteVoz.google);
+    await capturar(tester, '09v_ajustes_voz', const PantallaAjustes(), accion: (t) async {
+      await t.scrollUntilVisible(find.text('Ajustes de voz'), 300, scrollable: find.byType(Scrollable).first);
+      await Scrollable.ensureVisible(t.element(find.text('Voz')));
+    });
+    Voz.olvidarVozDelTelefono();
+    Voz.desactivada = true;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(canalVoz, null);
     await capturar(tester, '09c_resumen_beta', const PantallaResumenBeta(), accion: (t) async {
       await t.enterText(find.byType(TextField), 'El tutorial se entiende muy bien. No sabía dónde estaban los tonos.');
     });
@@ -599,7 +618,8 @@ void main() {
     // Con algunos ganados, y el aviso de que ganaste uno.
     await tester.runAsync(() async {
       for (final (i, clave) in ['primer_caracter', 'racha_7', 'caracteres_100'].indexed) {
-        await base.db.insert('logros', {'clave': clave, 'momento': 1790000000 + i * 86400});
+        await base.db.insert('logros', {'clave': clave, 'momento': 1790000000 + i * 86400},
+            conflictAlgorithm: ConflictAlgorithm.replace); // quizá ya se ganó en otra captura
       }
     });
     await capturar(tester, '16b_logros_ganados', const PantallaLogros());

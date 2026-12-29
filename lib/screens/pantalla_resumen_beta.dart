@@ -14,6 +14,7 @@ import '../datos/datos_app.dart';
 import '../datos/registro_errores.dart';
 import '../datos/resumen_beta.dart';
 import '../helpers/archivos.dart';
+import '../helpers/motor_voz.dart';
 import '../idioma.dart';
 import '../tema.dart';
 import '../widgets/comunes.dart';
@@ -60,7 +61,7 @@ class _PantallaResumenBetaState extends State<PantallaResumenBeta> {
 
   String get _texto => _datos == null
       ? ''
-      : ResumenBeta.texto(_datos!, dispositivo: _info.toString(), errores: _errores, comentario: _comentario.text);
+      : ResumenBeta.texto(_datos!, dispositivo: '$_info · ${MotorVoz.resumen}', errores: _errores, comentario: _comentario.text);
 
   Future<void> _compartir() async {
     final ok = await Archivos.compartirTexto(_texto, titulo: tr('Resumen de la beta · Meizi Hanzi'))

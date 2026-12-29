@@ -80,8 +80,9 @@ El mismo enlace en Chrome, Edge o Safari. Se puede escribir con el mouse.
 - [ ] **Al día siguiente**, los repasos que te pida.
 - [ ] **Repasar**: un ejercicio de tonos y uno de escucha.
 - [ ] **Leer**: un capítulo con 🎧 y cambia la velocidad en la barra de abajo.
-      ¿Suena fluido? Prueba también con Ajustes › Práctica con audio › «Leer
-      con la voz del teléfono» apagado y dinos cuál te gusta más.
+      ¿Suena fluido?
+- [ ] **Ajustes → Voz**: elige cada opción y oye la frase de prueba. Dinos qué
+      teléfono tienes, cuáles sonaron y cuál te gusta más.
 - [ ] **Ajustes → Carácter del día** (app de Android).
 - [ ] **Ajustes → Tus datos → Exportar progreso**: que se guarde el archivo.
 - [ ] Si la app marca mal un trazo que hiciste bien, toca **«¿Ese trazo

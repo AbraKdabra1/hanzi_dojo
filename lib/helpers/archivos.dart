@@ -10,6 +10,7 @@
 //   info    → versión de la app y modelo del teléfono (para el informe de
 //             errores; solo se muestra en pantalla, no se envía a ningún lado).
 //   abrirEnlace → abre una URL en el navegador (reportar un problema).
+//   abrirAjustesDeVoz → los ajustes de texto a voz de Android.
 //   compartirTexto → el menú Compartir del sistema con un texto (resumen de
 //             la beta).
 //
@@ -98,6 +99,10 @@ class Archivos {
   static Future<bool> abrirEnlace(Uri url) async => kIsWeb
       ? Navegador.abrirEnlace(url)
       : await _canal.invokeMethod<bool>('abrirEnlace', {'url': url.toString()}) ?? false;
+
+  /// Abre los ajustes de texto a voz del teléfono (solo Android). false si no
+  /// se pudo.
+  static Future<bool> abrirAjustesDeVoz() async => await _canal.invokeMethod<bool>('ajustesDeVoz') ?? false;
 
   /// Abre el menú Compartir con [texto] (en la web, el del navegador; si no
   /// lo tiene, se copia). false si no se pudo.

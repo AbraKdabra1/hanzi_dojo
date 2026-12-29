@@ -361,6 +361,27 @@ class MainActivity : FlutterActivity() {
         )
     }
 
+    /**
+     * Los ajustes de texto a voz. Esa pantalla no es parte oficial de Android:
+     * si el fabricante la quitó, se abre Accesibilidad (ahí la ponen Huawei y
+     * otros) y, si tampoco, los ajustes generales.
+     */
+    private fun abrirAjustesDeVoz(): Boolean {
+        val pantallas = listOf(
+            "com.android.settings.TTS_SETTINGS",
+            Settings.ACTION_ACCESSIBILITY_SETTINGS,
+            Settings.ACTION_SETTINGS,
+        )
+        return pantallas.any { pantalla ->
+            try {
+                startActivity(Intent(pantalla))
+                true
+            } catch (e: Exception) {
+                false
+            }
+        }
+    }
+
     private fun atenderArchivos(llamada: MethodCall, resultado: MethodChannel.Result) {
         when (llamada.method) {
             "abrirEnlace" -> {
@@ -372,6 +393,7 @@ class MainActivity : FlutterActivity() {
                     resultado.success(false) // no hay navegador
                 }
             }
+            "ajustesDeVoz" -> resultado.success(abrirAjustesDeVoz())
             "compartirTexto" -> {
                 val texto = llamada.argument<String>("texto") ?: ""
                 val titulo = llamada.argument<String>("titulo") ?: ""

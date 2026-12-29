@@ -4,6 +4,7 @@
 // · Cuántos caracteres NUEVOS quieres por día. Los repasos no tienen límite
 //   (siempre conviene hacer los que tocan).
 // · Tu hábito: meta diaria (repasos y ejercicios) y recordatorio diario.
+// · Voz: quién lee las oraciones (widgets/ajuste_voz.dart).
 // · Práctica con audio: voz lenta y cuántas palabras nuevas por día.
 // · Ajuste caligráfico: si cada trazo correcto se acomoda (con un rebote
 //   suave) en la forma exacta del pincel, o se queda como lo dibujaste.
@@ -31,6 +32,7 @@ import '../helpers/habito.dart';
 import '../helpers/sensaciones.dart';
 import '../widgets/apoyo.dart';
 import '../widgets/aviso_version.dart';
+import '../widgets/ajuste_voz.dart';
 import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart' show SelectorNivel;
@@ -64,9 +66,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
   bool? _sonidoPincel;
   bool? _vozLenta;
 
-  /// Leer en voz alta con la voz del teléfono, y si el teléfono la tiene.
-  bool? _vozTelefono;
-  bool _hayVozChina = false;
   int? _metaDiaria;
 
   /// De qué nivel es lo nuevo de «Continuar».
@@ -112,8 +111,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
     final ajuste = await repo.ajusteCaligrafico();
     final limitePalabras = await repo.limitePalabrasPorDia();
     final vozLenta = await repo.vozLenta();
-    final vozTelefono = await repo.vozTelefonoAlLeer();
-    final hayVozChina = await Voz.hayVozChina();
     final idioma = await repo.idioma();
     final vibracion = await repo.vibracion();
     final sonidoPincel = await repo.sonidoPincel();
@@ -130,8 +127,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
         _ajuste = ajuste;
         _limitePalabras = limitePalabras;
         _vozLenta = vozLenta;
-        _vozTelefono = vozTelefono;
-        _hayVozChina = hayVozChina;
         _idioma = idioma;
         _vibracion = vibracion;
         _sonidoPincel = sonidoPincel;
@@ -560,6 +555,8 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
               ),
             ),
             const SizedBox(height: 12),
+            const AjusteVoz(),
+            const SizedBox(height: 12),
             TarjetaVidrio(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -579,25 +576,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
                             setState(() => _vozLenta = v);
                             Voz.velocidad = v ? 0.75 : 1.0;
                             DatosApp.de(context).guardarVozLenta(v);
-                          },
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(tr('Leer con la voz del teléfono'),
-                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                    subtitle: Text(
-                      _hayVozChina
-                          ? tr('En Leer, los párrafos suenan de corrido con la voz en chino de tu teléfono (más natural). Apágalo para oír las grabaciones de hablantes nativos.')
-                          : tr('Tu teléfono no tiene voz en chino, así que Leer usa las grabaciones de hablantes nativos. Si instalas una (Ajustes del teléfono › Texto a voz), se usará aquí.'),
-                      style: TextStyle(fontSize: 13, color: context.colores.suave, height: 1.3),
-                    ),
-                    value: _hayVozChina && (_vozTelefono ?? true),
-                    onChanged: !_hayVozChina || _vozTelefono == null
-                        ? null
-                        : (v) {
-                            setState(() => _vozTelefono = v);
-                            Voz.leerConVozDelTelefono = v;
-                            DatosApp.de(context).guardarVozTelefonoAlLeer(v);
                           },
                   ),
                   Text(tr('Palabras nuevas por día'),

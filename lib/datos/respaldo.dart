@@ -126,7 +126,8 @@ class Respaldo {
   static const archivoPrevio = 'respaldo_previo.hanzidojo';
 
   /// Ajustes propios de esta instalación: no viajan en el respaldo.
-  static const _ajustesLocales = {'version_contenido'};
+  /// La voz depende de lo que tenga instalado cada teléfono.
+  static const _ajustesLocales = {'version_contenido', 'voz_fuente', 'voz_muda'};
 
   /// Archivos más grandes que esto no se intentan leer.
   static const tamanoMaximo = 50 * 1024 * 1024;
