@@ -360,6 +360,19 @@ void main() {
     await capturar(tester, '01f_paso_palabras', paso(PasoUnidad.palabras), accion: (t) => _avanzarHasta(t, TarjetaPregunta));
     await capturar(tester, '01g_paso_armar', paso(PasoUnidad.armar));
     await capturar(tester, '01h_paso_decir', paso(PasoUnidad.decir));
+    // Ya grabada: los botones para compararse, con tu voz sonando.
+    final deAntes = Microfono.actual;
+    Microfono.actual = MicrofonoDeMentira(() => voz(tonoDe(1)))..dura = const Duration(minutes: 1);
+    await capturar(tester, '01h2_paso_decir_comparar', paso(PasoUnidad.decir), accion: (t) async {
+      for (var i = 0; i < 40 && find.byIcon(Icons.mic_rounded).evaluate().isEmpty; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      await t.tap(find.byIcon(Icons.mic_rounded));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.tap(find.text('Ya la dije: comparar'));
+    });
+    Microfono.actual = deAntes;
     final deDos = camino.unidades.firstWhere((u) => u.id == 205);
     PantallaPaso pasoDeDos(PasoUnidad p) => PantallaPaso(unidad: deDos, paso: p);
     await capturar(tester, '01i_unidad_hsk2', PantallaUnidad(unidad: deDos));
@@ -585,9 +598,9 @@ void main() {
     var tonoDicho = 0;
     final mic = MicrofonoDeMentira(() => voz(tonoDe(tonoDicho)));
     Microfono.actual = mic;
-    Future<void> Function(WidgetTester) decir({required bool bien}) => (t) async {
-          final silaba = t.widget<PinyinPorTonos>(find.byType(PinyinPorTonos)).silabas.first;
-          final tono = int.parse(silaba[silaba.length - 1]);
+    Future<void> Function(WidgetTester) decir({required bool bien, String? silaba}) => (t) async {
+          final s = silaba ?? t.widget<PinyinPorTonos>(find.byType(PinyinPorTonos)).silabas.first;
+          final tono = int.parse(s[s.length - 1]);
           tonoDicho = bien ? tono : (tono == 4 ? 2 : 4);
           await t.tap(find.byIcon(Icons.mic_rounded));
           for (var i = 0; i < 20; i++) {
@@ -601,6 +614,18 @@ void main() {
     await capturar(tester, '12f_pares', const PantallaPares(contraste: Contraste.zhJ));
     await capturar(tester, '12g_pares_contestada', const PantallaPares(contraste: Contraste.zhJ),
         accion: (t) async => t.tap(find.byType(BotonOpcion).first));
+    await capturar(tester, '12h_pares_comparar', const PantallaPares(contraste: Contraste.zhJ), accion: (t) async {
+      await t.tap(find.byType(BotonOpcion).first);
+      await t.pump(const Duration(milliseconds: 100));
+      await t.ensureVisible(find.byIcon(Icons.mic_rounded));
+      await t.pump();
+      await decir(bien: true, silaba: 'zhi1')(t);
+      for (var i = 0; i < 40 && find.text('Oír las dos voces').evaluate().isEmpty; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await t.ensureVisible(find.text('Oír las dos voces'));
+    });
     await capturar(tester, '13_escucha', const PantallaEscucha(nivel: 1));
     await capturar(tester, '14_vocabulario', const PantallaVocabulario(nivel: 1), accion: (t) async {
       // Lo nuevo primero se enseña; a las tres tarjetas se pregunta.

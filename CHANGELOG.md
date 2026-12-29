@@ -8,6 +8,9 @@ notas de cada versión (la sección `## X.Y.Z`).
 **Novedades de la beta 3**
 - **Ya no se queda callada.** En algunos teléfonos, sobre todo Huawei sin servicios de Google, había oraciones y palabras que no sonaban: la voz del teléfono aceptaba leerlas y no decía nada. Ahora, si no empieza a hablar en unos segundos, suenan las grabaciones de la app; y si no contesta, lo demás sigue sonando.
 - **Elige la voz**, en Ajustes → Voz: automática, la del teléfono, la de Google o solo las grabaciones. Al elegir una se oye una frase, y **Probar** dice si sonó o qué le falta. La de Google es una app aparte: hay que instalarla, y en algunos Huawei puede no funcionar.
+- **Compara tu voz con la nativa.** Después de grabarte puedes oír **Nativa**, **La tuya** o **las dos seguidas**, cuantas veces quieras: al decir los diálogos, en Sonidos parecidos y en Tu tono. Mantén presionado Nativa para oírla despacio.
+- **Arreglado: la grabación anterior se colaba en la frase siguiente.** Si tocabas «Ya la dije: comparar» antes de que el micrófono se cerrara, al seguir sonaba otra vez y la frase nueva aparecía como dicha. Ahora ese botón también termina la grabación, y al pasar de frase no queda nada de la anterior.
+- Si el micrófono no oyó nada, la app te lo dice y puedes repetir, en lugar de darla por dicha.
 - Palabras como 哪儿, 这儿 y 那儿 todavía necesitan la voz del teléfono para oírse completas: sin ella suenan sin la «r» del final.
 
 **Novedades de la beta 2**

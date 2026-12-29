@@ -20,12 +20,11 @@ import '../datos/pares.dart';
 import '../datos/practica.dart';
 import '../datos/repositorio_hablar.dart';
 import '../datos/repositorio_practica.dart';
-import '../helpers/tono_voz.dart';
 import '../idioma.dart';
-import '../plataforma/microfono.dart';
 import '../tema.dart';
 import '../widgets/boton_reportar.dart';
 import '../widgets/boton_voz.dart';
+import '../widgets/comparador.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
@@ -45,7 +44,12 @@ class _PantallaParesState extends State<PantallaPares> {
   static const _porRonda = 10;
 
   final _azar = Random();
-  late final Grabador _grabador = Grabador(onVoz: _alGrabar);
+
+  /// La nativa dice los dos sonidos de la pareja, como tú.
+  late final Comparador _comparador = Comparador(
+    nativa: _decirPareja,
+    alGrabar: () => _comparador.oir(const [QueSuena.tuya, QueSuena.nativa]),
+  );
 
   Contraste _contraste = Contraste.aire;
 
@@ -57,7 +61,6 @@ class _PantallaParesState extends State<PantallaPares> {
   /// La que elegiste: true, la primera.
   bool? _elegida;
   bool _sonando = false;
-  VozGrabada? _voz;
   DateTime _inicio = DateTime.now();
 
   @override
@@ -72,8 +75,7 @@ class _PantallaParesState extends State<PantallaPares> {
 
   @override
   void dispose() {
-    _grabador.dispose();
-    Voz.detener();
+    _comparador.dispose();
     super.dispose();
   }
 
@@ -82,6 +84,7 @@ class _PantallaParesState extends State<PantallaPares> {
       _contraste = contraste;
       _ronda = null;
     });
+    _comparador.nueva();
     final repo = DatosApp.de(context);
     final (_, grabadas) = await Voz.listas();
     final pares = await repo.paresDe(contraste, grabadas);
@@ -94,13 +97,22 @@ class _PantallaParesState extends State<PantallaPares> {
     _preparar();
   }
 
-  void _preparar() {
+  Future<void> _preparar() async {
+    final indice = _indice;
     setState(() {
       _elegida = null;
-      _voz = null;
       _inicio = DateTime.now();
     });
-    if (_indice < _ronda!.length) _oirPregunta();
+    await _comparador.nueva();
+    if (mounted && indice == _indice && _indice < (_ronda?.length ?? 0)) _oirPregunta();
+  }
+
+  Future<void> _decirPareja({bool lento = false}) {
+    final (par, _) = _ronda![_indice];
+    return Voz.tocar(
+      [Clip.silaba(par.a.archivo), const Clip.pausa(250), Clip.silaba(par.b.archivo)],
+      rapidez: lento ? Voz.velocidadLenta : null,
+    );
   }
 
   SonidoPar get _correcto {
@@ -109,7 +121,8 @@ class _PantallaParesState extends State<PantallaPares> {
   }
 
   Future<void> _oir(SonidoPar s, {bool lento = false}) async {
-    await Microfono.actual.callar();
+    await _comparador.grabador.descartar();
+    await _comparador.callar();
     if (!mounted) return;
     setState(() => _sonando = true);
     await Voz.tocar([Clip.silaba(s.archivo)], rapidez: lento ? Voz.velocidadLenta : null);
@@ -138,17 +151,6 @@ class _PantallaParesState extends State<PantallaPares> {
       duracionMs: DateTime.now().difference(_inicio).inMilliseconds,
     );
     if (!bien) _oirPregunta();
-  }
-
-  /// Tu voz se oye enseguida, para compararla.
-  Future<void> _alGrabar(VozGrabada voz) async {
-    setState(() => _voz = voz);
-    await _oirMia();
-  }
-
-  Future<void> _oirMia() async {
-    await Voz.detener();
-    await Microfono.actual.tocar(paraOir(_voz!));
   }
 
   void _siguiente() {
@@ -266,14 +268,17 @@ class _PantallaParesState extends State<PantallaPares> {
                   Text(_contraste.consejo,
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c.suave, height: 1.4)),
                   const SizedBox(height: 4),
-                  BotonGrabar(grabador: _grabador, texto: tr('Di las dos y compárate'), tamano: 60),
-                  if (_voz != null)
-                    TextButton.icon(
-                      onPressed: _oirMia,
-                      icon: const Icon(Icons.volume_up_outlined, size: 20),
-                      label: Text(tr('Oír la mía')),
-                    ),
-                  AvisoMicrofono(grabador: _grabador),
+                  BotonGrabar(grabador: _comparador.grabador, texto: tr('Di las dos y compárate'), tamano: 60),
+                  ListenableBuilder(
+                    listenable: _comparador,
+                    builder: (context, _) => _comparador.voz == null
+                        ? const SizedBox.shrink()
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: PanelComparar(comparador: _comparador),
+                          ),
+                  ),
+                  AvisoMicrofono(grabador: _comparador.grabador),
                 ],
                 const SizedBox(height: 16),
               ],

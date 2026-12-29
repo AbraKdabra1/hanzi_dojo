@@ -50,24 +50,31 @@ class _MicrofonoCanal implements Microfono {
 
   @override
   Future<void> tocar(VozGrabada voz) async {
-    await callar();
     final turno = ++_turno;
+    await _callar();
+    if (turno != _turno) return;
+    // Desde antes de pedirlo: así [callar] también alcanza a la que apenas va
+    // a empezar.
+    final espera = _espera = Completer<void>();
     final m = voz.muestras;
     await _canal.invokeMethod<void>('tocar', {
       'pcm': m.buffer.asUint8List(m.offsetInBytes, m.lengthInBytes),
       'tasa': voz.tasa,
     });
-    if (turno != _turno) return;
-    final espera = _espera = Completer<void>();
-    Timer(voz.duracion + const Duration(milliseconds: 200), () {
+    final reloj = Timer(voz.duracion + const Duration(milliseconds: 200), () {
       if (!espera.isCompleted) espera.complete();
     });
     await espera.future;
+    reloj.cancel();
   }
 
   @override
-  Future<void> callar() async {
+  Future<void> callar() {
     _turno++;
+    return _callar();
+  }
+
+  Future<void> _callar() async {
     final espera = _espera;
     _espera = null;
     if (espera == null || espera.isCompleted) return; // no sonaba nada

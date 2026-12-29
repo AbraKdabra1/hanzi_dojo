@@ -1,5 +1,6 @@
 // Lo que usan varias pruebas.
 
+import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -51,6 +52,16 @@ class MicrofonoDeMentira implements Microfono {
   InicioGrabacion inicio = InicioGrabacion.grabando;
   int abierto = 0, tocadas = 0, _preguntas = 0;
 
+  /// Si sigues hablando. null: medio segundo y te callas.
+  bool? hablando;
+
+  /// Cuánto dura lo que se toca (nada, si no se dice).
+  Duration dura = Duration.zero;
+
+  /// Lo que se está oyendo ahora.
+  VozGrabada? sonando;
+  Completer<void>? _fin;
+
   @override
   Future<InicioGrabacion> empezar() async {
     if (inicio == InicioGrabacion.grabando) abierto++;
@@ -58,9 +69,8 @@ class MicrofonoDeMentira implements Microfono {
     return inicio;
   }
 
-  /// Habla medio segundo y se calla.
   @override
-  Future<double> nivel() async => _preguntas++ < 6 ? 0.4 : 0.005;
+  Future<double> nivel() async => hablando ?? _preguntas++ < 6 ? 0.4 : 0.005;
 
   @override
   Future<VozGrabada?> terminar() async {
@@ -72,10 +82,24 @@ class MicrofonoDeMentira implements Microfono {
   Future<void> cancelar() async => abierto--;
 
   @override
-  Future<void> tocar(VozGrabada voz) async => tocadas++;
+  Future<void> tocar(VozGrabada voz) async {
+    await callar();
+    tocadas++;
+    if (dura == Duration.zero) return;
+    sonando = voz;
+    final fin = _fin = Completer<void>();
+    final reloj = Timer(dura, callar);
+    await fin.future;
+    reloj.cancel();
+  }
 
   @override
-  Future<void> callar() async {}
+  Future<void> callar() async {
+    sonando = null;
+    final fin = _fin;
+    _fin = null;
+    fin?.complete();
+  }
 
   @override
   Future<bool> abrirAjustes() async => true;

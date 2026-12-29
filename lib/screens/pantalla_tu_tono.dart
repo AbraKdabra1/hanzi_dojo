@@ -23,10 +23,10 @@ import '../helpers/juez_tono.dart';
 import '../helpers/pinyin_entrada.dart';
 import '../helpers/tono_voz.dart';
 import '../idioma.dart';
-import '../plataforma/microfono.dart';
 import '../tema.dart';
 import '../widgets/boton_reportar.dart';
 import '../widgets/boton_voz.dart';
+import '../widgets/comparador.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
@@ -54,7 +54,7 @@ class PantallaTuTono extends StatefulWidget {
 class _PantallaTuTonoState extends State<PantallaTuTono> {
   static const _porRonda = 10;
 
-  late final Grabador _grabador = Grabador(onVoz: _alGrabar);
+  late final Comparador _comparador = Comparador(nativa: _decirNativa, alGrabar: _alGrabar);
 
   /// Una o dos sílabas.
   int _silabas = 1;
@@ -62,7 +62,6 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
   int _indice = 0;
   int _aciertos = 0;
 
-  VozGrabada? _voz;
   CurvaTono? _mia;
   ProblemaVoz? _problema;
   List<SilabaJuzgada> _juicio = const [];
@@ -80,13 +79,13 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
 
   @override
   void dispose() {
-    _grabador.dispose();
-    Voz.detener();
+    _comparador.dispose();
     super.dispose();
   }
 
   Future<void> _nuevaRonda() async {
     setState(() => _palabras = null);
+    _comparador.nueva();
     final palabras = await DatosApp.de(context)
         .palabrasParaDecir(nivel: widget.nivel, silabas: _silabas, cantidad: _porRonda);
     if (!mounted) return;
@@ -98,34 +97,28 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
     _preparar();
   }
 
-  void _preparar() {
+  Future<void> _preparar() async {
+    final indice = _indice;
     setState(() {
-      _voz = null;
       _mia = null;
       _problema = null;
       _juicio = const [];
       _inicio = DateTime.now();
     });
-    if (_indice < _palabras!.length) _oirNativa();
+    await _comparador.nueva();
+    if (mounted && indice == _indice && _indice < (_palabras?.length ?? 0)) _oirNativa();
   }
 
-  Future<void> _oirNativa({bool lento = false}) async {
-    await Microfono.actual.callar();
+  Future<void> _oirNativa({bool lento = false}) => _comparador.oir(const [QueSuena.nativa], lento: lento);
+
+  Future<void> _decirNativa({bool lento = false}) async {
     final p = _actual.palabra;
     await Voz.decir(p.palabra, pinyin: p.pinyinPorCaracter, rapidez: lento ? Voz.velocidadLenta : null);
   }
 
-  Future<void> _oirMia() async {
-    final voz = _voz;
-    if (voz == null) return;
-    await Voz.detener();
-    await Microfono.actual.tocar(paraOir(voz));
-  }
-
-  void _alGrabar(VozGrabada voz) {
-    final (curva, problema) = CurvaTono.de(voz);
+  void _alGrabar() {
+    final (curva, problema) = CurvaTono.de(_comparador.voz!);
     setState(() {
-      _voz = voz;
       _mia = curva;
       _problema = problema;
       _juicio = curva == null ? const [] : JuezTono.juzgar(curva, _actual.palabra.tonos);
@@ -239,19 +232,22 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
                   runSpacing: 4,
                   children: [
                     BotonOirCurva(nativa: true, onTap: _oirNativa, onLento: () => _oirNativa(lento: true)),
-                    if (_voz != null) BotonOirCurva(nativa: false, onTap: _oirMia),
+                    if (_comparador.voz != null) ...[
+                      BotonOirCurva(nativa: false, onTap: () => _comparador.oir(const [QueSuena.tuya])),
+                      BotonLasDos(comparador: _comparador),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 10),
                 _resultado(context),
-                AvisoMicrofono(grabador: _grabador),
+                AvisoMicrofono(grabador: _comparador.grabador),
               ],
             ),
           ),
         ),
         BotonGrabar(
-          grabador: _grabador,
-          texto: _voz == null ? tr('Toca y dilo') : tr('Dilo otra vez'),
+          grabador: _comparador.grabador,
+          texto: _comparador.voz == null ? tr('Toca y dilo') : tr('Dilo otra vez'),
           tamano: 68,
         ),
         Padding(
@@ -259,7 +255,7 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
           child: SizedBox(
             width: double.infinity,
             height: 50,
-            child: _voz == null
+            child: _comparador.voz == null
                 ? TextButton(onPressed: _siguiente, child: Text(tr('Saltar'), style: TextStyle(color: c.suave)))
                 : FilledButton(
                     onPressed: _siguiente,

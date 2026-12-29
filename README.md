@@ -348,6 +348,7 @@ lib/
 │   ├── ajuste_voz.dart           Ajustes › Voz: elegir quién lee las oraciones y probarlo
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
 │   ├── grabador.dart             El botón de grabar: se detiene solo cuando te callas
+│   ├── comparador.dart           Oír la voz nativa y la tuya, una tras otra
 │   ├── grafica_tono.dart         Tu tono dibujado sobre el nativo
 │   ├── tarjeta_dialogo.dart, tarjeta_gramatica.dart, tarjeta_pregunta.dart,
 │   │   tarjeta_lectura.dart, tarjeta_teclado.dart, tarjeta_parrafo.dart

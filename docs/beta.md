@@ -77,6 +77,8 @@ El mismo enlace en Chrome, Edge o Safari. Se puede escribir con el mouse.
 - [ ] **Repasar → Tu tono**: grábate y dinos si la curva se parece a cómo
       hablaste, y qué teléfono usas. Hasta ahora solo se ha probado con
       grabaciones.
+- [ ] **Decir un diálogo del camino**: grábate y toca **Oír las dos voces**. ¿Se
+      oyen bien las dos? ¿Al seguir empieza limpia la frase nueva?
 - [ ] **Al día siguiente**, los repasos que te pida.
 - [ ] **Repasar**: un ejercicio de tonos y uno de escucha.
 - [ ] **Leer**: un capítulo con 🎧 y cambia la velocidad en la barra de abajo.

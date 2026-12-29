@@ -6,8 +6,8 @@
 //   TarjetaDecir   → te toca un papel: la otra persona suena sola y tú dices
 //                    tus líneas en voz alta; luego oyes cómo suena y sigues o
 //                    la repites. Si quieres, te grabas: oyes tu voz y enseguida
-//                    la nativa. Te comparas tú; la app no califica (en una frase
-//                    entera, la entonación mueve los tonos).
+//                    la nativa, y puedes volver a oír cada una o las dos
+//                    seguidas (comparador.dart).
 //
 // Con la voz del teléfono, la segunda persona habla un poco más grave.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -15,11 +15,10 @@
 import 'package:flutter/material.dart';
 
 import '../datos/camino.dart';
-import '../helpers/tono_voz.dart';
 import '../idioma.dart';
-import '../plataforma/microfono.dart';
 import '../tema.dart';
 import 'boton_voz.dart';
+import 'comparador.dart';
 import 'ejercicio.dart';
 import 'grabador.dart';
 
@@ -172,16 +171,24 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
   /// La línea que va (todas las de antes ya se ven).
   int _i = 0;
 
-  /// En tu línea: ya la dijiste y oíste cómo suena.
+  /// En tu línea: ya la dijiste y puedes compararla.
   bool _comparada = false;
+
+  /// Suena una línea que no estás comparando.
   bool _sonando = false;
 
-  /// Tu voz en esta línea, si te grabaste.
-  VozGrabada? _voz;
+  /// Tu voz en esta línea y la nativa. En una frase se hacen pausas: se espera
+  /// más que con una palabra.
+  late final Comparador _comparador = Comparador(
+    nativa: ({bool lento = false}) => _decir(widget.dialogo, widget.dialogo[_i], lento: lento),
+    alGrabar: () {
+      _dicha();
+      _comparador.oir(const [QueSuena.tuya, QueSuena.nativa]);
+    },
+    pausa: const Duration(milliseconds: 1300),
+  );
 
-  /// En una frase se hacen pausas: se espera más que con una palabra.
-  late final Grabador _grabador =
-      Grabador(onVoz: _alGrabar, pausa: const Duration(milliseconds: 1300));
+  Grabador get _grabador => _comparador.grabador;
 
   bool get _termino => _i >= widget.dialogo.length;
 
@@ -195,28 +202,23 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
 
   @override
   void dispose() {
-    _grabador.dispose();
-    Voz.detener();
+    _comparador.dispose();
     super.dispose();
   }
 
-  Future<void> _alGrabar(VozGrabada voz) async {
-    setState(() => _voz = voz);
-    await _oirMia();
-    if (mounted && !_comparada) await _comparar();
-  }
-
-  Future<void> _oirMia() async {
-    await Voz.detener();
-    await Microfono.actual.tocar(paraOir(_voz!));
-  }
-
   Future<void> _suena(int i) async {
-    await Microfono.actual.callar();
+    await _comparador.callar();
     if (!mounted) return;
     setState(() => _sonando = true);
     await _decir(widget.dialogo, widget.dialogo[i]);
     if (mounted) setState(() => _sonando = false);
+  }
+
+  /// Tocaste una línea: suena, y si te estabas grabando, eso se tira.
+  Future<void> _tocarLinea(int i) async {
+    if (i == _i && _comparada) return _comparador.oir(const [QueSuena.nativa]);
+    await _grabador.descartar();
+    await _suena(i);
   }
 
   /// La otra persona habla sola hasta que te toca.
@@ -228,20 +230,36 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
     }
   }
 
-  Future<void> _comparar() async {
+  void _dicha() {
+    if (_comparada) return;
     widget.onDicha(widget.dialogo[_i]);
     setState(() => _comparada = true);
-    await _suena(_i);
   }
 
-  void _siguiente() {
-    Voz.detener();
+  void _comparar() {
+    if (_comparada) return;
+    // Aún te estaba grabando: aquí termina, y sigue en alGrabar.
+    if (_grabador.grabando) {
+      _grabador.terminar();
+      return;
+    }
+    _dicha();
+    _comparador.oir(const [QueSuena.nativa]);
+  }
+
+  Future<void> _otraVez() {
+    setState(() => _comparada = false);
+    return _comparador.nueva();
+  }
+
+  Future<void> _siguiente() async {
+    if (!_comparada) return; // un segundo toque se saltaría una línea
     setState(() {
       _i++;
       _comparada = false;
-      _voz = null;
     });
-    _seguir();
+    await _comparador.nueva();
+    await _seguir();
   }
 
   @override
@@ -273,19 +291,13 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
                     conPinyin: _mia(i),
                     conTraduccion: true,
                     marcado: i == _i,
-                    onTap: _sonando ? null : () => _suena(i),
+                    onTap: _sonando ? null : () => _tocarLinea(i),
                   ),
               ],
             ),
           ),
         ),
         AvisoMicrofono(grabador: _grabador),
-        if (_voz != null && !_termino)
-          TextButton.icon(
-            onPressed: _oirMia,
-            icon: const Icon(Icons.volume_up_outlined, size: 20),
-            label: Text(tr('Oír la mía')),
-          ),
         SizedBox(
           height: 24,
           child: ListenableBuilder(
@@ -300,6 +312,11 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
             ),
           ),
         ),
+        if (_comparada)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+            child: PanelComparar(comparador: _comparador),
+          ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
           child: SizedBox(
@@ -311,10 +328,7 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
                 else if (_comparada) ...[
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: () => setState(() {
-                        _comparada = false;
-                        _voz = null;
-                      }),
+                      onPressed: _otraVez,
                       child: Text(tr('Otra vez'), style: const TextStyle(fontSize: 16)),
                     ),
                   ),

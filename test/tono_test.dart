@@ -247,13 +247,32 @@ void main() {
       await hasta(tester, find.byType(BotonGrabar));
       expect(find.text(Contraste.zhJ.consejo), findsOneWidget);
       await toca(tester, find.byIcon(Icons.mic_rounded));
-      await hasta(tester, find.text('Oír la mía'));
+      await hasta(tester, find.text('Oír las dos voces'));
       expect(mic.tocadas, 1, reason: 'tu voz suena en cuanto terminas');
       await toca(tester, find.text('Siguiente'));
       expect(find.text('¿Cuál escuchaste?'), findsOneWidget);
       final filas =
           await tester.runAsync(() => base.db.query('ejercicios', where: 'tipo = ?', whereArgs: [TipoEjercicio.pares]));
       expect(filas!.single['elemento'], startsWith('zhJ:'));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('«Tu tono»: pasar a otra palabra a media grabación no la califica', (tester) async {
+      final mic = MicrofonoDeMentira(() => voz(tonoDe(1)))..hablando = true;
+      Microfono.actual = mic;
+      await abrir(tester, const PantallaTuTono(nivel: 1));
+      await hasta(tester, find.byType(GraficaTono));
+      await toca(tester, find.byIcon(Icons.mic_rounded));
+      await respirar(tester);
+      expect(mic.abierto, 1);
+      await toca(tester, find.text('Saltar'));
+      expect(mic.abierto, 0);
+      mic.hablando = false;
+      for (var i = 0; i < 250; i++) {
+        await respirar(tester);
+      }
+      expect(find.text('Saltar'), findsOneWidget, reason: 'la palabra nueva no se ha dicho');
+      expect(find.text('Siguiente'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
 

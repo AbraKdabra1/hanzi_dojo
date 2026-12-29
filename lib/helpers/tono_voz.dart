@@ -9,6 +9,7 @@
 //   seguirTono()  → cuántas veces por segundo vibra la voz, cada 10 ms (YIN:
 //                   de Cheveigné y Kawahara, 2002), en semitonos; null donde no
 //                   hay voz (silencios, y consonantes como «s» o «t»).
+//   seOyeAlgo()   → si en la grabación quedó algo más que silencio.
 //   CurvaTono     → esa línea recortada a lo que dijiste, estirada a [puntos]
 //                   puntos y centrada en 0: así una voz grave y una aguda, o una
 //                   lenta y una rápida, se pueden comparar.
@@ -145,7 +146,7 @@ const pasoTonoMs = 10;
   final orden = fuerza.toList()..sort();
   final tope = orden[(n * 0.98).floor()];
   final fondo = orden[(n * 0.10).floor()];
-  if (tope < 0.004) return (const [], ProblemaVoz.silencio);
+  if (tope < _fuerzaMinima) return (const [], ProblemaVoz.silencio);
   // Por debajo de esto es el cuarto, no la voz.
   final umbral = max(tope * 0.10, min(fondo * 2.5, tope * 0.35));
 
@@ -316,6 +317,26 @@ void _limpiar(List<double?> t) {
     ]..sort();
     t[i] = v[v.length ~/ 2];
   }
+}
+
+/// Por debajo de esto (de 0 a 1) no hay voz, solo el cuarto.
+const _fuerzaMinima = 0.004;
+
+/// ¿Se oye algo en [voz], o quedó en silencio? No distingue voz de ruido.
+bool seOyeAlgo(VozGrabada voz) {
+  final (x, tasa) = _reducir(voz);
+  final ventana = max(1, tasa * 20 ~/ 1000);
+  final fuerza = <double>[];
+  for (var o = 0; o + ventana <= x.length; o += ventana) {
+    var s = 0.0;
+    for (var j = 0; j < ventana; j++) {
+      s += x[o + j] * x[o + j];
+    }
+    fuerza.add(sqrt(s / ventana));
+  }
+  if (fuerza.isEmpty) return false;
+  fuerza.sort();
+  return fuerza[(fuerza.length * 0.98).floor()] >= _fuerzaMinima;
 }
 
 /// La misma grabación lista para oírse: sin el silencio de las orillas y con

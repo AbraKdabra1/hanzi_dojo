@@ -1881,8 +1881,6 @@ const textosEn = <String, String>{
       'I didn\'t hear you. Bring the phone closer and speak up.',
   'Oye, mira cómo se mueve la voz y repite.':
       'Listen, watch how the voice moves, and repeat.',
-  'Oír la mía':
-      'Hear mine',
   'Para grabarte hace falta el permiso del micrófono. Tu voz no sale del teléfono: se compara aquí y se borra.':
       'Recording needs the microphone permission. Your voice never leaves the phone: it\'s compared here and then erased.',
   'Saltar':
@@ -2189,4 +2187,8 @@ const textosEn = <String, String>{
       'View on Google Play',
   'Ajustes de voz':
       'Voice settings',
+  'Grabar la mía':
+      'Record mine',
+  'Oír las dos voces':
+      'Hear both voices',
 };

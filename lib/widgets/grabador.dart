@@ -2,7 +2,8 @@
 // grabador.dart — Grabar tu voz con un botón
 //
 //   Grabador       → abre el micrófono, escucha y se detiene solo cuando te
-//                    callas (o al tocar otra vez). Avisa si no hay permiso.
+//                    callas (o al tocar otra vez). Avisa si no hay permiso o si
+//                    no se oyó nada. Lo que se descarta ya no llega.
 //   BotonGrabar    → el botón redondo: «Toca y dilo»; mientras graba, un aro
 //                    crece con tu voz.
 //   AvisoMicrofono → qué hacer si no hay permiso o no se pudo grabar.
@@ -19,12 +20,14 @@ import '../helpers/tono_voz.dart';
 import '../idioma.dart';
 import '../plataforma/microfono.dart';
 import '../tema.dart';
-import 'boton_voz.dart';
 
 class Grabador extends ChangeNotifier {
-  Grabador({required this.onVoz, this.pausa = const Duration(milliseconds: 700)});
+  Grabador({required this.onVoz, required this.antes, this.pausa = const Duration(milliseconds: 700)});
 
   final ValueChanged<VozGrabada> onVoz;
+
+  /// Calla lo que esté sonando, para que no se grabe.
+  final Future<void> Function() antes;
 
   /// Cuánto silencio después de hablar para darla por terminada.
   final Duration pausa;
@@ -42,23 +45,34 @@ class Grabador extends ChangeNotifier {
   /// Por qué no se pudo grabar la última vez.
   InicioGrabacion? falla;
 
+  /// En la última grabación no se oyó nada.
+  bool sinVoz = false;
+
   Timer? _reloj;
   bool _cerrado = false;
 
+  /// Cambia al descartar: lo que venga de una grabación anterior ya no cuenta.
+  int _turno = 0;
+
   Future<void> tocar() async {
     if (_abriendo) return;
-    if (grabando) return _terminar();
+    if (grabando) return terminar();
     _abriendo = true;
-    // Que no se grabe lo que está sonando.
-    await Voz.detener();
-    final inicio = await Microfono.actual.empezar();
-    _abriendo = false;
-    if (_cerrado) {
+    final turno = _turno;
+    final InicioGrabacion inicio;
+    try {
+      await antes();
+      inicio = await Microfono.actual.empezar();
+    } finally {
+      _abriendo = false;
+    }
+    if (_cerrado || turno != _turno) {
       if (inicio == InicioGrabacion.grabando) await Microfono.actual.cancelar();
       return;
     }
     grabando = inicio == InicioGrabacion.grabando;
     falla = grabando ? null : inicio;
+    sinVoz = false;
     nivel = 0;
     notifyListeners();
     if (grabando) _escuchar();
@@ -83,19 +97,35 @@ class Grabador extends ChangeNotifier {
       nivel = n;
       notifyListeners();
       final hablo = ultimaVoz > Duration.zero;
-      if (va >= Microfono.maximo || (hablo ? va - ultimaVoz >= pausa : va >= _espera)) unawaited(_terminar());
+      if (va >= Microfono.maximo || (hablo ? va - ultimaVoz >= pausa : va >= _espera)) unawaited(terminar());
     });
   }
 
-  Future<void> _terminar() async {
+  /// Se acabó: lo grabado llega a [onVoz], si se oyó algo.
+  Future<void> terminar() async {
     if (!grabando) return;
     _reloj?.cancel();
     grabando = false;
+    final turno = _turno;
     final voz = await Microfono.actual.terminar();
-    if (_cerrado) return;
+    if (_cerrado || turno != _turno) return;
     if (voz == null) falla = InicioGrabacion.noDisponible;
+    sinVoz = voz != null && !seOyeAlgo(voz);
     notifyListeners();
-    if (voz != null) onVoz(voz);
+    if (voz != null && !sinVoz) onVoz(voz);
+  }
+
+  /// Deja de grabar y tira lo grabado, aunque ya venga en camino.
+  Future<void> descartar() async {
+    _turno++;
+    final grababa = grabando;
+    if (!grababa && falla == null && !sinVoz) return;
+    _reloj?.cancel();
+    grabando = false;
+    falla = null;
+    sinVoz = false;
+    if (!_cerrado) notifyListeners();
+    if (grababa) await Microfono.actual.cancelar();
   }
 
   @override
@@ -178,7 +208,7 @@ class AvisoMicrofono extends StatelessWidget {
       listenable: grabador,
       builder: (context, _) {
         final falla = grabador.falla;
-        if (falla == null) return const SizedBox.shrink();
+        if (falla == null && !grabador.sinVoz) return const SizedBox.shrink();
         final sinPermiso = falla == InicioGrabacion.sinPermiso;
         return Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
@@ -187,7 +217,9 @@ class AvisoMicrofono extends StatelessWidget {
               Text(
                 sinPermiso
                     ? tr('Para grabarte hace falta el permiso del micrófono. Tu voz no sale del teléfono: se compara aquí y se borra.')
-                    : tr('No se pudo usar el micrófono. Puede que otra app lo esté usando.'),
+                    : falla == null
+                        ? tr('No te oí. Acerca el teléfono y dilo con más fuerza.')
+                        : tr('No se pudo usar el micrófono. Puede que otra app lo esté usando.'),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13.5, color: c.suave, height: 1.35),
               ),
