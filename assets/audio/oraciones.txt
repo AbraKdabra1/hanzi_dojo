@@ -1,0 +1,407 @@
+# Oraciones completas con voz sintética (herramientas_datos/voz/): archivo, oración, sílabas y voz.
+2eb562c2	你好！	nǐ hǎo -	mujer
+1fe59736	您好！	nín hǎo -	hombre
+411b3741	老师，您好！	lǎo shī - nín hǎo -	mujer
+c00b0b98	你们好！	nǐ men hǎo -	maestra
+3a471db4	大家好！	dà jiā hǎo -	maestra
+83e823dc	老师们好！	lǎo shī men hǎo -	mujer
+ae4caf8a	再见！	zài jiàn -	maestra
+d0df9551	老师再见！	lǎo shī zài jiàn -	mujer
+f1d6a1b5	大家再见！	dà jiā zài jiàn -	hombre
+1d3e9d1d	李老师好！	lǐ lǎo shī hǎo -	hombre
+0f0dc218	我喝茶。	wǒ hē chá -	mujer
+6d86cf39	我们喝水。	wǒ men hē shuǐ -	hombre
+e1d783cd	老师喝茶。	lǎo shī hē chá -	mujer
+ac147b06	我不喝茶。	wǒ bù hē chá -	hombre
+6cf6d11e	老师不坐。	lǎo shī bù zuò -	mujer
+a5593ffc	你们不喝水吗？	nǐ men bù hē shuǐ ma -	hombre
+ce8089b7	请坐！	qǐng zuò -	mujer
+94c24db8	请喝茶。	qǐng hē chá -	hombre
+e1104095	大家请坐。	dà jiā qǐng zuò -	mujer
+92898157	你喝茶吗？	nǐ hē chá ma -	maestra
+efac79cc	你好吗？	nǐ hǎo ma -	hombre
+f58ed2fd	老师喝水吗？	lǎo shī hē shuǐ ma -	mujer
+247352f9	你好！请坐。	nǐ hǎo - qǐng zuò -	maestra
+93be725d	谢谢！	xiè xie -	mujer
+a9995db9	对不起，我不喝茶。	duì bu qǐ - wǒ bù hē chá -	mujer
+25feae9f	没关系，请喝水。	méi guān xi - qǐng hē shuǐ -	maestra
+35899f4f	谢谢老师！	xiè xie lǎo shī -	mujer
+0af8dbc7	不客气。	bù kè qi -	maestra
+575bed95	我是学生。	wǒ shì xué shēng -	hombre
+4762273c	李老师是中国人。	lǐ lǎo shī shì zhōng guó rén -	mujer
+cd800aca	我不是老师。	wǒ bù shì lǎo shī -	hombre
+945e53c0	你叫什么名字？	nǐ jiào shén me míng zi -	hombre
+2209d93a	你是哪国人？	nǐ shì nǎ guó rén -	mujer
+1626740f	你喝什么？	nǐ hē shén me -	hombre
+f0c27971	我是学生，你呢？	wǒ shì xué shēng - nǐ ne -	mujer
+9e162d6d	我很好，您呢？	wǒ hěn hǎo - nín ne -	hombre
+e346d383	我喝茶，老师呢？	wǒ hē chá - lǎo shī ne -	mujer
+0e45ccc1	我很高兴。	wǒ hěn gāo xìng -	hombre
+d2e501dc	老师很好。	lǎo shī hěn hǎo -	mujer
+a69a5451	认识你很高兴。	rèn shi nǐ hěn gāo xìng -	hombre
+2d83d4c3	你好！你叫什么名字？	nǐ hǎo - nǐ jiào shén me míng zi -	hombre
+a555d749	我叫安安。你呢？	wǒ jiào ān ān - nǐ ne -	mujer
+f0bd7159	我叫小高。你是哪国人？	wǒ jiào xiǎo gāo - nǐ shì nǎ guó rén -	hombre
+924450bd	我是墨西哥人。你是中国人吗？	wǒ shì mò xī gē rén - nǐ shì zhōng guó rén ma -	mujer
+f594c593	是，我是中国人。	shì - wǒ shì zhōng guó rén -	hombre
+799d3f8f	认识你很高兴！	rèn shi nǐ hěn gāo xìng -	mujer
+65e401d7	这是老师的茶。	zhè shì lǎo shī de chá -	mujer
+8a1aaefb	她是我的老师。	tā shì wǒ de lǎo shī -	hombre
+19251541	我妈妈是老师。	wǒ mā ma shì lǎo shī -	mujer
+a1a73598	这是我爸爸。	zhè shì wǒ bà ba -	hombre
+d5a8764b	那是水，不是茶。	nà shì shuǐ - bù shì chá -	mujer
+a06b07e8	那是你的吗？	nà shì nǐ de ma -	hombre
+1a2d0c94	他是我哥哥。	tā shì wǒ gē ge -	mujer
+50c522cb	她是我姐姐。	tā shì wǒ jiě jie -	hombre
+4f2ef3b8	他叫什么名字？	tā jiào shén me míng zi -	mujer
+3ca062b5	他是谁？	tā shì shéi -	hombre
+73a42505	谁是你们的老师？	shéi shì nǐ men de lǎo shī -	mujer
+98647137	这是谁的茶？	zhè shì shéi de chá -	hombre
+54599c8e	这是谁？	zhè shì shéi -	hombre
+d7b9af31	这是我妈妈。	zhè shì wǒ mā ma -	mujer
+7613cbad	那是你姐姐吗？	nà shì nǐ jiě jie ma -	hombre
+817c95fd	不是，她是我妹妹。	bù shì - tā shì wǒ mèi mei -	mujer
+0d6c478b	他呢？他是谁？	tā ne - tā shì shéi -	hombre
+b2c9fad0	他是我爸爸，他是老师。	tā shì wǒ bà ba - tā shì lǎo shī -	mujer
+4e1c64d1	十一，十二，十三。	shí yī - shí èr - shí sān -	mujer
+f254b19b	二十，三十，四十。	èr shí - sān shí - sì shí -	hombre
+53005200	九十八，九十九。	jiǔ shí bā - jiǔ shí jiǔ -	mujer
+7b9eb8f0	我二十岁。	wǒ èr shí suì -	hombre
+937da9cb	她妈妈五十岁。	tā mā ma wǔ shí suì -	mujer
+b488d8cb	我不是八岁，是九岁。	wǒ bù shì bā suì - shì jiǔ suì -	hombre
+92c4be81	你弟弟几岁？	nǐ dì di jǐ suì -	mujer
+cb10aea4	你多大？	nǐ duō dà -	hombre
+04c1233f	你姐姐多大？	nǐ jiě jie duō dà -	mujer
+7bf5d9b3	小高，你多大？	xiǎo gāo - nǐ duō dà -	mujer
+a1ad53bb	我二十二岁。你呢？	wǒ èr shí èr suì - nǐ ne -	hombre
+af7b7cd3	我二十岁。这是我弟弟。	wǒ èr shí suì - zhè shì wǒ dì di -	mujer
+a12ced61	你好！你几岁？	nǐ hǎo - nǐ jǐ suì -	hombre
+7bcde7d1	我八岁。	wǒ bā suì -	nino
+aa97809b	我叫大卫。	wǒ jiào dà wèi -	nino
+f8683f4d	我有一个姐姐。	wǒ yǒu yī gè jiě jie -	hombre
+5fc387de	我没有弟弟。	wǒ méi yǒu dì di -	mujer
+8b7a0df7	你有孩子吗？	nǐ yǒu hái zi ma -	hombre
+321e7e4e	他有一个儿子。	tā yǒu yī gè ér zi -	mujer
+97387085	我家有五口人。	wǒ jiā yǒu wǔ kǒu rén -	hombre
+e4e34bb0	李老师有三个学生。	lǐ lǎo shī yǒu sān gè xué shēng -	mujer
+ffc86aba	我有两个妹妹。	wǒ yǒu liǎng gè mèi mei -	hombre
+64de0f46	两个孩子都是学生。	liǎng gè hái zi dōu shì xué shēng -	mujer
+1df89e12	一，二，三。	yī - èr - sān -	hombre
+13cf45a4	爸爸和妈妈都是老师。	bà ba hé mā ma dōu shì lǎo shī -	mujer
+8657201d	我们都喝茶。	wǒ men dōu hē chá -	hombre
+1cae455f	我和姐姐都不喝茶。	wǒ hé jiě jie dōu bù hē chá -	mujer
+7beb2e9f	你家有几口人？	nǐ jiā yǒu jǐ kǒu rén -	hombre
+8acf5f2d	五口人：爸爸、妈妈、一个妹妹、一个弟弟和我。	wǔ kǒu rén - bà ba - mā ma - yī gè mèi mei - yī gè dì di hé wǒ -	mujer
+512ad935	你爸爸和妈妈都是老师吗？	nǐ bà ba hé mā ma dōu shì lǎo shī ma -	hombre
+4d2a3911	不是，爸爸是老师。你有哥哥吗？	bù shì - bà ba shì lǎo shī - nǐ yǒu gē ge ma -	mujer
+c71566bc	没有，我有一个姐姐。	méi yǒu - wǒ yǒu yī gè jiě jie -	hombre
+51204a25	你姐姐有孩子吗？	nǐ jiě jie yǒu hái zi ma -	mujer
+b9797327	有，她有一个女儿。	yǒu - tā yǒu yī gè nǚ ér -	hombre
+cc6b0378	我有一只小狗。	wǒ yǒu yī zhī xiǎo gǒu -	hombre
+8253b898	她是我的好朋友。	tā shì wǒ de hǎo péng you -	mujer
+1fc1fb0e	那是一只很大的狗。	nà shì yī zhī hěn dà de gǒu -	hombre
+6b14c83b	我家有两只猫。	wǒ jiā yǒu liǎng zhī māo -	mujer
+1f64c356	这只狗叫什么名字？	zhè zhī gǒu jiào shén me míng zi -	hombre
+fc8d31a0	它是一只小猫。	tā shì yī zhī xiǎo māo -	mujer
+8a425135	这是我朋友，他是中国人。	zhè shì wǒ péng you - tā shì zhōng guó rén -	hombre
+3fe457d4	我有一个朋友，她叫安安。	wǒ yǒu yī gè péng you - tā jiào ān ān -	mujer
+6a41071d	他有两只猫，它们都很小。	tā yǒu liǎng zhī māo - tā men dōu hěn xiǎo -	hombre
+ccca7f40	小高，那是你的狗吗？	xiǎo gāo - nà shì nǐ de gǒu ma -	mujer
+0d1c319e	是，它很小，两岁。	shì - tā hěn xiǎo - liǎng suì -	hombre
+cb234db2	它叫什么名字？	tā jiào shén me míng zi -	mujer
+cdb806e7	它叫小九。你有狗吗？	tā jiào xiǎo jiǔ - nǐ yǒu gǒu ma -	hombre
+3fb1f7a4	没有，我朋友有两只猫。	méi yǒu - wǒ péng you yǒu liǎng zhī māo -	mujer
+6871a52f	他是你的男朋友吗？	tā shì nǐ de nán péng you ma -	hombre
+55d8167b	不是！我没有男朋友。	bù shì - wǒ méi yǒu nán péng you -	mujer
+e88d02ea	这个杯子是谁的？	zhè ge bēi zi shì shéi de -	mujer
+a390c7ed	那本书是我的。	nà běn shū shì wǒ de -	hombre
+4949f69c	你的手机是哪个？	nǐ de shǒu jī shì nǎ ge -	mujer
+c6835896	我有三本书。	wǒ yǒu sān běn shū -	hombre
+90a63aec	这是一本新书。	zhè shì yī běn xīn shū -	mujer
+9eb6ff45	你有几本书？	nǐ yǒu jǐ běn shū -	hombre
+fd7cfe39	这是什么东西？	zhè shì shén me dōng xi -	mujer
+fda7e0c7	你有什么书？	nǐ yǒu shén me shū -	hombre
+d4310019	那是什么茶？	nà shì shén me chá -	mujer
+f0e3b613	这个手机是谁的？	zhè ge shǒu jī shì shéi de -	hombre
+93e3a6e4	是我的，是新手机。	shì wǒ de - shì xīn shǒu jī -	mujer
+b4e67f5a	那本书呢？	nà běn shū ne -	hombre
+218608ad	那本书不是我的，是李老师的。	nà běn shū bù shì wǒ de - shì lǐ lǎo shī de -	mujer
+f6b2e95b	哪个杯子是你的？	nǎ ge bēi zi shì nǐ de -	hombre
+ffe6c206	这个。那个电脑是你的吗？	zhè ge - nà ge diàn nǎo shì nǐ de ma -	mujer
+81c678ae	是，那个新电脑是我的。	shì - nà ge xīn diàn nǎo shì wǒ de -	hombre
+e84216e3	今天十二月二十四号。	jīn tiān shí èr yuè èr shí sì hào -	hombre
+b74bacff	今天几月几号？	jīn tiān jǐ yuè jǐ hào -	mujer
+3171dd63	明天是一月一日。	míng tiān shì yī yuè yī rì -	mujer
+a660a149	今天星期三。	jīn tiān xīng qī sān -	hombre
+c5ca6133	昨天星期几？	zuó tiān xīng qī jǐ -	mujer
+7b912a62	明天不是星期天。	míng tiān bù shì xīng qī tiān -	hombre
+562d373e	我今年二十岁。	wǒ jīn nián èr shí suì -	mujer
+7cf4edc9	去年他十九岁。	qù nián tā shí jiǔ suì -	hombre
+57420b90	我弟弟明年九岁。	wǒ dì di míng nián jiǔ suì -	mujer
+d7bd83c4	今天十二月二十号。	jīn tiān shí èr yuè èr shí hào -	hombre
+52ab34d6	明天星期几？	míng tiān xīng qī jǐ -	mujer
+42d44c4a	明天星期一。	míng tiān xīng qī yī -	hombre
+07d8d780	今天是星期天！	jīn tiān shì xīng qī tiān -	mujer
+e2e2a600	是，请坐，我们喝茶。	shì - qǐng zuò - wǒ men hē chá -	hombre
+c45b4637	现在两点。	xiàn zài liǎng diǎn -	hombre
+e52c7708	现在九点二十分。	xiàn zài jiǔ diǎn èr shí fēn -	mujer
+b8c0b3e7	现在十点半。	xiàn zài shí diǎn bàn -	hombre
+21c31ff0	我早上七点起床。	wǒ zǎo shang qī diǎn qǐ chuáng -	mujer
+6a683e07	他晚上十一点睡觉。	tā wǎn shang shí yī diǎn shuì jiào -	hombre
+677a87eb	我们下午喝茶。	wǒ men xià wǔ hē chá -	mujer
+4a916e89	你什么时候睡觉？	nǐ shén me shí hou shuì jiào -	hombre
+adc36595	你几点起床？	nǐ jǐ diǎn qǐ chuáng -	mujer
+878b33ad	你们什么时候喝茶？	nǐ men shén me shí hou hē chá -	hombre
+32464a07	现在几点？	xiàn zài jǐ diǎn -	mujer
+96d99e5c	十点半。	shí diǎn bàn -	hombre
+c57b676e	你早上几点起床？	nǐ zǎo shang jǐ diǎn qǐ chuáng -	mujer
+3bb25144	我六点半起床。你呢？	wǒ liù diǎn bàn qǐ chuáng - nǐ ne -	hombre
+f0c56fcd	我上午九点起床，晚上十二点睡觉。	wǒ shàng wǔ jiǔ diǎn qǐ chuáng - wǎn shang shí èr diǎn shuì jiào -	mujer
+54bb89a3	你中午睡觉吗？	nǐ zhōng wǔ shuì jiào ma -	hombre
+11321c7a	我中午不睡觉。	wǒ zhōng wǔ bù shuì jiào -	mujer
+fbe2cd22	你在哪儿？	nǐ zài nǎ r -	mujer
+344a1cfa	我在学校。	wǒ zài xué xiào -	hombre
+a0a99217	老师不在这儿。	lǎo shī bù zài zhè r -	mujer
+c048c2a6	书在桌子上。	shū zài zhuō zi shàng -	hombre
+b8a750b4	猫在椅子下边。	māo zài yǐ zi xià biān -	mujer
+83bebcda	手机在房间里。	shǒu jī zài fáng jiān lǐ -	hombre
+ae387f35	我的手机在哪儿？	wǒ de shǒu jī zài nǎ r -	mujer
+d63a60ab	在桌子上吗？	zài zhuō zi shàng ma -	hombre
+17d2de51	不在，桌子上有书和杯子。	bù zài - zhuō zi shàng yǒu shū hé bēi zi -	mujer
+821099c8	在房间里吗？	zài fáng jiān lǐ ma -	hombre
+fce4def4	不在房间里。	bù zài fáng jiān lǐ -	mujer
+02b26f90	你的手机在那儿，在椅子下边！	nǐ de shǒu jī zài nà r - zài yǐ zi xià biān -	hombre
+a1ba02dc	学校里有一家书店。	xué xiào lǐ yǒu yī jiā shū diàn -	mujer
+cb801b12	那边有商店吗？	nà biān yǒu shāng diàn ma -	hombre
+4834ddef	这儿没有医院。	zhè r méi yǒu yī yuàn -	mujer
+5c3a43b1	前边是医院。	qián biān shì yī yuàn -	hombre
+f4dabf94	学校后边是饭店。	xué xiào hòu biān shì fàn diàn -	mujer
+2e153964	那边是什么？	nà biān shì shén me -	hombre
+db8ab28d	商店在学校前边。	shāng diàn zài xué xiào qián biān -	mujer
+1c8354f9	狗在外边。	gǒu zài wài bian -	hombre
+406ff37c	猫在房间里边。	māo zài fáng jiān lǐ biān -	mujer
+ecc24609	你去哪儿？	nǐ qù nǎ r -	hombre
+4c38a0bd	我去书店。	wǒ qù shū diàn -	mujer
+a25769f3	明天我们去北京。	míng tiān wǒ men qù běi jīng -	hombre
+7f177452	请问，医院在哪儿？	qǐng wèn - yī yuàn zài nǎ r -	mujer
+ecc894a4	在前边，学校后边是医院。	zài qián biān - xué xiào hòu biān shì yī yuàn -	hombre
+ac4943d0	这边有商店吗？	zhè biān yǒu shāng diàn ma -	mujer
+63383dd8	有，书店那边有一家商店。	yǒu - shū diàn nà biān yǒu yī jiā shāng diàn -	hombre
+50f38ed7	谢谢您！	xiè xie nín -	mujer
+c5af0be8	不客气，再见！	bù kè qi - zài jiàn -	hombre
+ebc669bb	你吃不吃饺子？	nǐ chī bù chī jiǎo zi -	mujer
+483380a8	这是不是牛奶？	zhè shì bù shì niú nǎi -	hombre
+41b41517	你们有没有包子？	nǐ men yǒu méi yǒu bāo zi -	mujer
+29994240	我喝一杯牛奶。	wǒ hē yī bēi niú nǎi -	hombre
+f5ada864	请喝杯茶。	qǐng hē bēi chá -	mujer
+048700c8	他早上喝两杯水。	tā zǎo shang hē liǎng bēi shuǐ -	hombre
+10e36c7a	我们去吃饭。	wǒ men qù chī fàn -	mujer
+22d3f371	你几点吃饭？	nǐ jǐ diǎn chī fàn -	hombre
+0036c7c2	我中午吃米饭和菜。	wǒ zhōng wǔ chī mǐ fàn hé cài -	mujer
+4830996b	你早上吃什么？	nǐ zǎo shang chī shén me -	hombre
+a608e296	我吃面包和鸡蛋，喝一杯牛奶。	wǒ chī miàn bāo hé jī dàn - hē yī bēi niú nǎi -	mujer
+be11ea2f	你不吃包子吗？	nǐ bù chī bāo zi ma -	hombre
+505256f0	我家没有包子。你呢？	wǒ jiā méi yǒu bāo zi - nǐ ne -	mujer
+1292eb82	我早上吃包子，中午吃面条儿。	wǒ zǎo shang chī bāo zi - zhōng wǔ chī miàn tiáo r -	hombre
+7add5e34	你吃不吃水果？	nǐ chī bù chī shuǐ guǒ -	mujer
+778a2ddc	吃，这个苹果很大，请吃！	chī - zhè ge píng guǒ hěn dà - qǐng chī -	hombre
+3e9b8fc1	我想吃饺子。	wǒ xiǎng chī jiǎo zi -	hombre
+e002d14d	我要一杯茶。	wǒ yào yī bēi chá -	mujer
+1a8e5710	你想不想喝水？	nǐ xiǎng bù xiǎng hē shuǐ -	hombre
+e0c454fd	不要坐这儿。	bù yào zuò zhè r -	mujer
+c3a50b70	不要喝那杯水。	bù yào hē nà bēi shuǐ -	hombre
+48e850f8	我不要米饭，谢谢。	wǒ bù yào mǐ fàn - xiè xie -	mujer
+ffa21a49	我要米饭，还要一个菜。	wǒ yào mǐ fàn - hái yào yī gè cài -	hombre
+d2a6faf6	你还想吃什么？	nǐ hái xiǎng chī shén me -	mujer
+e5a2ae37	这个饭店很大，还很新。	zhè ge fàn diàn hěn dà - hái hěn xīn -	hombre
+69f9059f	太好了！	tài hǎo le -	mujer
+66a4d829	这个菜太好吃了！	zhè ge cài tài hǎo chī le -	hombre
+2c949ff9	这个杯子太小了。	zhè ge bēi zi tài xiǎo le -	mujer
+6ed8d2c6	我们吃饭吧。	wǒ men chī fàn ba -	hombre
+ba30c749	喝一点儿茶吧。	hē yī diǎn r chá ba -	mujer
+cad8ffc3	明天去吧。	míng tiān qù ba -	mujer
+4a24c4ce	你想吃什么？	nǐ xiǎng chī shén me -	hombre
+1dcdc9f6	我想吃饺子。你呢？	wǒ xiǎng chī jiǎo zi - nǐ ne -	mujer
+92abf822	我要面条儿，还要一些菜。	wǒ yào miàn tiáo r - hái yào yī xiē cài -	hombre
+b1f15dc6	好！饺子怎么样？	hǎo - jiǎo zi zěn me yàng -	hombre
+366e3bb2	太好吃了！	tài hǎo chī le -	mujer
+e7b0ad0d	你还要吗？	nǐ hái yào ma -	hombre
+55bfc136	不要了，谢谢。	bù yào le - xiè xie -	mujer
+5750faaa	这个多少钱？	zhè ge duō shao qián -	hombre
+b86676bb	苹果八块钱。	píng guǒ bā kuài qián -	mujer
+0620056c	那本书二十四元。	nà běn shū èr shí sì yuán -	hombre
+36459984	这个手机两千块。	zhè ge shǒu jī liǎng qiān kuài -	mujer
+ee3b63e8	那本书一百零五块。	nà běn shū yī bǎi líng wǔ kuài -	hombre
+b81965a7	我有三百块钱。	wǒ yǒu sān bǎi kuài qián -	mujer
+64169c0a	你有多少钱？	nǐ yǒu duō shao qián -	hombre
+a6b51e79	你们学校有多少学生？	nǐ men xué xiào yǒu duō shao xué shēng -	mujer
+34459d43	你买几个苹果？	nǐ mǎi jǐ gè píng guǒ -	hombre
+be21ded1	你们卖苹果吗？	nǐ men mài píng guǒ ma -	mujer
+de11425a	卖，五块钱一个。	mài - wǔ kuài qián yī gè -	hombre
+801e92a9	太贵了！便宜一点儿吧。	tài guì le - pián yi yī diǎn r ba -	mujer
+9a97ddda	你买几个？	nǐ mǎi jǐ gè -	hombre
+e6fb9d24	我买十个。	wǒ mǎi shí gè -	mujer
+66f84a40	四十块，怎么样？	sì shí kuài - zěn me yàng -	hombre
+bd7569bb	好，谢谢！	hǎo - xiè xie -	mujer
+f724bd22	妈妈给我一件衣服。	mā ma gěi wǒ yī jiàn yī fu -	mujer
+62184f88	请给我一杯水。	qǐng gěi wǒ yī bēi shuǐ -	hombre
+6819390c	朋友给他一本书。	péng you gěi tā yī běn shū -	mujer
+c310da10	这件衣服真漂亮！	zhè jiàn yī fu zhēn piào liang -	hombre
+c86fb82f	我非常喜欢那本书。	wǒ fēi cháng xǐ huan nà běn shū -	mujer
+ea577f41	你的猫真好看！	nǐ de māo zhēn hǎo kàn -	hombre
+333718c8	你穿这件衣服很漂亮。	nǐ chuān zhè jiàn yī fu hěn piào liang -	mujer
+675686fc	这些衣服都很贵。	zhè xiē yī fu dōu hěn guì -	hombre
+7184e6b7	哪些书是你的？	nǎ xiē shū shì nǐ de -	mujer
+68879b36	王先生，您好！	wáng xiān sheng - nín hǎo -	hombre
+d211a06d	李女士在家吗？	lǐ nǚ shì zài jiā ma -	mujer
+0ff115c9	高先生是我们的老师。	gāo xiān sheng shì wǒ men de lǎo shī -	hombre
+b6004b4a	安安，这件衣服给你。	ān ān - zhè jiàn yī fu gěi nǐ -	hombre
+3f8ec1ee	给我吗？真漂亮！	gěi wǒ ma - zhēn piào liang -	mujer
+99128921	你喜欢吗？	nǐ xǐ huan ma -	hombre
+8f7da5f9	非常喜欢！谢谢你。	fēi cháng xǐ huan - xiè xie nǐ -	mujer
+c462869b	那些书是给谁的？	nà xiē shū shì gěi shéi de -	hombre
+ce59f926	是给李女士的。	shì gěi lǐ nǚ shì de -	mujer
+b642ee20	我喜欢看电影。	wǒ xǐ huan kàn diàn yǐng -	mujer
+36d5c477	爸爸爱听歌。	bà ba ài tīng gē -	hombre
+b121a05f	你喜欢玩什么？	nǐ xǐ huan wán shén me -	mujer
+455ea4c4	我也喜欢唱歌。	wǒ yě xǐ huan chàng gē -	hombre
+dc601acf	她爱吃水果，我也爱吃。	tā ài chī shuǐ guǒ - wǒ yě ài chī -	mujer
+f03b2e31	他也不看电视。	tā yě bù kàn diàn shì -	hombre
+a47598d8	我觉得这个电影很好看。	wǒ jué de zhè ge diàn yǐng hěn hǎo kàn -	mujer
+a94ae85e	你觉得怎么样？	nǐ jué de zěn me yàng -	hombre
+6dfbccfa	她觉得学校很好玩儿。	tā jué de xué xiào hěn hǎo wán r -	mujer
+a8239720	她的歌很好听。	tā de gē hěn hǎo tīng -	hombre
+3cae3688	这个菜不好吃。	zhè ge cài bù hǎo chī -	mujer
+693a2757	那件衣服很好看。	nà jiàn yī fu hěn hǎo kàn -	hombre
+90adfc2b	你喜欢看电影吗？	nǐ xǐ huan kàn diàn yǐng ma -	mujer
+e937a835	喜欢。你呢？	xǐ huan - nǐ ne -	hombre
+b295bb67	我也喜欢。明天去电影院吧！	wǒ yě xǐ huan - míng tiān qù diàn yǐng yuàn ba -	mujer
+2ce80ef6	好！看什么电影？	hǎo - kàn shén me diàn yǐng -	hombre
+5b37d605	看中国电影，怎么样？	kàn zhōng guó diàn yǐng - zěn me yàng -	mujer
+6f39102a	太好了！几点去？	tài hǎo le - jǐ diǎn qù -	hombre
+2d56da52	下午三点。	xià wǔ sān diǎn -	mujer
+cc8c8848	妈妈在做饭。	mā ma zài zuò fàn -	mujer
+fd81f258	他正在打电话。	tā zhèng zài dǎ diàn huà -	hombre
+6903f0b0	你在做什么？	nǐ zài zuò shén me -	mujer
+67d11988	他在写字呢。	tā zài xiě zì ne -	hombre
+62a78816	我看书呢。	wǒ kàn shū ne -	mujer
+17637caa	孩子们在玩呢。	hái zi men zài wán ne -	hombre
+e943c724	喂，你好！	wèi - nǐ hǎo -	mujer
+120f2e26	喂，请问李老师在吗？	wèi - qǐng wèn lǐ lǎo shī zài ma -	hombre
+03ee067a	喂，是小高吗？	wèi - shì xiǎo gāo ma -	mujer
+8c2af6da	喂，小高，你在做什么？	wèi - xiǎo gāo - nǐ zài zuò shén me -	mujer
+05ca21ae	我在看书呢。你呢？	wǒ zài kàn shū ne - nǐ ne -	hombre
+e2b2ef03	我正在做饭。	wǒ zhèng zài zuò fàn -	mujer
+c8531a6c	你做什么菜？	nǐ zuò shén me cài -	hombre
+50092acd	我做饺子。你有事吗？	wǒ zuò jiǎo zi - nǐ yǒu shì ma -	mujer
+6d01cd1f	没有。我也想吃饺子！	méi yǒu - wǒ yě xiǎng chī jiǎo zi -	hombre
+0213ef85	我会说中文。	wǒ huì shuō zhōng wén -	hombre
+d4496d9f	你会写汉字吗？	nǐ huì xiě hàn zì ma -	maestra
+b37f3c06	我不会做中国菜。	wǒ bù huì zuò zhōng guó cài -	mujer
+c157ef16	今天我们学第六课。	jīn tiān wǒ men xué dì liù kè -	hombre
+be42f834	这是我的第一本中文书。	zhè shì wǒ de dì yī běn zhōng wén shū -	mujer
+60cc425a	第二个问题是什么？	dì èr gè wèn tí shì shén me -	hombre
+f70110bd	你看一下这个字。	nǐ kàn yī xià zhè ge zì -	mujer
+ba3ba912	我想一下。	wǒ xiǎng yī xià -	hombre
+af0b79a8	你问一下老师吧。	nǐ wèn yī xià lǎo shī ba -	mujer
+62e10079	你们会说中文吗？	nǐ men huì shuō zhōng wén ma -	maestra
+fe91558f	我会说一点儿。	wǒ huì shuō yī diǎn r -	mujer
+86e36fcb	会，我会写五十个字。	huì - wǒ huì xiě wǔ shí gè zì -	mujer
+cad4b419	真好！今天我们学习第三课。	zhēn hǎo - jīn tiān wǒ men xué xí dì sān kè -	maestra
+a549956e	老师，我有一个问题。	lǎo shī - wǒ yǒu yī gè wèn tí -	mujer
+437001a4	好，你问吧。	hǎo - nǐ wèn ba -	maestra
+7f332a98	我来中国学习汉语。	wǒ lái zhōng guó xué xí hàn yǔ -	hombre
+da47a1c5	她去学校上课。	tā qù xué xiào shàng kè -	mujer
+96be7549	你来我家玩吧。	nǐ lái wǒ jiā wán ba -	hombre
+d111faa3	我们上午上中文课。	wǒ men shàng wǔ shàng zhōng wén kè -	mujer
+522a3582	她在唱中国歌。	tā zài chàng zhōng guó gē -	hombre
+2209ff05	你们几点下课？	nǐ men jǐ diǎn xià kè -	mujer
+4573da1e	小高是大学生。	xiǎo gāo shì dà xué shēng -	hombre
+cce17209	小王，你来吗？	xiǎo wáng - nǐ lái ma -	mujer
+3b04f4cf	小朋友，你几岁？	xiǎo péng yǒu - nǐ jǐ suì -	hombre
+5bb5eadb	你来中国做什么？	nǐ lái zhōng guó zuò shén me -	hombre
+b7e24c24	我来学习汉语，我是大学生。	wǒ lái xué xí hàn yǔ - wǒ shì dà xué shēng -	mujer
+bea9f207	你们几点上课？	nǐ men jǐ diǎn shàng kè -	hombre
+ab37d767	上午九点上课，十二点下课。	shàng wǔ jiǔ diǎn shàng kè - shí èr diǎn xià kè -	mujer
+ba2c0caf	你的同学都是大学生吗？	nǐ de tóng xué dōu shì dà xué shēng ma -	hombre
+b6cc3c25	不都是，还有两个中学生。	bù dōu shì - hái yǒu liǎng gè zhōng xué shēng -	mujer
+2f332320	我在公司工作。	wǒ zài gōng sī gōng zuò -	mujer
+452e064c	她在大学学习。	tā zài dà xué xué xí -	hombre
+e9e44c0b	我们在家吃饭吧。	wǒ men zài jiā chī fàn ba -	mujer
+52ea4ee9	我可以坐这儿吗？	wǒ kě yǐ zuò zhè r ma -	hombre
+ac71237e	这儿不可以打电话。	zhè r bù kě yǐ dǎ diàn huà -	mujer
+c32edd6d	明天你能来吗？	míng tiān nǐ néng lái ma -	hombre
+408399ab	我六点回家。	wǒ liù diǎn huí jiā -	mujer
+aff1b56a	你什么时候回国？	nǐ shén me shí hou huí guó -	hombre
+d99749f5	他下午回公司。	tā xià wǔ huí gōng sī -	mujer
+39d97c90	小王，你在哪儿工作？	xiǎo wáng - nǐ zài nǎ r gōng zuò -	mujer
+a2fc6494	我在一家电脑公司工作。	wǒ zài yī jiā diàn nǎo gōng sī gōng zuò -	hombre
+b2f17fc3	你工作忙吗？	nǐ gōng zuò máng ma -	mujer
+f98af036	很忙，早上八点上班，晚上七点下班。	hěn máng - zǎo shang bā diǎn shàng bān - wǎn shang qī diǎn xià bān -	hombre
+c28957d1	你星期六有时间吗？	nǐ xīng qī liù yǒu shí jiān ma -	mujer
+9ce87285	有，星期六我没事。	yǒu - xīng qī liù wǒ méi shì -	hombre
+f1a6373f	你能来我家吃饭吗？	nǐ néng lái wǒ jiā chī fàn ma -	mujer
+d95d9777	可以！你住哪儿？	kě yǐ - nǐ zhù nǎ r -	hombre
+1d374bb7	我坐飞机去中国。	wǒ zuò fēi jī qù zhōng guó -	hombre
+0eba41f4	她坐出租车去公司。	tā zuò chū zū chē qù gōng sī -	mujer
+e200527c	我们开车去超市吧。	wǒ men kāi chē qù chāo shì ba -	hombre
+ddc54b94	你怎么去学校？	nǐ zěn me qù xué xiào -	mujer
+aa052c2a	这个字怎么读？	zhè ge zì zěn me dú -	hombre
+53150c1d	饺子怎么做？	jiǎo zi zěn me zuò -	mujer
+77f0b855	火车几点到？	huǒ chē jǐ diǎn dào -	hombre
+f5bb06b1	我十点到学校。	wǒ shí diǎn dào xué xiào -	hombre
+120bdd86	飞机下午到北京。	fēi jī xià wǔ dào běi jīng -	mujer
+a8b313fe	明天我们怎么去北京？	míng tiān wǒ men zěn me qù běi jīng -	hombre
+0a447e54	坐火车去吧。	zuò huǒ chē qù ba -	mujer
+c9015bbf	下午两点到。你会开车吗？	xià wǔ liǎng diǎn dào - nǐ huì kāi chē ma -	mujer
+dc3c9a3e	会，我没有车。	huì - wǒ méi yǒu chē -	hombre
+8e164aad	没关系，明天上午见！	méi guān xi - míng tiān shàng wǔ jiàn -	mujer
+12eca52d	我买了一个面包。	wǒ mǎi le yī gè miàn bāo -	hombre
+737cbe6c	你吃早饭了吗？	nǐ chī zǎo fàn le ma -	mujer
+be8765e9	他看了三本书。	tā kàn le sān běn shū -	hombre
+f4019c5e	我没吃午饭。	wǒ méi chī wǔ fàn -	mujer
+00c89c9d	昨天他没来。	zuó tiān tā méi lái -	hombre
+d5e6f18c	我没听见。	wǒ méi tīng jiàn -	mujer
+06635f66	请再说一下。	qǐng zài shuō yī xià -	hombre
+3ce807c7	我想再买一本。	wǒ xiǎng zài mǎi yī běn -	mujer
+818bf5eb	再喝一杯吧！	zài hē yī bēi ba -	hombre
+6c105c76	昨天你做什么了？	zuó tiān nǐ zuò shén me le -	hombre
+ee04ccf8	白天我去了商店，晚上看了电影。	bái tiān wǒ qù le shāng diàn - wǎn shang kàn le diàn yǐng -	mujer
+7e97cd65	你吃晚饭了吗？	nǐ chī wǎn fàn le ma -	hombre
+d2221131	没吃，太晚了。	méi chī - tài wǎn le -	mujer
+7557ffd2	你看见我的书了吗？	nǐ kàn jiàn wǒ de shū le ma -	hombre
+eabfc435	看见了，在桌子上。	kàn jiàn le - zài zhuō zi shàng -	mujer
+37b04921	谢谢！我看了一半。	xiè xie - wǒ kàn le yī bàn -	hombre
+3c71f4d4	下雨了！	xià yǔ le -	mujer
+1f1919be	天气冷了。	tiān qì lěng le -	hombre
+60253ac3	八点了，起床吧。	bā diǎn le - qǐ chuáng ba -	mujer
+b9c2e677	今天有点儿冷。	jīn tiān yǒu diǎn r lěng -	hombre
+6cee966b	这件衣服有点儿贵。	zhè jiàn yī fu yǒu diǎn r guì -	mujer
+961de0cd	我有点儿忙。	wǒ yǒu diǎn r máng -	hombre
+c3f4ec5d	有的人喜欢热，有的人喜欢冷。	yǒu de rén xǐ huan rè - yǒu de rén xǐ huan lěng -	mujer
+3477157b	有些字我不会写。	yǒu xiē zì wǒ bù huì xiě -	hombre
+6dfe1597	苹果有的大，有的小。	píng guǒ yǒu de dà - yǒu de xiǎo -	mujer
+eb194476	今天天气怎么样？	jīn tiān tiān qì zěn me yàng -	mujer
+a15c49cf	有点儿冷，外边在下雨呢。	yǒu diǎn r lěng - wài bian zài xià yǔ ne -	hombre
+df8fb422	你看，下雪了！	nǐ kàn - xià xuě le -	mujer
+62c56561	真漂亮！你喜欢雪吗？	zhēn piào liang - nǐ xǐ huan xuě ma -	hombre
+231af9d1	非常喜欢！我家那儿没有雪。	fēi cháng xǐ huan - wǒ jiā nà r méi yǒu xuě -	mujer
+658404b4	天冷了，喝杯热茶吧！	tiān lěng le - hē bēi rè chá ba -	hombre
+47c17554	他生病了。	tā shēng bìng le -	hombre
+a7f1271d	你去看病了吗？	nǐ qù kàn bìng le ma -	mujer
+7bde752f	她的病好了。	tā de bìng hǎo le -	hombre
+49d722ad	我和朋友去看电影。	wǒ hé péng you qù kàn diàn yǐng -	mujer
+b99a4ef7	医生对我说，要休息。	yī shēng duì wǒ shuō - yào xiū xi -	hombre
+412d79ac	老师对我们很好。	lǎo shī duì wǒ men hěn hǎo -	mujer
+1032b4cf	我睡了八个小时。	wǒ shuì le bā gè xiǎo shí -	hombre
+5cf212ef	请休息十分钟。	qǐng xiū xi shí fēn zhōng -	mujer
+7481b4e0	我们学习了两个小时。	wǒ men xué xí le liǎng gè xiǎo shí -	hombre
+070c7cf8	你好，你怎么了？	nǐ hǎo - nǐ zěn me le -	hombre
+a79ca1f6	我觉得很冷，不想吃饭。	wǒ jué de hěn lěng - bù xiǎng chī fàn -	mujer
+1742c27e	你昨天睡了几个小时？	nǐ zuó tiān shuì le jǐ gè xiǎo shí -	hombre
+3104d231	四个小时，我太忙了。	sì gè xiǎo shí - wǒ tài máng le -	mujer
+968db303	少看手机，多喝水，休息两天。	shǎo kàn shǒu jī - duō hē shuǐ - xiū xi liǎng tiān -	hombre
+2f109d5f	明天我能去上课吗？	míng tiān wǒ néng qù shàng kè ma -	mujer
+7259e71c	不能，在家休息吧。	bù néng - zài jiā xiū xi ba -	hombre
+2d03f165	好，谢谢医生！	hǎo - xiè xie yī shēng -	mujer
+719ead27	你好！你在哪儿？	nǐ hǎo - nǐ zài nǎr - -	mujer

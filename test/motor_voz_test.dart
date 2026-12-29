@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hanzi_dojo/datos/audio.dart';
 import 'package:hanzi_dojo/datos/base_datos.dart';
 import 'package:hanzi_dojo/datos/datos_app.dart';
 import 'package:hanzi_dojo/datos/repositorio.dart';
@@ -21,6 +22,9 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 const _canal = MethodChannel('flutter_tts');
 const _huawei = 'com.huawei.tts';
 const _oracion = '你好，我很好。';
+
+/// De un diálogo de HSK 1: viene grabada de corrido (assets/audio/oraciones.txt).
+const _grabada = '不是，她是我妹妹。';
 
 /// Cómo se porta un motor de voz.
 enum _Motor {
@@ -132,8 +136,12 @@ void main() {
   /// Cuántas veces sonaron las grabaciones.
   late int grabaciones;
 
+  /// Lo último que tocaron.
+  late List<Clip> tocado;
+
   setUp(() {
     grabaciones = 0;
+    tocado = const [];
     Voz.desactivada = false;
     Voz.olvidarVozDelTelefono();
     Voz.esperaArranque = const Duration(milliseconds: 300);
@@ -141,6 +149,10 @@ void main() {
     MotorVoz.esperaMotor = const Duration(milliseconds: 400);
     Voz.grabacionesDePrueba = (clips, alCambiar) async {
       grabaciones++;
+      tocado = clips;
+      for (var k = 0; k < clips.length; k++) {
+        alCambiar?.call(k);
+      }
       return true;
     };
   });
@@ -296,6 +308,60 @@ void main() {
       telefono.motores[_huawei] = _Motor.bueno; // …y al abrirlo de nuevo, sí
       Voz.elegir(FuenteVoz.telefono);
       expect(await Voz.decir(_oracion), ResultadoVoz.vozDelTelefono);
+    });
+  });
+
+  group('las oraciones grabadas de corrido', () {
+    bool deCorrido() => tocado.length == 1 && tocado.single.ruta.startsWith('assets/audio/oraciones/');
+
+    test('suenan antes que la voz del teléfono, y se marca la oración completa', () async {
+      final telefono = _Telefono({_huawei: _Motor.bueno});
+      expect(await Voz.decir(_grabada), ResultadoVoz.grabacion);
+      expect(deCorrido(), isTrue);
+      tocado = const [];
+      final marcas = <(int, int)>[];
+      expect(await Voz.leerResaltando(_grabada, alSonar: (a, b) => marcas.add((a, b))), isTrue);
+      expect(deCorrido(), isTrue);
+      expect(marcas, [(0, _grabada.runes.length), (-1, -1)]);
+      expect(telefono.llamadas.where((l) => l != 'stop'), isEmpty);
+    });
+
+    test('también con «Solo las grabaciones»', () async {
+      _Telefono({_huawei: _Motor.bueno});
+      Voz.elegir(FuenteVoz.grabaciones);
+      expect(await Voz.decir(_grabada), ResultadoVoz.grabacion);
+      expect(deCorrido(), isTrue);
+      expect(await Voz.decir(AjusteVoz.frase, pinyin: AjusteVoz.pinyin, probando: true), ResultadoVoz.grabacion);
+      expect(deCorrido(), isTrue, reason: 'la frase de prueba');
+    });
+
+    test('si elegiste la voz del teléfono, esa va primero', () async {
+      final telefono = _Telefono({_huawei: _Motor.bueno});
+      Voz.elegir(FuenteVoz.telefono);
+      expect(await Voz.decir(_grabada), ResultadoVoz.vozDelTelefono);
+      expect(telefono.frases, [(_huawei, _grabada)]);
+      expect(grabaciones, 0);
+    });
+
+    test('y si esa no suena, la grabada', () async {
+      _Telefono({_huawei: _Motor.mudo});
+      Voz.elegir(FuenteVoz.telefono);
+      expect(await Voz.decir(_grabada), ResultadoVoz.grabacion);
+      expect(deCorrido(), isTrue);
+      tocado = const [];
+      expect(await Voz.leerResaltando(_grabada, alSonar: (_, _) {}), isTrue);
+      expect(deCorrido(), isTrue);
+    });
+
+    test('lo que ya dice una persona completo no cambia; en un diálogo, cada quien con su voz', () async {
+      _Telefono({});
+      const gracias = '谢谢！';
+      await Voz.decir(gracias);
+      expect(tocado.single.ruta, startsWith('assets/audio/palabras/'));
+      await Voz.leerResaltando(gracias, alSonar: (_, _) {});
+      expect(deCorrido(), isTrue);
+      await Voz.decir('你们好！'); // 你们 y 好 están, pero por separado
+      expect(deCorrido(), isTrue);
     });
   });
 

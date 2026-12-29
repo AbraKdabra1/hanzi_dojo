@@ -44,7 +44,7 @@ avisarte de versiones nuevas.
 | Ejemplos | 1 o 2 oraciones por carácter con pinyin y traducción al español. |
 | Leer | Libros graduados por nivel HSK con pinyin encima de cada carácter (se puede ocultar), traducción por párrafo, voz y nombres propios subrayados. Toca un carácter para ver su ficha, practicar su escritura o mandar la palabra completa al repaso de vocabulario. 🎧 lee el capítulo entero en voz alta resaltando lo que suena: con la voz en chino del teléfono si la tiene (de corrido, más natural) o con las grabaciones; con pausa y velocidad de 0.6× a 1.5×. Al final de cada capítulo, tres preguntas de comprensión. Marca los capítulos que terminas. |
 | Mis libros | Agrega tus propios textos: TXT (UTF-8, UTF-16 o GBK), EPUB sin DRM o texto pegado. La app los parte en capítulos, calcula el pinyin y estima su nivel HSK. Se quedan solo en el teléfono (no van en el respaldo). Los caracteres tradicionales se consultan como simplificados. |
-| Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. En oraciones largas usa la voz del teléfono si habla chino, y si no suena vuelve a las grabaciones. En Ajustes → Voz se elige cuál: automática, la del teléfono, la de Google (si está instalada) o solo las grabaciones. |
+| Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. Las oraciones de HSK 1 vienen completas, con una voz sintética de mujer y otra de hombre. Las demás usan la voz del teléfono si habla chino y, si no suena, las grabaciones palabra por palabra. En Ajustes → Voz se elige cuál: automática, la del teléfono, la de Google (si está instalada) o solo las grabaciones. |
 | Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~12,100 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o activa «Voz lenta» en Ajustes. |
 | Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
 | Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte de oído. |
@@ -113,6 +113,7 @@ que se copia al teléfono la primera vez (por eso la app abre rápido).
 | Textos por temas y guiones | Escritos para Meizi Hanzi con ayuda de IA (`fuentes/temas/` y `fuentes/camino/guiones.txt`) | Dos textos por tema con tres preguntas; cada carácter tiene una sílaba válida; las palabras de los guiones son de su nivel |
 | Preguntas de comprensión | Escritas para Meizi Hanzi en español e inglés (`herramientas_datos/fuentes/libros/preguntas.json`); las opciones se barajan de forma fija al construir la base | 3 por capítulo, con 4 opciones distintas en cada idioma |
 | Pronunciación (audio) | [audio-cmn](https://github.com/hugolpz/audio-cmn): 1,707 sílabas (voz de Chen Wang) y 8,569 palabras HSK (voz de Yue Tan), en `assets/audio/` (Opus, ~23 MB) | `test/audio_test.dart`: cada palabra de la lista tiene su archivo |
+| Oraciones de HSK 1 (audio) | Voz sintética [Kokoro-82M v1.1](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), en `assets/audio/oraciones/`; cómo se hacen, en [herramientas_datos/voz/LEEME.md](herramientas_datos/voz/LEEME.md) | `test/oraciones_grabadas_test.dart`: están todas, con el pinyin de la app, y en cada diálogo cada quien tiene su voz |
 
 ### Las curvas de tono
 
@@ -348,7 +349,7 @@ lib/
 │   ├── ajuste_voz.dart           Ajustes › Voz: elegir quién lee las oraciones y probarlo
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
 │   ├── grabador.dart             El botón de grabar: se detiene solo cuando te callas
-│   ├── comparador.dart           Oír la voz nativa y la tuya, una tras otra
+│   ├── comparador.dart           Oír el modelo y tu voz, una tras otra
 │   ├── grafica_tono.dart         Tu tono dibujado sobre el nativo
 │   ├── tarjeta_dialogo.dart, tarjeta_gramatica.dart, tarjeta_pregunta.dart,
 │   │   tarjeta_lectura.dart, tarjeta_teclado.dart, tarjeta_parrafo.dart
@@ -436,8 +437,9 @@ Los datos y la fuente tienen sus propias licencias (el texto completo está en
 | OpenCC | Apache 2.0 |
 | chinese-poetry (textos clásicos de «Leer») | MIT |
 | audio-cmn (grabaciones de pronunciación) | CC BY-SA |
+| Kokoro (voz de las oraciones de HSK 1) | Apache 2.0 |
 
 Las traducciones al español de significados y ejemplos derivan de CC-CEDICT y
 Tatoeba, por lo que se comparten bajo sus mismas licencias. Igual las grabaciones
-de `assets/audio/` (recortadas, con volumen igualado y en Opus): CC BY-SA, como
-el original.
+de `assets/audio/palabras/` y `silabas/` (recortadas, con volumen igualado y en
+Opus): CC BY-SA, como el original.

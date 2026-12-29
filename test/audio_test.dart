@@ -203,7 +203,7 @@ void main() {
     });
 
     test('todas las grabaciones son Ogg (lo que se reempaca en iOS)', () {
-      for (final carpeta in ['assets/audio/silabas', 'assets/audio/palabras', 'assets/sonidos']) {
+      for (final carpeta in ['assets/audio/silabas', 'assets/audio/palabras', 'assets/audio/oraciones', 'assets/sonidos']) {
         final archivos = Directory(carpeta).listSync().whereType<File>().where((f) => f.path.endsWith('.opus'));
         for (final f in archivos.take(200)) {
           final cabecera = f.openSync()..setPositionSync(0);

@@ -28,8 +28,9 @@ import 'grabaciones.dart';
 
 /// Quién lee las oraciones (Ajustes › Voz).
 enum FuenteVoz {
-  /// La voz del teléfono; si no habla chino o no suena, otra que tenga; y si
-  /// ninguna sirve, las grabaciones.
+  /// La grabación de la oración, si la tiene; si no, la voz del teléfono (si no
+  /// habla chino o no suena, otra que tenga); y si ninguna sirve, palabra por
+  /// palabra.
   automatica,
 
   /// Solo la que está elegida en los ajustes del teléfono.
@@ -40,6 +41,9 @@ enum FuenteVoz {
 
   /// Nunca la voz del teléfono: las grabaciones de la app.
   grabaciones;
+
+  /// ¿Se eligió a propósito una voz del teléfono?
+  bool get delTelefono => this == telefono || this == google;
 
   static FuenteVoz desdeTexto(String? texto) =>
       values.firstWhere((f) => f.name == texto, orElse: () => automatica);

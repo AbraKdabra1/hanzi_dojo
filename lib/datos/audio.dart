@@ -5,6 +5,8 @@
 // herramientas_datos/preparar_audio.py):
 //   · silabas/ma1.opus  — las 1,707 sílabas del mandarín, con su tono.
 //   · palabras/<código>.opus — ~8,500 palabras y caracteres HSK.
+//   · oraciones/<código>.opus — las oraciones de HSK 1, de corrido. Estas no son
+//     de una persona: son de una voz sintética (herramientas_datos/voz/).
 //
 // Aquí está solo la lógica (sin reproducir nada), para poder probarla:
 //   · claveSilaba('zhǎng') → 'zhang3'
@@ -15,6 +17,8 @@
 //   · leerLecturas(...) → los caracteres que tienen grabación propia y con
 //     qué sílaba (assets/audio/lecturas.txt): un carácter suelto suena con
 //     ella, de la misma voz que las palabras, si en el texto se lee así.
+//   · leerOraciones(...) → qué oraciones tienen su propia grabación
+//     (assets/audio/oraciones.txt).
 //
 // Las grabaciones ya vienen recortadas, con un margen corto y fundidos
 // suaves (preparar_audio.py): encadenadas suenan de corrido, sin chasquidos.
@@ -25,6 +29,10 @@
 class Clip {
   Clip.palabra(String palabra, {this.inicio = -1, this.fin = -1})
       : ruta = 'assets/audio/palabras/$palabra.opus',
+        pausaMs = 0;
+  /// Una oración completa, grabada de corrido.
+  Clip.oracion(String archivo, {this.inicio = -1, this.fin = -1})
+      : ruta = 'assets/audio/oraciones/$archivo.opus',
         pausaMs = 0;
   Clip.silaba(String clave, {this.inicio = -1, this.fin = -1})
       : ruta = 'assets/audio/silabas/$clave.opus',
@@ -152,6 +160,17 @@ class Audio {
       lecturas[partes[0]] = partes[1];
     }
     return lecturas;
+  }
+
+  /// assets/audio/oraciones.txt → oración, tal cual está escrita → su archivo.
+  /// Cada renglón: archivo, oración, sílabas y voz, separados por tabuladores.
+  static Map<String, String> leerOraciones(String texto) {
+    final oraciones = <String, String>{};
+    for (final linea in texto.split('\n')) {
+      final partes = linea.trim().split('\t');
+      if (partes.length == 4 && !linea.startsWith('#')) oraciones[partes[1]] = partes[0];
+    }
+    return oraciones;
   }
 
   /// '图书馆' → '56fe-4e66-9986' (igual que en preparar_audio.py).

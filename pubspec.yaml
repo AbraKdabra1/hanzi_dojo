@@ -68,6 +68,8 @@ flutter:
     - assets/audio/
     - assets/audio/silabas/
     - assets/audio/palabras/
+    # Oraciones completas con voz sintética (herramientas_datos/voz/, Apache 2.0).
+    - assets/audio/oraciones/
     # Roce de pincel al acertar un trazo (sintetizado para la app; Ajustes › Sonido de pincel).
     - assets/sonidos/
 

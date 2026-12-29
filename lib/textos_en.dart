@@ -2141,8 +2141,6 @@ const textosEn = <String, String>{
       'There is no recording of this and no Chinese voice played. You can choose another one in Settings › Voice.',
   'Tu teléfono no dejó abrir esa pantalla.':
       'Your phone didn\'t allow opening that screen.',
-  'La voz de tu teléfono y, si no suena, las grabaciones.':
-      'Your phone\'s voice and, if it doesn\'t play, the recordings.',
   'La que esté elegida en los ajustes del teléfono.':
       'The one chosen in your phone\'s settings.',
   'La que está elegida en los ajustes del teléfono: {0}.':
@@ -2151,8 +2149,6 @@ const textosEn = <String, String>{
       'It is installed.',
   'No está instalada.':
       'It is not installed.',
-  'Hablantes nativos, palabra por palabra.':
-      'Native speakers, word by word.',
   'Probando…':
       'Testing…',
   'Sonó la voz del teléfono. Si no la oíste, sube el volumen o elige otra.':
@@ -2191,4 +2187,16 @@ const textosEn = <String, String>{
       'Record mine',
   'Oír las dos voces':
       'Hear both voices',
+  'Las oraciones de HSK 1 ya vienen grabadas. Las demás, con la voz de tu teléfono y, si no suena, palabra por palabra.':
+      'HSK 1 sentences are already recorded. The rest use your phone’s voice and, if it stays silent, word by word.',
+  'Las oraciones de HSK 1, completas. Las demás, palabra por palabra.':
+      'HSK 1 sentences in full. The rest, word by word.',
+  'Oraciones de HSK 1 (audio)':
+      'HSK 1 sentences (audio)',
+  'Voz sintética, no de una persona: Kokoro-82M v1.1 (huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), con sherpa-onnx (github.com/k2-fsa/sherpa-onnx). Cada sílaba se le dictó con el pinyin de la app.':
+      'A synthetic voice, not a person: Kokoro-82M v1.1 (huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), with sherpa-onnx (github.com/k2-fsa/sherpa-onnx). Every syllable was dictated to it from the app’s pinyin.',
+  'Kokoro (voz de las oraciones de HSK 1)':
+      'Kokoro (voice of the HSK 1 sentences)',
+  'Modelo':
+      'Model',
 };

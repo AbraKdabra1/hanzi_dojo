@@ -114,9 +114,12 @@ class Comparador extends ChangeNotifier {
 }
 
 class PanelComparar extends StatelessWidget {
-  const PanelComparar({super.key, required this.comparador});
+  const PanelComparar({super.key, required this.comparador, this.modelo});
 
   final Comparador comparador;
+
+  /// Cómo se llama lo que se imita, si no es una grabación nativa.
+  final String? modelo;
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +133,7 @@ class PanelComparar extends StatelessWidget {
           children: [
             Row(
               children: [
-                Expanded(child: _oir(context, QueSuena.nativa, tr('Nativa'))),
+                Expanded(child: _oir(context, QueSuena.nativa, modelo ?? tr('Nativa'))),
                 const SizedBox(width: 10),
                 Expanded(
                   child: conMia && !grabando

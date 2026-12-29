@@ -4,13 +4,16 @@
 // Dos fuentes de sonido:
 //   1. Grabaciones de hablantes nativos que trae la app (assets/audio/, ver
 //      datos/audio.dart). Funcionan en cualquier teléfono, sin internet.
-//   2. La voz del teléfono (texto a voz, zh-CN). Suena más natural en
-//      oraciones largas, pero muchos teléfonos no la tienen (p. ej. los Huawei
-//      sin Google) o falla. Cuál se usa se elige en Ajustes › Voz (ver
+//      Las oraciones de HSK 1 vienen además completas, dichas de corrido por una
+//      voz sintética de mujer o de hombre (herramientas_datos/voz/).
+//   2. La voz del teléfono (texto a voz, zh-CN). Suena más natural que ir
+//      palabra por palabra, pero muchos teléfonos no la tienen (p. ej. los
+//      Huawei sin Google) o falla. Cuál se usa se elige en Ajustes › Voz (ver
 //      helpers/motor_voz.dart).
 //
-// Regla: caracteres y palabras → grabaciones. Oraciones → voz del teléfono si
-// funciona; si no, grabaciones palabra por palabra. Que el teléfono acepte la
+// Regla: caracteres y palabras → grabaciones. Oraciones → la suya, si la tiene;
+// si no, la voz del teléfono; y si no funciona, grabaciones palabra por palabra.
+// Si en Ajustes se eligió una voz del teléfono, esa va primero. Que acepte la
 // frase no basta: si no empieza a hablar, o termina en un instante, suenan las
 // grabaciones. Si no hay ninguna de las dos, el botón lo dice en vez de
 // quedarse callado.
@@ -138,6 +141,19 @@ class Voz {
       .loadString('assets/audio/lecturas.txt')
       .then(Audio.leerLecturas)
       .catchError((Object _) => <String, String>{});
+
+  /// Oraciones grabadas de corrido (ver Audio.leerOraciones).
+  static Future<Map<String, String>>? _oraciones;
+
+  /// [texto] completo en una sola grabación, o null si no la tiene.
+  static Future<List<Clip>?> _deCorrido(String texto) async {
+    final oraciones = await (_oraciones ??= rootBundle
+        .loadString('assets/audio/oraciones.txt')
+        .then(Audio.leerOraciones)
+        .catchError((Object _) => <String, String>{}));
+    final archivo = oraciones[texto];
+    return archivo == null ? null : [Clip.oracion(archivo, inicio: 0, fin: texto.runes.length)];
+  }
 
   /// Para las pausas de la puntuación dentro de una lista de reproducción.
   static const _silencio = 'assets/sonidos/silencio.opus';
@@ -280,6 +296,9 @@ class Voz {
           pinyin: alineado, palabras: palabras, silabas: silabas, lecturas: await _cargarLecturas());
       final esOracion = plan.grabaciones > 2;
       final grabacionCompleta = plan.completo && !esOracion;
+      // Lo que una persona dice completo (谢谢！) se queda como está.
+      final deCorrido = plan.completo && plan.grabaciones == 1 ? null : await _deCorrido(texto);
+      final primeroElTelefono = deCorrido == null || MotorVoz.fuente.delTelefono;
 
       if (probando) {
         MotorVoz.otraOportunidad();
@@ -287,12 +306,12 @@ class Voz {
         while (await MotorVoz.preparar()) {
           if (await _decirConTelefono(texto, turno, v, definitivo: true)) return ResultadoVoz.vozDelTelefono;
         }
-      } else if (!grabacionCompleta && await _decirConTelefono(texto, turno, v)) {
+      } else if (!grabacionCompleta && primeroElTelefono && await _decirConTelefono(texto, turno, v)) {
         return ResultadoVoz.vozDelTelefono;
       }
       if (turno != _turno) return ResultadoVoz.vozDelTelefono; // la interrumpió otro sonido
-      if (plan.grabaciones == 0) return ResultadoVoz.sinSonido;
-      await _tocar(plan.clips, turno, v);
+      if (deCorrido == null && plan.grabaciones == 0) return ResultadoVoz.sinSonido;
+      await _tocar(deCorrido ?? plan.clips, turno, v);
       return ResultadoVoz.grabacion;
     } catch (e, pila) {
       debugPrint('Voz: no se pudo leer "$texto": $e');
@@ -303,8 +322,9 @@ class Voz {
 
   /// Lee en voz alta [texto] (un párrafo) y avisa con [alSonar] qué runas
   /// [inicio, fin) suenan en cada momento; al terminar avisa (-1, -1).
-  /// Con la voz del teléfono si la hay (la elegida en Ajustes › Voz); si no,
-  /// con las grabaciones. Devuelve false si se interrumpió (otro sonido,
+  /// Con la grabación de la oración si la tiene (entonces todo [texto] suena de
+  /// una vez); si no, con la voz del teléfono (la elegida en Ajustes › Voz); y
+  /// si no la hay, palabra por palabra. Devuelve false si se interrumpió (otro sonido,
   /// detener()).
   ///
   /// [tono]: más grave (menos de 1) o más agudo, para distinguir a quienes
@@ -321,7 +341,10 @@ class Voz {
     await _detenerSonido();
     try {
       var desde = 0; // la runa donde empiezan las grabaciones
-      if (!_lecturaSinAvisos && await MotorVoz.listaParaHablar() && turno == _turno) {
+      final deCorrido = await _deCorrido(texto);
+      if (turno != _turno) return false;
+      final primeroElTelefono = deCorrido == null || MotorVoz.fuente.delTelefono;
+      if (primeroElTelefono && !_lecturaSinAvisos && await MotorVoz.listaParaHablar() && turno == _turno) {
         final (leido, hasta) = await _leerConTelefono(texto, turno, rapidez ?? velocidad, alSonar, tono);
         if (leido != null) return leido;
         // No arrancó o se quedó callada: con las grabaciones, desde donde iba.
@@ -330,7 +353,7 @@ class Voz {
       final (palabras, silabas) = await _cargarListas();
       final plan = Audio.planDeLectura(texto,
           pinyin: pinyin, palabras: palabras, silabas: silabas, lecturas: await _cargarLecturas());
-      final clips = desde == 0 ? plan.clips : plan.clips.skipWhile((c) => c.fin <= desde).toList();
+      final clips = desde == 0 ? deCorrido ?? plan.clips : plan.clips.skipWhile((c) => c.fin <= desde).toList();
       return await _reproducir(clips, turno, rapidez ?? velocidad, alCambiar: (k) {
         final clip = clips[k];
         if (!clip.esPausa) alSonar(clip.inicio, clip.fin);

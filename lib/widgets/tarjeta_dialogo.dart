@@ -6,10 +6,11 @@
 //   TarjetaDecir   → te toca un papel: la otra persona suena sola y tú dices
 //                    tus líneas en voz alta; luego oyes cómo suena y sigues o
 //                    la repites. Si quieres, te grabas: oyes tu voz y enseguida
-//                    la nativa, y puedes volver a oír cada una o las dos
+//                    el modelo, y puedes volver a oír cada una o las dos
 //                    seguidas (comparador.dart).
 //
-// Con la voz del teléfono, la segunda persona habla un poco más grave.
+// En HSK 1 cada quien tiene su voz grabada (assets/audio/oraciones.txt). Con la
+// voz del teléfono, la segunda persona habla un poco más grave.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
@@ -315,7 +316,7 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
         if (_comparada)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-            child: PanelComparar(comparador: _comparador),
+            child: PanelComparar(comparador: _comparador, modelo: tr('Modelo')),
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),

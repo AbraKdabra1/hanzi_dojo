@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang=es><meta charset=utf-8><title>Convertir a Opus</title><button onclick="convertir()">Convertir todo</button> <span id=p></span><script>
+// Lo mismo que herramientas_datos/preparar_audio.py (recorte, margen, fundidos,
+// volumen, Opus de voz), con el codificador que ya trae el navegador.
+const DB=x=>10*Math.log10(x+1e-12),espera=ms=>new Promise(r=>setTimeout(r,ms));
+function wav(b){const v=new DataView(b),t=v.getUint32(24,true),m=new Int16Array(b,44),x=new Float32Array(m.length);for(let i=0;i<m.length;i++)x[i]=m[i]/32768;return[x,t]}
+async function render(x,t,f){const n=Math.ceil(x.length/t/f*48000),c=new OfflineAudioContext(1,n,48000),b=c.createBuffer(1,x.length,t);b.copyToChannel(x,0);const s=c.createBufferSource();s.buffer=b;s.playbackRate.value=f;s.connect(c.destination);s.start();return(await c.startRendering()).getChannelData(0)}
+function medir(x){const k=480,n=Math.floor(x.length/k),db=[],e=[];for(let i=0;i<n;i++){let s=0;for(let j=i*k;j<(i+1)*k;j++)s+=x[j]*x[j];e.push(s/k);db.push(DB(s/k))}
+ const o=[...db].sort((a,b)=>a-b),pico=o[n-1],um=Math.max(o[Math.floor(n*.1)]+12,pico-50);const voz=[];db.forEach((d,i)=>{if(d>Math.min(um,pico-30))voz.push(i)});
+ const ini=Math.max(0,voz[0]*k-1200),fin=Math.min(x.length,(voz.at(-1)+1)*k+3840);let s=0,p=0;const hab=voz.filter(i=>db[i]>pico-35);for(const i of hab)s+=e[i];for(let i=ini;i<fin;i++)p=Math.max(p,Math.abs(x[i]));
+ return{ini,fin,rms:DB(s/hab.length),pico:20*Math.log10(p+1e-12)}}
+const T=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let r=i<<24;for(let j=0;j<8;j++)r=r&0x80000000?(r<<1)^0x04c11db7:r<<1;t[i]=r>>>0}return t})();
+function ogg(cab,paq,granulo){const serie=0x4d5a4856,sal=[];let sec=0;
+ function pag(ps,g,tipo){const seg=[];for(const p of ps){let l=p.length;while(l>=255){seg.push(255);l-=255}seg.push(l)}const tam=ps.reduce((a,p)=>a+p.length,0),b=new Uint8Array(27+seg.length+tam),v=new DataView(b.buffer);
+  b.set([79,103,103,83,0,tipo]);v.setUint32(6,g>>>0,true);v.setUint32(10,0,true);v.setUint32(14,serie,true);v.setUint32(18,sec++,true);b[26]=seg.length;b.set(seg,27);let o=27+seg.length;for(const p of ps){b.set(p,o);o+=p.length}
+  let c=0;for(const x of b)c=((c<<8)^T[((c>>>24)^x)&255])>>>0;v.setUint32(22,c,true);sal.push(b)}
+ const te=new TextEncoder(),m=te.encode('Meizi Hanzi'),et=new Uint8Array(8+4+m.length+4);et.set(te.encode('OpusTags'));new DataView(et.buffer).setUint32(8,m.length,true);et.set(m,12);
+ pag([cab],0,2);pag([et],0,0);for(let i=0;i<paq.length;i+=50){const u=i+50>=paq.length;pag(paq.slice(i,i+50),u?granulo:(i+50)*960,u?4:0)}
+ return new Blob(sal)}
+async function opus(x){const paq=[];let cab,err;const e=new AudioEncoder({output(c,m){const b=new Uint8Array(c.byteLength);c.copyTo(b);paq.push(b);if(m?.decoderConfig?.description)cab??=new Uint8Array(m.decoderConfig.description.slice?m.decoderConfig.description.slice(0):m.decoderConfig.description.buffer)},error(z){err=z}});
+ e.configure({codec:'opus',sampleRate:48000,numberOfChannels:1,bitrate:KBPS*1000,bitrateMode:'variable',opus:{format:'opus',application:'voip',signal:'voice',frameDuration:20000,complexity:10}});
+ const n=Math.ceil((x.length+312)/960)*960,y=new Float32Array(n);y.set(x);e.encode(new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:1,timestamp:0,data:y}));await e.flush();e.close();if(err)throw err;
+ if(!cab){cab=new Uint8Array(19);cab.set(new TextEncoder().encode('OpusHead'));cab[8]=1;cab[9]=1;const v=new DataView(cab.buffer);v.setUint16(10,312,true);v.setUint32(12,24000,true)}const pre=cab[10]|cab[11]<<8;return{blob:ogg(cab,paq,Math.min(paq.length*960,x.length+pre)),pre,n:paq.length}}
+const KBPS=+(new URLSearchParams(location.search).get('kbps')||24),AF={maestra:.93,nino:1.12};
+// Vuelve a abrir el archivo y lo compara: dura lo mismo, sin corrimiento, y qué tanto se parece por cuadros.
+async function parecido(x,b){const y=(await new OfflineAudioContext(1,1,48000).decodeAudioData(b)).getChannelData(0);const c=d=>{let s=0,a=0,e=0;for(let i=4800;i<Math.min(x.length,y.length)-4800;i+=3){s+=x[i]*y[i+d];a+=x[i]*x[i];e+=y[i+d]*y[i+d]}return s/Math.sqrt(a*e)};let m=[-2,0];for(let d=-480;d<=480;d+=4){const v=c(d);if(v>m[0])m=[v,d]}let p=0;for(const v of y)p=Math.max(p,Math.abs(v));return{sobra:y.length-x.length,corre:m[1],igual:+m[0].toFixed(3),pico:+p.toFixed(2)}}
+async function una(nom){const[id,voz]=nom.split('_'),[x0,t]=wav(await(await fetch('wav/'+nom+'.wav')).arrayBuffer());let x=await render(x0,t,AF[voz]||1);const m=medir(x),g=10**(Math.min(-20-m.rms,-1-m.pico)/20);x=x.slice(m.ini,m.fin);const a=576,z=2400;
+ for(let i=0;i<x.length;i++)x[i]*=g*Math.min(1,i/a,(x.length-i)/z);const o=await opus(x),q=await parecido(x,await o.blob.arrayBuffer()),r=await fetch('/'+id+'.opus',{method:'POST',body:o.blob});if(!r.ok)throw r.status;return{id,voz,s:+(x.length/48000).toFixed(2),b:o.blob.size,pre:o.pre,...q,rms:+(m.rms+20*Math.log10(g)).toFixed(1),recorte:[+(m.ini/48).toFixed(),+((x0.length/t/(AF[voz]||1))*1000-m.fin/48).toFixed()]}}
+async function todo(l){const r=[];for(const n of l){try{r.push(await una(n))}catch(e){r.push({id:n,error:''+e})}p.textContent=r.length+' de '+l.length}await fetch('/resumen.json',{method:'POST',body:JSON.stringify(r)});return r}
+async function convertir(){const r=await todo(await(await fetch("wavs.json")).json()),mal=r.filter(x=>x.error||x.corre>48||x.corre<-48||x.igual<.6);p.textContent=r.length+" listas, "+mal.length+" por revisar "+JSON.stringify(mal);return r}
+</script></html>

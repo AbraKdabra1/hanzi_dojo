@@ -9,7 +9,7 @@ void main() {
   final pubspec = File('pubspec.yaml').readAsStringSync();
 
   test('las grabaciones de pronunciación están declaradas', () {
-    for (final ruta in ['assets/audio/', 'assets/audio/silabas/', 'assets/audio/palabras/']) {
+    for (final ruta in ['assets/audio/', 'assets/audio/silabas/', 'assets/audio/palabras/', 'assets/audio/oraciones/']) {
       expect(pubspec, contains('- $ruta'), reason: ruta);
       expect(Directory(ruta).existsSync(), isTrue, reason: ruta);
     }
