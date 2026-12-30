@@ -1,0 +1,305 @@
+# Las 300 palabras del HSK 1 del temario de noviembre de 2025 (en vigor desde 2026), con una glosa corta para el camino.
+# La lista coincide en dos fuentes independientes: github.com/ofou/hsk (MIT, © 2021 Shawky) y mandarinbean.com.
+# Las glosas son propias. «pinyin» solo se llena si la palabra no está en hsk30.csv o si aquí se enseña otra lectura.
+# Dos glosas que empiezan igual (hasta la coma o el paréntesis) nunca salen juntas como opciones de un ejercicio.
+palabra	es	en	pinyin
+你	tú	you
+好	bien, bueno	good, well
+你好	hola	hello	nǐ hǎo
+您	usted	you (polite)
+我	yo	I, me
+们	(plural de personas)	(plural for people)
+你们	ustedes	you (several people)
+我们	nosotros	we, us
+大家	todos	everyone
+老师	profesor, profesora	teacher
+再见	adiós	goodbye
+请	por favor	please
+坐	sentarse	to sit
+喝	beber, tomar	to drink
+茶	té	tea
+水	agua	water
+谢谢	gracias	thank you
+不	no	not, no
+不客气	de nada	you're welcome	bù kèqi
+对不起	perdón	sorry
+没关系	no pasa nada	it's all right
+吗	(pregunta de sí o no)	(yes-or-no question)
+是	ser	to be
+叫	llamarse	to be called
+什么	qué	what
+名字	nombre	name
+呢	¿y…?	and…?
+人	persona	person
+国	país	country
+哪	cuál	which
+中国	China	China
+学生	estudiante	student
+很	muy	very
+高兴	contento	happy
+认识	conocer	to know (a person)
+爸爸	papá	dad
+妈妈	mamá	mum
+哥哥	hermano mayor	older brother
+姐姐	hermana mayor	older sister
+弟弟	hermano menor	younger brother
+妹妹	hermana menor	younger sister
+他	él	he, him
+她	ella	she, her
+这	este, esto	this
+那	ese, eso	that
+谁	quién	who
+的	de (posesión)	's (possession)
+一	uno	one
+二	dos (el número)	two (the number)
+三	tres	three
+四	cuatro	four
+五	cinco	five
+六	seis	six
+七	siete	seven
+八	ocho	eight
+九	nueve	nine
+十	diez	ten
+几	cuántos (pocos)	how many (a few)
+多	mucho, más	many, more
+大	grande	big
+岁	años de edad	years old
+有	tener, haber	to have, there is
+没有	no tener	not to have
+家	casa, familia	home, family
+家人	familiares	family members
+口	boca; (personas de una familia)	mouth; (family members)
+个	(clasificador general)	(general measure word)
+两	dos (de algo)	two (of something)
+和	y, con	and, with
+都	todos (antes del verbo)	all, both
+孩子	niño, hijo	child
+儿子	hijo varón	son
+女儿	hija	daughter
+朋友	amigo	friend
+男	hombre	male
+女	mujer	female
+男朋友	novio	boyfriend
+女朋友	novia	girlfriend
+他们	ellos	they, them (people)
+她们	ellas	they, them (women)
+狗	perro	dog
+猫	gato	cat
+只	(clasificador de animales)	(measure word for animals)	zhī
+它	ello (animal o cosa)	it
+它们	ellos (animales o cosas)	they, them (animals or things)
+小	pequeño	small
+书	libro	book
+本	(clasificador de libros)	(measure word for books)
+桌子	mesa	table
+椅子	silla	chair
+杯子	vaso, taza	cup, glass
+手机	celular	mobile phone
+电脑	computadora	computer
+东西	cosa	thing
+这个	este, esta	this one	zhège
+那个	ese, esa	that one	nàge
+哪个	cuál (de ellos)	which one	nǎge
+新	nuevo	new
+今天	hoy	today
+明天	mañana (el día siguiente)	tomorrow
+昨天	ayer	yesterday
+年	año	year
+月	mes, luna	month, moon
+日	día (por escrito)	day (in writing)
+号	día (del mes), número	day (of the month), number
+星期	semana	week
+星期日	domingo	Sunday
+星期天	domingo	Sunday
+今年	este año	this year
+去年	el año pasado	last year
+明年	el próximo año	next year
+现在	ahora	now
+点	hora (en punto)	o'clock
+分	minuto (de la hora)	minute (clock time)
+半	medio, media	half
+早上	por la mañana (temprano)	early morning
+上午	por la mañana (antes del mediodía)	morning
+中午	mediodía	noon
+下午	por la tarde	afternoon
+晚上	por la noche	evening, night
+时候	momento	moment, time
+起床	levantarse	to get up
+睡觉	dormir	to sleep
+在	estar en	to be at
+哪儿	dónde	where
+哪里	dónde	where
+这儿	aquí	here
+那儿	allí	there
+这里	aquí	here
+那里	allí	there
+上	encima, arriba	on, up
+下	debajo, abajo	under, down
+里	dentro	in, inside
+房间	habitación	room
+学校	escuela	school
+请问	disculpe (para preguntar)	excuse me (to ask)
+边	lado	side
+前	delante	front
+后	detrás	behind, back
+外	fuera	outside
+外边	fuera, afuera	outside
+这边	por aquí	over here
+那边	por allá	over there
+商店	tienda	shop
+书店	librería	bookshop
+医院	hospital	hospital
+饭店	restaurante, hotel	restaurant, hotel
+去	ir	to go
+吃	comer	to eat
+饭	comida, arroz	meal, rice
+米饭	arroz cocido	cooked rice
+面条儿	fideos	noodles
+包子	baozi (bollo relleno al vapor)	baozi (steamed bun)
+饺子	jiaozi (empanadillas chinas)	dumplings
+菜	verdura, platillo	vegetables, dish
+鸡蛋	huevo	egg
+面包	pan	bread
+苹果	manzana	apple
+水果	fruta	fruit
+牛奶	leche	milk
+想	querer (tener ganas), pensar	would like, to think
+要	querer (algo), pedir	to want
+不要	no (hagas algo)	don't
+还	además, todavía	also, still
+些	algunos (con 这 o 那)	some (with 这 or 那)
+一些	algunos, unos cuantos	some, a few
+一点儿	un poco	a little
+好吃	rico, sabroso	tasty
+太	demasiado	too, so
+了	(acción completa o cambio)	(completed action or change)
+吧	(propuesta: ¿y si…?)	(suggestion: let's…)
+怎么样	qué tal	how about, how is it
+买	comprar	to buy
+卖	vender	to sell
+多少	cuánto, cuántos	how much, how many
+钱	dinero	money
+块	yuan (al hablar)	yuan (spoken)
+元	yuan (por escrito)	yuan (written)
+百	cien	hundred
+千	mil	thousand
+零	cero	zero
+贵	caro	expensive
+便宜	barato	cheap
+店	tienda	shop
+衣服	ropa	clothes
+穿	ponerse, vestir	to wear
+件	(clasificador de ropa)	(measure word for clothes)
+漂亮	bonito	pretty
+好看	bonito (a la vista)	pretty, nice to look at
+真	de verdad	really
+非常	muchísimo, sumamente	extremely
+喜欢	gustar	to like
+给	dar	to give
+这些	estos	these
+那些	esos	those
+哪些	cuáles	which ones
+女士	señora	Ms., lady
+先生	señor	Mr., gentleman
+爱	amar, encantar	to love
+听	escuchar	to listen
+歌	canción	song
+唱	cantar	to sing
+好听	bonito (al oído)	nice to hear
+看	ver, mirar, leer	to look, to watch, to read
+电影	película	film
+电影院	cine (el lugar)	cinema
+电视	televisión	television
+玩	jugar, divertirse	to play, to have fun	wán
+好玩儿	divertido	fun
+觉得	parecer, opinar	to think, to feel
+也	también	also, too
+做	hacer	to do, to make
+做饭	cocinar	to cook
+正在	estar haciendo (ahora mismo)	right now (in progress)
+电话	teléfono	telephone
+打电话	llamar por teléfono	to make a phone call
+喂	¿bueno? (al teléfono)	hello? (on the phone)
+说话	hablar	to talk
+写	escribir	to write
+读	leer (en voz alta)	to read (aloud)
+读书	estudiar, leer libros	to study, to read books
+字	carácter (letra)	character (writing)
+事	asunto	matter, thing to do
+学	aprender, estudiar	to learn, to study
+学习	estudiar, aprender	to study, to learn
+汉语	idioma chino	Chinese language
+中文	idioma chino	Chinese language
+汉字	caracteres chinos	Chinese characters
+说	decir, hablar	to say, to speak
+会	saber (hacer algo)	can, to know how to
+问	preguntar	to ask
+问题	pregunta, problema	question, problem
+课	clase, lección	class, lesson
+第	(primero, segundo…)	(first, second…)
+一下	un momento (suaviza lo que pides)	for a moment (softens a request)	yīxià
+上课	tener clase	to have class
+下课	salir de clase	to finish class
+上学	ir a la escuela	to go to school
+同学	compañero de clase	classmate
+小学	escuela primaria	primary school
+小学生	alumno de primaria	primary school pupil
+中学	escuela secundaria	secondary school
+中学生	alumno de secundaria	secondary school student
+大学	universidad	university
+大学生	universitario	university student
+小朋友	niño (trato cariñoso)	child (friendly)
+来	venir	to come
+工作	trabajar, trabajo	to work, job
+公司	empresa	company
+上班	entrar a trabajar	to start work
+下班	salir del trabajo	to finish work
+忙	ocupado	busy
+能	poder	can, to be able to
+可以	poder (con permiso)	can (be allowed to)
+时间	tiempo	time
+知道	saber (un dato)	to know (a fact)
+没事	no tener nada que hacer, no pasa nada	to be free, it's nothing	méishì
+回	regresar	to go back
+住	vivir (en un lugar)	to live (somewhere)
+到	llegar	to arrive
+车	coche, vehículo	car, vehicle
+火车	tren	train
+飞机	avión	plane
+出租车	taxi	taxi
+开	abrir, encender	to open, to turn on
+开车	manejar	to drive
+怎么	cómo	how
+超市	supermercado	supermarket
+找	buscar	to look for
+见	verse, encontrarse	to meet, to see
+早饭	desayuno	breakfast
+午饭	almuerzo	lunch
+晚饭	cena	dinner
+白天	de día	daytime
+早	temprano	early
+晚	tarde (a deshora)	late
+再	otra vez	again
+一半	la mitad	half (of something)
+看见	ver (alcanzar a ver)	to see
+听见	oír	to hear
+天气	clima	weather
+天	día, cielo	day, sky
+热	caliente, calor	hot
+冷	frío	cold
+雨	lluvia	rain
+下雨	llover	to rain
+雪	nieve	snow
+有点儿	un poco (demasiado)	a bit (too)
+有的	algunos (unos sí y otros no)	some (not others)
+有些	algunos	some
+病	enfermedad	illness
+生病	enfermarse	to fall ill
+看病	ir al médico	to see a doctor
+医生	médico	doctor
+睡	dormir	to sleep
+休息	descansar	to rest
+对	correcto; a, con (alguien)	correct; to, with (someone)
+少	poco, menos	few, less
+小时	hora (duración)	hour
+分钟	minuto (duración)	minute (length)

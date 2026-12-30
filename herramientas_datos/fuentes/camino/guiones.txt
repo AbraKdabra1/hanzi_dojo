@@ -1,0 +1,231 @@
+# Guiones para practicar con otra persona, dos al terminar cada nivel.
+# Escrito para Meizi Hanzi; se publica con la licencia del proyecto (GPL-3.0 o posterior).
+#
+# POR REVISAR: el chino de este archivo aún no lo ha leído una persona nativa o un profesor.
+#
+# Cada papel sabe algo que el otro no: por eso hay que preguntar de verdad.
+# Las frases son ayudas para empezar, no un diálogo para leer.
+#
+# Cómo se lee (campos separados por « | »; en español y luego en inglés):
+#   @  guion                nivel | su carácter | título | title | la escena | the scene
+#   &  un papel (son dos)   quién eres | who you are
+#   -  lo que tiene que hacer en la plática   español | inglés
+#   >  una frase que le sirve    chino | pinyin | español | inglés
+#
+# camino.py revisa que las frases usen solo palabras de su nivel o de los anteriores.
+
+@ 1 | 买 | En la frutería | At the fruit shop | Una persona compra fruta y la otra atiende la tienda. | One person is buying fruit and the other runs the shop.
+& Quieres comprar | You want to buy
+- Llevas 20 yuanes y nada más. | You have 20 yuan and no more.
+- Pregunta cuánto cuestan dos cosas antes de elegir. | Ask the price of two things before you choose.
+- Compra algo que te alcance y despídete. | Buy something you can afford and say goodbye.
+> 你好！我想买水果。 | nǐ hǎo! wǒ xiǎng mǎi shuǐguǒ. | ¡Hola! Quiero comprar fruta. | Hello! I'd like to buy some fruit.
+> 这个多少钱？ | zhège duōshao qián? | ¿Cuánto cuesta este? | How much is this one?
+> 太贵了！有没有便宜一点儿的？ | tài guì le! yǒu méiyǒu piányi yīdiǎnr de? | ¡Muy caro! ¿Hay algo más barato? | Too expensive! Is there anything cheaper?
+> 我要三个，谢谢！ | wǒ yào sān gè, xièxie! | Quiero tres, ¡gracias! | I'll take three, thanks!
+& Atiendes la tienda | You run the shop
+- Cada manzana cuesta 6 yuanes; cada huevo, 1 (también vendes huevos). | Apples are 6 yuan each; eggs are 1 (you sell eggs too).
+- Pregunta qué quiere y cuántas. | Ask what they want and how many.
+- Haz la cuenta y di cuánto es. | Add it up and say the total.
+> 你好！你想买什么？ | nǐ hǎo! nǐ xiǎng mǎi shénme? | ¡Hola! ¿Qué quieres comprar? | Hello! What would you like to buy?
+> 苹果六块钱一个，很好吃。 | píngguǒ liù kuài qián yī gè, hěn hǎochī. | Las manzanas, a seis yuanes cada una; están muy ricas. | Apples are six yuan each; they're delicious.
+> 你要几个？ | nǐ yào jǐ gè? | ¿Cuántas quieres? | How many do you want?
+> 十二块钱。谢谢，再见！ | shí'èr kuài qián. xièxie, zàijiàn! | Son doce yuanes. ¡Gracias, hasta luego! | That's twelve yuan. Thanks, goodbye!
+
+@ 1 | 认 | El primer día de clases | The first day of class | Dos personas se sientan juntas y no se conocen. | Two people sit next to each other and have never met.
+& Eres nuevo en la escuela | You're new at the school
+- Preséntate con tu nombre y tu país. | Introduce yourself with your name and country.
+- Averigua cómo se llama y cuántas personas hay en su familia. | Find out their name and how many people are in their family.
+- Pregunta a qué hora es la clase de mañana. | Ask what time tomorrow's class is.
+> 你好！我是新学生。 | nǐ hǎo! wǒ shì xīn xuéshēng. | ¡Hola! Soy estudiante nuevo. | Hello! I'm a new student.
+> 你叫什么名字？ | nǐ jiào shénme míngzi? | ¿Cómo te llamas? | What's your name?
+> 你家有几口人？ | nǐ jiā yǒu jǐ kǒu rén? | ¿Cuántas personas hay en tu familia? | How many people are in your family?
+> 明天几点上课？ | míngtiān jǐ diǎn shàngkè? | ¿A qué hora es la clase mañana? | What time is class tomorrow?
+& Ya estudias ahí | You already study there
+- Mañana la clase es a las diez y media. | Tomorrow's class is at half past ten.
+- Averigua de qué país es y por qué le gusta el chino (什么, 喜欢). | Find out where they're from and what they like about Chinese (什么, 喜欢).
+- Invita a comer después de clase. | Invite them to eat after class.
+> 认识你很高兴！ | rènshi nǐ hěn gāoxìng! | ¡Mucho gusto! | Nice to meet you!
+> 你是哪国人？ | nǐ shì nǎ guó rén? | ¿De qué país eres? | What country are you from?
+> 你喜欢学什么？ | nǐ xǐhuan xué shénme? | ¿Qué te gusta estudiar? | What do you like studying?
+> 我们下课去吃饭，怎么样？ | wǒmen xiàkè qù chī fàn, zěnmeyàng? | Al salir vamos a comer, ¿qué te parece? | Let's go eat after class, how about it?
+
+@ 2 | 路 | ¿Cómo llego? | How do I get there? | Alguien que visita la ciudad pregunta el camino en la calle. | A visitor asks for directions in the street.
+& Estás de visita | You're visiting
+- Tu tren sale en una hora y necesitas llegar a la estación. | Your train leaves in an hour and you need to get to the station.
+- Pregunta cómo ir y si queda lejos. | Ask how to get there and whether it's far.
+- Repite el camino con tus palabras para ver si entendiste. | Repeat the directions in your own words to check you understood.
+> 请问，去火车站怎么走？ | qǐngwèn, qù huǒchēzhàn zěnme zǒu? | Disculpe, ¿cómo llego a la estación de tren? | Excuse me, how do I get to the train station?
+> 车站离这儿远不远？ | chēzhàn lí zhèr yuǎn bù yuǎn? | ¿La estación está lejos de aquí? | Is the station far from here?
+> 走路快还是坐地铁快？ | zǒulù kuài háishi zuò dìtiě kuài? | ¿Es más rápido a pie o en metro? | Is it faster to walk or take the subway?
+> 从这儿往左走，对吗？ | cóng zhèr wǎng zuǒ zǒu, duì ma? | Desde aquí hacia la izquierda, ¿verdad? | From here I go left, right?
+& Vives en la ciudad | You live in the city
+- A pie son 40 minutos; en metro, 10. | It's 40 minutes on foot and 10 by subway.
+- La entrada del metro está a la derecha, junto a una farmacia (usa 旁边). | The subway entrance is on the right, next to a pharmacy (use 旁边).
+- Pregunta a qué hora sale su tren y dile si alcanza. | Ask what time their train leaves and tell them if they'll make it.
+> 走路太慢，坐地铁最快。 | zǒulù tài màn, zuò dìtiě zuì kuài. | A pie es muy lento; en metro es lo más rápido. | Walking is too slow; the subway is fastest.
+> 你往前走，地铁站在右边。 | nǐ wǎng qián zǒu, dìtiě zhàn zài yòubian. | Sigue derecho; la estación del metro está a la derecha. | Go straight; the subway station is on the right.
+> 你的火车几点开？ | nǐ de huǒchē jǐ diǎn kāi? | ¿A qué hora sale tu tren? | What time does your train leave?
+> 没关系，坐地铁十分钟就到。 | méiguānxi, zuò dìtiě shí fēnzhōng jiù dào. | No hay problema, en metro llegas en diez minutos. | No problem, you'll be there in ten minutes by subway.
+
+@ 2 | 病 | Con el médico | At the doctor's | Alguien no se siente bien y va a consulta. | Someone isn't feeling well and goes to see a doctor.
+& No te sientes bien | You're not feeling well
+- Te duele la cabeza desde ayer y casi no dormiste. | Your head has hurt since yesterday and you hardly slept.
+- Cuenta qué te pasa sin esperar a que te pregunten todo. | Say what's wrong without waiting to be asked everything.
+- Mañana tienes un examen: pregunta si puedes ir. | You have an exam tomorrow: ask if you can go.
+> 医生，我头疼，不舒服。 | yīshēng, wǒ tóu téng, bù shūfu. | Doctor, me duele la cabeza, no me siento bien. | Doctor, my head hurts; I don't feel well.
+> 从昨天晚上开始的。 | cóng zuótiān wǎnshang kāishǐ de. | Empezó anoche. | It started last night.
+> 这个药怎么吃？ | zhège yào zěnme chī? | ¿Cómo se toma esta medicina? | How do I take this medicine?
+> 明天我有考试，可以去吗？ | míngtiān wǒ yǒu kǎoshì, kěyǐ qù ma? | Mañana tengo examen, ¿puedo ir? | I have an exam tomorrow. Can I go?
+& Atiendes la consulta | You're the doctor
+- Pregunta desde cuándo, si come y si duerme bien. | Ask since when, and whether they're eating and sleeping well.
+- La medicina se toma tres veces al día, después de comer. | The medicine is taken three times a day, after meals.
+- Dile qué puede hacer mañana y qué no. | Tell them what they can and can't do tomorrow.
+> 你哪儿不舒服？ | nǐ nǎr bù shūfu? | ¿Qué te molesta? | What's bothering you?
+> 什么时候开始的？ | shénme shíhou kāishǐ de? | ¿Cuándo empezó? | When did it start?
+> 这个药一天吃三次。 | zhège yào yī tiān chī sān cì. | Esta medicina se toma tres veces al día. | Take this medicine three times a day.
+> 回家多喝水，早点儿睡觉。 | huí jiā duō hē shuǐ, zǎo diǎnr shuìjiào. | En casa toma mucha agua y duérmete temprano. | At home, drink plenty of water and go to bed early.
+
+@ 3 | 约 | Un plan para el fin de semana | A plan for the weekend | Dos amigos quieren verse, pero sus horarios no coinciden. | Two friends want to meet, but their schedules don't match.
+& Tienes ocupado el sábado | You're busy on Saturday
+- El sábado tienes que ayudar a un amigo a mudarse; el domingo estás libre hasta las cinco. | On Saturday you have to help a friend move; on Sunday you're free until five.
+- Te encanta caminar por la montaña y no te gustan los centros comerciales. | You love hiking and don't like malls.
+- Queden en un día, una hora y un lugar. | Agree on a day, a time and a place.
+> 你周末有什么打算？ | nǐ zhōumò yǒu shénme dǎsuàn? | ¿Qué planes tienes para el fin de semana? | What are your plans for the weekend?
+> 不好意思，星期六我得帮朋友搬家。 | bùhǎoyìsi, xīngqīliù wǒ děi bāng péngyou bānjiā. | Perdón, el sábado tengo que ayudar a un amigo a mudarse. | Sorry, on Saturday I have to help a friend move.
+> 如果天气好的话，我们去爬山吧。 | rúguǒ tiānqì hǎo dehuà, wǒmen qù pá shān ba. | Si hace buen tiempo, vamos a la montaña. | If the weather's good, let's go hiking.
+> 那我们在哪儿见面比较方便？ | nà wǒmen zài nǎr jiànmiàn bǐjiào fāngbiàn? | Entonces, ¿dónde nos queda mejor vernos? | So where would be more convenient to meet?
+& Tienes poco dinero este mes | You're short of money this month
+- Quieres algo barato, y el domingo por la mañana tienes clase hasta las once. | You want something cheap, and on Sunday morning you have class until eleven.
+- Has oído que el domingo va a llover por la tarde: dilo. | You've heard it will rain on Sunday afternoon: say so.
+- Propón otra cosa por si llueve. | Suggest something else in case it rains.
+> 我星期天上午有课，十一点以后才有时间。 | wǒ xīngqītiān shàngwǔ yǒu kè, shíyī diǎn yǐhòu cái yǒu shíjiān. | El domingo por la mañana tengo clase; puedo hasta después de las once. | I have class on Sunday morning; I'm only free after eleven.
+> 听说星期天下午会下雨。 | tīngshuō xīngqītiān xiàwǔ huì xià yǔ. | Dicen que el domingo por la tarde va a llover. | I hear it's going to rain on Sunday afternoon.
+> 除了爬山以外，你还对什么感兴趣？ | chúle pá shān yǐwài, nǐ hái duì shénme gǎnxìngqù? | Aparte de la montaña, ¿qué más te interesa? | Besides hiking, what else are you interested in?
+> 来我家做客吧，又便宜又舒服。 | lái wǒ jiā zuòkè ba, yòu piányi yòu shūfu. | Ven a mi casa, es barato y cómodo. | Come over to my place; it's cheap and comfortable.
+
+@ 3 | 住 | Un problema en el hotel | A problem at the hotel | Es de noche. Un huésped baja a la recepción. | It's night. A guest comes down to the front desk.
+& Eres el huésped | You're the guest
+- El aire acondicionado no sirve y en el cuarto hace mucho calor. | The air conditioning is broken and your room is very hot.
+- Además hay ruido y mañana te levantas a las cinco. | It's also noisy and tomorrow you get up at five.
+- Pide una solución: no aceptes la primera si no te sirve. | Ask for a solution: don't accept the first one if it doesn't work for you.
+> 您好，我房间的空调坏了。 | nín hǎo, wǒ fángjiān de kōngtiáo huài le. | Buenas noches, el aire acondicionado de mi cuarto se descompuso. | Hello, the air conditioning in my room is broken.
+> 外面的声音太大，我睡不着。 | wàimiàn de shēngyīn tài dà, wǒ shuì bù zháo. | Afuera hay mucho ruido y no puedo dormir. | It's too noisy outside; I can't sleep.
+> 能不能给我换一个安静一点儿的房间？ | néng bù néng gěi wǒ huàn yī gè ānjìng yīdiǎnr de fángjiān? | ¿Me puede cambiar a un cuarto más tranquilo? | Could you move me to a quieter room?
+> 我明天五点就要起床，请快一点儿。 | wǒ míngtiān wǔ diǎn jiù yào qǐchuáng, qǐng kuài yīdiǎnr. | Mañana me levanto a las cinco; rápido, por favor. | I have to get up at five tomorrow, so please hurry.
+& Estás en la recepción | You're at the front desk
+- Hoy está casi lleno: solo queda un cuarto chico en el segundo piso. | You're almost full tonight: only a small room on the second floor is left.
+- Quien arregla el aire acondicionado llega hasta mañana a las ocho. | The person who fixes the air conditioning won't come until eight tomorrow.
+- Pide el nombre y el número de cuarto, y ofrece algo a cambio. | Ask for their name and room number, and offer something to make up for it.
+> 真对不起！请问您住哪个房间？ | zhēn duìbuqǐ! qǐngwèn nín zhù nǎge fángjiān? | ¡Lo siento mucho! ¿En qué cuarto está? | I'm so sorry! Which room are you in?
+> 别着急，我马上帮您解决。 | bié zháojí, wǒ mǎshàng bāng nín jiějué. | No se preocupe, lo resuelvo enseguida. | Don't worry, I'll sort it out right away.
+> 只有二层还有一个小房间。 | zhǐyǒu èr céng hái yǒu yī gè xiǎo fángjiān. | Solo queda un cuarto pequeño en el segundo piso. | There's only one small room left, on the second floor.
+> 我们明天早上检查空调，可以吗？ | wǒmen míngtiān zǎoshang jiǎnchá kōngtiáo, kěyǐ ma? | Mañana temprano revisamos el aire acondicionado, ¿le parece? | We'll check the air conditioning tomorrow morning, is that all right?
+
+@ 4 | 聘 | Una entrevista de trabajo | A job interview | Una empresa busca a alguien y tú quieres el puesto. | A company is hiring and you want the job.
+& Buscas el trabajo | You want the job
+- Tienes dos años de experiencia, pero en otro tipo de trabajo. | You have two years' experience, but in a different kind of work.
+- Convence de que aprendes rápido, con un ejemplo. | Convince them you learn quickly, with an example.
+- Averigua el horario, el sueldo y si hay que viajar. | Find out the hours, the pay and whether you'd have to travel.
+> 您好，我是来应聘的。 | nín hǎo, wǒ shì lái yìngpìn de. | Buenos días, vengo por la vacante. | Hello, I'm here to apply for the job.
+> 虽然我没做过这种工作，但是我学得很快。 | suīrán wǒ méi zuò guo zhè zhǒng gōngzuò, dànshì wǒ xué de hěn kuài. | Aunque no he hecho este trabajo, aprendo muy rápido. | Although I haven't done this kind of work, I learn fast.
+> 我以前的经验对这份工作很有帮助。 | wǒ yǐqián de jīngyàn duì zhè fèn gōngzuò hěn yǒu bāngzhù. | Mi experiencia anterior ayuda mucho para este puesto. | My previous experience is very useful for this job.
+> 请问，这份工作需要经常出差吗？ | qǐngwèn, zhè fèn gōngzuò xūyào jīngcháng chūchāi ma? | Disculpe, ¿en este puesto hay que viajar seguido? | May I ask, does this job involve frequent business trips?
+& Haces la entrevista | You're the interviewer
+- Buscas a alguien paciente, que hable chino y que pueda trabajar los sábados. | You're looking for someone patient who speaks Chinese and can work on Saturdays.
+- Te preocupa que no tenga experiencia: pregunta por eso. | You're worried about their lack of experience: ask about it.
+- El sueldo es de 8000 al mes. Di cuándo le avisas. | The pay is 8,000 a month. Say when you'll let them know.
+> 请你先简单介绍一下自己。 | qǐng nǐ xiān jiǎndān jièshào yīxià zìjǐ. | Primero preséntate brevemente, por favor. | First, please introduce yourself briefly.
+> 你为什么想来我们公司工作？ | nǐ wèi shénme xiǎng lái wǒmen gōngsī gōngzuò? | ¿Por qué quieres trabajar en nuestra empresa? | Why do you want to work at our company?
+> 你觉得自己最大的优点是什么？ | nǐ juéde zìjǐ zuì dà de yōudiǎn shì shénme? | ¿Cuál crees que es tu mayor virtud? | What do you think is your greatest strength?
+> 我们周五以前会通知你结果。 | wǒmen zhōu wǔ yǐqián huì tōngzhī nǐ jiéguǒ. | Te avisamos el resultado antes del viernes. | We'll let you know the result before Friday.
+
+@ 4 | 租 | Rentar un departamento | Renting a flat | Visitas un departamento que viste en internet. | You're viewing a flat you found online.
+& Quieres rentar | You want to rent
+- Puedes pagar hasta 3000 al mes y trabajas desde casa. | You can pay up to 3,000 a month and you work from home.
+- Pregunta por los muebles, el internet y los vecinos. | Ask about the furniture, the internet and the neighbours.
+- Pide una rebaja y da una razón. | Ask for a lower price and give a reason.
+> 水费和电费一个月大概多少钱？ | shuǐ fèi hé diàn fèi yī gè yuè dàgài duōshao qián? | ¿Cuánto sale al mes de agua y luz, más o menos? | Roughly how much are water and electricity per month?
+> 房间里有哪些家具？ | fángjiān lǐ yǒu nǎxiē jiājù? | ¿Qué muebles tiene? | What furniture does it have?
+> 我打算住一年以上，能不能便宜一些？ | wǒ dǎsuàn zhù yī nián yǐshàng, néng bù néng piányi yīxiē? | Pienso quedarme más de un año, ¿me hace una rebaja? | I plan to stay more than a year. Could you lower it a bit?
+> 我需要再考虑考虑。 | wǒ xūyào zài kǎolǜ kǎolǜ. | Necesito pensarlo un poco más. | I need to think it over.
+& Eres el dueño | You're the landlord
+- Pides 3500 al mes, pero puedes bajar a 3200 si se queda un año. | You're asking 3,500 a month, but you can go down to 3,200 for a year's stay.
+- No quieres mascotas ni fiestas de noche: averigua si tiene. | You don't want pets or late-night parties: find out if they have any.
+- El metro está a cinco minutos, pero la lavadora es vieja: dilo. | The subway is five minutes away, but the washing machine is old: say so.
+> 这儿交通很方便，离地铁站只有五分钟。 | zhèr jiāotōng hěn fāngbiàn, lí dìtiě zhàn zhǐyǒu wǔ fēnzhōng. | Está muy bien comunicado: a cinco minutos del metro. | It's very well connected: just five minutes from the subway.
+> 你养狗或者养猫吗？ | nǐ yǎng gǒu huòzhě yǎng māo ma? | ¿Tienes perro o gato? | Do you have a dog or a cat?
+> 如果你租一年，我可以便宜三百块。 | rúguǒ nǐ zū yī nián, wǒ kěyǐ piányi sānbǎi kuài. | Si lo rentas un año, te lo bajo trescientos. | If you rent it for a year, I can take three hundred off.
+> 洗衣机有点儿旧，不过还能用。 | xǐyījī yǒudiǎnr jiù, bùguò hái néng yòng. | La lavadora está algo vieja, pero todavía sirve. | The washing machine is a bit old, but it still works.
+
+@ 5 | 退 | Una compra que salió mal | A purchase gone wrong | Compraste algo por internet y no es lo que esperabas. | You bought something online and it isn't what you expected.
+& Reclamas | You're complaining
+- La chamarra llegó con un hoyo y de otro color; la necesitabas para mañana. | The jacket arrived with a hole and in the wrong colour; you needed it for tomorrow.
+- Explica el problema con calma y con detalles. | Explain the problem calmly and in detail.
+- Quieres que te devuelvan todo el dinero, no un cambio. | You want a full refund, not an exchange.
+> 我收到的衣服和照片上的完全不一样。 | wǒ shōudào de yīfu hé zhàopiàn shàng de wánquán bù yīyàng. | La ropa que recibí no se parece en nada a la de la foto. | The clothes I received look nothing like the photo.
+> 质量有问题，我要求退货。 | zhìliàng yǒu wèntí, wǒ yāoqiú tuì huò. | La calidad está mal; exijo devolverla. | There's a quality problem; I want to return it.
+> 这不是我的责任，运费应该由你们承担。 | zhè bù shì wǒ de zérèn, yùnfèi yīnggāi yóu nǐmen chéngdān. | No es mi responsabilidad; el envío lo deben pagar ustedes. | This isn't my fault; you should cover the shipping.
+> 我不想换，请把钱退给我。 | wǒ bù xiǎng huàn, qǐng bǎ qián tuì gěi wǒ. | No quiero un cambio; devuélvanme el dinero, por favor. | I don't want an exchange; please refund my money.
+& Atiendes a los clientes | You work in customer service
+- La regla de la tienda es cambiar el producto; devolver el dinero tarda siete días. | Store policy is to exchange the product; a refund takes seven days.
+- Pide pruebas: fotos, el número de pedido y la fecha. | Ask for proof: photos, the order number and the date.
+- Ofrece un descuento para no perder al cliente. | Offer a discount so you don't lose the customer.
+> 非常抱歉给您带来了麻烦。 | fēicháng bàoqiàn gěi nín dàilái le máfan. | Lamentamos mucho las molestias. | We're very sorry for the trouble.
+> 您能把照片发给我看看吗？ | nín néng bǎ zhàopiàn fā gěi wǒ kànkan ma? | ¿Me puede mandar unas fotos? | Could you send me some photos?
+> 按照规定，我们可以给您换一件新的。 | ànzhào guīdìng, wǒmen kěyǐ gěi nín huàn yī jiàn xīn de. | Según las reglas, le podemos cambiar por una nueva. | According to our policy, we can exchange it for a new one.
+> 您下次买东西的时候，我们给您打折，可以吗？ | nín xià cì mǎi dōngxi de shíhou, wǒmen gěi nín dǎzhé, kěyǐ ma? | En su próxima compra le hacemos un descuento, ¿le parece? | We'll give you a discount next time you buy something. Is that all right?
+
+@ 5 | 辩 | ¿Ciudad o campo? | City or countryside? | Dos amigos discuten dónde conviene vivir. Cada quien defiende su lado, aunque no lo crea. | Two friends argue about where it's better to live. Each defends their side, even if they don't believe it.
+& Defiendes la ciudad | You defend the city
+- Da tres razones: trabajo, hospitales y cultura. | Give three reasons: work, hospitals and culture.
+- Pide un ejemplo cuando el otro exagere. | Ask for an example when the other person exaggerates.
+- Reconoce algo bueno del campo antes de responder. | Admit something good about the countryside before you reply.
+> 我认为城市的机会比农村多得多。 | wǒ rènwéi chéngshì de jīhuì bǐ nóngcūn duō de duō. | Creo que en la ciudad hay muchas más oportunidades que en el campo. | I think there are far more opportunities in the city than in the countryside.
+> 你说得有道理，不过我不完全同意。 | nǐ shuō de yǒu dàolǐ, bùguò wǒ bù wánquán tóngyì. | Tienes razón en parte, pero no estoy del todo de acuerdo. | You have a point, but I don't entirely agree.
+> 你能举个例子吗？ | nǐ néng jǔ gè lìzi ma? | ¿Puedes dar un ejemplo? | Can you give an example?
+> 总之，在城市生活更方便。 | zǒngzhī, zài chéngshì shēnghuó gèng fāngbiàn. | En resumen, vivir en la ciudad es más cómodo. | In short, life in the city is more convenient.
+& Defiendes el campo | You defend the countryside
+- Da tres razones: aire, dinero y tranquilidad. | Give three reasons: air, money and peace and quiet.
+- Usa el trabajo por internet como argumento. | Use working online as an argument.
+- Cierra con una pregunta que haga pensar. | Finish with a question that makes them think.
+> 农村空气新鲜，压力也没那么大。 | nóngcūn kōngqì xīnxiān, yālì yě méi nàme dà. | En el campo el aire es limpio y no hay tanta presión. | The air is fresh in the countryside and there's less pressure.
+> 一方面房子便宜，另一方面环境也好。 | yī fāngmiàn fángzi piányi, lìng yī fāngmiàn huánjìng yě hǎo. | Por un lado las casas son baratas; por otro, el entorno es bueno. | On the one hand houses are cheap; on the other, the surroundings are nice.
+> 现在很多工作在网上就能完成。 | xiànzài hěn duō gōngzuò zài wǎngshang jiù néng wánchéng. | Ahora muchos trabajos se pueden hacer por internet. | Nowadays a lot of work can be done online.
+> 难道赚钱比健康更重要吗？ | nándào zhuànqián bǐ jiànkāng gèng zhòngyào ma? | ¿Acaso ganar dinero es más importante que la salud? | Is making money really more important than health?
+
+@ 6 | 谈 | Cerrar un trato | Closing a deal | Dos empresas quieren trabajar juntas, pero el precio y el plazo no cuadran. | Two companies want to work together, but the price and the deadline don't fit.
+& Compras | You're the buyer
+- Necesitas mil piezas en treinta días y tu presupuesto es de 50 000. | You need a thousand units in thirty days and your budget is 50,000.
+- Si te bajan el precio, puedes firmar por dos años. | If they lower the price, you can sign for two years.
+- No reveles tu presupuesto hasta que haga falta. | Don't reveal your budget until you have to.
+> 我们真诚地希望合作，不过这个价格有点儿高。 | wǒmen zhēnchéng de xīwàng hézuò, bùguò zhège jiàgé yǒudiǎnr gāo. | De verdad queremos trabajar con ustedes, pero el precio está algo alto. | We sincerely want to work together, but this price is on the high side.
+> 如果长期合作，能否给我们一些优惠？ | rúguǒ chángqī hézuò, néngfǒu gěi wǒmen yīxiē yōuhuì? | Si trabajamos a largo plazo, ¿nos pueden dar mejor precio? | If we work together long term, could you offer us a discount?
+> 交货时间对我们来说非常关键。 | jiāo huò shíjiān duì wǒmen láishuō fēicháng guānjiàn. | Para nosotros la fecha de entrega es crucial. | The delivery date is crucial for us.
+> 我们把这些条件写进合同吧。 | wǒmen bǎ zhèxiē tiáojiàn xiě jìn hétóng ba. | Pongamos estas condiciones en el contrato. | Let's put these terms in the contract.
+& Vendes | You're the seller
+- Tu precio es de 60 por pieza; no puedes bajar de 48. | Your price is 60 per unit; you can't go below 48.
+- Fabricar mil piezas tarda cuarenta días; en treinta sale más caro. | Making a thousand units takes forty days; doing it in thirty costs more.
+- Busca un acuerdo en que los dos ganen algo. | Look for a deal where both sides gain something.
+> 这个价格已经很低了，我们几乎没有利润。 | zhège jiàgé yǐjīng hěn dī le, wǒmen jīhū méiyǒu lìrùn. | Este precio ya es muy bajo; casi no nos queda ganancia. | This price is already very low; we make almost no profit.
+> 要是提前交货，成本就会增加。 | yàoshi tíqián jiāo huò, chéngběn jiù huì zēngjiā. | Si entregamos antes, sube el costo. | If we deliver early, costs will go up.
+> 我们各让一步，怎么样？ | wǒmen gè ràng yī bù, zěnmeyàng? | ¿Y si cedemos un poco los dos? | How about we each give a little?
+> 希望我们合作愉快！ | xīwàng wǒmen hézuò yúkuài! | ¡Que sea una buena colaboración! | Here's to a successful partnership!
+
+@ 6 | 解 | Un malentendido en el trabajo | A misunderstanding at work | Un proyecto se atrasó y cada quien cree que fue culpa del otro. | A project fell behind and each person thinks it was the other's fault.
+& Estás molesto | You're upset
+- Te enteraste del cambio de fecha por otra persona, no por tu compañero. | You heard about the date change from someone else, not from your colleague.
+- Di cómo te sentiste sin acusar. | Say how you felt without accusing.
+- Propón cómo evitar que se repita. | Suggest how to keep it from happening again.
+> 我想跟你谈谈上周的事。 | wǒ xiǎng gēn nǐ tántan shàng zhōu de shì. | Quisiera hablar contigo de lo de la semana pasada. | I'd like to talk to you about what happened last week.
+> 说实话，我当时觉得很委屈。 | shuō shíhuà, wǒ dāngshí juéde hěn wěiqu. | La verdad, en ese momento lo sentí injusto. | To be honest, I felt unfairly treated at the time.
+> 我不是在怪你，只是希望你能理解我的感受。 | wǒ bù shì zài guài nǐ, zhǐshì xīwàng nǐ néng lǐjiě wǒ de gǎnshòu. | No te estoy culpando; solo quiero que entiendas cómo me sentí. | I'm not blaming you; I just hope you can understand how I felt.
+> 以后有变化，我们及时沟通，好吗？ | yǐhòu yǒu biànhuà, wǒmen jíshí gōutōng, hǎo ma? | En adelante, si algo cambia, nos avisamos a tiempo, ¿sí? | From now on, if something changes, let's tell each other in time, okay?
+& No sabías que se molestó | You didn't know they were upset
+- Sí mandaste un correo con el cambio, pero a una dirección vieja: acabas de darte cuenta. | You did send an email about the change, but to an old address: you've just realised.
+- Escucha primero y luego explica. | Listen first, then explain.
+- Discúlpate por tu parte y acepta o mejora la propuesta. | Apologise for your part and accept or improve the proposal.
+> 原来是这样，我一点儿也没意识到。 | yuánlái shì zhèyàng, wǒ yīdiǎnr yě méi yìshí dào. | Así que era eso; no me había dado cuenta para nada. | So that's what it was; I had no idea at all.
+> 这里面可能有误会，你听我解释。 | zhè lǐmiàn kěnéng yǒu wùhuì, nǐ tīng wǒ jiěshì. | Puede que haya un malentendido; déjame explicarte. | There may be a misunderstanding here; let me explain.
+> 是我的失误，我向你道歉。 | shì wǒ de shīwù, wǒ xiàng nǐ dàoqiàn. | Fue un error mío; te pido una disculpa. | It was my mistake; I apologise to you.
+> 你的建议很好，我们就这么办。 | nǐ de jiànyì hěn hǎo, wǒmen jiù zhème bàn. | Tu propuesta es buena; hagámoslo así. | Your suggestion is good; let's do it that way.

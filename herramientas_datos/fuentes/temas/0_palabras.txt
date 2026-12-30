@@ -1,0 +1,179 @@
+# Lo que vale para todos los temas (el formato está explicado en temas.py).
+
+# Nombres propios: se subrayan.
+* 四川 | Sìchuān
+* 广东 | Guǎngdōng
+* 江浙 | Jiāngzhè
+* 上海 | Shànghǎi
+* 北京 | Běijīng
+* 中国 | Zhōngguó
+* 亚洲 | Yàzhōu
+* 非洲 | Fēizhōu
+* 美洲 | Měizhōu
+* 林悦 | Lín Yuè
+* 陈浩 | Chén Hào
+* 小赵 | Xiǎo Zhào
+* 小郭 | Xiǎo Guō
+* 老周 | Lǎo Zhōu
+* 老吴 | Lǎo Wú
+* 豆豆 | Dòudou
+* 屠呦呦 | Tú Yōuyōu
+* 诺贝尔奖 | Nuòbèiěrjiǎng
+* 长江 | Cháng Jiāng
+* 浙江 | Zhèjiāng
+* 义乌 | Yìwū
+* 欧亚大陆 | Ōuyà dàlù
+* 欧洲 | Ōuzhōu
+* 齐白石 | Qí Báishí
+* 关羽 | Guān Yǔ
+* 包公 | Bāo Gōng
+* 曹操 | Cáo Cāo
+* 汉武帝 | Hàn Wǔdì
+* 张骞 | Zhāng Qiān
+* 西域 | Xīyù
+* 匈奴 | Xiōngnú
+* 长安 | Cháng'ān
+* 敦煌 | Dūnhuáng
+* 德国 | Déguó
+* 李希霍芬 | Lǐxīhuòfēn
+* 孔子 | Kǒngzǐ
+* 鲁国 | Lǔguó
+* 论语 | Lúnyǔ
+* 老子 | Lǎozǐ
+* 道德经 | Dàodéjīng
+* 甘肃 | Gānsù
+* 莫高窟 | Mògāokū
+* 樊锦诗 | Fán Jǐnshī
+* 联合国 | Liánhéguó
+* 银河系 | Yínhéxì
+* 苏联 | Sūlián
+* 嫦娥 | Cháng'é
+* 印度 | Yìndù
+* 喜马拉雅山 | Xǐmǎlāyǎshān
+* 漓江 | Lí Jiāng
+* 桂林 | Guìlín
+* 江淮 | Jiānghuái
+* 岷江 | Mín Jiāng
+* 蜀郡 | Shǔjùn
+* 李冰 | Lǐ Bīng
+* 都江堰 | Dūjiāngyàn
+* 成都 | Chéngdū
+* 江苏 | Jiāngsū
+* 盐城 | Yánchéng
+* 黄海 | Huánghǎi
+* 西伯利亚 | Xībólìyà
+* 澳大利亚 | Àodàlìyà
+* 云南 | Yúnnán
+* 哀牢山 | Āiláoshān
+* 哈尼 | Hāní
+* 河北 | Héběi
+* 塞罕坝 | Sàihǎnbà
+* 英国 | Yīngguó
+* 图灵 | Túlíng
+* 天宫 | Tiāngōng
+* 袁隆平 | Yuán Lóngpíng
+
+# Palabras que las listas no traen, o que ahí se leen de otra forma.
++ 层层叠叠 | céngcéngdiédié
++ 有苦难言 | yǒukǔnányán
++ 退堂鼓 | tuìtánggǔ
++ 流经 | liújīng
++ 截留 | jiéliú
++ 退耕还湿 | tuìgēnghuánshī
++ 僵持不下 | jiāngchíbúxià
++ 省略不了 | shěnglüèbuliǎo
++ 发卡 | fàqiǎ
++ 摇摇晃晃 | yáoyáohuànghuàng
++ 望闻问切 | wàngwénwènqiè
++ 毋庸置疑 | wúyōngzhìyí
+
+# Las que salen por error al partir (都 + 会), o que no vale la pena listar.
+- 都会 中的 面的 天花 还给 还愿 说客 要略 生还 北朝 地栽 尼人 有数 到了 镇住 头一 波比 人称 钟 非 旬 计 那是 绝 不算 股 他用 要饭 台上
+
+# Glosas para todos los textos (las del diccionario eran largas o de otro sentido).
+: 含蓄 | reservado, sutil | reserved, subtle
+: 拘束 | cohibido | ill at ease
+: 感慨 | suspirar, reflexionar con emoción | to sigh with emotion
+: 人情 | trato humano, calidez | human warmth
+: 虚伪 | hipócrita | hypocritical
+: 优雅 | elegante | elegant
+: 旗袍 | qipao (vestido chino) | qipao, cheongsam
+: 蒸 | cocer al vapor | to steam
+: 归根到底 | a fin de cuentas | in the end
+: 浓重 | intenso | strong, heavy
+: 棱角 | aristas, esquinas | edges and corners
+: 冷落 | desairar, dejar de lado | to snub
+: 尊贵 | distinguido | distinguished
+: 所谓 | lo que se llama | so-called
+: 扩张 | expandirse | to expand
+: 风貌 | aspecto, carácter (de un lugar) | look, character (of a place)
+: 住户 | vecino, residente | resident
+: 迫不及待 | impaciente | unable to wait
+: 挪 | mover (de lugar) | to move, to shift
+: 平息 | calmarse | to die down
+: 社交 | vida social | social life
+: 音响 | equipo de sonido | sound system
+: 疲惫 | agotado | exhausted
+: 口音 | acento | accent
+: 火候 | punto de cocción | timing and heat (in cooking)
+: 盲目 | a ciegas, sin pensar | blindly
+: 明朗 | claro, despejado | clear
+: 赡养 | mantener (a los padres) | to support (one's parents)
+: 疏导 | encauzar, orientar | to guide, to ease
+: 施工 | hacer obras | to carry out construction
+: 坦然 | tranquilo, sin apuro | at ease
+: 误差 | margen de error | error, deviation
+: 化验 | análisis de laboratorio | lab test
+: 提炼 | extraer, refinar | to extract
+: 孤立 | aislado | isolated
+: 原创 | (obra) original | original (work)
+: 指令 | instrucción, orden | instruction, command
+: 暴利 | ganancias exorbitantes | huge profits
+: 精打细算 | cuidar cada centavo | to budget carefully
+: 加盟 | entrar a una franquicia | to join a franchise
+: 五花八门 | de todo tipo | of all kinds
+: 借口 | pretexto | pretext, excuse
+: 恐慌 | pánico | panic
+: 强制 | obligatorio, por la fuerza | compulsory
+: 分成 | dividir en | to divide into
+: 壳 | cáscara, concha | shell
+: 心事 | preocupación, lo que uno trae dentro | something on one's mind
+: 奸诈 | traicionero | treacherous
+: 千军万马 | un gran ejército | a mighty army
+: 扣留 | retener, detener | to detain
+: 喜酒 | brindis o banquete de bodas | wedding drinks, wedding feast
+: 葬礼 | funeral | funeral
+: 悲痛 | afligido | grief-stricken
+: 风沙 | viento y arena | wind and sand
+: 目瞪口呆 | boquiabierto | dumbstruck
+: 操纵 | manejar, controlar | to control
+: 自如 | con soltura | with ease
+: 转折 | giro, cambio de rumbo | turning point
+: 时空 | espacio-tiempo | space-time
+: 渺小 | insignificante, diminuto | tiny, insignificant
+: 平原 | llanura | plain
+: 静止 | inmóvil | motionless
+: 板块 | placa tectónica | tectonic plate
+: 碧绿 | verde jade | jade green
+: 耗费 | gastar, consumir | to consume
+: 气象 | meteorología | weather, meteorology
+: 联手 | unir fuerzas | to join forces
+: 取暖 | calentarse, calefacción | to keep warm, heating
+: 权衡 | sopesar | to weigh up
+: 筑 | construir | to build
+: 放水 | abrir las compuertas | to release water
+: 较量 | medirse con | to pit oneself against
+: 惨痛 | doloroso | painful
+: 灌 | llenar de agua, regar | to fill with water, to irrigate
+: 驾 | conducir, pilotar | to drive, to steer
+: 亲眼 | con sus propios ojos | with one's own eyes
+: 制止 | detener, impedir | to stop, to curb
+: 疲倦 | cansado | tired
+: 揣摩 | tratar de adivinar | to try to figure out
+: 咽 | tragar | to swallow
+: 萎缩 | atrofiarse | to atrophy, to shrink
+: 沾 | mancharse de | to be stained with
+: 牧民 | pastor (de ganado) | herder
+: 高压 | alta tensión | high voltage
+: 转型 | transformarse, transición | transition, transformation
+: 瓶颈 | cuello de botella | bottleneck

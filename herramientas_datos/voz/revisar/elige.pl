@@ -1,0 +1,4 @@
+# elige.pl cedict lista vb vc vb2 vc2 : de cada una, la mejor (0 = la que estaba)
+use strict; use warnings; use utf8; use open qw(:std :utf8); use FindBin; require "$FindBin::Bin/comun.pl"; our %q; my ($ce,$l,@f)=@ARGV; cedict($ce); lista($l); my ($B,$C,$B2,$C2)=(leer($f[0],0),leer($f[1],1),leer($f[2],0),leer($f[3],1)); my %m;
+for my $w (sort keys %$B2) { next unless $C2->{$w}; my ($de,$k)=$w=~/^(.+)__(\d)$/ or next; my ($id)=$de=~/^([^_]+)_/; my ($m,$f,$t)=juzga($id,$B2->{$w},$C2->{$w}); $m{$de}{$k}=[scalar(@$m),$f+0.4*$t,join(', ',@$m)] }
+for my $de (sort keys %m) { my ($id)=$de=~/^([^_]+)_/; my ($m,$f,$t)=juzga($id,$B->{$de},$C->{$de}); my @o=(0,scalar(@$m),$f+0.4*$t,join(', ',@$m)); my $antes="$o[3]"; for (sort keys %{$m{$de}}) { my $x=$m{$de}{$_}; @o=($_,@$x) if $x->[0]<$o[1] || ($x->[0]==$o[1] && $x->[1]<$o[2]) } print join("\t",$de,$o[0],$o[1],$q{$id}[0],$antes,$o[3]),"\n" }

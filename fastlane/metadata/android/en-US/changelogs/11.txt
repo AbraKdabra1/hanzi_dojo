@@ -1,0 +1,1 @@
+4.0 beta 2: update from inside the app. When a new version comes out, tap "Update" in Settings: it downloads right there and opens the installer, without going through the browser. This beta is still installed like the previous ones. Installs over the old version and keeps your progress.

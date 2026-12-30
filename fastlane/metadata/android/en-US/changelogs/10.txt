@@ -1,0 +1,1 @@
+Beta 4.0: the app now teaches complete Chinese. A path of 266 units, from zero to HSK 6, with dialogues, grammar, reading and writing; a single "Continue" button; HSK 7-9 texts by topic, and "Your tone", which draws the curve of your voice without it leaving your phone. Calmer screens. Installs over the old version and keeps your progress.

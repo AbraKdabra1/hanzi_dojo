@@ -1,0 +1,1109 @@
+# El camino, HSK 3: 35 unidades con las palabras y los 96 puntos de gramática que el temario de noviembre de 2025 agrega en este nivel.
+# Escrito para Meizi Hanzi; se publica con la licencia del proyecto (GPL-3.0 o posterior).
+#
+# POR REVISAR: el chino de este archivo aún no lo ha leído una persona nativa o un profesor.
+#
+# El formato se explica al principio de hsk1.txt y, el de las lecturas, al de hsk2.txt.
+
+~ 李老师 | Lǐ lǎoshī
+~ 安安 | Ān'ān
+~ 小高 | Xiǎo Gāo
+~ 小王 | Xiǎo Wáng
+~ 妈妈 | māma
+~ 爷爷 | yéye
+~ 医生 | yīshēng
+~ 经理 | jīnglǐ
+~ 阿姨 | āyí
+~ 司机 | sījī
+* 李 | Lǐ
+* 王 | Wáng
+* 高 | Gāo
+* 安安 | Ān'ān
+* 小高 | Xiǎo Gāo
+* 小王 | Xiǎo Wáng
+* 小李 | Xiǎo Lǐ
+* 小九 | Xiǎo Jiǔ
+* 大卫 | Dàwèi
+* 墨西哥 | Mòxīgē
+* 北京 | Běijīng
+* 上海 | Shànghǎi
+* 中秋节 | Zhōngqiū Jié
+
+% persona | person
+% verbo | verb
+% adjetivo | adjective
+% cosa | thing
+% número | number
+% lugar | place
+% tiempo | length of time
+% momento | moment
+% resultado | result
+% frase | sentence
+% medida | measure word
+% diferencia | difference
+% detalle | detail
+% objetivo | aim
+% comida | food
+% apellido | surname
+% opinión | opinion
+% fuente | source
+% grupo | group
+% o | or
+
+@ 1 | 课 | De vuelta a clases | Back to class | Contar qué acabas de hacer y en qué orden | Say what you've just done and in what order
++ 年级 学期 黑板 课本 课文 句子 句 练习 练 复习 作业 刚 刚刚 先 然后
+# 166 | persona + 刚 + verbo | Acabar de | To have just | 刚 y 刚刚 van antes del verbo: 我刚到 «acabo de llegar». No llevan 了 cuando solo dicen que pasó hace poco. | 刚 and 刚刚 go before the verb: 我刚到 "I've just arrived". No 了 is needed when you only mean it was a moment ago.
+- 我刚做完作业。 | wǒ gāng zuò wán zuòyè. | Acabo de terminar la tarea. | I've just finished my homework.
+- 新学期刚开始。 | xīn xuéqī gāng kāishǐ. | El semestre apenas empezó. | The new term has only just started.
+- 老师刚刚走进教室。 | lǎoshī gānggāng zǒu jìn jiàoshì. | La maestra acaba de entrar al salón. | The teacher has just walked into the classroom.
+# 178 230 | 先 + verbo，再 o 然后 + verbo | Primero… y luego… | First… then… | 先 marca lo primero y 再 o 然后 lo que sigue. 然后 puede abrir la segunda frase. | 先 marks the first thing and 再 or 然后 the next. 然后 can open the second clause.
+- 先看课文，再做练习。 | xiān kàn kèwén, zài zuò liànxí. | Primero lee el texto y luego haz los ejercicios. | Read the text first, then do the exercises.
+- 我先复习，然后睡觉。 | wǒ xiān fùxí, ránhòu shuìjiào. | Primero repaso y después me duermo. | I'll review first and then go to bed.
+- 你先听，然后再说。 | nǐ xiān tīng, ránhòu zài shuō. | Primero escucha y luego habla. | Listen first, then speak.
+# 160 182 | 一 + medida + 一 + medida + 地 + verbo | De uno en uno | One by one | 句 cuenta frases. Repetir número y medida es «de una en una»: 一句一句地读. | 句 counts sentences. Repeating number and measure word means "one at a time": 一句一句地读.
+- 我们一句一句地读。 | wǒmen yī jù yī jù de dú. | Leemos frase por frase. | We read sentence by sentence.
+- 汉字要一个一个地练。 | Hànzì yào yī gè yī gè de liàn. | Los caracteres se practican uno por uno. | Characters are practised one by one.
+- 他说了两句汉语。 | tā shuō le liǎng jù Hànyǔ. | Dijo dos frases en chino. | He said a couple of sentences in Chinese.
+= Empieza el semestre | The term begins
+> 小高 | 安安，你今年上几年级？ | Ān'ān, nǐ jīnnián shàng jǐ niánjí? | Ana, ¿en qué año vas? | Ana, what year are you in?
+> 安安 | 大学二年级。这个学期的课本你买了吗？ | dàxué èr niánjí. zhège xuéqī de kèběn nǐ mǎi le ma? | En segundo de la carrera. ¿Ya compraste los libros de este semestre? | Second year at university. Have you bought this term's textbooks?
+> 小高 | 刚买，还没打开看。 | gāng mǎi, hái méi dǎkāi kàn. | Los acabo de comprar, ni los he abierto. | I've just bought them, I haven't even opened them.
+> 安安 | 我们先复习第一课，然后做作业吧。 | wǒmen xiān fùxí dì yī kè, ránhòu zuò zuòyè ba. | Primero repasemos la lección uno y luego hagamos la tarea. | Let's review lesson one first and then do the homework.
+> 小高 | 黑板上的句子你写下来了吗？ | hēibǎn shàng de jùzi nǐ xiě xiàlái le ma? | ¿Copiaste las frases del pizarrón? | Did you copy down the sentences on the board?
+> 安安 | 写了，我一句一句地写的。 | xiě le, wǒ yī jù yī jù de xiě de. | Sí, una por una. | Yes, one by one.
+: Cómo estudio | How I study
+. 新学期开始了，我现在是三年级的学生。 | xīn xuéqī kāishǐ le, wǒ xiànzài shì sān niánjí de xuéshēng. | Empezó el semestre y ya estoy en tercero. | The new term has started and I'm in third year now.
+. 每天下课后，我先复习课文，再做练习，然后休息。 | měi tiān xiàkè hòu, wǒ xiān fùxí kèwén, zài zuò liànxí, ránhòu xiūxi. | Al salir de clase, primero repaso el texto, luego hago los ejercicios y después descanso. | After class each day I review the text first, then do the exercises, and then rest.
+. 李老师让我们每天写五个句子。 | Lǐ lǎoshī ràng wǒmen měi tiān xiě wǔ gè jùzi. | La profesora Li nos pide cinco frases al día. | Ms. Li has us write five sentences a day.
+. 我刚开始学的时候写得很慢，现在写得快多了。 | wǒ gāng kāishǐ xué de shíhou xiě de hěn màn, xiànzài xiě de kuài duō le. | Cuando recién empecé escribía muy lento; ahora, mucho más rápido. | When I had just started I wrote very slowly; now I'm much faster.
+? ¿Qué hace primero al salir de clase? | What comes first after class? | Repasar el texto / Reviewing the text | Descansar / Resting | Hacer los ejercicios / Doing the exercises
+? ¿Qué pide la profesora? | What does the teacher ask for? | Cinco frases diarias / Five sentences a day | Un texto a la semana / A text a week | Leer tres libros / Reading three books
+
+@ 2 | 季 | Las cuatro estaciones | The four seasons | Hablar del clima de cada época y comparar | Talk about the weather through the year and compare
++ 季节 季 四季 春天 夏天 秋天 冬天 刮 风 太阳 凉快 常 常常 更
+# 167 | 常常 + verbo | Con frecuencia | Often | 常常, 常 y 经常 dicen lo mismo y van antes del verbo. En negativo se usa 不常, no «不常常». | 常常, 常 and 经常 all mean "often" and go before the verb. The negative is 不常, not 不常常.
+- 春天常常刮风。 | chūntiān chángcháng guā fēng. | En primavera hace viento con frecuencia. | It's often windy in spring.
+- 这里冬天不常下雪。 | zhèlǐ dōngtiān bù cháng xiàxuě. | Aquí en invierno no nieva seguido. | It doesn't often snow here in winter.
+- 夏天我们常去游泳。 | xiàtiān wǒmen cháng qù yóuyǒng. | En verano vamos seguido a nadar. | We often go swimming in summer.
+# 164 221 | A + 比 + B + 更 o 还 + adjetivo | Todavía más | Even more | B ya es mucho y A lo es todavía más. Con 比 usa 更 o 还, nunca 很. | B is already a lot and A is even more so. With 比 use 更 or 还, never 很.
+- 今天比昨天更冷。 | jīntiān bǐ zuótiān gèng lěng. | Hoy hace todavía más frío que ayer. | Today is even colder than yesterday.
+- 我更喜欢秋天。 | wǒ gèng xǐhuan qiūtiān. | Me gusta más el otoño. | I like autumn more.
+- 北京的夏天比这儿还热。 | Běijīng de xiàtiān bǐ zhèr hái rè. | El verano de Beijing es aún más caluroso que el de aquí. | Beijing summers are even hotter than here.
+# 232 | 一会儿 …，一会儿 … | Ya esto, ya lo otro | One minute this, the next that | Se repite 一会儿 para cosas que cambian a cada rato. | Repeat 一会儿 for things that keep changing.
+- 一会儿下雨，一会儿出太阳。 | yīhuìr xiàyǔ, yīhuìr chū tàiyáng. | Ya llueve, ya sale el sol. | One minute it rains, the next the sun is out.
+- 他一会儿说去，一会儿说不去。 | tā yīhuìr shuō qù, yīhuìr shuō bù qù. | Ya dice que va, ya dice que no. | One minute he says he'll go, the next he won't.
+- 孩子一会儿笑，一会儿叫。 | háizi yīhuìr xiào, yīhuìr jiào. | El niño ya se ríe, ya grita. | The child laughs one minute and shouts the next.
+= ¿Qué estación te gusta? | Which season do you like?
+> 小王 | 安安，你最喜欢哪个季节？ | Ān'ān, nǐ zuì xǐhuan nǎge jìjié? | Ana, ¿qué estación te gusta más? | Ana, which season do you like best?
+> 安安 | 春天，不冷也不热。你呢？ | chūntiān, bù lěng yě bù rè. nǐ ne? | La primavera, ni frío ni calor. ¿Y a ti? | Spring, not cold and not hot. You?
+> 小王 | 春天常常刮风，我更喜欢秋天。 | chūntiān chángcháng guā fēng, wǒ gèng xǐhuan qiūtiān. | En primavera hace mucho viento; me gusta más el otoño. | It's often windy in spring, I like autumn more.
+> 安安 | 秋天很凉快，但是快要冬天了。 | qiūtiān hěn liángkuai, dànshì kuàiyào dōngtiān le. | El otoño es fresco, pero ya casi es invierno. | Autumn is nice and cool, but it's nearly winter.
+> 小王 | 今天的天气真有意思，一会儿刮风，一会儿出太阳。 | jīntiān de tiānqì zhēn yǒuyìsi, yīhuìr guā fēng, yīhuìr chū tàiyáng. | Qué clima el de hoy: ya hace viento, ya sale el sol. | Funny weather today: windy one minute, sunny the next.
+> 安安 | 那我们快出去走走吧！ | nà wǒmen kuài chūqù zǒuzǒu ba! | ¡Entonces vamos a caminar ya! | Then let's go out for a walk now!
+: Dos ciudades, dos climas | Two cities, two climates
+. 北京有四季：春天刮风，夏天热，秋天凉快，冬天冷。 | Běijīng yǒu sìjì: chūntiān guā fēng, xiàtiān rè, qiūtiān liángkuai, dōngtiān lěng. | En Beijing hay cuatro estaciones: primavera con viento, verano caluroso, otoño fresco e invierno frío. | Beijing has four seasons: windy spring, hot summer, cool autumn, cold winter.
+. 我家在墨西哥，那里一年有两个季节：一个常常下雨，一个不下雨。 | wǒ jiā zài Mòxīgē, nàlǐ yī nián yǒu liǎng gè jìjié: yī gè chángcháng xiàyǔ, yī gè bù xiàyǔ. | Mi casa está en México; allá hay dos temporadas: una de lluvias y una seca. | My home is in Mexico; there are two seasons there: one when it often rains and one when it doesn't.
+. 小王觉得北京的冬天太冷，小高说他家比北京还冷。 | Xiǎo Wáng juéde Běijīng de dōngtiān tài lěng, Xiǎo Gāo shuō tā jiā bǐ Běijīng hái lěng. | A Xiao Wang el invierno de Beijing le parece muy frío; Xiao Gao dice que en su casa hace todavía más. | Xiao Wang finds Beijing winters too cold; Xiao Gao says his home is even colder.
+. 我最喜欢秋天，天气好，太阳也好。 | wǒ zuì xǐhuan qiūtiān, tiānqì hǎo, tàiyáng yě hǎo. | A mí me gusta el otoño: buen clima y buen sol. | I like autumn best: nice weather and nice sun.
+? ¿Cuántas temporadas hay donde vive quien escribe? | How many seasons are there in the writer's hometown? | Dos / Two | Cuatro / Four | Una / One
+? ¿Dónde hace más frío? | Where is it coldest? | En casa de Xiao Gao / Where Xiao Gao is from | En Beijing / In Beijing | En México / In Mexico
+
+@ 3 | 东 | En el mapa | On the map | Ubicar una ciudad y decir qué te parece | Place a city on the map and say what you think of it
++ 城市 地图 东 南 西 北 东方 南方 西方 北方 东北 东南 西北 西南 中间 比较 特别
+# 151 | lugar + 在 + lugar + 的 + 北方 | Norte, sur, este, oeste | North, south, east, west | El orden chino es 东南西北. Los intermedios empiezan por este u oeste: 东北 «noreste». 北边 es el lado norte y 北方, la región del norte. | The Chinese order is 东南西北. In-between points start with east or west: 东北 "north-east". 北边 is the north side and 北方 the northern region.
+- 北京在中国的北方。 | Běijīng zài Zhōngguó de běifāng. | Beijing está en el norte de China. | Beijing is in the north of China.
+- 学校在医院的东边。 | xuéxiào zài yīyuàn de dōngbian. | La escuela está al este del hospital. | The school is east of the hospital.
+- 他家在城市的西南。 | tā jiā zài chéngshì de xīnán. | Su casa está al suroeste de la ciudad. | His home is in the south-west of the city.
+# 164 | 比较 o 特别 + adjetivo | Bastante, muy en especial | Fairly, especially | 比较 baja el tono («más o menos, bastante») y 特别 lo sube («de veras muy»). Van en el lugar de 很. | 比较 tones it down ("fairly") and 特别 turns it up ("really very"). They take the place of 很.
+- 南方比较热。 | nánfāng bǐjiào rè. | En el sur hace bastante calor. | The south is fairly hot.
+- 这个城市特别漂亮。 | zhège chéngshì tèbié piàoliang. | Esta ciudad es especialmente bonita. | This city is especially beautiful.
+- 我特别想去中国。 | wǒ tèbié xiǎng qù Zhōngguó. | Tengo muchísimas ganas de ir a China. | I really want to go to China.
+# 151 | 在 + A + 和 + B + 中间 | En medio de | In the middle of | 中间 es «en medio» y va después de los lugares, como 旁边. | 中间 is "in the middle" and goes after the places, like 旁边.
+- 商店在学校和医院中间。 | shāngdiàn zài xuéxiào hé yīyuàn zhōngjiān. | La tienda está entre la escuela y el hospital. | The shop is between the school and the hospital.
+- 桌子中间有花。 | zhuōzi zhōngjiān yǒu huā. | En medio de la mesa hay flores. | There are flowers in the middle of the table.
+- 我坐在他们两个中间。 | wǒ zuò zài tāmen liǎng gè zhōngjiān. | Me senté en medio de los dos. | I sat between the two of them.
+= ¿Dónde queda? | Where is it?
+> 李老师 | 大家看地图。北京在哪儿？ | dàjiā kàn dìtú. Běijīng zài nǎr? | Miren el mapa. ¿Dónde está Beijing? | Look at the map, everyone. Where's Beijing?
+> 安安 | 在中国的北方。 | zài Zhōngguó de běifāng. | En el norte de China. | In the north of China.
+> 李老师 | 对。上海呢？在东边还是在西边？ | duì. Shànghǎi ne? zài dōngbian háishi zài xībian? | Bien. ¿Y Shanghái? ¿Al este o al oeste? | Right. And Shanghai? East or west?
+> 小高 | 在东边，是一个特别大的城市。 | zài dōngbian, shì yī gè tèbié dà de chéngshì. | Al este; es una ciudad enorme. | In the east; it's an especially big city.
+> 李老师 | 很好。南方和北方的天气怎么样？ | hěn hǎo. nánfāng hé běifāng de tiānqì zěnmeyàng? | Muy bien. ¿Y cómo es el clima en el sur y en el norte? | Very good. And what's the weather like in the south and the north?
+> 安安 | 南方比较热，北方冬天特别冷。 | nánfāng bǐjiào rè, běifāng dōngtiān tèbié lěng. | El sur es más cálido y en el norte el invierno es muy frío. | The south is fairly hot, and northern winters are especially cold.
+: Mi ciudad | My city
+. 我住在一个不太大的城市，在墨西哥的东南。 | wǒ zhù zài yī gè bù tài dà de chéngshì, zài Mòxīgē de dōngnán. | Vivo en una ciudad no muy grande, en el sureste de México. | I live in a city that's not very big, in the south-east of Mexico.
+. 城市中间有很多商店和饭馆，西边有一个大学。 | chéngshì zhōngjiān yǒu hěn duō shāngdiàn hé fànguǎn, xībian yǒu yī gè dàxué. | En el centro hay tiendas y restaurantes, y al oeste una universidad. | In the middle of the city there are shops and restaurants, and in the west a university.
+. 这里夏天特别热，冬天比较舒服。 | zhèlǐ xiàtiān tèbié rè, dōngtiān bǐjiào shūfu. | Aquí el verano es muy caluroso y el invierno, bastante agradable. | Summers here are really hot, and winters fairly pleasant.
+. 我打开地图看过：从这里到北京，飞机要飞二十个小时！ | wǒ dǎkāi dìtú kàn guo: cóng zhèlǐ dào Běijīng, fēijī yào fēi èrshí gè xiǎoshí! | Lo vi en el mapa: de aquí a Beijing son veinte horas de avión. | I looked it up on the map: from here to Beijing it's a twenty-hour flight!
+? ¿En qué parte del país está la ciudad? | Where in the country is the city? | Al sureste / In the south-east | Al norte / In the north | Al suroeste / In the south-west
+? ¿Cómo es el invierno ahí? | What is winter like there? | Bastante agradable / Fairly pleasant | Muy frío / Very cold | Con mucha nieve / Very snowy
+
+@ 4 | 街 | Por la calle | Out in the street | Dar indicaciones y decir qué conviene hacer | Give directions and say what should be done
++ 街 路口 路边 马路 红绿灯 灯 地方 地点 附近 经过 到处 应该 该 阿姨
+& 过 | guò
+# 152 | persona + 应该 o 该 + verbo | Deberías | Should | 应该 es «deber, convenir»; 该 es lo mismo, más corto y hablado. En negativo: 不应该. | 应该 is "should"; 该 is the same, shorter and more spoken. Negative: 不应该.
+- 你应该走这条路。 | nǐ yīnggāi zǒu zhè tiáo lù. | Deberías tomar este camino. | You should take this road.
+- 我该怎么去？ | wǒ gāi zěnme qù? | ¿Cómo debo ir? | How should I get there?
+- 开车时不应该看手机。 | kāichē shí bù yīnggāi kàn shǒujī. | Al manejar no hay que ver el celular. | You shouldn't look at your phone while driving.
+# 181 205 | verbo + 到 , 住 , 走 o 上 | Llegar hasta, quedarse, irse | As far as, fixed, away | La segunda parte dice en qué acaba: 走到 «caminar hasta», 记住 «grabárselo», 拿走 «llevarse», 穿上 «ponerse». | The second part says where it ends up: 走到 "walk as far as", 记住 "fix in memory", 拿走 "take away", 穿上 "put on".
+- 走到路口，往左走。 | zǒu dào lùkǒu, wǎng zuǒ zǒu. | Camina hasta el cruce y da vuelta a la izquierda. | Walk to the junction and go left.
+- 谁拿走了我的地图？ | shéi ná zǒu le wǒ de dìtú? | ¿Quién se llevó mi mapa? | Who took my map away?
+- 外面冷，穿上衣服吧。 | wàimiàn lěng, chuān shàng yīfu ba. | Hace frío, ponte algo. | It's cold out, put something on.
+# 165 | 到处 + 都 + verbo | Por todas partes | Everywhere | 到处 va antes del verbo y casi siempre con 都. | 到处 goes before the verb, nearly always with 都.
+- 街上到处都是人。 | jiē shàng dàochù dōu shì rén. | La calle está llena de gente. | There are people everywhere in the street.
+- 附近到处都有饭馆。 | fùjìn dàochù dōu yǒu fànguǎn. | Por aquí hay restaurantes en todas partes. | There are restaurants everywhere around here.
+- 我到处找你。 | wǒ dàochù zhǎo nǐ. | Te busqué por todos lados. | I've been looking for you everywhere.
+= ¿Cómo llego al banco? | How do I get there?
+> 安安 | 您好，请问附近有地铁站吗？ | nín hǎo, qǐngwèn fùjìn yǒu dìtiě zhàn ma? | Buenas, ¿hay una estación de metro cerca? | Hello, is there an underground station nearby?
+> 阿姨 | 有，往前走，走到第二个路口。 | yǒu, wǎng qián zǒu, zǒu dào dì èr gè lùkǒu. | Sí, siga derecho hasta el segundo cruce. | Yes, go straight on to the second junction.
+> 安安 | 是有红绿灯的那个路口吗？ | shì yǒu hónglǜdēng de nàge lùkǒu ma? | ¿El cruce del semáforo? | The junction with the traffic lights?
+> 阿姨 | 对。你会经过一个书店，地铁站就在马路对面。 | duì. nǐ huì jīngguò yī gè shūdiàn, dìtiě zhàn jiù zài mǎlù duìmiàn. | Sí. Pasará por una librería y la estación está enfrente. | Yes. You'll pass a bookshop, and the station is right across the road.
+> 安安 | 我应该在这儿过马路吗？ | wǒ yīnggāi zài zhèr guò mǎlù ma? | ¿Debo cruzar aquí? | Should I cross here?
+> 阿姨 | 不，在红绿灯那儿过，路上到处都是车。 | bù, zài hónglǜdēng nàr guò, lù shàng dàochù dōu shì chē. | No, en el semáforo; hay coches por todas partes. | No, at the lights; there are cars everywhere.
+: Mi calle favorita | My favourite street
+. 我家附近有一条很有意思的街。 | wǒ jiā fùjìn yǒu yī tiáo hěn yǒuyìsi de jiē. | Cerca de mi casa hay una calle muy interesante. | Near my home there's a very interesting street.
+. 路边到处都是小商店，卖茶、卖花、卖书。 | lùbiān dàochù dōu shì xiǎo shāngdiàn, mài chá, mài huā, mài shū. | A los lados hay tienditas por todas partes: de té, de flores, de libros. | There are little shops everywhere along it, selling tea, flowers and books.
+. 晚上，街上的灯都开了，这个地方更漂亮。 | wǎnshang, jiē shàng de dēng dōu kāi le, zhège dìfang gèng piàoliang. | De noche se encienden las luces y el lugar es aún más bonito. | At night the street lights come on and the place is even prettier.
+. 去那儿不应该开车，坐地铁到路口，走五分钟就到了。 | qù nàr bù yīnggāi kāichē, zuò dìtiě dào lùkǒu, zǒu wǔ fēnzhōng jiù dào le. | No conviene ir en coche: en metro hasta el cruce y cinco minutos a pie. | You shouldn't drive there: take the underground to the junction and it's five minutes on foot.
+? ¿Cómo conviene llegar? | What's the best way there? | En metro y a pie / By underground and on foot | En coche / By car | En autobús / By bus
+? ¿Cuándo es más bonita la calle? | When is the street prettiest? | De noche / At night | En la mañana / In the morning | Cuando llueve / When it rains
+
+@ 5 | 骑 | Llegar a tiempo | Getting there on time | Hablar de medios de transporte y de lo que ya toca hacer | Talk about transport and what it's time to do
++ 高铁 汽车 自行车 骑 船 辆 司机 检票 晚点 出发 离开 起飞 向 方便
+# 160 | número + 辆 + cosa | Contar vehículos | Counting vehicles | 辆 cuenta lo que lleva ruedas: coches, bicis, autobuses. Trenes, barcos y aviones llevan otras medidas. | 辆 counts things with wheels: cars, bikes, buses. Trains, boats and planes take other measure words.
+- 他买了一辆新车。 | tā mǎi le yī liàng xīn chē. | Se compró un coche nuevo. | He bought a new car.
+- 路边有两辆自行车。 | lùbiān yǒu liǎng liàng zìxíngchē. | Hay dos bicicletas junto al camino. | There are two bicycles by the road.
+- 那辆汽车是谁的？ | nà liàng qìchē shì shéi de? | ¿De quién es ese coche? | Whose car is that?
+# 172 173 | 向 + lugar o persona + verbo | Hacia, a | Towards, to | 向 es «hacia» con un rumbo (向前走, igual que 往) y también «a» alguien: 向老师学习 «aprender del maestro». 往 no se usa con personas. | 向 is "towards" with a direction (向前走, like 往) and also "to" someone: 向老师学习 "learn from the teacher". 往 isn't used with people.
+- 请向前走。 | qǐng xiàng qián zǒu. | Avance, por favor. | Please move forward.
+- 船向南开。 | chuán xiàng nán kāi. | El barco va hacia el sur. | The boat is heading south.
+- 我们应该向他学习。 | wǒmen yīnggāi xiàng tā xuéxí. | Deberíamos aprender de él. | We should learn from him.
+# 200 | 该 + verbo + 了 | Ya es hora de | It's time to | 该…了 dice que ya toca: 该走了 «ya hay que irnos». | 该…了 says it's time: 该走了 "time to go".
+- 该出发了！ | gāi chūfā le! | ¡Ya es hora de salir! | Time to set off!
+- 七点了，我该起床了。 | qī diǎn le, wǒ gāi qǐchuáng le. | Son las siete, ya me tengo que levantar. | It's seven, time for me to get up.
+- 飞机该起飞了。 | fēijī gāi qǐfēi le. | El avión ya debería despegar. | The plane is due to take off.
+= Camino al tren | On the way to the train
+> 小高 | 您好，去高铁站。我们能快一点儿吗？ | nín hǎo, qù gāotiě zhàn. wǒmen néng kuài yīdiǎnr ma? | Buenas, a la estación del tren rápido. ¿Podemos ir un poco más rápido? | Hello, to the high-speed rail station. Can we go a bit faster?
+> 司机 | 前面汽车很多。你们几点出发？ | qiánmiàn qìchē hěn duō. nǐmen jǐ diǎn chūfā? | Hay muchos coches adelante. ¿A qué hora salen? | There's a lot of traffic ahead. When do you leave?
+> 小高 | 九点十分，八点五十就该检票了。 | jiǔ diǎn shí fēn, bā diǎn wǔshí jiù gāi jiǎnpiào le. | A las 9:10; a las 8:50 ya revisan los boletos. | 9:10, and they check tickets at 8:50.
+> 安安 | 骑自行车都比这辆车快！ | qí zìxíngchē dōu bǐ zhè liàng chē kuài! | ¡Hasta en bici iríamos más rápido! | We'd be faster on a bike!
+> 司机 | 没关系，过了路口，向右走就到了。 | méiguānxi, guò le lùkǒu, xiàng yòu zǒu jiù dào le. | No se apure, pasando el cruce a la derecha ya llegamos. | Don't worry, past the junction to the right and we're there.
+> 安安 | 高铁晚点十分钟，太好了！ | gāotiě wǎndiǎn shí fēnzhōng, tài hǎo le! | ¡El tren viene diez minutos tarde, qué bueno! | The train is ten minutes late, great!
+: Ir a trabajar | Getting to work
+. 小王离开家的时候是七点，路上人不多。 | Xiǎo Wáng líkāi jiā de shíhou shì qī diǎn, lùshang rén bù duō. | Xiao Wang sale de casa a las siete, con poca gente en la calle. | Xiao Wang leaves home at seven, when there aren't many people about.
+. 他先骑自行车到地铁站，然后坐地铁去公司。 | tā xiān qí zìxíngchē dào dìtiě zhàn, ránhòu zuò dìtiě qù gōngsī. | Primero va en bici al metro y luego en metro a la empresa. | First he cycles to the underground, then takes it to the office.
+. 他也有一辆汽车，但是开车上班不方便，路上车太多。 | tā yě yǒu yī liàng qìchē, dànshì kāichē shàngbān bù fāngbiàn, lùshang chē tài duō. | También tiene coche, pero no es práctico para ir al trabajo: hay mucho tráfico. | He has a car too, but driving to work isn't convenient: there's too much traffic.
+. 周日他开车向北走，去看爷爷奶奶。 | zhōu rì tā kāichē xiàng běi zǒu, qù kàn yéye nǎinai. | Los domingos maneja hacia el norte para visitar a sus abuelos. | On Sundays he drives north to see his grandparents.
+? ¿Cómo llega al metro? | How does he get to the underground? | En bicicleta / By bike | A pie / On foot | En coche / By car
+? ¿Cuándo usa el coche? | When does he use the car? | Los domingos / On Sundays | Todos los días / Every day | Cuando llueve / When it rains
+
+@ 6 | 照 | De vacaciones | On holiday | Planear un viaje y contar lo que llevas | Plan a trip and say what you're taking
++ 宾馆 护照 行李 箱子 游客 拍照 相机 照片 照相 照 放 放假 假期 休假 张 起
+& 假 | jià
+& 相 | xiàng
+# 153 | persona + 放 + tiempo + 假 | Tener días libres | Having days off | 放假, 见面, 结婚 y 洗澡 son verbo + objeto: lo que dura va en medio. 放三天假 «tener tres días libres». | 放假, 见面, 结婚 and 洗澡 are verb + object: how long goes in the middle. 放三天假 "have three days off".
+- 我们放三天假。 | wǒmen fàng sān tiān jià. | Tenemos tres días libres. | We have three days off.
+- 你什么时候放假？ | nǐ shénme shíhou fàngjià? | ¿Cuándo tienes vacaciones? | When is your holiday?
+- 她照了很多相。 | tā zhào le hěn duō xiàng. | Tomó muchas fotos. | She took lots of photos.
+# 160 163 | 张 + 张 + 都 … | Todas y cada una | Each and every one | 张 cuenta cosas planas: fotos, boletos, mesas. Repetir la medida es «todas»: 张张都好看, 个个都高. | 张 counts flat things: photos, tickets, tables. Repeating the measure word means "every one": 张张都好看, 个个都高.
+- 我有两张门票。 | wǒ yǒu liǎng zhāng ménpiào. | Tengo dos boletos de entrada. | I have two admission tickets.
+- 这些照片张张都漂亮。 | zhèxiē zhàopiàn zhāngzhāng dōu piàoliang. | Todas estas fotos son bonitas. | Every one of these photos is beautiful.
+- 他的孩子个个都会游泳。 | tā de háizi gègè dōu huì yóuyǒng. | Todos sus hijos saben nadar. | Every one of his children can swim.
+# 193 | 从 + momento + 起 | A partir de | From… on | 从…起 marca desde cuándo: 从明天起 «de mañana en adelante». | 从…起 marks the starting point: 从明天起 "from tomorrow on".
+- 从明天起，我休假。 | cóng míngtiān qǐ, wǒ xiūjià. | A partir de mañana estoy de vacaciones. | I'm on leave from tomorrow.
+- 从八岁起，她就学画。 | cóng bā suì qǐ, tā jiù xué huà. | Desde los ocho años estudia pintura. | She has studied painting since she was eight.
+- 从今天起，每天早起床。 | cóng jīntiān qǐ, měi tiān zǎo qǐchuáng. | De hoy en adelante, a levantarse temprano. | From today on, I get up early every day.
+= Las maletas | Packing
+> 安安 | 从下周起放假，我们去哪儿？ | cóng xià zhōu qǐ fàngjià, wǒmen qù nǎr? | A partir de la próxima semana hay vacaciones, ¿a dónde vamos? | We're off from next week, where shall we go?
+> 小高 | 去南方吧，那里比较凉快。 | qù nánfāng ba, nàlǐ bǐjiào liángkuai. | Al sur, que está más fresco. | Let's go south, it's cooler there.
+> 安安 | 好！护照、相机都在箱子里。 | hǎo! hùzhào, xiàngjī dōu zài xiāngzi lǐ. | ¡Va! El pasaporte y la cámara están en la maleta. | Great! The passport and camera are in the suitcase.
+> 小高 | 你的行李太多了，我们住三天宾馆！ | nǐ de xíngli tài duō le, wǒmen zhù sān tiān bīnguǎn! | ¡Llevas demasiado equipaje, son tres días de hotel! | You've got too much luggage, it's three days in a hotel!
+> 安安 | 我要拍照啊，每天穿新衣服。 | wǒ yào pāizhào a, měi tiān chuān xīn yīfu. | Es que quiero fotos: cada día ropa nueva. | I want photos, with new clothes every day.
+> 小高 | 好吧，我帮你照，张张都好看。 | hǎo ba, wǒ bāng nǐ zhào, zhāngzhāng dōu hǎokàn. | Bueno, yo te las tomo, y todas saldrán bien. | Fine, I'll take them, and every one will look good.
+: Tres días en el sur | Three days in the south
+. 假期里，我和小高坐高铁去了南方。 | jiàqī lǐ, wǒ hé Xiǎo Gāo zuò gāotiě qù le nánfāng. | En las vacaciones fui con Xiao Gao al sur en tren rápido. | During the holiday Xiao Gao and I went south by high-speed train.
+. 我们住的宾馆很小，但是离商店特别近。 | wǒmen zhù de bīnguǎn hěn xiǎo, dànshì lí shāngdiàn tèbié jìn. | El hotel era chico, pero estaba muy cerca de las tiendas. | Our hotel was small, but very close to the shops.
+. 街上游客很多，到处都有人拍照。 | jiē shàng yóukè hěn duō, dàochù dōu yǒu rén pāizhào. | Había muchos turistas y gente tomando fotos por todas partes. | There were lots of tourists, and people taking photos everywhere.
+. 我照了两百多张照片，小高说张张都有我！ | wǒ zhào le liǎngbǎi duō zhāng zhàopiàn, Xiǎo Gāo shuō zhāngzhāng dōu yǒu wǒ! | Tomé más de doscientas fotos; Xiao Gao dice que en todas salgo yo. | I took over two hundred photos; Xiao Gao says I'm in every one!
+? ¿Cómo era el hotel? | What was the hotel like? | Chico y bien ubicado / Small and well placed | Grande y caro / Big and expensive | Lejos de todo / Far from everything
+? ¿Quién sale en las fotos? | Who is in the photos? | Quien escribe / The writer | Los turistas / The tourists | Xiao Gao / Xiao Gao
+
+@ 7 | 脸 | Cómo es alguien | What someone looks like | Describir a una persona y decir en qué se parecen dos | Describe a person and say how two people are alike
++ 矮 瘦 胖 头发 脸 嘴 耳朵 腿 脚 身高 米 年轻 可爱 像 一样
+& 长 | zhǎng
+# 222 223 | A + 跟 + B + 一样 + adjetivo | Igual de… | As… as | 一样 es «igual». Solo o con el adjetivo detrás: 跟我一样高 «igual de alto que yo». En negativo: 不一样. | 一样 is "the same". Alone or followed by the adjective: 跟我一样高 "as tall as me". Negative: 不一样.
+- 她跟妈妈一样高。 | tā gēn māma yīyàng gāo. | Es igual de alta que su mamá. | She's as tall as her mom.
+- 我们的爱好一样。 | wǒmen de àihào yīyàng. | Tenemos los mismos gustos. | We have the same hobbies.
+- 今天跟昨天不一样。 | jīntiān gēn zuótiān bù yīyàng. | Hoy no es igual que ayer. | Today isn't the same as yesterday.
+# 224 | A + 不 + 比 + B + adjetivo | No es más… que | No… than | 他不比我高 dice que no me gana: puede ser igual o menos. 没有 dice claramente que es menos. | 他不比我高 says he doesn't beat me: he may be the same or less. 没有 clearly says less.
+- 弟弟不比我矮。 | dìdi bù bǐ wǒ ǎi. | Mi hermano no es más bajo que yo. | My brother is no shorter than me.
+- 这件不比那件便宜。 | zhè jiàn bù bǐ nà jiàn piányi. | Esta no es más barata que aquella. | This one is no cheaper than that one.
+- 我不比你年轻多少。 | wǒ bù bǐ nǐ niánqīng duōshao. | No soy mucho más joven que tú. | I'm not much younger than you.
+# 204 | detalle + 的 + detalle + 的 + persona | Describir por capas | Stacking descriptions | Varias descripciones van en fila antes de la cosa: primero de quién, luego cuántos, luego cómo. 我的两个新同学. | Several descriptions line up before the thing: first whose, then how many, then what kind. 我的两个新同学.
+- 那个长头发的女孩儿是谁？ | nàge cháng tóufa de nǚháir shì shéi? | ¿Quién es esa muchacha de pelo largo? | Who is that girl with long hair?
+- 他是我最好的朋友。 | tā shì wǒ zuì hǎo de péngyou. | Es mi mejor amigo. | He's my best friend.
+- 她有一张可爱的小脸。 | tā yǒu yī zhāng kě'ài de xiǎo liǎn. | Tiene una carita linda. | She has a cute little face.
+= ¿A quién se parece? | Who does she look like?
+> 小王 | 照片里这个可爱的孩子是谁？ | zhàopiàn lǐ zhège kě'ài de háizi shì shéi? | ¿Quién es esta niña tan linda de la foto? | Who's this cute child in the photo?
+> 安安 | 是我！那时候我五岁，比较胖。 | shì wǒ! nà shíhou wǒ wǔ suì, bǐjiào pàng. | ¡Soy yo! Tenía cinco años y era gordita. | It's me! I was five and a bit chubby.
+> 小王 | 真的吗？你长得跟你妈妈一样。 | zhēn de ma? nǐ zhǎng de gēn nǐ māma yīyàng. | ¿De veras? Eres igual a tu mamá. | Really? You look just like your mom.
+> 安安 | 眼睛像妈妈，嘴和耳朵像爸爸。 | yǎnjing xiàng māma, zuǐ hé ěrduo xiàng bàba. | Los ojos son de mi mamá; la boca y las orejas, de mi papá. | My eyes are like Mom's, my mouth and ears like Dad's.
+> 小王 | 旁边那个高高瘦瘦的人呢？ | pángbiān nàge gāogāo shòushòu de rén ne? | ¿Y el de al lado, alto y delgado? | And the tall, thin one next to you?
+> 安安 | 是我哥哥，他身高一米九！ | shì wǒ gēge, tā shēngāo yī mǐ jiǔ! | Es mi hermano, ¡mide 1.90! | That's my brother, he's 1.90 metres!
+: Dos hermanos | Two brothers
+. 我有一个弟弟，他比我小两岁，但是不比我矮。 | wǒ yǒu yī gè dìdi, tā bǐ wǒ xiǎo liǎng suì, dànshì bù bǐ wǒ ǎi. | Tengo un hermano dos años menor, pero no es más bajo que yo. | I have a brother two years younger, but he's no shorter than me.
+. 我们的脸长得很像，别人常常叫错名字。 | wǒmen de liǎn zhǎng de hěn xiàng, biérén chángcháng jiào cuò míngzi. | Nuestras caras se parecen mucho y nos confunden los nombres. | Our faces look very alike, and people often mix up our names.
+. 他腿长，跑得快；我有点儿胖，跑得慢。 | tā tuǐ cháng, pǎo de kuài; wǒ yǒudiǎnr pàng, pǎo de màn. | Él tiene piernas largas y corre rápido; yo estoy algo gordito y corro lento. | He has long legs and runs fast; I'm a bit chubby and run slowly.
+. 我觉得我们不一样，但是妈妈说：“你们一样可爱！” | wǒ juéde wǒmen bù yīyàng, dànshì māma shuō: nǐmen yīyàng kě'ài! | Yo digo que somos distintos, pero mi mamá dice: «¡Son igual de lindos!». | I think we're different, but Mom says, "You're equally adorable!"
+? ¿Quién corre más rápido? | Who runs faster? | El hermano menor / The younger brother | Quien escribe / The writer | Los dos igual / Both the same
+? ¿Qué pasa con los nombres? | What happens with their names? | Los confunden / People mix them up | Son iguales / They're the same | Son muy largos / They're very long
+
+@ 8 | 牙 | En el hospital | At the hospital | Decir qué te duele, qué tanto y si hace falta algo | Say what hurts, how much, and whether something is needed
++ 病人 发烧 感冒 健康 牙 牙刷 刷 住院 出院 检查 查 感到 担心 放心 不用 极
+& 不必 | bùbì
+& 着 | zháo
+& 院 | yuàn
+# 171 | 不用 o 不必 + verbo | No hace falta | No need to | 不用 y 不必 quitan la obligación: «no tienes que». 不必 es más formal. No son lo mismo que 别 («no lo hagas»). | 不用 and 不必 lift the obligation: "you don't have to". 不必 is more formal. They aren't the same as 别 ("don't do it").
+- 不用住院，休息两天就好。 | bùyòng zhùyuàn, xiūxi liǎng tiān jiù hǎo. | No hace falta internarse; con dos días de descanso basta. | No need to stay in hospital; two days' rest will do.
+- 你不用担心。 | nǐ bùyòng dānxīn. | No te preocupes. | You don't need to worry.
+- 您已经好了，不必再吃药。 | nín yǐjīng hǎo le, bùbì zài chī yào. | Ya está bien, no necesita más medicina. | You're well now, there's no need for more medicine.
+# 211 | adjetivo + 极了 o 坏了 | Muchísimo | Extremely | Va detrás, sin 很: 好极了 «buenísimo», 累坏了 «agotado». 坏了 suele ir con lo que cuesta o emociona. | It goes after, without 很: 好极了 "wonderful", 累坏了 "worn out". 坏了 usually goes with strain or strong feeling.
+- 我的牙疼极了！ | wǒ de yá téng jíle! | ¡Me duele muchísimo la muela! | My tooth hurts terribly!
+- 妈妈高兴坏了。 | māma gāoxìng huàile. | Mi mamá se puso contentísima. | Mom was overjoyed.
+- 今天的天气好极了。 | jīntiān de tiānqì hǎo jíle. | El clima de hoy está buenísimo. | The weather today is wonderful.
+# 207 | verbo o adjetivo + 起来 | Empezar a | To start | 起来 también marca que algo empieza y sigue: 疼起来 «ponerse a doler», 笑起来 «echarse a reír». Con objeto: 下起雨来. | 起来 also marks something starting and going on: 疼起来 "start to hurt", 笑起来 "burst out laughing". With an object: 下起雨来.
+- 他的头疼起来了。 | tā de tóu téng qǐlái le. | Le empezó a doler la cabeza. | His head started to hurt.
+- 大家都笑起来了。 | dàjiā dōu xiào qǐlái le. | Todos se echaron a reír. | Everyone burst out laughing.
+- 天气热起来了。 | tiānqì rè qǐlái le. | Empieza a hacer calor. | It's getting hot.
+= Me duele la muela | A toothache
+> 医生 | 你哪儿不舒服？ | nǐ nǎr bù shūfu? | ¿Qué molestia tiene? | What's the trouble?
+> 小王 | 牙疼极了，昨天晚上疼得睡不着。 | yá téng jíle, zuótiān wǎnshang téng de shuì bù zháo. | Me duele muchísimo la muela; anoche no me dejó dormir. | My tooth hurts terribly; I couldn't sleep last night.
+> 医生 | 我先检查一下。你每天刷几次牙？ | wǒ xiān jiǎnchá yīxià. nǐ měi tiān shuā jǐ cì yá? | Primero la reviso. ¿Cuántas veces al día se lava los dientes? | Let me check first. How many times a day do you brush?
+> 小王 | 一次。我感到有点儿冷，是不是发烧了？ | yī cì. wǒ gǎndào yǒudiǎnr lěng, shì bù shì fāshāo le? | Una. Siento algo de frío, ¿tendré fiebre? | Once. I feel a bit cold, do I have a fever?
+> 医生 | 不发烧，是感冒。放心，不用住院。 | bù fāshāo, shì gǎnmào. fàngxīn, bùyòng zhùyuàn. | No es fiebre, es un resfriado. Tranquilo, no hay que internarlo. | No fever, it's a cold. Don't worry, no need to stay in.
+> 小王 | 太好了，我担心坏了！ | tài hǎo le, wǒ dānxīn huàile! | ¡Qué bueno, estaba preocupadísimo! | Great, I was so worried!
+: Mi abuelo sale del hospital | Grandpa leaves hospital
+. 上个月爷爷感冒了，也发烧，住了五天院。 | shàng gè yuè yéye gǎnmào le, yě fāshāo, zhù le wǔ tiān yuàn. | El mes pasado mi abuelo se resfrió, tuvo fiebre y estuvo cinco días en el hospital. | Last month Grandpa caught a cold and a fever and spent five days in hospital.
+. 我们都担心极了，每天去医院看他。 | wǒmen dōu dānxīn jíle, měi tiān qù yīyuàn kàn tā. | Estábamos preocupadísimos e íbamos a verlo todos los días. | We were all extremely worried and visited him every day.
+. 医生检查后说：“他身体健康，明天可以出院。” | yīshēng jiǎnchá hòu shuō: tā shēntǐ jiànkāng, míngtiān kěyǐ chūyuàn. | Tras revisarlo, el médico dijo: «Está sano, mañana puede salir». | After checking him the doctor said, "He's in good health, he can go home tomorrow."
+. 爷爷笑起来，说：“那我不用吃医院的饭了！” | yéye xiào qǐlái, shuō: nà wǒ bùyòng chī yīyuàn de fàn le! | Mi abuelo se echó a reír: «¡Ya no tendré que comer la comida del hospital!». | Grandpa burst out laughing: "Then I don't have to eat hospital food any more!"
+? ¿Cuánto tiempo estuvo en el hospital? | How long was he in hospital? | Cinco días / Five days | Un mes / A month | Una tarde / An afternoon
+? ¿Por qué se ríe el abuelo? | Why does Grandpa laugh? | Por la comida del hospital / Because of the hospital food | Porque lo visitan / Because they visit him | Por el médico / Because of the doctor
+
+@ 9 | 赛 | Hacer deporte | Playing sport | Contar qué practicas y animar a seguir | Say what sport you do and encourage others to keep going
++ 锻炼 体育 体育馆 比赛 参加 跳 爬 山 羽毛球 网球 球场 得分 运动会 运动员 坚持 一边
+# 168 234 | 一边 + verbo，一边 + verbo | Dos cosas a la vez | Two things at once | 一边…一边… une dos acciones que hace la misma persona al mismo tiempo. | 一边…一边… joins two actions the same person does at the same time.
+- 他一边跑步，一边听歌。 | tā yībiān pǎobù, yībiān tīng gē. | Corre mientras oye música. | He listens to songs while he runs.
+- 别一边吃饭一边看手机。 | bié yībiān chī fàn yībiān kàn shǒujī. | No veas el celular mientras comes. | Don't look at your phone while you eat.
+- 我们一边爬山，一边拍照。 | wǒmen yībiān pá shān, yībiān pāizhào. | Subimos la montaña tomando fotos. | We climbed the mountain taking photos.
+# 202 | verbo + 很 + adjetivo | Correr es bueno | Running is good | Un verbo o un adjetivo puede ser el tema de la frase tal cual, sin cambiarlo: 跑步很累 «correr cansa». | A verb or an adjective can be the topic just as it is: 跑步很累 "running is tiring".
+- 爬山很累，但是很有意思。 | pá shān hěn lèi, dànshì hěn yǒuyìsi. | Subir montañas cansa, pero es interesante. | Climbing mountains is tiring but interesting.
+- 每天锻炼对身体好。 | měi tiān duànliàn duì shēntǐ hǎo. | Hacer ejercicio a diario es bueno para la salud. | Exercising every day is good for you.
+- 打网球比打羽毛球累。 | dǎ wǎngqiú bǐ dǎ yǔmáoqiú lèi. | Jugar tenis cansa más que jugar bádminton. | Playing tennis is more tiring than badminton.
+# 208 | verbo + 下去 o 下来 | Seguir haciéndolo | Keeping it up | 下去 es seguir de aquí en adelante: 坚持下去. 下来 es lo que se mantuvo desde antes hasta hoy: 坚持下来了. | 下去 is going on from here: 坚持下去. 下来 is what has lasted from before until now: 坚持下来了.
+- 你要坚持下去！ | nǐ yào jiānchí xiàqù! | ¡No te rindas! | Keep it up!
+- 别笑，听他说下去。 | bié xiào, tīng tā shuō xiàqù. | No se rían, déjenlo seguir. | Don't laugh, let him go on.
+- 他每天锻炼，坚持下来了。 | tā měi tiān duànliàn, jiānchí xiàlái le. | Hacía ejercicio diario y se mantuvo firme. | He exercised every day and stuck with it.
+= La competencia | The match
+> 小高 | 安安，学校的运动会你参加吗？ | Ān'ān, xuéxiào de yùndònghuì nǐ cānjiā ma? | Ana, ¿vas a participar en los juegos de la escuela? | Ana, are you taking part in the school sports day?
+> 安安 | 参加，我打羽毛球。你呢？ | cānjiā, wǒ dǎ yǔmáoqiú. nǐ ne? | Sí, en bádminton. ¿Y tú? | Yes, badminton. You?
+> 小高 | 我参加篮球比赛。昨天我得分最多！ | wǒ cānjiā lánqiú bǐsài. zuótiān wǒ défēn zuì duō! | En basquetbol. ¡Ayer fui el que más anotó! | Basketball. I scored the most yesterday!
+> 安安 | 真不错！我每天在体育馆练两个小时，累坏了。 | zhēn bùcuò! wǒ měi tiān zài tǐyùguǎn liàn liǎng gè xiǎoshí, lèi huàile. | ¡Qué bien! Yo entreno dos horas diarias en el gimnasio, estoy agotada. | Not bad! I train two hours a day at the gym, I'm worn out.
+> 小高 | 坚持下去，你会是最好的运动员。 | jiānchí xiàqù, nǐ huì shì zuì hǎo de yùndòngyuán. | Sigue así y serás la mejor. | Keep it up and you'll be the best player.
+> 安安 | 我们一边走一边说吧，比赛快要开始了。 | wǒmen yībiān zǒu yībiān shuō ba, bǐsài kuàiyào kāishǐ le. | Hablemos mientras caminamos, que ya va a empezar el partido. | Let's talk as we walk, the match is about to start.
+: Subir la montaña | Climbing the mountain
+. 我从小不喜欢体育，跑步跑得慢，跳也跳得不高。 | wǒ cóngxiǎo bù xǐhuan tǐyù, pǎobù pǎo de màn, tiào yě tiào de bù gāo. | De niño no me gustaba el deporte: corría lento y no saltaba alto. | I never liked sport as a child: I ran slowly and couldn't jump high.
+. 去年，朋友让我跟他们去爬山。 | qùnián, péngyou ràng wǒ gēn tāmen qù pá shān. | El año pasado unos amigos me invitaron a subir una montaña. | Last year some friends got me to climb a mountain with them.
+. 我们一边爬一边说话，三个小时后到了山上。 | wǒmen yībiān pá yībiān shuōhuà, sān gè xiǎoshí hòu dào le shān shàng. | Subimos platicando y en tres horas llegamos arriba. | We chatted as we climbed and got to the top after three hours.
+. 从那天起，我每个周日都去，现在已经坚持了一年。 | cóng nà tiān qǐ, wǒ měi gè zhōu rì dōu qù, xiànzài yǐjīng jiānchí le yī nián. | Desde ese día voy todos los domingos; ya llevo un año. | Since that day I've gone every Sunday; I've kept it up for a year now.
+? ¿Qué pensaba antes del deporte? | How did they feel about sport before? | No le gustaba / They didn't like it | Le encantaba / They loved it | Era su trabajo / It was their job
+? ¿Desde cuándo sube montañas? | How long have they been climbing? | Desde hace un año / For a year | Desde niño / Since childhood | Desde hace tres años / For three years
+
+@ 10 | 办 | En la oficina | At the office | Decir qué tienes que hacer y si puedes con ello | Say what you have to do and whether you can manage it
++ 办公室 经理 同事 会议 开会 工作日 办 办法 解决 完成 开机 关机 打算 必须 一定
+# 169 | persona + 必须 o 一定 + verbo | Tener que, seguro que | Must, definitely | 必须 es obligación sin excusas; 一定 es «sin falta» o «seguro que». Lo contrario de 必须 es 不用, no 不必须. | 必须 is a must with no excuses; 一定 is "without fail" or "surely". The opposite of 必须 is 不用, not 不必须.
+- 今天必须完成这个工作。 | jīntiān bìxū wánchéng zhège gōngzuò. | Hoy hay que terminar este trabajo sin falta. | This work must be finished today.
+- 我一定会来。 | wǒ yīdìng huì lái. | Voy a venir sin falta. | I'll definitely come.
+- 他不一定在办公室。 | tā bù yīdìng zài bàngōngshì. | No es seguro que esté en la oficina. | He may not be in the office.
+# 209 | verbo + 得 o 不 + resultado | Se puede o no se puede | Can or can't manage | Mete 得 o 不 entre el verbo y su resultado: 做得完 «alcanza a terminarse», 做不完 «no alcanza». Con esto no se usa 能. | Put 得 or 不 between the verb and its result: 做得完 "can finish it", 做不完 "can't finish it". No 能 needed.
+- 工作太多，我做不完。 | gōngzuò tài duō, wǒ zuò bù wán. | Es demasiado trabajo, no lo acabo. | There's too much work, I can't finish it.
+- 你听得懂吗？ | nǐ tīng de dǒng ma? | ¿Entiendes lo que oyes? | Can you understand it?
+- 我找不到手机了。 | wǒ zhǎo bù dào shǒujī le. | No encuentro mi celular. | I can't find my phone.
+# 154 | verbo + 完成 , 打开 o 离开 | Verbos que ya traen el resultado | Verbs with the result built in | 打开, 看见, 离开 y 完成 ya incluyen cómo acaba la acción, por eso no llevan nada más detrás: 离开公司. | 打开, 看见, 离开 and 完成 already include how the action ends, so nothing else follows: 离开公司.
+- 他六点离开公司。 | tā liù diǎn líkāi gōngsī. | Sale de la empresa a las seis. | He leaves the office at six.
+- 会议开始前请关机。 | huìyì kāishǐ qián qǐng guānjī. | Antes de la junta, apaguen el celular. | Please turn off your phones before the meeting.
+- 我们完成了一半。 | wǒmen wánchéng le yībàn. | Ya terminamos la mitad. | We've done half of it.
+= Una junta larga | A long meeting
+> 经理 | 小王，明天的会议准备好了吗？ | Xiǎo Wáng, míngtiān de huìyì zhǔnbèi hǎo le ma? | Xiao Wang, ¿ya está lista la junta de mañana? | Xiao Wang, is tomorrow's meeting ready?
+> 小王 | 经理，事情太多，今天可能做不完。 | jīnglǐ, shìqing tài duō, jīntiān kěnéng zuò bù wán. | Es mucho, puede que hoy no lo termine. | There's a lot, I may not finish it today.
+> 经理 | 明天九点开会，今天必须完成。 | míngtiān jiǔ diǎn kāihuì, jīntiān bìxū wánchéng. | La junta es mañana a las nueve; hoy tiene que quedar. | The meeting's at nine tomorrow; it must be finished today.
+> 小王 | 我打算请同事帮忙，可以吗？ | wǒ dǎsuàn qǐng tóngshì bāngmáng, kěyǐ ma? | Pensaba pedir ayuda a un compañero, ¿se puede? | I was going to ask a colleague to help, is that all right?
+> 经理 | 好办法！你们一起做，一定做得完。 | hǎo bànfǎ! nǐmen yīqǐ zuò, yīdìng zuò de wán. | ¡Buena idea! Entre los dos seguro lo terminan. | Good idea! Together you'll definitely finish it.
+> 小王 | 谢谢经理，我现在就去办。 | xièxie jīnglǐ, wǒ xiànzài jiù qù bàn. | Gracias, ahora mismo me encargo. | Thank you, I'll see to it right now.
+: Los lunes en la oficina | Mondays at the office
+. 小王在一家大公司工作，工作日都很忙。 | Xiǎo Wáng zài yī jiā dà gōngsī gōngzuò, gōngzuòrì dōu hěn máng. | Xiao Wang trabaja en una empresa grande; entre semana siempre está ocupado. | Xiao Wang works at a big company and is busy every working day.
+. 每个星期一上午开会，会议要两个小时。 | měi gè xīngqī yī shàngwǔ kāihuì, huìyì yào liǎng gè xiǎoshí. | Los lunes en la mañana hay junta, y dura dos horas. | There's a two-hour meeting every Monday morning.
+. 经理说，开会时必须关机，别一边开会一边看手机。 | jīnglǐ shuō, kāihuì shí bìxū guānjī, bié yībiān kāihuì yībiān kàn shǒujī. | El gerente dice que hay que apagar el celular y no estarlo viendo durante la junta. | The manager says phones must be off, and no looking at them during the meeting.
+. 有问题的时候，大家一起想办法解决。 | yǒu wèntí de shíhou, dàjiā yīqǐ xiǎng bànfǎ jiějué. | Cuando hay un problema, buscan juntos cómo resolverlo. | When there's a problem, they work out a solution together.
+? ¿Qué se pide durante la junta? | What must be done in meetings? | Apagar el celular / Turn the phone off | Tomar café / Drink coffee | Hablar poco / Talk little
+? ¿Cómo resuelven los problemas? | How are problems solved? | Entre todos / Together | Los decide el gerente / The manager decides | Se dejan para el lunes / They wait until Monday
+
+@ 11 | 碗 | En la mesa | At the table | Pedir en un restaurante y decir que ya no puedes más | Order at a restaurant and say you can't eat any more
++ 菜单 筷子 勺子 盘子 碗 瓶子 酒 啤酒 饮料 糖 甜 尝 饱 饿 渴 客人 用
+& 盘 | pán
+& 瓶 | píng
+# 161 | número + 碗 o 盘 + comida | Un tazón de, un plato de | A bowl of, a plate of | Los trastes también cuentan: 一碗米饭 «un tazón de arroz», 一盘菜 «un plato de comida», 一瓶酒 «una botella de licor». | Dishes count food: 一碗米饭 "a bowl of rice", 一盘菜 "a plate of food", 一瓶酒 "a bottle of liquor".
+- 我要一碗米饭。 | wǒ yào yī wǎn mǐfàn. | Quiero un tazón de arroz. | I'd like a bowl of rice.
+- 这盘饺子是谁的？ | zhè pán jiǎozi shì shéi de? | ¿De quién es este plato de jiaozi? | Whose plate of dumplings is this?
+- 桌子上有两瓶啤酒。 | zhuōzi shàng yǒu liǎng píng píjiǔ. | En la mesa hay dos cervezas. | There are two bottles of beer on the table.
+# 195 | 一 + medida + cosa + 也 o 都 + 不 o 没 | Ni uno solo | Not a single one | La cosa va antes del verbo: 一个人也没有 «no hay ni una persona». 也 y 都 sirven igual. | The thing goes before the verb: 一个人也没有 "there isn't a single person". 也 and 都 both work.
+- 他一口饭也没吃。 | tā yī kǒu fàn yě méi chī. | No probó ni un bocado. | He didn't eat a single bite.
+- 我一句都没听懂。 | wǒ yī jù dōu méi tīng dǒng. | No entendí ni una frase. | I didn't understand a single sentence.
+- 今天一个客人也没有。 | jīntiān yī gè kèrén yě méiyǒu. | Hoy no hay ni un cliente. | There isn't a single customer today.
+# 196 | 一点儿 + 也 + 不 + adjetivo | Nada de nada | Not at all | Es la negación más fuerte: 一点儿也不饿 «no tengo nada de hambre». | It's the strongest "not": 一点儿也不饿 "not hungry at all".
+- 我一点儿也不饿。 | wǒ yīdiǎnr yě bù è. | No tengo nada de hambre. | I'm not hungry at all.
+- 这个饮料一点儿也不甜。 | zhège yǐnliào yīdiǎnr yě bù tián. | Esta bebida no está nada dulce. | This drink isn't sweet at all.
+- 这家饭馆一点儿也不贵。 | zhè jiā fànguǎn yīdiǎnr yě bù guì. | Este restaurante no es nada caro. | This restaurant isn't expensive at all.
+= ¿Ya decidieron? | Ready to order?
+> 小高 | 安安，你看菜单，想吃什么？ | Ān'ān, nǐ kàn càidān, xiǎng chī shénme? | Ana, mira la carta, ¿qué se te antoja? | Ana, look at the menu, what do you fancy?
+> 安安 | 我太饿了，要一盘鱼、一碗米饭。 | wǒ tài è le, yào yī pán yú, yī wǎn mǐfàn. | Me muero de hambre: un plato de pescado y un arroz. | I'm so hungry: a plate of fish and a bowl of rice.
+> 小高 | 渴不渴？喝啤酒还是喝饮料？ | kě bù kě? hē píjiǔ háishi hē yǐnliào? | ¿Tienes sed? ¿Cerveza o refresco? | Thirsty? Beer or a soft drink?
+> 安安 | 我一点儿酒也不喝，喝茶吧。 | wǒ yīdiǎnr jiǔ yě bù hē, hē chá ba. | No tomo nada de alcohol; mejor té. | I don't drink at all; tea, please.
+> 小高 | 你尝尝这个菜，有点儿甜。 | nǐ chángcháng zhège cài, yǒudiǎnr tián. | Prueba este plato, es un poco dulce. | Try this dish, it's a bit sweet.
+> 安安 | 好吃！但是我吃不下了，太饱了。 | hǎochī! dànshì wǒ chī bù xià le, tài bǎo le. | ¡Rico! Pero ya no me cabe, estoy llenísima. | Delicious! But I can't eat any more, I'm so full.
+: Usar los palillos | Using chopsticks
+. 我第一次用筷子的时候，一口饭也没吃到。 | wǒ dì yī cì yòng kuàizi de shíhou, yī kǒu fàn yě méi chī dào. | La primera vez que usé palillos no logré comer ni un bocado. | The first time I used chopsticks I couldn't get a single bite.
+. 饭馆的人看见了，笑着给我拿来了一个勺子。 | fànguǎn de rén kànjiàn le, xiào zhe gěi wǒ ná lái le yī gè sháozi. | En el restaurante me vieron y, sonriendo, me trajeron una cuchara. | The people at the restaurant noticed and, smiling, brought me a spoon.
+. 小高说：“别用勺子，慢慢练吧。” | Xiǎo Gāo shuō: bié yòng sháozi, mànmàn liàn ba. | Xiao Gao dijo: «No uses la cuchara, practica con calma». | Xiao Gao said, "Don't use the spoon, just practise slowly."
+. 现在我觉得筷子比勺子方便，吃面条儿的时候更方便。 | xiànzài wǒ juéde kuàizi bǐ sháozi fāngbiàn, chī miàntiáor de shíhou gèng fāngbiàn. | Ahora los palillos me parecen más prácticos que la cuchara, sobre todo para los fideos. | Now I find chopsticks handier than a spoon, even more so with noodles.
+? ¿Qué le trajeron? | What did they bring? | Una cuchara / A spoon | Un plato de fideos / A plate of noodles | Otros palillos / Another pair of chopsticks
+? ¿Qué piensa ahora de los palillos? | What does the writer think of chopsticks now? | Que son prácticos / They're handy | Que son difíciles / They're hard | Que no sirven para fideos / They're no good for noodles
+
+@ 12 | 斤 | En el mercado | At the market | Comprar por peso y decir qué más quieres | Buy by weight and say what else you want
++ 香蕉 西瓜 新鲜 鸡 牛 羊 斤 公斤 角 毛 冰激凌 蛋糕 除了 以外 其他 别的 又
+# 160 | número + 斤 o 公斤 + cosa | Medio kilo | Half a kilo | 一斤 es medio kilo y 一公斤, un kilo. Al hablar, el yuan es 块 y su décima parte 毛 (en los letreros, 角). | 一斤 is half a kilo and 一公斤 a kilo. In speech the yuan is 块 and a tenth of it 毛 (角 on signs).
+- 我买两斤苹果。 | wǒ mǎi liǎng jīn píngguǒ. | Quiero un kilo de manzanas. | I'd like a kilo of apples.
+- 香蕉三块五毛一斤。 | xiāngjiāo sān kuài wǔ máo yī jīn. | El plátano está a 3.50 el medio kilo. | Bananas are 3.50 per half kilo.
+- 这个西瓜有五公斤。 | zhège xīguā yǒu wǔ gōngjīn. | Esta sandía pesa cinco kilos. | This watermelon weighs five kilos.
+# 192 | 除了 + A + 以外，还 o 都 … | Además de, menos | Besides, except | Con 还 o 也 suma: «además de». Con 都 resta: «todos menos». 以外 se puede omitir. | With 还 or 也 it adds: "besides". With 都 it takes away: "all except". 以外 can be dropped.
+- 除了苹果，我还买了香蕉。 | chúle píngguǒ, wǒ hái mǎi le xiāngjiāo. | Además de manzanas, compré plátanos. | Besides apples, I bought bananas.
+- 除了他以外，我们都吃肉。 | chúle tā yǐwài, wǒmen dōu chī ròu. | Todos comemos carne menos él. | We all eat meat except him.
+- 除了周一，商店每天都开门。 | chúle zhōu yī, shāngdiàn měi tiān dōu kāi mén. | La tienda abre todos los días menos el lunes. | The shop opens every day except Monday.
+# 233 | 又 + adjetivo + 又 + adjetivo | Tan… como… a la vez | Both… and… | 又…又… junta dos cualidades que van en el mismo sentido: 又便宜又新鲜. | 又…又… joins two qualities that point the same way: 又便宜又新鲜.
+- 这里的鱼又新鲜又便宜。 | zhèlǐ de yú yòu xīnxiān yòu piányi. | El pescado aquí es fresco y barato. | The fish here is fresh and cheap.
+- 蛋糕又甜又好吃。 | dàngāo yòu tián yòu hǎochī. | El pastel está dulce y rico. | The cake is sweet and tasty.
+- 孩子们又唱又跳。 | háizimen yòu chàng yòu tiào. | Los niños cantan y brincan. | The children sing and jump about.
+# 159 | 别的 o 其他 + cosa | Lo demás | Other | 别的 es «otro, algo más» y 其他, «los demás». 其他 suena más formal y puede ir con número o persona: 其他人. | 别的 is "other, else" and 其他 "the rest". 其他 is more formal: 其他人 "the others".
+- 你还要别的吗？ | nǐ hái yào biéde ma? | ¿Quiere algo más? | Would you like anything else?
+- 其他人都走了。 | qítā rén dōu zǒu le. | Los demás ya se fueron. | The others have all left.
+- 有没有别的颜色？ | yǒu méiyǒu biéde yánsè? | ¿Hay de otro color? | Do you have another colour?
+= En el puesto de fruta | At the fruit stall
+> 安安 | 阿姨，西瓜多少钱一斤？ | āyí, xīguā duōshao qián yī jīn? | Señora, ¿a cómo la sandía? | How much is the watermelon?
+> 阿姨 | 一块八毛，又大又甜！ | yī kuài bā máo, yòu dà yòu tián! | A 1.80 el medio kilo, ¡grande y dulce! | 1.80 a half kilo, big and sweet!
+> 安安 | 新鲜吗？ | xīnxiān ma? | ¿Está fresca? | Is it fresh?
+> 阿姨 | 今天早上刚到的。你还要别的吗？ | jīntiān zǎoshang gāng dào de. nǐ hái yào biéde ma? | Llegó hoy en la mañana. ¿Algo más? | It came in this morning. Anything else?
+> 安安 | 除了西瓜，我还要两斤香蕉。 | chúle xīguā, wǒ hái yào liǎng jīn xiāngjiāo. | Además de la sandía, un kilo de plátanos. | Besides the watermelon, a kilo of bananas.
+> 阿姨 | 好，两斤香蕉，五块六毛。 | hǎo, liǎng jīn xiāngjiāo, wǔ kuài liù máo. | Muy bien, un kilo de plátanos: 5.60. | Right, a kilo of bananas: 5.60.
+: La lista del mercado | The shopping list
+. 明天是妈妈的生日，我和妹妹去买菜。 | míngtiān shì māma de shēngrì, wǒ hé mèimei qù mǎi cài. | Mañana es el cumpleaños de mi mamá; mi hermana y yo vamos por las compras. | Tomorrow is Mom's birthday, so my sister and I are going shopping.
+. 我们买了一公斤牛肉、两斤鸡蛋，都很新鲜。 | wǒmen mǎi le yī gōngjīn niúròu, liǎng jīn jīdàn, dōu hěn xīnxiān. | Compramos un kilo de res y un kilo de huevos, todo muy fresco. | We bought a kilo of beef and a kilo of eggs, all very fresh.
+. 除了菜以外，妹妹还想买冰激凌，我说不可以，路太远了。 | chúle cài yǐwài, mèimei hái xiǎng mǎi bīngjīlíng, wǒ shuō bù kěyǐ, lù tài yuǎn le. | Además, mi hermana quería helado; le dije que no, que el camino era largo. | My sister wanted ice cream too; I said no, it's too far to carry it.
+. 我们买了一个又大又漂亮的蛋糕，其他的都忘了！ | wǒmen mǎi le yī gè yòu dà yòu piàoliang de dàngāo, qítā de dōu wàng le! | Compramos un pastel grande y bonito, ¡y se nos olvidó lo demás! | We bought a big, beautiful cake, and forgot everything else!
+? ¿Por qué no compraron helado? | Why didn't they buy ice cream? | El camino es largo / It's a long way | Es caro / It's expensive | No había / There was none
+? ¿Para quién son las compras? | Who is the shopping for? | Para la mamá / For Mom | Para la hermana / For the sister | Para unos clientes / For some customers
+
+@ 13 | 鞋 | Qué ponerse | What to wear | Probarte ropa y decir cómo se ve | Try clothes on and say how they look
++ 衬衫 裙子 短裤 大衣 上衣 雨衣 鞋 双 伞 带 试 合适 换 短 旧 蓝 黄色
+# 183 | 不 + adjetivo + 不 + adjetivo | Ni mucho ni poco | Neither too… nor too… | Con dos contrarios, 不A不B es «justo lo que debe ser»: 不大不小 «del tamaño exacto». | With two opposites, 不A不B means "just right": 不大不小 "just the right size".
+- 这双鞋不大不小。 | zhè shuāng xié bù dà bù xiǎo. | Estos zapatos me quedan exactos. | These shoes are just the right size.
+- 裙子不长不短，很合适。 | qúnzi bù cháng bù duǎn, hěn héshì. | La falda no es ni larga ni corta, queda bien. | The skirt is neither long nor short, it's just right.
+- 今天不冷不热。 | jīntiān bù lěng bù rè. | Hoy no hace ni frío ni calor. | It's neither cold nor hot today.
+# 188 189 | cosa + 看起来 o 看上去 + adjetivo | Se ve, parece | It looks | 看起来 y 看上去 dan una impresión: «parece», «se ve». | 看起来 and 看上去 give an impression: "it looks", "it seems".
+- 这件大衣看起来很贵。 | zhè jiàn dàyī kànqǐlái hěn guì. | Este abrigo se ve caro. | This coat looks expensive.
+- 你看上去很累。 | nǐ kànshàngqù hěn lèi. | Te ves cansado. | You look tired.
+- 他穿蓝衬衫看起来更年轻。 | tā chuān lán chènshān kànqǐlái gèng niánqīng. | Con camisa azul se ve más joven. | He looks younger in a blue shirt.
+# 220 | verbo + 着 + verbo | Hacerlo de cierto modo | Doing it a certain way | La primera acción con 着 dice cómo se hace la segunda: 带着伞出门 «salir con paraguas». | The first action with 着 says how the second is done: 带着伞出门 "go out with an umbrella".
+- 他带着伞出门了。 | tā dài zhe sǎn chūmén le. | Salió con paraguas. | He went out with an umbrella.
+- 她穿着新鞋去上班。 | tā chuān zhe xīn xié qù shàngbān. | Fue al trabajo con zapatos nuevos. | She went to work in new shoes.
+- 孩子笑着跑过来。 | háizi xiào zhe pǎo guòlái. | El niño vino corriendo y riéndose. | The child came running over, laughing.
+= ¿Me la pruebo? | Can I try it on?
+> 安安 | 这条黄色的裙子怎么样？ | zhè tiáo huángsè de qúnzi zěnmeyàng? | ¿Qué tal esta falda amarilla? | How about this yellow skirt?
+> 小高 | 看起来不错，你试试吧。 | kànqǐlái bùcuò, nǐ shìshì ba. | Se ve bien, pruébatela. | It looks nice, try it on.
+> 安安 | 有点儿短，不太合适。 | yǒudiǎnr duǎn, bù tài héshì. | Me queda un poco corta, no me va. | It's a bit short, it doesn't really fit.
+> 小高 | 那换一条蓝的，不长不短。 | nà huàn yī tiáo lán de, bù cháng bù duǎn. | Pues cámbiala por la azul, que está del largo justo. | Then swap it for the blue one, just the right length.
+> 安安 | 好，我穿着它走，旧的放在包里。 | hǎo, wǒ chuān zhe tā zǒu, jiù de fàng zài bāo lǐ. | Bien, me la llevo puesta y guardo la vieja en la bolsa. | OK, I'll wear it out and put the old one in the bag.
+> 小高 | 外面下雨了，你带伞了吗？ | wàimiàn xiàyǔ le, nǐ dài sǎn le ma? | Está lloviendo afuera, ¿trajiste paraguas? | It's raining out, did you bring an umbrella?
+: El abrigo del abuelo | Grandpa's coat
+. 爷爷有一件旧大衣，看上去比我还大。 | yéye yǒu yī jiàn jiù dàyī, kànshàngqù bǐ wǒ hái dà. | Mi abuelo tiene un abrigo viejo que parece mayor que yo. | Grandpa has an old coat that looks older than me.
+. 我给他买了一件新的，蓝颜色，不大不小。 | wǒ gěi tā mǎi le yī jiàn xīn de, lán yánsè, bù dà bù xiǎo. | Le compré uno nuevo, azul, de su talla exacta. | I bought him a new one, blue, just the right size.
+. 他穿上试了试，说很合适，也很好看。 | tā chuān shàng shì le shì, shuō hěn héshì, yě hěn hǎokàn. | Se lo probó y dijo que le quedaba bien y que era bonito. | He tried it on and said it fitted and looked good.
+. 第二天，他穿着旧大衣出门了，他说：“新的过年再穿。” | dì èr tiān, tā chuān zhe jiù dàyī chūmén le, tā shuō: xīn de guònián zài chuān. | Al otro día salió con el viejo: «El nuevo, para Año Nuevo». | The next day he went out in the old one: "I'll save the new one for New Year."
+? ¿Con qué abrigo salió el abuelo? | Which coat did Grandpa go out in? | Con el viejo / The old one | Con el nuevo / The new one | Sin abrigo / No coat
+? ¿Cómo le quedó el nuevo? | How did the new one fit? | Bien / Well | Grande / Too big | Corto / Too short
+
+@ 14 | 园 | En el parque | In the park | Describir lo que aparece y lo que te rodea | Describe what appears and what's around you
++ 动物 动物园 大熊猫 公园 花园 园 草 草地 树 河 海 安静 养 种 开花
+# 226 227 | lugar + verbo + 来 o 走 + 了 + cosa | Aparecer y desaparecer | Appearing and disappearing | Cuando algo nuevo entra en escena, va al final: 前面来了一个人 «ahí viene alguien». Igual cuando se va: 走了两个人. | When something new comes on the scene it goes last: 前面来了一个人 "someone's coming". The same when it leaves: 走了两个人.
+- 前面来了一只小狗。 | qiánmiàn lái le yī zhī xiǎogǒu. | Ahí viene un perrito. | A puppy is coming.
+- 树上飞走了几只鸟。 | shù shàng fēi zǒu le jǐ zhī niǎo. | Del árbol se fueron volando unos pájaros. | A few birds flew off from the tree.
+- 我们班来了一个新同学。 | wǒmen bān lái le yī gè xīn tóngxué. | Llegó un compañero nuevo al grupo. | A new classmate has joined our class.
+# 156 | 谁 , 什么 o 哪儿 + 都 + verbo | Quien sea, lo que sea | Anyone, anything | Con 都 o 也, las palabras de pregunta son «todo» o «nada»: 谁都知道 «lo sabe todo el mundo». Repetida, es «lo que… eso…»: 想吃什么就吃什么. | With 都 or 也, question words mean "every" or "no": 谁都知道 "everyone knows". Repeated, it's "whatever": 想吃什么就吃什么.
+- 谁都喜欢大熊猫。 | shéi dōu xǐhuan dàxióngmāo. | A todos les gustan los pandas. | Everyone likes giant pandas.
+- 我哪儿也不想去。 | wǒ nǎr yě bù xiǎng qù. | No quiero ir a ningún lado. | I don't want to go anywhere.
+- 你想看什么就看什么。 | nǐ xiǎng kàn shénme jiù kàn shénme. | Ve lo que quieras. | Watch whatever you like.
+# 160 | número + 种 + cosa | Un tipo de | A kind of | 种 (zhǒng) cuenta clases, no unidades: 三种花 son tres tipos de flor. Leído zhòng es «plantar». | 种 (zhǒng) counts kinds, not items: 三种花 is three kinds of flower. Read zhòng it means "to plant".
+- 公园里有很多种花。 | gōngyuán lǐ yǒu hěn duō zhǒng huā. | En el parque hay muchos tipos de flores. | There are many kinds of flowers in the park.
+- 你养过这种动物吗？ | nǐ yǎng guo zhè zhǒng dòngwù ma? | ¿Has tenido un animal de este tipo? | Have you ever kept this kind of animal?
+- 这种树春天开花。 | zhè zhǒng shù chūntiān kāihuā. | Este tipo de árbol florece en primavera. | This kind of tree flowers in spring.
+= A ver a los pandas | Seeing the pandas
+> 安安 | 动物园里人真多！大熊猫在哪儿？ | dòngwùyuán lǐ rén zhēn duō! dàxióngmāo zài nǎr? | ¡Cuánta gente hay en el zoológico! ¿Dónde están los pandas? | So many people at the zoo! Where are the pandas?
+> 小高 | 你看，草地上来了一只！ | nǐ kàn, cǎodì shàng lái le yī zhī! | ¡Mira, ahí viene uno por el pasto! | Look, one's coming across the grass!
+> 安安 | 太可爱了！它在吃什么？ | tài kě'ài le! tā zài chī shénme? | ¡Qué lindo! ¿Qué está comiendo? | So cute! What's it eating?
+> 小高 | 吃一种草，一天要吃十几公斤。 | chī yī zhǒng cǎo, yī tiān yào chī shí jǐ gōngjīn. | Un tipo de planta; come más de diez kilos al día. | A kind of plant; it eats over ten kilos a day.
+> 安安 | 我也想养一只！ | wǒ yě xiǎng yǎng yī zhī! | ¡Yo también quiero uno! | I want one too!
+> 小高 | 谁都想养，但是谁也不能养。 | shéi dōu xiǎng yǎng, dànshì shéi yě bù néng yǎng. | Todos quieren uno, pero nadie puede tenerlo. | Everyone wants one, but nobody can keep one.
+: El parque junto al río | The park by the river
+. 我家旁边有一个公园，公园里有一条小河。 | wǒ jiā pángbiān yǒu yī gè gōngyuán, gōngyuán lǐ yǒu yī tiáo xiǎo hé. | Junto a mi casa hay un parque con un riachuelo. | Next to my home there's a park with a little river.
+. 春天，河边的树都开花了，有白色的，也有红色的。 | chūntiān, hé biān de shù dōu kāihuā le, yǒu báisè de, yě yǒu hóngsè de. | En primavera florecen los árboles de la orilla, blancos y rojos. | In spring the trees along the river flower, white and red.
+. 早上那里特别安静，除了小鸟，什么也听不见。 | zǎoshang nàlǐ tèbié ānjìng, chúle xiǎo niǎo, shénme yě tīng bù jiàn. | En la mañana está muy tranquilo: aparte de los pájaros, no se oye nada. | It's especially quiet in the morning: apart from the birds, there isn't a sound.
+. 我常常坐在草地上看书，哪儿都不想去。 | wǒ chángcháng zuò zài cǎodì shàng kàn shū, nǎr dōu bù xiǎng qù. | Suelo sentarme en el pasto a leer y no quiero ir a ningún otro lado. | I often sit on the grass reading and don't want to go anywhere else.
+? ¿Qué se oye en la mañana? | What can you hear in the morning? | Solo pájaros / Only birds | Mucha gente / Lots of people | Coches / Cars
+? ¿Qué hace ahí quien escribe? | What does the writer do there? | Lee / Read | Corre / Run | Pinta / Paint
+
+@ 15 | 聊 | Reencontrarse | Meeting again | Ponerte al día con alguien que hace mucho no ves | Catch up with someone you haven't seen for a long time
++ 见面 聊天儿 聊 邻居 遇到 遇见 认得 好久 久 不久 不见 以前 以后 怎样 咱们 别人
+# 212 | verbo + 了 + tiempo + 了 | Cuánto hace de eso | How long since | Con acciones que se hacen en un instante (llegar, irse, casarse), el tiempo cuenta desde entonces: 他走了三天了 «hace tres días que se fue». | With actions over in an instant (arriving, leaving, marrying), the time counts from then: 他走了三天了 "he left three days ago".
+- 他离开北京两年了。 | tā líkāi Běijīng liǎng nián le. | Hace dos años que se fue de Beijing. | It's two years since he left Beijing.
+- 我来这儿半年了。 | wǒ lái zhèr bàn nián le. | Hace medio año que llegué. | I've been here for half a year.
+- 我们好久不见了！ | wǒmen hǎojiǔ bùjiàn le! | ¡Cuánto tiempo sin vernos! | We haven't seen each other for ages!
+# 198 | frase + 以前 o 以后 | Antes de, después de | Before, after | Van al final, al revés que en español: 吃饭以前 «antes de comer». Solos son «antes» y «en adelante». | They go at the end, unlike English: 吃饭以前 "before eating". On their own they mean "in the past" and "from now on".
+- 睡觉以前我看一会儿书。 | shuìjiào yǐqián wǒ kàn yīhuìr shū. | Antes de dormir leo un rato. | I read for a while before going to sleep.
+- 下课以后，咱们见面吧。 | xiàkè yǐhòu, zánmen jiànmiàn ba. | Veámonos después de clase. | Let's meet after class.
+- 我以前认得他。 | wǒ yǐqián rènde tā. | Antes lo conocía. | I used to know him.
+# 158 | 咱们 o 别人 | Tú y yo; los demás | You and me; the others | 咱们 siempre incluye a quien escucha; 我们 puede dejarlo fuera. 别人 son «los demás». | 咱们 always includes the listener; 我们 may leave them out. 别人 is "other people".
+- 咱们走吧！ | zánmen zǒu ba! | ¡Vámonos! | Let's go!
+- 别告诉别人。 | bié gàosu biérén. | No se lo digas a nadie más. | Don't tell anyone else.
+- 别人能学会，咱们也能。 | biérén néng xué huì, zánmen yě néng. | Si otros pueden aprenderlo, nosotros también. | If others can learn it, so can we.
+# 155 213 | 怎样 + verbo | De qué manera | In what way | 怎样 pregunta el modo, igual que 怎么, pero se usa más por escrito. | 怎样 asks how, just like 怎么, but is more common in writing.
+- 怎样学习汉语最好？ | zěnyàng xuéxí Hànyǔ zuì hǎo? | ¿Cuál es la mejor manera de estudiar chino? | What's the best way to study Chinese?
+- 他们是怎样认识的？ | tāmen shì zěnyàng rènshi de? | ¿Cómo se conocieron? | How did they meet?
+- 你觉得怎样？ | nǐ juéde zěnyàng? | ¿Qué te parece? | What do you think?
+= ¡Cuánto tiempo! | Long time no see!
+> 小王 | 安安？真的是你！好久不见！ | Ān'ān? zhēn de shì nǐ! hǎojiǔ bùjiàn! | ¿Ana? ¡De veras eres tú! ¡Cuánto tiempo! | Ana? It really is you! Long time no see!
+> 安安 | 小王！咱们有两年没见面了吧？ | Xiǎo Wáng! zánmen yǒu liǎng nián méi jiànmiàn le ba? | ¡Xiao Wang! Hace dos años que no nos vemos, ¿no? | Xiao Wang! It's two years since we met, right?
+> 小王 | 对，你走以后，我也换了工作。 | duì, nǐ zǒu yǐhòu, wǒ yě huàn le gōngzuò. | Sí, después de que te fuiste cambié de trabajo. | Yes, after you left I changed jobs too.
+> 安安 | 以前的邻居还住在那儿吗？ | yǐqián de línjū hái zhù zài nàr ma? | ¿Los vecinos de antes siguen ahí? | Are the old neighbours still there?
+> 小王 | 还在。不久以前我遇见了李老师，她还问你呢。 | hái zài. bùjiǔ yǐqián wǒ yùjiàn le Lǐ lǎoshī, tā hái wèn nǐ ne. | Sí. Hace poco me encontré a la profesora Li y preguntó por ti. | Yes. Not long ago I ran into Ms. Li, and she asked about you.
+> 安安 | 太好了，咱们找个地方聊聊吧！ | tài hǎo le, zánmen zhǎo gè dìfang liáoliáo ba! | ¡Qué bien, busquemos dónde platicar! | Lovely, let's find somewhere to chat!
+: La vecina de antes | My old neighbour
+. 以前我家旁边住着一位阿姨，她常给我做好吃的。 | yǐqián wǒ jiā pángbiān zhù zhe yī wèi āyí, tā cháng gěi wǒ zuò hǎochī de. | Antes, junto a mi casa vivía una señora que me preparaba cosas ricas. | A lady used to live next door who often made me good things to eat.
+. 我们离开那儿以后，十年没见过面。 | wǒmen líkāi nàr yǐhòu, shí nián méi jiàn guo miàn. | Desde que nos mudamos no nos vimos en diez años. | After we moved, we didn't see each other for ten years.
+. 昨天在超市，我遇到了她，她一看就认得我！ | zuótiān zài chāoshì, wǒ yùdào le tā, tā yī kàn jiù rènde wǒ! | Ayer me la encontré en el súper, ¡y me reconoció enseguida! | Yesterday I ran into her at the supermarket, and she recognised me at once!
+. 我们在路边聊了很久，说以后要常见面。 | wǒmen zài lùbiān liáo le hěn jiǔ, shuō yǐhòu yào cháng jiànmiàn. | Platicamos mucho rato y quedamos en vernos seguido. | We chatted for ages by the road and said we'd meet often from now on.
+? ¿Dónde se encontraron? | Where did they meet? | En el supermercado / At the supermarket | En la casa de antes / At the old house | En la escuela / At school
+? ¿Cuánto tiempo pasó sin verse? | How long had it been? | Diez años / Ten years | Dos años / Two years | Unos días / A few days
+
+@ 16 | 礼 | Ser buen invitado | Being a good guest | Llevar un regalo, prestar y devolver cosas | Bring a present, lend and return things
++ 礼物 欢迎 请客 做客 叔叔 大人 热情 开心 借 收 收到 接 把
+& 还 | huán
+# 175 216 | 把 + cosa + verbo + 给 + persona | Darle esto a alguien | Give this to someone | 把 adelanta la cosa para decir qué haces con ella: 把礼物送给他. La cosa es una en concreto y el verbo nunca va solo. | 把 brings the thing forward to say what you do with it: 把礼物送给他. It's a specific thing, and the verb never stands alone.
+- 我把礼物送给阿姨了。 | wǒ bǎ lǐwù sòng gěi āyí le. | Le di el regalo a la señora. | I gave the present to the lady.
+- 请把那本书给我。 | qǐng bǎ nà běn shū gěi wǒ. | Pásame ese libro, por favor. | Please give me that book.
+- 他把钱还给我了。 | tā bǎ qián huán gěi wǒ le. | Me devolvió el dinero. | He paid me back.
+# 214 | 不 是 … 吗？ | ¿Que no…? | Isn't it…? | No pregunta: recuerda algo que los dos saben. «¿No que venías?» | It doesn't ask: it reminds you of something you both know. "Weren't you coming?"
+- 你不是说要来吗？ | nǐ bù shì shuō yào lái ma? | ¿No dijiste que venías? | Didn't you say you were coming?
+- 这不是我的书吗？ | zhè bù shì wǒ de shū ma? | ¿Que no es este mi libro? | Isn't this my book?
+- 你们不是见过面吗？ | nǐmen bù shì jiàn guo miàn ma? | ¿Que no se conocen ya? | Haven't you two met?
+# 206 | verbo + 下 o 出 | Quedárselo, sacarlo | Keeping it, getting it out | 下 y 出 también dicen el resultado: 收下 «aceptar», 坐下 «sentarse», 想出办法 «dar con una solución». | 下 and 出 also give the result: 收下 "accept", 坐下 "sit down", 想出办法 "come up with a way".
+- 一点儿小礼物，请收下。 | yīdiǎnr xiǎo lǐwù, qǐng shōu xià. | Es un detallito, acéptelo por favor. | It's just a little present, please accept it.
+- 快坐下，喝杯茶。 | kuài zuò xià, hē bēi chá. | Siéntate, toma un té. | Sit down, have a cup of tea.
+- 我想出了一个好办法。 | wǒ xiǎng chū le yī gè hǎo bànfǎ. | Se me ocurrió una buena solución. | I've thought of a good way.
+= De visita | Visiting
+> 阿姨 | 安安来了，欢迎欢迎！快坐下。 | Ān'ān lái le, huānyíng huānyíng! kuài zuò xià. | ¡Llegó Ana, bienvenida! Siéntate. | Ana's here, welcome! Do sit down.
+> 安安 | 阿姨好！这是我从墨西哥带来的，请收下。 | āyí hǎo! zhè shì wǒ cóng Mòxīgē dài lái de, qǐng shōu xià. | Buenas tardes, señora. Lo traje de México, acéptelo por favor. | Hello! I brought this from Mexico, please accept it.
+> 阿姨 | 来做客就好，不用带礼物！ | lái zuòkè jiù hǎo, bùyòng dài lǐwù! | ¡Con que vengas basta, no hacía falta el regalo! | Just coming is enough, you needn't bring a present!
+> 小高 | 妈妈，您不是最喜欢喝咖啡吗？就是咖啡！ | māma, nín bù shì zuì xǐhuan hē kāfēi ma? jiù shì kāfēi! | Mamá, ¿no es el café lo que más te gusta? ¡Pues es café! | Mom, isn't coffee your favourite? It's coffee!
+> 阿姨 | 太谢谢你了！小高，把茶拿给安安。 | tài xièxie nǐ le! Xiǎo Gāo, bǎ chá ná gěi Ān'ān. | ¡Muchas gracias! Xiao Gao, dale el té a Ana. | Thank you so much! Xiao Gao, give Ana the tea.
+> 安安 | 您太热情了！ | nín tài rèqíng le! | ¡Qué amable es usted! | You're so kind!
+: El libro que di por perdido | The book I'd given up on
+. 去年叔叔借走了我最喜欢的一本书。 | qùnián shūshu jiè zǒu le wǒ zuì xǐhuan de yī běn shū. | El año pasado mi tío se llevó prestado mi libro favorito. | Last year my uncle borrowed my favourite book.
+. 我等了半年，他也没还给我。 | wǒ děng le bàn nián, tā yě méi huán gěi wǒ. | Esperé medio año y no me lo devolvía. | I waited half a year and he hadn't returned it.
+. 上个月我过生日，他来做客，送了我一个礼物。 | shàng gè yuè wǒ guò shēngrì, tā lái zuòkè, sòng le wǒ yī gè lǐwù. | El mes pasado, en mi cumpleaños, vino de visita y me dio un regalo. | Last month, on my birthday, he came to visit and gave me a present.
+. 我打开一看，不就是我的那本书吗？大人也这样！ | wǒ dǎkāi yī kàn, bù jiù shì wǒ de nà běn shū ma? dàren yě zhèyàng! | Lo abrí, ¿y no era mi propio libro? ¡Así son los adultos! | I opened it, and wasn't it my own book? Grown-ups, honestly!
+? ¿Qué le regaló su tío? | What did the uncle give? | El libro que pidió prestado / The book he'd borrowed | Un libro nuevo / A new book | Dinero / Money
+? ¿Cuánto llevaba esperando el libro? | How long had the writer waited for the book? | Medio año / Half a year | Un mes / A month | Un día / A day
+
+@ 17 | 搬 | La mudanza | Moving house | Decir dónde va cada cosa | Say where each thing goes
++ 搬 搬家 房子 屋子 沙发 空调 冰箱 洗衣机 层 节 电梯 楼梯 小区 大小
+# 215 | 把 + cosa + verbo + 在 o 到 + lugar | Pon esto ahí | Put this there | Para mover algo a un lugar, 把 es casi obligatorio: 把书放在桌子上. 在 dice dónde queda y 到, hasta dónde llega. | To move something somewhere, 把 is all but required: 把书放在桌子上. 在 says where it stays and 到 where it gets to.
+- 把沙发放在中间。 | bǎ shāfā fàng zài zhōngjiān. | Pon el sofá en medio. | Put the sofa in the middle.
+- 我们把冰箱搬到三楼了。 | wǒmen bǎ bīngxiāng bān dào sān lóu le. | Subimos el refrigerador al tercer piso. | We carried the fridge up to the third floor.
+- 别把衣服放在床上。 | bié bǎ yīfu fàng zài chuáng shàng. | No pongas la ropa en la cama. | Don't put clothes on the bed.
+# 217 | 把 + cosa + verbo + resultado | Dejarlo así | Getting it that way | Después de 把, el verbo lleva cómo queda la cosa: 把门打开, 把饭吃完. La negación va antes de 把: 没把… | After 把 the verb says how the thing ends up: 把门打开, 把饭吃完. The negative goes before 把: 没把…
+- 请把门打开。 | qǐng bǎ mén dǎkāi. | Abre la puerta, por favor. | Please open the door.
+- 我还没把箱子拿出来。 | wǒ hái méi bǎ xiāngzi ná chūlái. | Todavía no saco las cajas. | I haven't taken the boxes out yet.
+- 你把字写得太小了。 | nǐ bǎ zì xiě de tài xiǎo le. | Escribiste la letra demasiado chica. | You've written the characters too small.
+# 160 | número + 层 , 把 o 节 | Más medidas | More measure words | 层 cuenta pisos y capas, 把 lo que se agarra (sillas, paraguas) y 节, clases o tramos: 一节课. | 层 counts floors and layers, 把 things you grip (chairs, umbrellas) and 节 lessons or sections: 一节课.
+- 这个楼有二十层。 | zhège lóu yǒu èrshí céng. | Este edificio tiene veinte pisos. | This building has twenty floors.
+- 我要四把椅子。 | wǒ yào sì bǎ yǐzi. | Quiero cuatro sillas. | I'd like four chairs.
+- 今天上午有两节课。 | jīntiān shàngwǔ yǒu liǎng jié kè. | Hoy en la mañana hay dos clases. | There are two lessons this morning.
+= ¿Dónde lo ponemos? | Where shall we put it?
+> 小王 | 谢谢你们来帮我搬家！ | xièxie nǐmen lái bāng wǒ bānjiā! | ¡Gracias por venir a ayudarme con la mudanza! | Thanks for coming to help me move!
+> 小高 | 没事。这个沙发放在哪儿？ | méishì. zhège shāfā fàng zài nǎr? | De nada. ¿Dónde va este sofá? | No problem. Where does this sofa go?
+> 小王 | 把它放在门旁边吧。 | bǎ tā fàng zài mén pángbiān ba. | Pónganlo junto a la puerta. | Put it next to the door.
+> 安安 | 洗衣机和冰箱还在楼下面，有电梯吗？ | xǐyījī hé bīngxiāng hái zài lóu xiàmiàn, yǒu diàntī ma? | La lavadora y el refri siguen abajo, ¿hay elevador? | The washing machine and fridge are still downstairs, is there a lift?
+> 小王 | 有，但是今天坏了，要走楼梯。 | yǒu, dànshì jīntiān huài le, yào zǒu lóutī. | Sí, pero hoy no sirve; hay que subir por la escalera. | Yes, but it's broken today; we have to use the stairs.
+> 小高 | 八层啊！咱们先把水喝完再搬吧。 | bā céng a! zánmen xiān bǎ shuǐ hē wán zài bān ba. | ¡Son ocho pisos! Terminemos el agua y luego subimos. | Eight floors! Let's finish our water first.
+: La casa nueva | The new house
+. 上个周六我们搬家了，新房子在一个安静的小区里。 | shàng gè zhōu liù wǒmen bānjiā le, xīn fángzi zài yī gè ānjìng de xiǎoqū lǐ. | El sábado pasado nos mudamos a una unidad tranquila. | Last Saturday we moved; the new place is in a quiet neighbourhood.
+. 屋子的大小很合适，夏天有空调，冬天也不冷。 | wūzi de dàxiǎo hěn héshì, xiàtiān yǒu kōngtiáo, dōngtiān yě bù lěng. | El tamaño es ideal, con aire acondicionado en verano y sin frío en invierno. | The size is just right, with air conditioning in summer, and not cold in winter.
+. 我和爸爸把沙发搬到了电视前面，妈妈把花放在了门口。 | wǒ hé bàba bǎ shāfā bān dào le diànshì qiánmiàn, māma bǎ huā fàng zài le ménkǒu. | Mi papá y yo pusimos el sofá frente a la tele, y mi mamá las flores en la entrada. | Dad and I moved the sofa in front of the TV, and Mom put the flowers by the door.
+. 我们的猫找不到它的床了，晚上就睡在箱子里！ | wǒmen de māo zhǎo bù dào tā de chuáng le, wǎnshang jiù shuì zài xiāngzi lǐ! | El gato no encontró su cama, ¡y durmió en una caja! | Our cat couldn't find its bed, so it slept in a box!
+? ¿Dónde durmió el gato? | Where did the cat sleep? | En una caja / In a box | En el sofá / On the sofa | En su cama / In its bed
+? ¿Qué puso la mamá en la entrada? | What did Mom put by the door? | Flores / Flowers | El sofá / The sofa | La televisión / The TV
+
+@ 18 | 丢 | Un mal día | A bad day | Contar lo que te pasó y consolar a alguien | Tell what happened to you and comfort someone
++ 丢 被 着急 急 突然 卡 信用卡 银行卡 银行 忘记 难过 哭 生气 终于
+# 175 218 | cosa + 被 + persona + verbo + resultado | Le pasó algo | Something was done to it | 被 dice quién le hizo algo al que va primero. Suele ser algo malo o inesperado: 手机被他拿走了. El verbo lleva resultado. | 被 says who did it to whatever comes first. It's often bad or unexpected: 手机被他拿走了. The verb takes a result.
+- 我的伞被别人拿走了。 | wǒ de sǎn bèi biérén ná zǒu le. | Alguien se llevó mi paraguas. | My umbrella was taken by someone.
+- 蛋糕被弟弟吃完了。 | dàngāo bèi dìdi chī wán le. | Mi hermano se acabó el pastel. | The cake was finished off by my brother.
+- 杯子被猫打坏了。 | bēizi bèi māo dǎ huài le. | El gato rompió el vaso. | The cup was broken by the cat.
+# 219 | cosa + 被 + verbo + resultado | Sin decir quién | Without saying who | Si no se sabe o no importa quién fue, 被 va pegado al verbo: 车被开走了. | If nobody knows or cares who did it, 被 goes straight before the verb: 车被开走了.
+- 他的自行车被骑走了。 | tā de zìxíngchē bèi qí zǒu le. | Se llevaron su bicicleta. | His bicycle was ridden off.
+- 门被打开了。 | mén bèi dǎkāi le. | Abrieron la puerta. | The door was opened.
+- 票都被买完了。 | piào dōu bèi mǎi wán le. | Se vendieron todos los boletos. | The tickets were all bought up.
+# 170 | 终于 + verbo + 了 | ¡Por fin! | At last! | 终于 va antes del verbo cuando algo llega después de mucho esperar, casi siempre con 了. | 终于 goes before the verb when something arrives after a long wait, nearly always with 了.
+- 我终于找到银行卡了！ | wǒ zhōngyú zhǎo dào yínhángkǎ le! | ¡Por fin encontré mi tarjeta! | I've finally found my bank card!
+- 雨终于不下了。 | yǔ zhōngyú bù xià le. | Por fin dejó de llover. | The rain has finally stopped.
+- 他终于笑了。 | tā zhōngyú xiào le. | Por fin se rio. | He finally smiled.
+# 199 | verbo + 什么 (啊)！ | ¡Qué… ni qué nada! | What are you… for? | Verbo + 什么 no pregunta: es para decir que no hay motivo. 急什么！ «¡para qué te apuras!». | Verb + 什么 isn't a question: it says there's no reason to. 急什么！ "what's the hurry!"
+- 哭什么！没事了。 | kū shénme! méishì le. | ¡No llores! Ya pasó. | What are you crying for! It's all right now.
+- 急什么啊，还早呢。 | jí shénme a, hái zǎo ne. | ¿Qué prisa hay? Todavía es temprano. | What's the hurry? It's still early.
+- 你笑什么？ | nǐ xiào shénme? | ¿De qué te ríes? | What are you laughing at?
+= ¿Y mi tarjeta? | Where's my card?
+> 安安 | 怎么办，我的信用卡不见了！ | zěnme bàn, wǒ de xìnyòngkǎ bùjiàn le! | ¡Qué hago, no está mi tarjeta de crédito! | What do I do, my credit card's gone!
+> 小高 | 别着急，是不是忘记在银行了？ | bié zháojí, shì bù shì wàngjì zài yínháng le? | Tranquila, ¿no la habrás olvidado en el banco? | Don't panic, did you leave it at the bank?
+> 安安 | 我去过了，没有。一定被别人拿走了。 | wǒ qù guo le, méiyǒu. yīdìng bèi biérén ná zǒu le. | Ya fui y no está. Seguro se la llevaron. | I've been, it isn't there. Someone must have taken it.
+> 小高 | 先给银行打电话，哭什么！ | xiān gěi yínháng dǎ diànhuà, kū shénme! | Primero llama al banco, ¡no llores! | Call the bank first, no need to cry!
+> 安安 | 等等，包里有一张卡！终于找到了！ | děngděng, bāo lǐ yǒu yī zhāng kǎ! zhōngyú zhǎo dào le! | Espera, ¡hay una tarjeta en la bolsa! ¡Por fin la encontré! | Wait, there's a card in my bag! Found it at last!
+> 小高 | 你啊，下次别这么急！ | nǐ a, xià cì bié zhème jí! | ¡Ay, tú! La próxima no te aceleres. | Oh, you! Don't rush so much next time!
+: Un día de mala suerte | An unlucky day
+. 今天我一出门就突然下起雨来，我没带伞。 | jīntiān wǒ yī chūmén jiù tūrán xià qǐ yǔ lái, wǒ méi dài sǎn. | Hoy, en cuanto salí, se soltó la lluvia, y yo sin paraguas. | Today, as soon as I left home, it suddenly started raining, and I had no umbrella.
+. 我跑到车站，公交车刚开走。 | wǒ pǎo dào chēzhàn, gōngjiāochē gāng kāi zǒu. | Corrí a la parada y el autobús se acababa de ir. | I ran to the bus stop, and the bus had just left.
+. 到了公司，我的咖啡被同事喝了，经理也生气了，因为我晚到了。 | dào le gōngsī, wǒ de kāfēi bèi tóngshì hē le, jīnglǐ yě shēngqì le, yīnwèi wǒ wǎn dào le. | En la empresa un compañero se tomó mi café, y el gerente se enojó porque llegué tarde. | At the office a colleague had drunk my coffee, and the manager was angry because I was late.
+. 晚上终于回到家，妹妹说：“难过什么，我给你做了蛋糕！” | wǎnshang zhōngyú huí dào jiā, mèimei shuō: nánguò shénme, wǒ gěi nǐ zuò le dàngāo! | En la noche, por fin en casa, mi hermana dijo: «¡Nada de tristezas, te hice un pastel!». | At last I got home that night, and my sister said, "Don't be sad, I made you a cake!"
+? ¿Por qué se enojó el gerente? | Why was the manager angry? | Porque llegó tarde / They arrived late | Por el café / Because of the coffee | Por la lluvia / Because of the rain
+? ¿Cómo acabó el día? | How did the day end? | Con un pastel / With a cake | Bajo la lluvia / In the rain | En el banco / At the bank
+
+@ 19 | 净 | La limpieza | Cleaning up | Repartir las tareas de la casa y contar cómo van cambiando las cosas | Share out the housework and say how things are changing
++ 打扫 干净 扫 脏 洗澡 卫生间 关 帮助 马上 才 总 总是 习惯 越
+# 166 | momento + 才 + verbo | No fue hasta… | Not until… | 才 dice «apenas, tarde»: 十点才起床 «no se levantó hasta las diez». 就 es lo contrario: «ya, temprano». Con 才 no se pone 了. | 才 says "late, not until": 十点才起床 "didn't get up until ten". 就 is the opposite: "already, early". No 了 with 才.
+- 他十点才起床。 | tā shí diǎn cái qǐchuáng. | No se levantó hasta las diez. | He didn't get up until ten.
+- 我昨天才知道。 | wǒ zuótiān cái zhīdào. | Apenas ayer me enteré. | I only found out yesterday.
+- 我马上就来。 | wǒ mǎshàng jiù lái. | Voy enseguida. | I'll be right there.
+# 167 | persona + 总是 + verbo | Siempre | Always | 总是 o 总 va antes del verbo. Muchas veces suena a queja: 他总是忘记. | 总是 or 总 goes before the verb. It often sounds like a complaint: 他总是忘记.
+- 他总是忘记关灯。 | tā zǒngshì wàngjì guān dēng. | Siempre se le olvida apagar la luz. | He always forgets to turn off the light.
+- 屋子总是很干净。 | wūzi zǒngshì hěn gānjìng. | El cuarto siempre está limpio. | The room is always clean.
+- 你别总看手机。 | nǐ bié zǒng kàn shǒujī. | No estés siempre viendo el celular. | Don't always be on your phone.
+# 187 197 | 越来越 + adjetivo | Cada vez más | More and more | 越来越 va antes del adjetivo, sin 很. Con dos partes, 越…越… es «cuanto más… más…»: 越学越喜欢. | 越来越 goes before the adjective, without 很. With two parts, 越…越… is "the more… the more…": 越学越喜欢.
+- 天气越来越冷了。 | tiānqì yuèláiyuè lěng le. | Hace cada vez más frío. | It's getting colder and colder.
+- 我越来越习惯这里了。 | wǒ yuèláiyuè xíguàn zhèlǐ le. | Cada vez me acostumbro más a este lugar. | I'm getting more and more used to it here.
+- 汉语越学越有意思。 | Hànyǔ yuè xué yuè yǒuyìsi. | Mientras más estudias chino, más interesante es. | The more you study Chinese, the more interesting it gets.
+= Día de limpieza | Cleaning day
+> 妈妈 | 都十一点了，你怎么才起床？ | dōu shíyī diǎn le, nǐ zěnme cái qǐchuáng? | Ya son las once, ¿apenas te levantas? | It's eleven already, are you only just getting up?
+> 小高 | 今天休息啊。妈妈，我饿了。 | jīntiān xiūxi a. māma, wǒ è le. | Hoy es descanso. Mamá, tengo hambre. | It's my day off. Mom, I'm hungry.
+> 妈妈 | 你的房间越来越脏，先打扫干净再吃饭！ | nǐ de fángjiān yuèláiyuè zāng, xiān dǎsǎo gānjìng zài chī fàn! | Tu cuarto está cada vez más sucio: ¡primero limpias y luego comes! | Your room's getting dirtier and dirtier: clean it first, then eat!
+> 小高 | 好，我马上扫。妹妹呢？ | hǎo, wǒ mǎshàng sǎo. mèimei ne? | Está bien, ahora barro. ¿Y mi hermana? | All right, I'll sweep it now. Where's my sister?
+> 妈妈 | 她早就把卫生间洗干净了。 | tā zǎo jiù bǎ wèishēngjiān xǐ gānjìng le. | Ella ya hace rato que lavó el baño. | She cleaned the bathroom ages ago.
+> 小高 | 她总是比我快。我扫完就去洗澡。 | tā zǒngshì bǐ wǒ kuài. wǒ sǎo wán jiù qù xǐzǎo. | Siempre me gana. En cuanto barra me baño. | She's always quicker than me. I'll shower once I've swept.
+: Vivir solo | Living alone
+. 刚离开家的时候，我什么都不会做，房间总是很脏。 | gāng líkāi jiā de shíhou, wǒ shénme dōu bù huì zuò, fángjiān zǒngshì hěn zāng. | Recién salido de casa no sabía hacer nada y mi cuarto siempre estaba sucio. | When I'd just left home I couldn't do anything, and my room was always dirty.
+. 我晚上十二点才洗澡，吃完饭也不马上洗碗。 | wǒ wǎnshang shí'èr diǎn cái xǐzǎo, chī wán fàn yě bù mǎshàng xǐ wǎn. | Me bañaba hasta las doce de la noche y no lavaba los trastes al terminar de comer. | I didn't shower until midnight and never washed up straight after eating.
+. 有一天我找不到护照了，找了三个小时！ | yǒu yī tiān wǒ zhǎo bù dào hùzhào le, zhǎo le sān gè xiǎoshí! | Un día no encontré mi pasaporte, ¡y lo busqué tres horas! | One day I couldn't find my passport, and looked for three hours!
+. 现在我每周打扫一次，已经习惯了，屋子越来越干净。 | xiànzài wǒ měi zhōu dǎsǎo yī cì, yǐjīng xíguàn le, wūzi yuèláiyuè gānjìng. | Ahora limpio cada semana; ya me acostumbré y el cuarto está cada vez más limpio. | Now I clean once a week; I'm used to it, and the room gets cleaner and cleaner.
+? ¿Qué lo hizo cambiar? | What made the writer change? | Perdió su pasaporte / Losing the passport | Lo regañó su mamá / Mom told them off | Se enfermó / Getting ill
+? ¿Cada cuánto limpia ahora? | How often do they clean now? | Una vez por semana / Once a week | Todos los días / Every day | Una vez al mes / Once a month
+
+@ 20 | 信 | En contacto | Keeping in touch | Enviar mensajes y dar opciones | Send messages and give options
++ 信 邮件 邮箱 网站 发 号码 关注 耳机 电 电子书 封 段 或 或者
+# 160 | número + 封 o 段 + cosa | Cartas y tramos | Letters and stretches | 封 cuenta cartas y correos; 段, trozos de algo: de texto, de camino, de tiempo (一段时间). | 封 counts letters and emails; 段, stretches of something: text, road, time (一段时间).
+- 我给他发了一封邮件。 | wǒ gěi tā fā le yī fēng yóujiàn. | Le mandé un correo. | I sent him an email.
+- 这段课文是谁写的？ | zhè duàn kèwén shì shéi xiě de? | ¿Quién escribió este párrafo? | Who wrote this paragraph?
+- 我在北京住过一段时间。 | wǒ zài Běijīng zhù guo yī duàn shíjiān. | Viví un tiempo en Beijing. | I lived in Beijing for a while.
+# 177 231 | 或者 + A，或者 + B | O esto o lo otro | Either… or… | 或者 (o 或, más escrito) es la «o» de las afirmaciones; en las preguntas se usa 还是. | 或者 (or 或, more written) is the "or" of statements; questions use 还是.
+- 或者打电话，或者发邮件，都可以。 | huòzhě dǎ diànhuà, huòzhě fā yóujiàn, dōu kěyǐ. | Por teléfono o por correo, como sea. | By phone or by email, either is fine.
+- 周六或者周日我有时间。 | zhōu liù huòzhě zhōu rì wǒ yǒu shíjiān. | Tengo tiempo el sábado o el domingo. | I'm free on Saturday or Sunday.
+- 请写姓名或号码。 | qǐng xiě xìngmíng huò hàomǎ. | Escriba el nombre o el número. | Please write your name or number.
+# 184 | 不 一会儿 + 就 | Al ratito | Before long | 不一会儿 es «en muy poco tiempo»; casi siempre sigue 就. | 不一会儿 is "in no time"; 就 nearly always follows.
+- 不一会儿他就到了。 | bù yīhuìr tā jiù dào le. | Al ratito llegó. | Before long he was there.
+- 手机不一会儿就没电了。 | shǒujī bù yīhuìr jiù méi diàn le. | El celular se quedó sin pila al ratito. | The phone ran out of battery in no time.
+- 我不一会儿就看完了。 | wǒ bù yīhuìr jiù kàn wán le. | Lo terminé de leer en un momento. | I finished reading it in no time.
+= Mándamelo | Send it to me
+> 安安 | 小王，那本电子书你能发给我吗？ | Xiǎo Wáng, nà běn diànzǐshū nǐ néng fā gěi wǒ ma? | Xiao Wang, ¿me mandas ese libro electrónico? | Xiao Wang, can you send me that e-book?
+> 小王 | 可以。发到你的邮箱还是手机？ | kěyǐ. fā dào nǐ de yóuxiāng háishi shǒujī? | Claro. ¿A tu correo o al celular? | Sure. To your email or your phone?
+> 安安 | 邮箱或者手机都可以。 | yóuxiāng huòzhě shǒujī dōu kěyǐ. | Al que quieras. | Either's fine.
+> 小王 | 好，我的手机快没电了，我用电脑发。 | hǎo, wǒ de shǒujī kuài méi diàn le, wǒ yòng diànnǎo fā. | Bien, casi no tengo pila; lo mando desde la computadora. | OK, my phone's nearly out of battery, I'll send it from the computer.
+> 安安 | 收到了！这么快！你是从哪个网站找到的？ | shōudào le! zhème kuài! nǐ shì cóng nǎge wǎngzhàn zhǎo dào de? | ¡Llegó! ¡Qué rápido! ¿De qué página lo sacaste? | Got it! That was quick! Which website did you find it on?
+> 小王 | 我关注了一个学汉语的网站，特别好。 | wǒ guānzhù le yī gè xué Hànyǔ de wǎngzhàn, tèbié hǎo. | Sigo una página para aprender chino, es buenísima. | I follow a website for learning Chinese, it's really good.
+: Una carta de papel | A paper letter
+. 现在大家都发邮件，很少有人写信了。 | xiànzài dàjiā dōu fā yóujiàn, hěn shǎo yǒu rén xiě xìn le. | Hoy todos mandan correos y casi nadie escribe cartas. | Everyone sends emails now, and hardly anyone writes letters.
+. 但是爷爷每个月都给我写一封信。 | dànshì yéye měi gè yuè dōu gěi wǒ xiě yī fēng xìn. | Pero mi abuelo me escribe una carta cada mes. | But Grandpa writes me a letter every month.
+. 他说用手机写字太慢，或者打电话，或者写信。 | tā shuō yòng shǒujī xiě zì tài màn, huòzhě dǎ diànhuà, huòzhě xiě xìn. | Dice que escribir en el celular es muy lento: o llama o escribe cartas. | He says typing on a phone is too slow: he either calls or writes.
+. 我把他的信都放在一个箱子里，已经有三十多封了。 | wǒ bǎ tā de xìn dōu fàng zài yī gè xiāngzi lǐ, yǐjīng yǒu sānshí duō fēng le. | Guardo sus cartas en una caja; ya son más de treinta. | I keep his letters in a box; there are over thirty already.
+? ¿Por qué el abuelo escribe cartas? | Why does Grandpa write letters? | El celular se le hace lento / Typing on a phone is slow for him | No tiene teléfono / He has no phone | Vive en otro país / He lives abroad
+? ¿Qué hace quien escribe con las cartas? | What happens to the letters? | Las guarda / They're kept | Las tira / They're thrown away | Las manda por correo / They're emailed
+
+@ 21 | 闻 | Las noticias | The news | Contar lo que oíste y decir qué crees | Pass on what you heard and say what you think
++ 新闻 报纸 发生 发现 节目 听说 关于 有关 明白 奇怪 相信 以为 其实 有用
+# 172 | 关于 + cosa + 的 + cosa | Sobre, acerca de | About | 关于 anuncia el tema. Va al principio de la frase o antes del nombre, con 的: 关于中国的书. | 关于 announces the topic. It goes at the start of the sentence, or before the noun with 的: 关于中国的书.
+- 我在看一本关于中国的书。 | wǒ zài kàn yī běn guānyú Zhōngguó de shū. | Estoy leyendo un libro sobre China. | I'm reading a book about China.
+- 关于这件事，我不太明白。 | guānyú zhè jiàn shì, wǒ bù tài míngbai. | Sobre este asunto, no lo tengo muy claro. | I'm not very clear about this matter.
+- 今天的新闻都是关于天气的。 | jīntiān de xīnwén dōu shì guānyú tiānqì de. | Las noticias de hoy son todas del clima. | Today's news is all about the weather.
+# 170 | 其实 + frase | En realidad | Actually | 其实 corrige una idea: lo que parecía no es así. 以为 es lo que uno creía por error. | 其实 corrects an idea: it isn't what it seemed. 以为 is what you wrongly thought.
+- 我以为他是学生，其实他是老师。 | wǒ yǐwéi tā shì xuéshēng, qíshí tā shì lǎoshī. | Creía que era estudiante, pero en realidad es maestro. | I thought he was a student; actually he's a teacher.
+- 其实坐地铁更快。 | qíshí zuò dìtiě gèng kuài. | En realidad el metro es más rápido. | Actually the underground is faster.
+- 她笑了，其实她很难过。 | tā xiào le, qíshí tā hěn nánguò. | Se rio, pero en realidad estaba triste. | She smiled, but actually she was sad.
+# 203 | frase + 很 + adjetivo | Que no venga es raro | It's odd that… | Una frase completa puede ser el tema de otra, sin añadir «que»: 他不来很奇怪. | A whole sentence can be the topic of another, with no "that": 他不来很奇怪.
+- 他没来上班很奇怪。 | tā méi lái shàngbān hěn qíguài. | Es raro que no viniera a trabajar. | It's odd that he didn't come to work.
+- 你能来真好。 | nǐ néng lái zhēn hǎo. | Qué bueno que puedas venir. | It's great that you can come.
+- 听说他要搬家了。 | tīngshuō tā yào bānjiā le. | Dicen que se va a mudar. | I hear he's moving.
+= ¿Ya supiste? | Have you heard?
+> 小高 | 安安，你看今天的新闻了吗？ | Ān'ān, nǐ kàn jīntiān de xīnwén le ma? | Ana, ¿viste las noticias? | Ana, have you seen the news?
+> 安安 | 没有，发生什么事了？ | méiyǒu, fāshēng shénme shì le? | No, ¿qué pasó? | No, what's happened?
+> 小高 | 听说动物园里的一只大熊猫不见了！ | tīngshuō dòngwùyuán lǐ de yī zhī dàxióngmāo bùjiàn le! | ¡Dicen que desapareció un panda del zoológico! | I hear a panda has gone missing from the zoo!
+> 安安 | 真奇怪！你是在哪儿看到的？ | zhēn qíguài! nǐ shì zài nǎr kàn dào de? | ¡Qué raro! ¿Dónde lo leíste? | How odd! Where did you see that?
+> 小高 | 在一个网站上。其实我也不太相信。 | zài yī gè wǎngzhàn shàng. qíshí wǒ yě bù tài xiāngxìn. | En una página. La verdad, yo tampoco lo creo mucho. | On a website. Actually, I don't really believe it either.
+> 安安 | 你看报纸：它在树上睡觉，大家没发现它！ | nǐ kàn bàozhǐ: tā zài shù shàng shuìjiào, dàjiā méi fāxiàn tā! | Mira el periódico: estaba dormido en un árbol y nadie lo vio. | Look at the paper: it was asleep in a tree and nobody noticed!
+: El periódico de papá | Dad's newspaper
+. 爸爸每天早上看报纸，他说报纸上的新闻更有用。 | bàba měi tiān zǎoshang kàn bàozhǐ, tā shuō bàozhǐ shàng de xīnwén gèng yǒuyòng. | Mi papá lee el periódico todas las mañanas; dice que sus noticias son más útiles. | Dad reads the paper every morning; he says its news is more useful.
+. 我以为他最喜欢看有关体育的新闻。 | wǒ yǐwéi tā zuì xǐhuan kàn yǒuguān tǐyù de xīnwén. | Yo creía que lo que más le gustaba eran las noticias de deportes. | I thought he liked the sports news best.
+. 其实，他先看的总是天气，然后是电视节目。 | qíshí, tā xiān kàn de zǒngshì tiānqì, ránhòu shì diànshì jiémù. | En realidad, siempre lee primero el clima y luego los programas de televisión. | Actually he always reads the weather first, then the TV programmes.
+. 现在我明白了：他就是想一边喝咖啡一边休息一会儿！ | xiànzài wǒ míngbai le: tā jiù shì xiǎng yībiān hē kāfēi yībiān xiūxi yīhuìr! | Ahora entiendo: lo que quiere es descansar un rato con su café. | Now I understand: he just wants a little rest with his coffee!
+? ¿Qué lee primero el papá? | What does Dad read first? | El clima / The weather | Los deportes / The sport | Los programas de tele / The TV programmes
+? ¿Qué descubrió quien escribe? | What did the writer work out? | Que el papá busca descansar / Dad wants a rest | Que el papá no sabe leer / Dad can't read | Que el periódico es caro / The paper is expensive
+
+@ 22 | 音 | Música y cultura | Music and shows | Hablar de lo que te interesa y recomendarlo o no | Talk about what interests you and whether you'd recommend it
++ 音乐 表演 晚会 名人 画家 员 子 有名 故事 兴趣 感兴趣 声 声音 喜爱 挺
+# 150 | cosa + 家 , 员 o 子 | Las terminaciones | Word endings | 家 es quien domina algo (画家 «pintor»), 员 quien trabaja en ello (运动员 «deportista») y 子 forma nombres de cosas (桌子). | 家 is someone who masters something (画家 "painter"), 员 someone who works at it (运动员 "athlete"), and 子 makes nouns for things (桌子).
+- 她是一位有名的画家。 | tā shì yī wèi yǒumíng de huàjiā. | Es una pintora famosa. | She's a famous painter.
+- 我哥哥是篮球运动员。 | wǒ gēge shì lánqiú yùndòngyuán. | Mi hermano es basquetbolista. | My brother is a basketball player.
+- 桌子、椅子都搬走了。 | zhuōzi, yǐzi dōu bān zǒu le. | Ya se llevaron las mesas y las sillas. | The tables and chairs have all been taken away.
+# 164 | 挺 + adjetivo + 的 | Bastante, la verdad | Pretty, quite | 挺 es «bastante», muy de conversación, y suele cerrar con 的. 有些 es «algo, un poco». | 挺 is "pretty, quite", very conversational, and usually closes with 的. 有些 is "somewhat".
+- 这个故事挺有意思的。 | zhège gùshi tǐng yǒuyìsi de. | Este cuento está bastante interesante. | This story is pretty interesting.
+- 他唱得挺好的。 | tā chàng de tǐng hǎo de. | Canta bastante bien. | He sings pretty well.
+- 今天我有些累。 | jīntiān wǒ yǒuxiē lèi. | Hoy estoy algo cansado. | I'm somewhat tired today.
+# 191 | cosa + 不怎么样 | Nada del otro mundo | Nothing special | 不怎么样 dice con suavidad que algo no es bueno. | 不怎么样 is a mild way to say something isn't good.
+- 这个节目不怎么样。 | zhège jiémù bùzěnmeyàng. | Este programa no es gran cosa. | This programme is nothing special.
+- 这家饭馆的菜不怎么样。 | zhè jiā fànguǎn de cài bùzěnmeyàng. | La comida de este restaurante no es gran cosa. | The food at this restaurant is nothing special.
+- 我画得不怎么样。 | wǒ huà de bùzěnmeyàng. | No dibujo muy bien que digamos. | I'm not much good at drawing.
+# 173 | 对 + cosa + 感兴趣 | Me interesa | Interested in | Lo que te interesa va con 对 antes del verbo: 对音乐感兴趣. En negativo: 不感兴趣. | What interests you goes with 对 before the verb: 对音乐感兴趣. Negative: 不感兴趣.
+- 我对音乐很感兴趣。 | wǒ duì yīnyuè hěn gǎnxìngqù. | Me interesa mucho la música. | I'm very interested in music.
+- 她对体育不感兴趣。 | tā duì tǐyù bù gǎnxìngqù. | No le interesan los deportes. | She isn't interested in sport.
+- 你对什么感兴趣？ | nǐ duì shénme gǎnxìngqù? | ¿Qué te interesa? | What are you interested in?
+= La fiesta de la escuela | The school show
+> 安安 | 昨天的晚会怎么样？ | zuótiān de wǎnhuì zěnmeyàng? | ¿Qué tal la gala de ayer? | How was yesterday's show?
+> 小高 | 挺好的，就是第一个节目不怎么样。 | tǐng hǎo de, jiù shì dì yī gè jiémù bùzěnmeyàng. | Bastante bien, aunque el primer número no fue gran cosa. | Pretty good, though the first act was nothing special.
+> 安安 | 听说有一位名人来表演了？ | tīngshuō yǒu yī wèi míngrén lái biǎoyǎn le? | Oí que actuó alguien famoso. | I heard someone famous performed?
+> 小高 | 对，他一唱歌，大家都叫起来，我什么声音都听不见了！ | duì, tā yī chàng gē, dàjiā dōu jiào qǐlái, wǒ shénme shēngyīn dōu tīng bù jiàn le! | Sí, empezó a cantar y todos gritaron, ¡ya no se oía nada! | Yes, he started singing and everyone screamed, I couldn't hear a thing!
+> 安安 | 我对这种音乐不太感兴趣，我喜欢听故事。 | wǒ duì zhè zhǒng yīnyuè bù tài gǎnxìngqù, wǒ xǐhuan tīng gùshi. | Esa música no me interesa mucho; prefiero oír historias. | I'm not that interested in that music; I like listening to stories.
+> 小高 | 那下次你来说一个吧！ | nà xià cì nǐ lái shuō yī gè ba! | ¡Pues la próxima vez cuentas una tú! | Then you tell one next time!
+: El pintor de mi calle | The painter on my street
+. 我家楼下面住着一位画家，他不太有名，但是画得特别好。 | wǒ jiā lóu xiàmiàn zhù zhe yī wèi huàjiā, tā bù tài yǒumíng, dànshì huà de tèbié hǎo. | Abajo de mi casa vive un pintor; no es muy famoso, pero pinta muy bien. | A painter lives downstairs; he's not very famous, but he paints really well.
+. 他从小就对画画感兴趣，常常一边听音乐一边画。 | tā cóngxiǎo jiù duì huà huà gǎnxìngqù, chángcháng yībiān tīng yīnyuè yībiān huà. | Le interesa pintar desde niño y suele hacerlo oyendo música. | He's been interested in painting since childhood and often paints to music.
+. 他画的都是这条街上的人和动物，大家都很喜爱。 | tā huà de dōu shì zhè tiáo jiē shàng de rén hé dòngwù, dàjiā dōu hěn xǐ'ài. | Pinta a la gente y los animales de esta calle, y a todos les encanta. | He paints the people and animals on this street, and everyone loves it.
+. 他说：“有名没有用，有兴趣就好。” | tā shuō: yǒumíng méiyǒu yòng, yǒu xìngqù jiù hǎo. | Dice: «Ser famoso no sirve; lo que cuenta es el gusto por hacerlo». | He says, "Being famous is no use; being interested is enough."
+? ¿Qué pinta? | What does he paint? | La gente y los animales de la calle / The street's people and animals | Montañas / Mountains | Gente famosa / Famous people
+? ¿Qué es lo importante para él? | What matters to him? | Tener interés / Being interested | Ser famoso / Being famous | Vender mucho / Selling a lot
+
+@ 23 | 如 | Tiempo libre | Free time | Hacer planes según lo que pase | Make plans depending on what happens
++ 游戏 平时 周末 一块儿 聪明 难 容易 难题 行 好像 差不多 几乎 如果 的话
+# 178 237 | 如果 …，就 … | Si…, entonces… | If… then… | 如果 abre la condición y 就 va en la segunda parte, siempre después de quien hace la acción: 如果下雨，我就不去. | 如果 opens the condition and 就 goes in the second part, always after whoever does it: 如果下雨，我就不去.
+- 如果明天下雨，我就不去了。 | rúguǒ míngtiān xiàyǔ, wǒ jiù bù qù le. | Si mañana llueve, ya no voy. | If it rains tomorrow, I won't go.
+- 如果你累了，就休息吧。 | rúguǒ nǐ lèi le, jiù xiūxi ba. | Si estás cansado, descansa. | If you're tired, have a rest.
+- 如果有时间，咱们一块儿玩游戏。 | rúguǒ yǒu shíjiān, zánmen yīkuàir wán yóuxì. | Si hay tiempo, jugamos juntos. | If there's time, let's play a game together.
+# 179 238 | … 的话，就 … | Si es que… | If so… | 的话 cierra la condición en la conversación. Puede ir sola o con 如果. | 的话 closes the condition in conversation. It can stand alone or go with 如果.
+- 太难的话，就问老师。 | tài nán dehuà, jiù wèn lǎoshī. | Si está muy difícil, pregúntale a la maestra. | If it's too hard, ask the teacher.
+- 周末晴天的话，我们去爬山。 | zhōumò qíng tiān dehuà, wǒmen qù pá shān. | Si el fin de semana hace sol, vamos a la montaña. | If the weekend is sunny, we'll go climbing.
+- 你不喜欢的话，可以换。 | nǐ bù xǐhuan dehuà, kěyǐ huàn. | Si no te gusta, se puede cambiar. | If you don't like it, you can change it.
+# 169 | 好像 , 差不多 o 几乎 + verbo | Parece, más o menos, casi | It seems, about, almost | 好像 es «parece que»; 差不多, «más o menos, casi igual»; 几乎, «por poco, casi». | 好像 is "it seems"; 差不多, "about, much the same"; 几乎, "almost".
+- 他好像不太高兴。 | tā hǎoxiàng bù tài gāoxìng. | Parece que no está muy contento. | He seems not very happy.
+- 我们两个差不多高。 | wǒmen liǎng gè chàbuduō gāo. | Somos más o menos de la misma estatura. | The two of us are about the same height.
+- 他几乎每天都玩游戏。 | tā jīhū měi tiān dōu wán yóuxì. | Juega casi todos los días. | He plays games almost every day.
+= Planes para el sábado | Plans for Saturday
+> 小王 | 周末你们有时间吗？一块儿打球吧。 | zhōumò nǐmen yǒu shíjiān ma? yīkuàir dǎ qiú ba. | ¿Tienen tiempo el fin de semana? Vamos a jugar. | Are you free this weekend? Let's play ball.
+> 安安 | 周六好像会下雨。 | zhōu liù hǎoxiàng huì xiàyǔ. | Parece que el sábado va a llover. | It looks like rain on Saturday.
+> 小王 | 下雨的话，就来我家玩游戏，行吗？ | xiàyǔ dehuà, jiù lái wǒ jiā wán yóuxì, xíng ma? | Si llueve, vengan a mi casa a jugar videojuegos, ¿va? | If it rains, come and play games at my place, OK?
+> 小高 | 行！我平时几乎没有时间玩。 | xíng! wǒ píngshí jīhū méiyǒu shíjiān wán. | ¡Va! Entre semana casi no tengo tiempo. | OK! I hardly have time to play on weekdays.
+> 安安 | 你们的游戏难吗？我总是玩不好。 | nǐmen de yóuxì nán ma? wǒ zǒngshì wán bù hǎo. | ¿Es difícil su juego? Yo siempre juego mal. | Is your game hard? I'm never any good.
+> 小王 | 很容易，你这么聪明，一学就会。 | hěn róngyì, nǐ zhème cōngmíng, yī xué jiù huì. | Es fácil; con lo lista que eres, lo aprendes luego luego. | It's easy; you're so clever you'll pick it up at once.
+: Un problema difícil | A hard problem
+. 弟弟平时喜欢玩游戏，不喜欢做作业。 | dìdi píngshí xǐhuan wán yóuxì, bù xǐhuan zuò zuòyè. | A mi hermano le gusta jugar, no hacer la tarea. | My brother likes playing games, not doing homework.
+. 有一天，老师给了他们一个难题，几乎没有人会做。 | yǒu yī tiān, lǎoshī gěi le tāmen yī gè nántí, jīhū méiyǒu rén huì zuò. | Un día la maestra les puso un problema difícil que casi nadie supo resolver. | One day the teacher gave them a hard problem that almost nobody could do.
+. 弟弟看了一会儿，说：“这跟我玩的游戏差不多！” | dìdi kàn le yīhuìr, shuō: zhè gēn wǒ wán de yóuxì chàbuduō! | Mi hermano lo vio un rato y dijo: «¡Se parece a mi juego!». | My brother looked at it for a while and said, "This is much like my game!"
+. 他不一会儿就做完了。如果你觉得题很难，就跟它玩玩吧！ | tā bù yīhuìr jiù zuò wán le. rúguǒ nǐ juéde tí hěn nán, jiù gēn tā wánwán ba! | Lo terminó al ratito. Si un problema te parece difícil, ¡juega con él! | He finished in no time. If you find a problem hard, play with it!
+? ¿Por qué pudo resolverlo? | Why could he solve it? | Se parecía a su juego / It was like his game | Le ayudó la maestra / The teacher helped | Ya lo había visto / He'd seen it before
+? ¿Qué consejo da quien escribe? | What's the advice? | Tomar los problemas como juego / Treat problems as games | Jugar menos / Play less | Pedir ayuda / Ask for help
+
+@ 24 | 绩 | Las calificaciones | Marks | Decir qué hace falta para lograr algo | Say what it takes to achieve something
++ 成绩 提高 水平 努力 认真 数学 历史 差 满意 只有 只要 回答 初中
+# 178 239 | 只有 …，才 … | Solo si… | Only if… | 只有 pone la única condición que sirve y 才 va con el resultado: sin eso, no hay manera. | 只有 gives the only condition that works and 才 goes with the result: without it, no way.
+- 只有多练习，才能提高水平。 | zhǐyǒu duō liànxí, cái néng tígāo shuǐpíng. | Solo practicando mucho se sube de nivel. | Only by practising a lot can you improve.
+- 只有周末，我才有时间。 | zhǐyǒu zhōumò, wǒ cái yǒu shíjiān. | Solo tengo tiempo los fines de semana. | I only have time at weekends.
+- 只有他才能回答这个问题。 | zhǐyǒu tā cái néng huídá zhège wèntí. | Solo él puede contestar esta pregunta. | Only he can answer this question.
+# 178 240 | 只要 …，就 … | Basta con que… | As long as… | 只要 pone una condición que alcanza: con eso basta. Va con 就, no con 才. | 只要 gives a condition that is enough on its own. It goes with 就, not 才.
+- 只要努力，就会有好成绩。 | zhǐyào nǔlì, jiù huì yǒu hǎo chéngjì. | Basta con esforzarse para tener buenas notas. | As long as you work hard, you'll get good marks.
+- 只要你来，我就高兴。 | zhǐyào nǐ lái, wǒ jiù gāoxìng. | Con que vengas, estoy contento. | As long as you come, I'm happy.
+- 只要不下雨，我们就去。 | zhǐyào bù xiàyǔ, wǒmen jiù qù. | Si no llueve, vamos. | As long as it doesn't rain, we'll go.
+# 225 | A + 比 + B + 多 o 少 + verbo + diferencia | Hacer más o menos que otro | Doing more or less than | 多, 少, 早 y 晚 van antes del verbo y la diferencia al final: 比我多看了两本书. | 多, 少, 早 and 晚 go before the verb and the difference at the end: 比我多看了两本书.
+- 他比我多学了一年。 | tā bǐ wǒ duō xué le yī nián. | Él estudió un año más que yo. | He studied a year longer than me.
+- 今天我比他早到五分钟。 | jīntiān wǒ bǐ tā zǎo dào wǔ fēnzhōng. | Hoy llegué cinco minutos antes que él. | Today I got here five minutes before him.
+- 我比你少写了两个字。 | wǒ bǐ nǐ shǎo xiě le liǎng gè zì. | Escribí dos caracteres menos que tú. | I wrote two characters fewer than you.
+= Las notas del examen | Exam results
+> 李老师 | 小高，这次的成绩你满意吗？ | Xiǎo Gāo, zhè cì de chéngjì nǐ mǎnyì ma? | Xiao Gao, ¿estás contento con tus notas? | Xiao Gao, are you happy with your marks?
+> 小高 | 历史还可以，数学太差了。 | lìshǐ hái kěyǐ, shùxué tài chà le. | Historia, pasable; matemáticas, muy mal. | History's all right, maths is terrible.
+> 李老师 | 你上课时很少回答问题。 | nǐ shàngkè shí hěn shǎo huídá wèntí. | En clase casi nunca contestas. | You rarely answer questions in class.
+> 小高 | 我担心回答错。老师，怎样才能提高成绩？ | wǒ dānxīn huídá cuò. lǎoshī, zěnyàng cái néng tígāo chéngjì? | Me preocupa equivocarme. ¿Cómo puedo subir mis notas? | I worry about getting it wrong. How can I improve my marks?
+> 李老师 | 只有认真听课，多做练习，才能提高。 | zhǐyǒu rènzhēn tīng kè, duō zuò liànxí, cái néng tígāo. | Solo poniendo atención y haciendo más ejercicios. | Only by listening carefully and practising more.
+> 小高 | 明白了，从明天起，我每天多做十个题！ | míngbai le, cóng míngtiān qǐ, wǒ měi tiān duō zuò shí gè tí! | Entendido, ¡desde mañana haré diez problemas más al día! | Got it, from tomorrow I'll do ten more problems a day!
+: De malo a bueno | From bad to good
+. 上初中的时候，我的数学特别差，每次考试都不满意。 | shàng chūzhōng de shíhou, wǒ de shùxué tèbié chà, měi cì kǎoshì dōu bù mǎnyì. | En la secundaria era malísimo en matemáticas y nunca quedaba contento con mis exámenes. | In junior high I was terrible at maths and never happy with my exams.
+. 妈妈说：“只要你努力了，成绩差也没关系。” | māma shuō: zhǐyào nǐ nǔlì le, chéngjì chà yě méiguānxi. | Mi mamá decía: «Mientras te esfuerces, no importa la nota». | Mom would say, "As long as you've worked hard, bad marks don't matter."
+. 我每天比同学多学半个小时，不懂就问。 | wǒ měi tiān bǐ tóngxué duō xué bàn gè xiǎoshí, bù dǒng jiù wèn. | Estudiaba media hora más que mis compañeros y preguntaba lo que no entendía. | I studied half an hour more than my classmates each day and asked whenever I didn't understand.
+. 一年以后，我的成绩是班里第一！ | yī nián yǐhòu, wǒ de chéngjì shì bān lǐ dì yī! | Un año después, ¡era el primero de la clase! | A year later I was top of the class!
+? ¿Qué opinaba su mamá? | What did Mom think? | Lo que cuenta es esforzarse / Effort is what counts | Debía cambiar de escuela / A new school was needed | Las notas son lo primero / Marks come first
+? ¿Qué hizo para mejorar? | What did the writer do to improve? | Estudiar media hora más / Study half an hour more | Contratar un maestro / Hire a teacher | Cambiar de grupo / Change class
+
+@ 25 | 语 | Aprender idiomas | Learning languages | Hablar de cómo estudias y qué te funciona | Talk about how you study and what works for you
++ 外语 语言 词典 字典 笔记 笔记本 铅笔 纸 讲 遍 懂得 对话 方法 清楚 不但 而且
+# 178 235 | 不但 …，而且 … | No solo… sino también… | Not only… but also… | 不但 presenta lo primero y 而且 le suma algo más fuerte. 而且 no se quita. | 不但 introduces the first point and 而且 adds a stronger one. 而且 stays.
+- 她不但会说汉语，而且说得很好。 | tā bùdàn huì shuō Hànyǔ, érqiě shuō de hěn hǎo. | No solo habla chino, sino que lo habla muy bien. | She not only speaks Chinese, she speaks it very well.
+- 这个方法不但容易，而且有用。 | zhège fāngfǎ bùdàn róngyì, érqiě yǒuyòng. | Este método no solo es fácil, también es útil. | This method is not only easy but also useful.
+- 不但他会，而且他妹妹也会。 | bùdàn tā huì, érqiě tā mèimei yě huì. | No solo él sabe, también su hermana. | Not only can he do it, his sister can too.
+# 162 | verbo + número + 遍 | De principio a fin | From start to finish | 遍 cuenta veces completas, de principio a fin; 次 y 回 cuentan ocasiones; 声 y 口, lo que se dice o se muerde: 叫了一声. | 遍 counts complete times, start to finish; 次 and 回 count occasions; 声 and 口, calls and bites: 叫了一声.
+- 请再说一遍。 | qǐng zài shuō yī biàn. | Repítalo, por favor. | Please say it again.
+- 这段课文我读了三遍。 | zhè duàn kèwén wǒ dú le sān biàn. | Leí este párrafo tres veces. | I read this passage three times.
+- 他叫了我一声。 | tā jiào le wǒ yī shēng. | Me llamó una vez. | He called out to me.
+# 229 | verbo + cosa + verbo + 得 + adjetivo | El verbo dos veces | The verb twice | Si el verbo lleva objeto y además dices cómo o cuánto, se repite: 他写字写得很清楚. | When the verb has an object and you also say how or how long, repeat it: 他写字写得很清楚.
+- 他写字写得很清楚。 | tā xiě zì xiě de hěn qīngchu. | Escribe con letra muy clara. | He writes very clearly.
+- 我学汉语学了两年。 | wǒ xué Hànyǔ xué le liǎng nián. | Llevo dos años de estudiar chino. | I've studied Chinese for two years.
+- 她看书看累了。 | tā kàn shū kàn lèi le. | Se cansó de tanto leer. | She got tired from reading.
+# 194 | 对 + persona + 来说 | Para alguien | For someone | 对…来说 dice desde quién se ve: «para mí», «en su caso». | 对…来说 says whose point of view it is: "for me", "in his case".
+- 对我来说，汉字很难。 | duì wǒ láishuō, Hànzì hěn nán. | Para mí los caracteres son difíciles. | For me, characters are hard.
+- 对孩子来说，学外语比较容易。 | duì háizi láishuō, xué wàiyǔ bǐjiào róngyì. | Para los niños aprender idiomas es más fácil. | For children, learning languages is easier.
+- 这对他来说不是问题。 | zhè duì tā láishuō bù shì wèntí. | Para él eso no es problema. | That's no problem for him.
+= Mi cuaderno de chino | My Chinese notebook
+> 小王 | 安安，你的汉语越来越好，有什么好方法？ | Ān'ān, nǐ de Hànyǔ yuèláiyuè hǎo, yǒu shénme hǎo fāngfǎ? | Ana, tu chino es cada vez mejor, ¿cuál es tu método? | Ana, your Chinese keeps getting better, what's your method?
+> 安安 | 我每天听对话，听完再说几遍。 | wǒ měi tiān tīng duìhuà, tīng wán zài shuō jǐ biàn. | Oigo diálogos a diario y los repito varias veces. | I listen to dialogues every day and repeat them a few times.
+> 小王 | 听不清楚怎么办？ | tīng bù qīngchu zěnme bàn? | ¿Y si no se entiende bien? | What if you can't hear it clearly?
+> 安安 | 我就看笔记，或者查词典。 | wǒ jiù kàn bǐjì, huòzhě chá cídiǎn. | Veo mis apuntes o busco en el diccionario. | I check my notes or look in a dictionary.
+> 小王 | 对你来说，汉字难不难？ | duì nǐ láishuō, Hànzì nán bù nán? | ¿Para ti son difíciles los caracteres? | Are characters hard for you?
+> 安安 | 不但不难，而且很有意思，我用铅笔写完了三个本子！ | bùdàn bù nán, érqiě hěn yǒuyìsi, wǒ yòng qiānbǐ xiě wán le sān gè běnzi! | Al contrario, son muy interesantes: ¡ya llené tres cuadernos a lápiz! | Far from it, they're really interesting: I've filled three notebooks in pencil!
+: Las cinco lenguas de la abuela | Grandma's five languages
+. 奶奶会讲五种语言，她说学外语不难，只要每天都讲。 | nǎinai huì jiǎng wǔ zhǒng yǔyán, tā shuō xué wàiyǔ bù nán, zhǐyào měi tiān dōu jiǎng. | Mi abuela habla cinco lenguas; dice que no es difícil si las hablas a diario. | Grandma speaks five languages; she says it isn't hard as long as you speak every day.
+. 她有一个旧笔记本，里面写着很多有用的句子。 | tā yǒu yī gè jiù bǐjìběn, lǐmiàn xiě zhe hěn duō yǒuyòng de jùzi. | Tiene una libreta vieja llena de frases útiles. | She has an old notebook full of useful sentences.
+. 如果有不懂得的词，她就写在一张小纸上，放在衣服里。 | rúguǒ yǒu bù dǒngde de cí, tā jiù xiě zài yī zhāng xiǎo zhǐ shàng, fàng zài yīfu lǐ. | Si no conoce una palabra, la escribe en un papelito y se lo guarda en la ropa. | If there's a word she doesn't know, she writes it on a slip of paper and puts it in her pocket.
+. 奶奶今年八十岁，不但身体健康，而且又开始学汉语了！ | nǎinai jīnnián bāshí suì, bùdàn shēntǐ jiànkāng, érqiě yòu kāishǐ xué Hànyǔ le! | Tiene ochenta años y no solo está sana, ¡sino que empezó a estudiar chino! | She's eighty, and she's not only healthy but has started learning Chinese!
+? ¿Qué hace con las palabras que no conoce? | What does she do with new words? | Las apunta en papelitos / Writes them on slips of paper | Las busca en internet / Looks them up online | Las olvida / Forgets them
+? ¿Cuál es su secreto? | What is her secret? | Hablar todos los días / Speaking every day | Tener buenos maestros / Having good teachers | Viajar mucho / Travelling a lot
+
+@ 26 | 校 | La universidad | University life | Decir para qué haces algo y pedir permiso | Say what you do something for and ask for permission
++ 图书馆 校长 校园 留学 留学生 请假 迟到 放学 男生 女生 班级 同意 要求 为 为了 可是 可
+# 174 241 | 为了 + objetivo，… | Para, con el fin de | In order to | 为了 pone delante la meta y luego lo que haces por ella. No confundir con 因为, que da la causa. | 为了 puts the aim first and then what you do for it. Don't mix it up with 因为, which gives the cause.
+- 为了学好汉语，他去中国留学。 | wèile xué hǎo Hànyǔ, tā qù Zhōngguó liúxué. | Para aprender bien chino, se fue a estudiar a China. | To learn Chinese well, he went to study in China.
+- 为了不迟到，我六点就起床。 | wèile bù chídào, wǒ liù diǎn jiù qǐchuáng. | Para no llegar tarde me levanto a las seis. | So as not to be late, I get up at six.
+- 为了孩子，他们搬家了。 | wèile háizi, tāmen bānjiā le. | Se mudaron por los niños. | They moved for the children's sake.
+# 178 236 | 虽然 …，可是 … | Aunque… | Although… | 可是 es «pero», igual que 但是 y más de conversación. 可 es su forma corta. | 可是 is "but", the same as 但是 and more conversational. 可 is its short form.
+- 虽然很远，可是我想去看看。 | suīrán hěn yuǎn, kěshì wǒ xiǎng qù kànkàn. | Aunque queda lejos, quiero ir a ver. | It's far, but I'd like to go and see.
+- 我想请假，可是老师没同意。 | wǒ xiǎng qǐngjià, kěshì lǎoshī méi tóngyì. | Quería pedir permiso, pero la maestra no aceptó. | I wanted time off, but the teacher didn't agree.
+- 他想去，可没有时间。 | tā xiǎng qù, kě méiyǒu shíjiān. | Quiere ir, pero no tiene tiempo. | He wants to go but has no time.
+# 172 174 | 为 + persona + verbo | Por alguien | For someone | 为 (wèi) es «por, a favor de» y también «a causa de»: 为你高兴 «me alegro por ti». Es más formal que 给. | 为 (wèi) is "for, on behalf of" and also "because of": 为你高兴 "happy for you". It's more formal than 给.
+- 我真为你高兴！ | wǒ zhēn wèi nǐ gāoxìng! | ¡Me alegro mucho por ti! | I'm so happy for you!
+- 别为我担心。 | bié wèi wǒ dānxīn. | No te preocupes por mí. | Don't worry about me.
+- 校长为留学生开了一个晚会。 | xiàozhǎng wèi liúxuéshēng kāi le yī gè wǎnhuì. | El director organizó una fiesta para los estudiantes extranjeros. | The head held a party for the overseas students.
+= Pedir permiso | Asking for time off
+> 安安 | 李老师，我想请三天假，可以吗？ | Lǐ lǎoshī, wǒ xiǎng qǐng sān tiān jiǎ, kěyǐ ma? | Profesora Li, quisiera faltar tres días, ¿se puede? | Ms. Li, could I have three days off?
+> 李老师 | 为什么请假？下周有考试。 | wèishénme qǐngjià? xià zhōu yǒu kǎoshì. | ¿Por qué? La próxima semana hay examen. | Why? There's an exam next week.
+> 安安 | 妈妈从墨西哥来看我，为了接她，我要去上海。 | māma cóng Mòxīgē lái kàn wǒ, wèile jiē tā, wǒ yào qù Shànghǎi. | Mi mamá viene de México, y para recibirla tengo que ir a Shanghái. | Mom's coming from Mexico, and I have to go to Shanghai to meet her.
+> 李老师 | 真为你高兴！我同意，可是有一个要求。 | zhēn wèi nǐ gāoxìng! wǒ tóngyì, kěshì yǒu yī gè yāoqiú. | ¡Me alegro por ti! De acuerdo, pero con una condición. | I'm happy for you! I agree, but on one condition.
+> 安安 | 什么要求？ | shénme yāoqiú? | ¿Cuál? | What is it?
+> 李老师 | 回来以后，要去图书馆把课文复习完。 | huílái yǐhòu, yào qù túshūguǎn bǎ kèwén fùxí wán. | Al volver, repasas la lección completa en la biblioteca. | When you're back, go to the library and review the whole text.
+: Mi universidad | My university
+. 我在北京留学，我们班级有十个男生、八个女生，都是留学生。 | wǒ zài Běijīng liúxué, wǒmen bānjí yǒu shí gè nánshēng, bā gè nǚshēng, dōu shì liúxuéshēng. | Estudio en Beijing; en mi grupo hay diez hombres y ocho mujeres, todos extranjeros. | I'm studying in Beijing; my class has ten men and eight women, all from overseas.
+. 校园很大，为了不迟到，大家都骑自行车。 | xiàoyuán hěn dà, wèile bù chídào, dàjiā dōu qí zìxíngchē. | El campus es enorme, y para no llegar tarde todos andan en bici. | The campus is big, so everyone cycles so as not to be late.
+. 虽然图书馆离我住的地方很远，可是我几乎每天都去。 | suīrán túshūguǎn lí wǒ zhù de dìfang hěn yuǎn, kěshì wǒ jīhū měi tiān dōu qù. | La biblioteca me queda lejos, pero voy casi a diario. | The library is far from where I live, but I go almost every day.
+. 那里又安静又舒服，而且校长也常常坐在我旁边看书！ | nàlǐ yòu ānjìng yòu shūfu, érqiě xiàozhǎng yě chángcháng zuò zài wǒ pángbiān kàn shū! | Es tranquila y cómoda, ¡y además el rector suele sentarse a leer junto a mí! | It's quiet and comfortable, and the president often sits reading next to me!
+? ¿Cómo se mueven por el campus? | How do people get around campus? | En bicicleta / By bike | En coche / By car | En metro / By underground
+? ¿Quién se sienta a su lado en la biblioteca? | Who sits next to the writer in the library? | El rector / The president | Su mamá / Mom | Un compañero / A classmate
+
+@ 27 | 婚 | La vida en familia | Family life | Hablar de relaciones y de lo que uno está dispuesto a hacer | Talk about relationships and what people are willing to do
++ 结婚 爱人 夫妻 姐妹 关系 照顾 关心 男人 女人 老人 老 愿意 出生 生活 身边
+# 149 | 老 + apellido | Trato de confianza | Friendly names | 老 delante del apellido llama con confianza a alguien mayor: 老王. 小 hace lo mismo con alguien joven: 小王. | 老 before a surname is a friendly way to call someone older: 老王. 小 does the same for someone young: 小王.
+- 老王今天没来。 | lǎo Wáng jīntiān méi lái. | El viejo Wang no vino hoy. | Old Wang didn't come today.
+- 我们都叫他老高。 | wǒmen dōu jiào tā lǎo gāo. | Todos le decimos Lao Gao. | We all call him Lao Gao.
+- 老李，你身体怎么样？ | lǎo Lǐ, nǐ shēntǐ zěnmeyàng? | ¿Cómo andas de salud, Lao Li? | How's your health, Lao Li?
+# 152 | persona + 愿意 + verbo | Estar dispuesto | Being willing | 愿意 es querer hacerlo de buena gana. En negativo, 不愿意. | 愿意 is to be glad to do it. Negative: 不愿意.
+- 你愿意跟我结婚吗？ | nǐ yuànyì gēn wǒ jiéhūn ma? | ¿Quieres casarte conmigo? | Will you marry me?
+- 我愿意照顾他们。 | wǒ yuànyì zhàogù tāmen. | Con gusto los cuido. | I'm willing to look after them.
+- 她不愿意离开家。 | tā bù yuànyì líkāi jiā. | No quiere irse de su casa. | She isn't willing to leave home.
+# 180 | A + B | Dos nombres para lo mismo | Two names for the same thing | Dos nombres seguidos pueden señalar a la misma persona o cosa: 我的朋友小高, 他们夫妻两个. No llevan 的 ni 是. | Two nouns in a row can point at the same person or thing: 我的朋友小高, 他们夫妻两个. No 的 or 是.
+- 这是我的同学小高。 | zhè shì wǒ de tóngxué Xiǎo Gāo. | Este es mi compañero Xiao Gao. | This is my classmate Xiao Gao.
+- 他们夫妻两个都是老师。 | tāmen fūqī liǎng gè dōu shì lǎoshī. | Los dos, marido y mujer, son maestros. | Husband and wife are both teachers.
+- 我们女人更关心这件事。 | wǒmen nǚrén gèng guānxīn zhè jiàn shì. | A nosotras las mujeres nos importa más esto. | We women care more about this.
+= Buenas noticias | Good news
+> 小王 | 安安，我要结婚了！ | Ān'ān, wǒ yào jiéhūn le! | ¡Ana, me voy a casar! | Ana, I'm getting married!
+> 安安 | 真的？太好了！她是谁？ | zhēn de? tài hǎo le! tā shì shéi? | ¿De veras? ¡Qué bien! ¿Con quién? | Really? Wonderful! Who is she?
+> 小王 | 是我的同事小李，你见过她。 | shì wǒ de tóngshì Xiǎo Lǐ, nǐ jiàn guo tā. | Mi compañera Xiao Li, ya la conoces. | My colleague Xiao Li, you've met her.
+> 安安 | 你是怎样跟她说的？ | nǐ shì zěnyàng gēn tā shuō de? | ¿Cómo se lo dijiste? | How did you ask her?
+> 小王 | 我说：“我愿意每天照顾你。”她笑了，说她也愿意！ | wǒ shuō: wǒ yuànyì měi tiān zhàogù nǐ. tā xiào le, shuō tā yě yuànyì! | Le dije: «Quiero cuidarte todos los días». Se rio y dijo que ella también. | I said, "I want to look after you every day." She laughed and said she did too!
+> 安安 | 我真为你们高兴！ | wǒ zhēn wèi nǐmen gāoxìng! | ¡Me alegro mucho por ustedes! | I'm so happy for you both!
+: Sesenta años juntos | Sixty years together
+. 爷爷和奶奶结婚六十年了，夫妻关系特别好。 | yéye hé nǎinai jiéhūn liùshí nián le, fūqī guānxì tèbié hǎo. | Mis abuelos llevan sesenta años casados y se llevan muy bien. | My grandparents have been married sixty years and get on really well.
+. 爷爷出生在南方，奶奶出生在北方，他们的习惯不太一样。 | yéye chūshēng zài nánfāng, nǎinai chūshēng zài běifāng, tāmen de xíguàn bù tài yīyàng. | Él nació en el sur y ella en el norte; sus costumbres son algo distintas. | He was born in the south and she in the north; their habits are a bit different.
+. 奶奶病的时候，爷爷总是在她身边，给她做饭，给她讲故事。 | nǎinai bìng de shíhou, yéye zǒngshì zài tā shēnbiān, gěi tā zuòfàn, gěi tā jiǎng gùshi. | Cuando ella se enferma, él siempre está a su lado: le cocina y le cuenta historias. | When she's ill he's always by her side, cooking for her and telling her stories.
+. 我问他们为什么这么好，爷爷说：“生活不难：关心她，听她的！” | wǒ wèn tāmen wèishénme zhème hǎo, yéye shuō: shēnghuó bù nán: guānxīn tā, tīng tā de! | Les pregunté cuál era el secreto y mi abuelo dijo: «La vida no es difícil: quererla y hacerle caso». | I asked their secret, and Grandpa said, "Life isn't hard: care about her and do as she says!"
+? ¿Dónde nació la abuela? | Where was Grandma born? | En el norte / In the north | En el sur / In the south | En el extranjero / Abroad
+? ¿Cuál es el consejo del abuelo? | What's Grandpa's advice? | Quererla y hacerle caso / Care about her and listen to her | Viajar juntos / Travel together | Contar historias / Tell stories
+
+@ 28 | 选 | Tomar decisiones | Making decisions | Pesar opciones y decir tu opinión | Weigh up options and give your opinion
++ 决定 选 选择 机会 需要 怎么办 最好 只能 只是 重要 主要 简单 认为 一般
+& 得 | děi
+# 152 | persona + 需要 o 得 + verbo | Hace falta, hay que | Need to, have to | 需要 es «necesitar», con verbo o con cosa. 得 leído děi es «tener que», de conversación; su negación es 不用. | 需要 is "to need", with a verb or a thing. 得 read děi is "have to", in conversation; its negative is 不用.
+- 我需要想一想。 | wǒ xūyào xiǎng yī xiǎng. | Necesito pensarlo. | I need to think about it.
+- 时间不早了，我得走了。 | shíjiān bù zǎo le, wǒ děi zǒu le. | Ya es tarde, me tengo que ir. | It's getting late, I have to go.
+- 学汉语需要时间。 | xué Hànyǔ xūyào shíjiān. | Aprender chino requiere tiempo. | Learning Chinese takes time.
+# 186 | 在 + persona + 看来 | A ojos de | In someone's view | 在…看来 da la opinión de alguien: 在我看来 «a mi parecer». | 在…看来 gives someone's opinion: 在我看来 "in my view".
+- 在我看来，这是一个好机会。 | zài wǒ kànlái, zhè shì yī gè hǎo jīhuì. | A mi parecer, es una buena oportunidad. | In my view, this is a good opportunity.
+- 在他看来，工作最重要。 | zài tā kànlái, gōngzuò zuì zhòngyào. | Para él, el trabajo es lo más importante. | To him, work matters most.
+- 在妈妈看来，我还是孩子。 | zài māma kànlái, wǒ hái shì háizi. | A ojos de mi mamá, todavía soy un niño. | In Mom's eyes, I'm still a child.
+# 190 | 一般来说，… | Por lo general | Generally speaking | 一般来说 abre una regla que admite excepciones. 一般 solo es «normalmente» o «regular». | 一般来说 opens a rule that allows exceptions. 一般 alone is "usually" or "so-so".
+- 一般来说，周末人比较多。 | yībānláishuō, zhōumò rén bǐjiào duō. | Por lo general, el fin de semana hay más gente. | Generally speaking, it's busier at weekends.
+- 我一般七点起床。 | wǒ yībān qī diǎn qǐchuáng. | Normalmente me levanto a las siete. | I usually get up at seven.
+- 这家饭馆的菜一般。 | zhè jiā fànguǎn de cài yībān. | La comida de este restaurante es regular. | The food at this restaurant is so-so.
+# 228 | 是 + opinión + 的 | Lo digo convencido | Saying it with conviction | 是…的 también recalca lo que opinas: 这是很重要的. Aquí no cuenta un hecho pasado: afirma. | 是…的 also stresses your view: 这是很重要的. Here it doesn't tell a past event: it affirms.
+- 他的选择是对的。 | tā de xuǎnzé shì duì de. | Su elección es la correcta. | His choice is the right one.
+- 这个决定是很重要的。 | zhège juédìng shì hěn zhòngyào de. | Esta decisión es muy importante. | This decision is very important.
+- 我是不会忘记你的。 | wǒ shì bù huì wàngjì nǐ de. | No te voy a olvidar. | I won't forget you.
+= ¿Qué hago? | What should I do?
+> 小王 | 有一家上海的公司要我，可是小高说别去。怎么办？ | yǒu yī jiā Shànghǎi de gōngsī yào wǒ, kěshì Xiǎo Gāo shuō bié qù. zěnmebàn? | Una empresa de Shanghái me quiere, pero Xiao Gao dice que no vaya. ¿Qué hago? | A Shanghai company wants me, but Xiao Gao says don't go. What do I do?
+> 安安 | 在我看来，这是好机会。主要看你想不想去。 | zài wǒ kànlái, zhè shì hǎo jīhuì. zhǔyào kàn nǐ xiǎng bù xiǎng qù. | A mi parecer es una buena oportunidad. Lo principal es si quieres ir. | I think it's a good opportunity. The main thing is whether you want to go.
+> 小王 | 我想去，只是我刚结婚。 | wǒ xiǎng qù, zhǐshì wǒ gāng jiéhūn. | Quiero ir, solo que me acabo de casar. | I do, it's just that I've only just got married.
+> 安安 | 那最好先跟妻子说说，一起选择。 | nà zuìhǎo xiān gēn qīzi shuōshuō, yīqǐ xuǎnzé. | Entonces lo mejor es hablarlo con tu esposa y elegir juntos. | Then you'd best talk to your wife and choose together.
+> 小王 | 她认为工作重要，家更重要。 | tā rènwéi gōngzuò zhòngyào, jiā gèng zhòngyào. | Ella opina que el trabajo importa, y la familia más. | She thinks work matters, but family matters more.
+> 安安 | 很简单：你们一起去！ | hěn jiǎndān: nǐmen yīqǐ qù! | Muy sencillo: ¡váyanse los dos! | It's simple: go together!
+: Elegir carrera | Choosing a degree
+. 上大学前，我需要决定学什么，真的很难。 | shàng dàxué qián, wǒ xūyào juédìng xué shénme, zhēn de hěn nán. | Antes de la universidad tenía que decidir qué estudiar, y fue muy difícil. | Before university I had to decide what to study, and it was really hard.
+. 爸爸认为我应该做医生，一般来说，医生不用担心没有工作。 | bàba rènwéi wǒ yīnggāi zuò yīshēng, yībānláishuō, yīshēng bùyòng dānxīn méiyǒu gōngzuò. | Mi papá opinaba que medicina: por lo general, a un médico no le falta trabajo. | Dad thought I should do medicine: generally, doctors needn't worry about finding work.
+. 可是我对语言感兴趣。最后我决定学习汉语。 | kěshì wǒ duì yǔyán gǎnxìngqù. zuìhòu wǒ juédìng xuéxí Hànyǔ. | Pero a mí me interesan las lenguas, y al final decidí estudiar chino. | But I'm interested in languages, so I decided to study Chinese.
+. 现在爸爸说：“你的选择是对的，只是我听不懂你说什么！” | xiànzài bàba shuō: nǐ de xuǎnzé shì duì de, zhǐshì wǒ tīng bù dǒng nǐ shuō shénme! | Ahora mi papá dice: «Elegiste bien, ¡solo que no entiendo lo que dices!». | Now Dad says, "You chose right, it's just that I can't understand a word you say!"
+? ¿Qué quería el papá? | What did Dad want? | Que estudiara medicina / Medicine | Que estudiara chino / Chinese | Que trabajara / A job straight away
+? ¿Por qué eligió chino? | Why did they choose Chinese? | Le interesan las lenguas / They're interested in languages | Es fácil / It's easy | Se gana bien / It pays well
+
+@ 29 | 变 | Cómo cambian las cosas | How things change | Comparar el antes con el ahora | Compare then and now
++ 变 变成 变化 后来 发展 环境 影响 受 受到 一直 前年 前天 后年 最近 中
+& 馆 | guǎn
+& 种 | zhòng
+# 166 | 一直 + verbo | Todo el tiempo | All along | 一直 es sin parar o sin cambiar: 一直下雨 «no ha parado de llover». Con un lugar, «derecho»: 一直走. | 一直 means without stopping or changing: 一直下雨 "it's been raining nonstop". With a place, "straight on": 一直走.
+- 最近一直下雨。 | zuìjìn yīzhí xiàyǔ. | Últimamente no para de llover. | It's been raining nonstop lately.
+- 我一直住在这儿。 | wǒ yīzhí zhù zài zhèr. | Siempre he vivido aquí. | I've always lived here.
+- 一直走，不要往左走。 | yīzhí zǒu, bùyào wǎng zuǒ zǒu. | Siga derecho, no dé vuelta a la izquierda. | Go straight on, don't turn left.
+# 201 | 在 + cosa + 下 , 上 o 中 | Bajo, en, durante | Under, in, during | 在…下 da la condición (在他的帮助下), 在…上, el aspecto (在工作上) y 在…中, el proceso o el grupo. | 在…下 gives the condition (在他的帮助下), 在…上 the aspect (在工作上) and 在…中 the process or group.
+- 在老师的帮助下，他提高得很快。 | zài lǎoshī de bāngzhù xià, tā tígāo de hěn kuài. | Con la ayuda de la maestra mejoró muy rápido. | With the teacher's help, he improved fast.
+- 在工作上，她很认真。 | zài gōngzuò shàng, tā hěn rènzhēn. | En el trabajo es muy seria. | She's very conscientious at work.
+- 在学习中，我有很多问题。 | zài xuéxí zhōng, wǒ yǒu hěn duō wèntí. | Al estudiar me surgen muchas dudas. | I have lots of questions as I study.
+# 242 | verbo + 了 + … 就 + verbo | En cuanto acabo | As soon as I've… | 了 en la primera acción dice que hay que terminarla para que venga la otra: 下了课就去 «saliendo de clase voy». | 了 in the first action says it has to be finished for the other to follow: 下了课就去 "I'll go once class is over".
+- 我下了课就去找你。 | wǒ xià le kè jiù qù zhǎo nǐ. | Saliendo de clase te busco. | I'll come and find you once class is over.
+- 他吃了饭就出去了。 | tā chī le fàn jiù chūqù le. | Comió y se salió. | He ate and went straight out.
+- 到了家就给我打电话。 | dào le jiā jiù gěi wǒ dǎ diànhuà. | Llegando a casa me llamas. | Call me once you get home.
+= El barrio de antes | The old neighbourhood
+> 小高 | 这里的变化真大！我前年来的时候还没有地铁。 | zhèlǐ de biànhuà zhēn dà! wǒ qiánnián lái de shíhou hái méiyǒu dìtiě. | ¡Cuánto ha cambiado esto! Cuando vine hace dos años no había metro. | It's changed so much! When I came the year before last there was no underground.
+> 小王 | 对，地铁一开，这里就发展起来了。 | duì, dìtiě yī kāi, zhèlǐ jiù fāzhǎn qǐlái le. | Sí, en cuanto abrió el metro, esto empezó a crecer. | Yes, once the underground opened, it started to develop.
+> 小高 | 以前的小书店呢？ | yǐqián de xiǎo shūdiàn ne? | ¿Y la librería de antes? | What about the little bookshop?
+> 小王 | 变成咖啡馆了。后来老王也搬走了。 | biànchéng kāfēiguǎn le. hòulái lǎo Wáng yě bān zǒu le. | Ahora es un café. Después el viejo Wang también se mudó. | It's turned into a café. Later Old Wang moved away too.
+> 小高 | 环境比以前好，可是我有点儿想那个书店。 | huánjìng bǐ yǐqián hǎo, kěshì wǒ yǒudiǎnr xiǎng nàge shūdiàn. | El entorno está mejor que antes, pero extraño esa librería. | It's nicer than before, but I rather miss that bookshop.
+> 小王 | 听说后年还要有一个公园呢！ | tīngshuō hòunián hái yào yǒu yī gè gōngyuán ne! | ¡Dicen que en dos años habrá un parque! | I hear there'll be a park the year after next!
+: Mi pueblo | My home town
+. 我小时候住的地方只有一条街，街上一辆汽车也没有。 | wǒ xiǎoshíhou zhù de dìfang zhǐyǒu yī tiáo jiē, jiē shàng yī liàng qìchē yě méiyǒu. | Donde vivía de niño había una sola calle y ni un coche. | Where I lived as a child there was only one street and not a single car.
+. 后来，城市发展得很快，草地变成了大楼，小路变成了马路。 | hòulái, chéngshì fāzhǎn de hěn kuài, cǎodì biànchéng le dà lóu, xiǎo lù biànchéng le mǎlù. | Luego la ciudad creció rápido: el pasto se volvió edificios y las veredas, avenidas. | Later the city grew fast: grass became tall buildings and lanes became roads.
+. 生活方便了，可是环境受到了影响，河里的鱼越来越少。 | shēnghuó fāngbiàn le, kěshì huánjìng shòudào le yǐngxiǎng, hé lǐ de yú yuèláiyuè shǎo. | La vida es más cómoda, pero el entorno lo resintió: hay cada vez menos peces en el río. | Life is more convenient, but the environment suffered: there are fewer and fewer fish in the river.
+. 最近，大家开始在河边种树，希望小鸟都飞回来。 | zuìjìn, dàjiā kāishǐ zài hé biān zhòng shù, xīwàng xiǎo niǎo dōu fēi huílái. | Hace poco la gente empezó a plantar árboles junto al río, con la esperanza de que vuelvan los pájaros. | Recently people have started planting trees along the river, hoping the birds will come back.
+? ¿Qué pasó con los peces? | What happened to the fish? | Hay cada vez menos / There are fewer and fewer | Hay muchos más / There are many more | Se los llevaron / They were taken away
+? ¿Qué hace la gente ahora? | What are people doing now? | Plantar árboles / Planting trees | Construir calles / Building roads | Mudarse / Moving away
+
+@ 30 | 安 | Avisos y trámites | Notices and rules | Entender instrucciones y dar cifras aproximadas | Understand instructions and give rough figures
++ 服务 注意 小心 安全 名单 结束 页 市 室 以上 以下 根据 大概 最后
+& 地 | dì
+# 176 | 根据 + fuente，… | Según | According to | 根据 dice en qué te apoyas: un dato, una regla, una lista. | 根据 says what you are relying on: a fact, a rule, a list.
+- 根据名单，今天有二十个人。 | gēnjù míngdān, jīntiān yǒu èrshí gè rén. | Según la lista, hoy son veinte personas. | According to the list, there are twenty people today.
+- 根据他说的，会议三点结束。 | gēnjù tā shuō de, huìyì sān diǎn jiéshù. | Según él, la junta acaba a las tres. | According to him, the meeting ends at three.
+- 请根据课文回答问题。 | qǐng gēnjù kèwén huídá wèntí. | Conteste según el texto. | Answer the questions based on the text.
+# 169 243 | 大概 + número + medida | Más o menos | About | 大概 antes de la cifra la hace aproximada. También es «probablemente»: 他大概不来了. | 大概 before a figure makes it approximate. It's also "probably": 他大概不来了.
+- 从这儿到机场大概要一个小时。 | cóng zhèr dào jīchǎng dàgài yào yī gè xiǎoshí. | De aquí al aeropuerto es más o menos una hora. | It's about an hour from here to the airport.
+- 他大概不来了。 | tā dàgài bù lái le. | Probablemente ya no venga. | He probably isn't coming.
+- 这本书大概有两百页。 | zhè běn shū dàgài yǒu liǎngbǎi yè. | Este libro tiene unas doscientas páginas. | This book has about two hundred pages.
+# 244 | número + número + medida | Dos o tres | Two or three | Dos números seguidos son una cantidad aproximada: 两三天 «dos o tres días», 七八个 «siete u ocho». | Two numbers in a row give a rough amount: 两三天 "two or three days", 七八个 "seven or eight".
+- 再等两三分钟吧。 | zài děng liǎng sān fēnzhōng ba. | Espera dos o tres minutos más. | Wait another two or three minutes.
+- 教室里有七八个人。 | jiàoshì lǐ yǒu qī bā gè rén. | En el salón hay siete u ocho personas. | There are seven or eight people in the classroom.
+- 他看上去有四五十岁。 | tā kànshàngqù yǒu sì wǔshí suì. | Se ve de unos cuarenta o cincuenta años. | He looks forty or fifty.
+= En la ventanilla | At the counter
+> 安安 | 您好，请问体育馆几点开门？ | nín hǎo, qǐngwèn tǐyùguǎn jǐ diǎn kāi mén? | Buenas, ¿a qué hora abre el gimnasio? | Hello, what time does the sports hall open?
+> 阿姨 | 九点。大概还要等十几分钟。 | jiǔ diǎn. dàgài hái yào děng shí jǐ fēnzhōng. | A las nueve. Faltan más de diez minutos. | Nine. It'll be another ten minutes or so.
+> 安安 | 学生票多少钱？ | xuéshēng piào duōshao qián? | ¿Cuánto cuesta el boleto de estudiante? | How much is a student ticket?
+> 阿姨 | 十八岁以下十块，十八岁以上二十块。请在名单上写姓名。 | shíbā suì yǐxià shí kuài, shíbā suì yǐshàng èrshí kuài. qǐng zài míngdān shàng xiě xìngmíng. | Menores de dieciocho, diez; de dieciocho en adelante, veinte. Anote su nombre en la lista. | Under eighteen, ten; eighteen and over, twenty. Please write your name on the list.
+> 安安 | 好。里面有什么要注意的吗？ | hǎo. lǐmiàn yǒu shénme yào zhùyì de ma? | Bien. ¿Hay que tener cuidado con algo? | OK. Is there anything to watch out for?
+> 阿姨 | 注意安全，小心地上有水。最后离开的人请关灯。 | zhùyì ānquán, xiǎoxīn dì shàng yǒu shuǐ. zuìhòu líkāi de rén qǐng guān dēng. | Tenga cuidado, el piso está mojado. El último en salir apaga la luz. | Stay safe, the floor is wet. Last one out, please turn off the lights.
+: Aviso en la entrada | A notice at the entrance
+. 欢迎来到市图书馆！我们每天为大家服务十二个小时。 | huānyíng lái dào shì túshūguǎn! wǒmen měi tiān wèi dàjiā fúwù shí'èr gè xiǎoshí. | ¡Bienvenidos a la Biblioteca Municipal! Damos servicio doce horas al día. | Welcome to the City Library! We're open twelve hours a day.
+. 十二岁以下的孩子要跟大人一起进来，请注意安全。 | shí'èr suì yǐxià de háizi yào gēn dàren yīqǐ jìnlái, qǐng zhùyì ānquán. | Los menores de doce años entran con un adulto; cuiden su seguridad. | Children under twelve must come in with an adult; please take care.
+. 每人一次可以借五本书，三十天后要还回来。 | měi rén yī cì kěyǐ jiè wǔ běn shū, sānshí tiān hòu yào huán huílái. | Cada persona puede llevarse cinco libros y devolverlos a los treinta días. | Each person may borrow five books and must return them after thirty days.
+. 二楼的电脑室晚上八点结束服务，最后请别忘记关机。 | èr lóu de diànnǎo shì wǎnshang bā diǎn jiéshù fúwù, zuìhòu qǐng bié wàngjì guānjī. | La sala de cómputo del segundo piso cierra a las ocho; al final no olviden apagar el equipo. | The computer room on the second floor closes at eight; please don't forget to switch off.
+? ¿Quién necesita ir con un adulto? | Who needs an adult with them? | Los menores de doce / Children under twelve | Los estudiantes / Students | Todos / Everyone
+? ¿Cuántos libros se pueden llevar? | How many books can you borrow? | Cinco / Five | Doce / Twelve | Treinta / Thirty
+
+@ 31 | 节 | Fiestas y cultura | Festivals and culture | Contar cómo se celebra algo en tu país | Say how something is celebrated in your country
++ 文化 世界 国家 来自 节日 过节 新年 月亮 当然
+# 170 | 当然 + verbo | Por supuesto | Of course | 当然 va antes del verbo o solo, como respuesta. Con 了 suena más seguro: 当然了！ | 当然 goes before the verb, or alone as a reply. With 了 it sounds surer: 当然了！
+- 我当然愿意！ | wǒ dāngrán yuànyì! | ¡Claro que quiero! | Of course I'm willing!
+- 你问我去不去？当然去！ | nǐ wèn wǒ qù bù qù? dāngrán qù! | ¿Que si voy? ¡Claro que voy! | Am I going? Of course I am!
+- 新年当然要回家。 | xīnnián dāngrán yào huí jiā. | En Año Nuevo, claro que hay que volver a casa. | Of course you go home for New Year.
+# 167 | 又 + verbo + 了 | Otra vez | Again | 又 es «otra vez» cuando ya pasó; 再, cuando todavía no: 他又来了 y 你再来吧. | 又 is "again" for what has already happened; 再 for what hasn't: 他又来了 but 你再来吧.
+- 新年又到了！ | xīnnián yòu dào le! | ¡Llegó otra vez el Año Nuevo! | New Year is here again!
+- 他今天又迟到了。 | tā jīntiān yòu chídào le. | Hoy volvió a llegar tarde. | He was late again today.
+- 我又看了一遍。 | wǒ yòu kàn le yī biàn. | Lo volví a ver completo. | I watched it all over again.
+# 201 | 在 + grupo + 中，… 最 … | Entre todos, el más | Among them all, the most | 在…中 marca el grupo del que hablas; muy útil con 最: 在这些城市中，上海最大. | 在…中 marks the group you mean; handy with 最: 在这些城市中，上海最大.
+- 在这些节日中，我最喜欢新年。 | zài zhèxiē jiérì zhōng, wǒ zuì xǐhuan xīnnián. | De todas esas fiestas, la que más me gusta es el Año Nuevo. | Of these festivals, I like New Year best.
+- 他是我们中最高的。 | tā shì wǒmen zhōng zuì gāo de. | Es el más alto de nosotros. | He's the tallest of us.
+- 在我的朋友中，她汉语最好。 | zài wǒ de péngyou zhōng, tā Hànyǔ zuì hǎo. | De mis amigos, ella es la que mejor habla chino. | Of my friends, she has the best Chinese.
+= La luna de otoño | The autumn moon
+> 小高 | 安安，你看，今天的月亮又大又好看！ | Ān'ān, nǐ kàn, jīntiān de yuèliang yòu dà yòu hǎokàn! | Ana, mira, ¡qué grande y bonita está la luna! | Ana, look how big and lovely the moon is tonight!
+> 安安 | 真漂亮！今天是什么节日吗？ | zhēn piàoliang! jīntiān shì shénme jiérì ma? | ¡Preciosa! ¿Hoy es alguna fiesta? | Beautiful! Is it some festival today?
+> 小高 | 当然，是中秋节，家人要在一起吃饭、看月亮。 | dāngrán, shì Zhōngqiū Jié, jiārén yào zài yīqǐ chī fàn, kàn yuèliang. | Claro, es la Fiesta del Medio Otoño: la familia cena junta y mira la luna. | Of course, it's the Mid-Autumn Festival: families eat together and watch the moon.
+> 安安 | 在我们国家，新年最重要，大家也一起过节。 | zài wǒmen guójiā, xīnnián zuì zhòngyào, dàjiā yě yīqǐ guòjié. | En mi país la más importante es el Año Nuevo, y también la pasamos juntos. | In my country New Year matters most, and we celebrate together too.
+> 小高 | 文化不一样，可是都想跟家人在一起。 | wénhuà bù yīyàng, kěshì dōu xiǎng gēn jiārén zài yīqǐ. | Son culturas distintas, pero todos quieren estar con su familia. | The cultures differ, but everyone wants to be with family.
+> 安安 | 对啊，世界上的人看的是一个月亮！ | duì a, shìjiè shàng de rén kàn de shì yī gè yuèliang! | Sí, ¡todos en el mundo vemos la misma luna! | Yes, everyone in the world looks at the same moon!
+: Una fiesta del mundo entero | A party from all over the world
+. 上周学校开了一个晚会，参加的学生来自二十多个国家。 | shàng zhōu xuéxiào kāi le yī gè wǎnhuì, cānjiā de xuéshēng láizì èrshí duō gè guójiā. | La semana pasada hubo una fiesta en la escuela, con estudiantes de más de veinte países. | Last week the school held a party with students from over twenty countries.
+. 每个人都介绍了自己国家的节日和文化。 | měi gè rén dōu jièshào le zìjǐ guójiā de jiérì hé wénhuà. | Cada quien presentó las fiestas y la cultura de su país. | Everyone introduced their own country's festivals and culture.
+. 我讲了墨西哥十一月的一个节日，大家都觉得很有意思。 | wǒ jiǎng le Mòxīgē shíyī yuè de yī gè jiérì, dàjiā dōu juéde hěn yǒuyìsi. | Yo hablé de una fiesta mexicana de noviembre, el Día de Muertos, y a todos les pareció interesante. | I talked about a Mexican festival in November, the Day of the Dead, and everyone found it interesting.
+. 在这么多节目中，我最喜欢的是最后大家一起唱的歌。 | zài zhème duō jiémù zhōng, wǒ zuì xǐhuan de shì zuìhòu dàjiā yīqǐ chàng de gē. | De todo el programa, lo que más me gustó fue la canción que cantamos juntos al final. | Of all the acts, my favourite was the song we all sang together at the end.
+? ¿De qué habló quien escribe? | What did the writer talk about? | De una fiesta de México / A Mexican festival | Del Año Nuevo chino / Chinese New Year | De su escuela / Their school
+? ¿Qué le gustó más? | What did they like most? | La canción del final / The final song | La comida / The food | Los regalos / The presents
+
+@ 32 | 怕 | Miedos y valor | Fears and courage | Hablar de lo que te asusta y animar a otros | Talk about what scares you and encourage others
++ 害怕 怕 心里 面前 不行 得到 看来 难听
+& 红 | hóng
+# 157 | 有 + 谁 , 什么 o 哪儿 | Alguien, algo, algún lado | Someone, something, somewhere | Sin entonación de pregunta, 谁, 什么 y 哪儿 son «alguien», «algo» y «algún lugar»: 我想吃点儿什么. | Without a question tone, 谁, 什么 and 哪儿 mean "someone", "something" and "somewhere": 我想吃点儿什么.
+- 好像有谁在门口。 | hǎoxiàng yǒu shéi zài ménkǒu. | Parece que hay alguien en la puerta. | There seems to be someone at the door.
+- 我想吃点儿什么。 | wǒ xiǎng chī diǎnr shénme. | Se me antoja comer algo. | I'd like to eat something.
+- 我好像在哪儿见过他。 | wǒ hǎoxiàng zài nǎr jiàn guo tā. | Creo que lo he visto en algún lado. | I think I've seen him somewhere.
+# 185 | 看来，… | Por lo visto | It looks as if | 看来 saca una conclusión de lo que se ve o se sabe. No confundir con 看起来, que describe cómo se ve algo. | 看来 draws a conclusion from what you see or know. Don't mix it up with 看起来, which describes how something looks.
+- 看来他今天不来了。 | kànlái tā jīntiān bù lái le. | Por lo visto hoy ya no viene. | It looks as if he isn't coming today.
+- 都八点了，看来要迟到了。 | dōu bā diǎn le, kànlái yào chídào le. | Ya son las ocho; por lo visto vamos a llegar tarde. | It's eight already; it looks as if we'll be late.
+- 看来你对历史很感兴趣。 | kànlái nǐ duì lìshǐ hěn gǎnxìngqù. | Por lo visto te interesa mucho la historia. | You seem very interested in history.
+# 170 | 才 + 不 + verbo + 呢 | ¡Para nada! | No way! | 才…呢 lleva la contraria con fuerza: 我才不怕呢！ Y 就 dice «justamente, a propósito»: 我就不去 «pues no voy». | 才…呢 contradicts with force: 我才不怕呢！ And 就 says "I just won't": 我就不去.
+- 我才不怕呢！ | wǒ cái bù pà ne! | ¡A mí no me da nada de miedo! | I'm not scared at all!
+- 我就不告诉你！ | wǒ jiù bù gàosu nǐ! | ¡Pues no te digo! | I just won't tell you!
+- 他才不是我朋友呢。 | tā cái bù shì wǒ péngyou ne. | ¡Qué va a ser mi amigo! | He's certainly no friend of mine.
+= Antes de salir a escena | Before going on stage
+> 小高 | 安安，该你表演了！你怎么了？ | Ān'ān, gāi nǐ biǎoyǎn le! nǐ zěnme le? | ¡Ana, te toca! ¿Qué tienes? | Ana, you're on! What's wrong?
+> 安安 | 不行不行，我心里特别害怕，我唱得很难听！ | bùxíng bùxíng, wǒ xīnlǐ tèbié hàipà, wǒ chàng de hěn nántīng! | No, no puedo, tengo mucho miedo, ¡canto horrible! | No, I can't, I'm so scared, I sing horribly!
+> 小高 | 怕什么！你每天练两个小时。 | pà shénme! nǐ měi tiān liàn liǎng gè xiǎoshí. | ¡Miedo de qué! Ensayas dos horas diarias. | Scared of what! You practise two hours a day.
+> 安安 | 可是在这么多人面前，我唱不出来。 | kěshì zài zhème duō rén miànqián, wǒ chàng bù chūlái. | Pero delante de tanta gente no me sale la voz. | But I can't get a note out in front of so many people.
+> 小高 | 你看着我唱就行了。 | nǐ kàn zhe wǒ chàng jiù xíng le. | Tú canta mirándome a mí y ya. | Just look at me while you sing.
+> 安安 | 好吧，看来我只能去了。你可别笑！ | hǎo ba, kànlái wǒ zhǐnéng qù le. nǐ kě bié xiào! | Está bien, por lo visto no me queda más que ir. ¡Pero no te rías! | All right, it looks as if I have to. But don't laugh!
+: El primer discurso | The first speech
+. 我从小就害怕在别人面前说话，一说脸就变红。 | wǒ cóngxiǎo jiù hàipà zài biérén miànqián shuōhuà, yī shuō liǎn jiù biàn hóng. | De niño me daba miedo hablar en público: apenas empezaba, me ponía rojo. | Since childhood I've been afraid of speaking in front of others: I'd go red at once.
+. 上大学时，老师让我在两百个人面前介绍我的国家。 | shàng dàxué shí, lǎoshī ràng wǒ zài liǎngbǎi gè rén miànqián jièshào wǒ de guójiā. | En la universidad la maestra me pidió presentar mi país ante doscientas personas. | At university the teacher had me introduce my country in front of two hundred people.
+. 那天我心里怕极了，可是说着说着就不怕了。 | nà tiān wǒ xīnlǐ pà jíle, kěshì shuō zhe shuō zhe jiù bù pà le. | Ese día me moría de miedo, pero hablando y hablando se me quitó. | That day I was terrified, but as I talked the fear went away.
+. 我受到了大家的欢迎，从那以后，我才不怕说话呢！ | wǒ shòudào le dàjiā de huānyíng, cóng nà yǐhòu, wǒ cái bù pà shuōhuà ne! | Me recibieron muy bien, ¡y desde entonces no me da nada de miedo hablar! | I got a warm reception, and since then I'm not scared of speaking at all!
+? ¿A qué le tenía miedo? | What was the writer afraid of? | A hablar en público / Speaking in public | A los exámenes / Exams | A viajar / Travelling
+? ¿Cómo se le quitó? | How did it go away? | Hablando / By talking | Estudiando más / By studying more | Con ayuda del médico / With a doctor's help
+
+@ 33 | 冰 | Pedir a domicilio | Ordering in | Hacer un pedido, sumar y quejarte un poco | Place an order, add things up and complain a little
++ 外卖 方便面 矿泉水 冰 加 一共 刚才 半天
+& 只 | zhǐ
+# 165 | 一共 + número | En total | In total | 一共 da la suma y va antes del verbo o de la cifra. | 一共 gives the sum and goes before the verb or the figure.
+- 一共多少钱？ | yīgòng duōshao qián? | ¿Cuánto es en total? | How much is it altogether?
+- 我们一共五个人。 | wǒmen yīgòng wǔ gè rén. | Somos cinco en total. | There are five of us altogether.
+- 我一共去过三次。 | wǒ yīgòng qù guo sān cì. | He ido tres veces en total. | I've been three times in total.
+# 165 | 就 o 只 + verbo + número | Nada más | Only | 只 va antes del verbo; 就, con el mismo sentido, puede ir justo antes de la cantidad: 就我一个人. | 只 goes before the verb; 就, with the same meaning, can go right before the amount: 就我一个人.
+- 冰箱里就有一瓶水。 | bīngxiāng lǐ jiù yǒu yī píng shuǐ. | En el refri nada más hay una botella de agua. | There's only one bottle of water in the fridge.
+- 我只吃了一碗方便面。 | wǒ zhǐ chī le yī wǎn fāngbiànmiàn. | Solo comí unos fideos instantáneos. | I only had a bowl of instant noodles.
+- 家里就我一个人。 | jiā lǐ jiù wǒ yī gè rén. | En casa estoy yo solo. | I'm the only one at home.
+# 210 | adjetivo + 得很 | Y mucho | Very much so | 得很 detrás del adjetivo es más fuerte que 很 delante: 冷得很 «hace un frío tremendo». No se combinan los dos. | 得很 after the adjective is stronger than 很 before it: 冷得很 "terribly cold". Don't use both.
+- 外面冷得很。 | wàimiàn lěng de hěn. | Afuera hace un frío tremendo. | It's terribly cold outside.
+- 这家的外卖好吃得很。 | zhè jiā de wàimài hǎochī de hěn. | La comida a domicilio de aquí es riquísima. | This place's takeaway is really delicious.
+- 他最近忙得很。 | tā zuìjìn máng de hěn. | Últimamente anda ocupadísimo. | He's awfully busy lately.
+= ¿Ya llegó la comida? | Is the food here yet?
+> 小高 | 外卖怎么还没到？我等了半天了，饿得很！ | wàimài zěnme hái méi dào? wǒ děng le bàntiān le, è de hěn! | ¿Por qué no llega la comida? Llevo un buen rato, ¡tengo muchísima hambre! | Why isn't the food here? I've been waiting ages, I'm starving!
+> 安安 | 刚才司机打电话说，路上车太多。 | gāngcái sījī dǎ diànhuà shuō, lùshang chē tài duō. | Hace rato llamó el repartidor: hay mucho tráfico. | The driver called just now: there's a lot of traffic.
+> 小高 | 你一共点了几个菜？ | nǐ yīgòng diǎn le jǐ gè cài? | ¿Cuántos platos pediste en total? | How many dishes did you order altogether?
+> 安安 | 三个，还有两瓶冰啤酒、一瓶矿泉水。 | sān gè, hái yǒu liǎng píng bīng píjiǔ, yī píng kuàngquánshuǐ. | Tres, más dos cervezas frías y un agua mineral. | Three, plus two cold beers and a mineral water.
+> 小高 | 家里还有方便面，我先吃一碗。 | jiā lǐ hái yǒu fāngbiànmiàn, wǒ xiān chī yī wǎn. | En casa hay fideos instantáneos, me como unos mientras. | There are instant noodles at home, I'll have a bowl first.
+> 安安 | 别吃，到了！就等你开门呢！ | bié chī, dào le! jiù děng nǐ kāi mén ne! | ¡No, ya llegó! ¡Nada más falta que abras! | Don't, it's here! They're just waiting for you to open the door!
+: Un mes de comida a domicilio | A month of takeaway
+. 上个月我忙得很，几乎每天都叫外卖。 | shàng gè yuè wǒ máng de hěn, jīhū měi tiān dōu jiào wàimài. | El mes pasado estuve ocupadísimo y pedí comida casi a diario. | Last month I was terribly busy and ordered in almost every day.
+. 我看了一下，一共三十五次，花了一千多块！ | wǒ kàn le yīxià, yīgòng sānshíwǔ cì, huā le yīqiān duō kuài! | Saqué la cuenta: treinta y cinco veces, ¡más de mil yuanes! | I checked: thirty-five times in all, over a thousand yuan!
+. 妈妈听说以后，给我送来了很多菜和鸡蛋。 | māma tīngshuō yǐhòu, gěi wǒ sòng lái le hěn duō cài hé jīdàn. | Cuando mi mamá supo, me trajo muchas verduras y huevos. | When Mom heard, she brought me lots of vegetables and eggs.
+. 刚才我自己做了一碗面，加了两个鸡蛋，比外卖好吃！ | gāngcái wǒ zìjǐ zuò le yī wǎn miàn, jiā le liǎng gè jīdàn, bǐ wàimài hǎochī! | Hace rato me hice unos fideos con dos huevos, ¡más ricos que los de pedir! | Just now I made myself noodles with two eggs, and they beat takeaway!
+? ¿Cuántas veces pidió comida? | How many times did they order in? | Treinta y cinco / Thirty-five | Mil / A thousand | Dos / Two
+? ¿Qué comió hace rato? | What did they just eat? | Fideos hechos en casa / Homemade noodles | Fideos instantáneos / Instant noodles | Lo que trajo el repartidor / Takeaway
+
+@ 34 | 同 | Costumbres distintas | Different customs | Comparar costumbres y dar ejemplos | Compare customs and give examples
++ 不同 外地 比如 常见 常用 干 了解 好多
+& 所 | suǒ
+& 话 | huà
+# 222 | A + 跟 + B + 不同 | Ser distinto de | To differ from | 不同 es 不一样 en tono más serio, y también va delante: 不同的习惯 «costumbres distintas». | 不同 is a more formal 不一样, and it also goes in front: 不同的习惯 "different customs".
+- 南方的习惯跟北方不同。 | nánfāng de xíguàn gēn běifāng bùtóng. | Las costumbres del sur son distintas de las del norte. | Southern customs differ from northern ones.
+- 不同的人有不同的习惯。 | bùtóng de rén yǒu bùtóng de xíguàn. | Cada quien tiene sus costumbres. | Different people have different habits.
+- 这两个词的意思不同。 | zhè liǎng gè cí de yìsi bùtóng. | Estas dos palabras no significan lo mismo. | These two words have different meanings.
+# 160 | número + 所 o 头 + cosa | Escuelas y reses | Schools and cattle | 所 cuenta escuelas, hospitales y casas; 头, animales grandes: 一头牛. | 所 counts schools, hospitals and houses; 头, large animals: 一头牛.
+- 这个城市有三所大学。 | zhège chéngshì yǒu sān suǒ dàxué. | Esta ciudad tiene tres universidades. | This city has three universities.
+- 他家养了十头牛。 | tā jiā yǎng le shí tóu niú. | En su casa crían diez vacas. | His family keeps ten cows.
+- 那所医院离这儿不远。 | nà suǒ yīyuàn lí zhèr bù yuǎn. | Ese hospital no queda lejos. | That hospital isn't far from here.
+# 230 | 先 …，再 …，然后 …，最后 … | Paso a paso | Step by step | Para explicar cómo se hace algo, encadena 先, 再 o 然后, y cierra con 最后. | To explain how something is done, chain 先, 再 or 然后, and finish with 最后.
+- 先洗菜，再做饭，最后洗碗。 | xiān xǐ cài, zài zuòfàn, zuìhòu xǐ wǎn. | Primero lavas la verdura, luego cocinas y al final lavas los trastes. | First wash the vegetables, then cook, and finally do the dishes.
+- 我们先去上海，然后去北京，最后回国。 | wǒmen xiān qù Shànghǎi, ránhòu qù Běijīng, zuìhòu huí guó. | Primero vamos a Shanghái, luego a Beijing y al final regresamos. | First we go to Shanghai, then Beijing, and finally home.
+- 先干什么，然后干什么，他都写下来了。 | xiān gàn shénme, ránhòu gàn shénme, tā dōu xiě xiàlái le. | Apuntó todo: qué hacer primero y qué después. | He wrote it all down: what to do first and what to do next.
+= ¿Allá también? | Do you do that too?
+> 安安 | 小高，你是外地人，刚来北京时习惯吗？ | Xiǎo Gāo, nǐ shì wàidì rén, gāng lái Běijīng shí xíguàn ma? | Xiao Gao, no eres de aquí; ¿te acostumbraste al llegar a Beijing? | Xiao Gao, you're not from here; was it easy to settle in Beijing?
+> 小高 | 不习惯，冬天冷得很，每天要穿好多衣服。 | bù xíguàn, dōngtiān lěng de hěn, měi tiān yào chuān hǎoduō yīfu. | No, en invierno hace un frío tremendo y hay que ponerse mucha ropa. | No, winters are terribly cold, and I had to wear lots of clothes.
+> 安安 | 吃的也不同吧？ | chī de yě bùtóng ba? | La comida también es distinta, ¿no? | The food's different too, right?
+> 小高 | 对，比如，北方人常吃面，我们南方主要吃米饭。 | duì, bǐrú, běifāng rén cháng chī miàn, wǒmen nánfāng zhǔyào chī mǐfàn. | Sí: en el norte comen mucha pasta y en el sur, sobre todo arroz. | Yes: northerners often eat noodles, and in the south it's mainly rice.
+> 安安 | 在墨西哥，最常见的是鸡肉和牛肉！ | zài Mòxīgē, zuì chángjiàn de shì jīròu hé niúròu! | ¡En México lo más común es el pollo y la res! | In Mexico chicken and beef are the most common!
+> 小高 | 看来要了解一个地方，先得吃它的饭！ | kànlái yào liǎojiě yī gè dìfang, xiān děi chī tā de fàn! | ¡Por lo visto, para conocer un lugar hay que probar su comida! | It seems that to know a place you have to eat its food first!
+: Agua caliente | Hot water
+. 刚到中国时，我发现了一个不同的习惯：大家都喝热水。 | gāng dào Zhōngguó shí, wǒ fāxiàn le yī gè bùtóng de xíguàn: dàjiā dōu hē rèshuǐ. | Recién llegado a China noté una costumbre distinta: todos toman agua caliente. | When I first got to China I noticed a different custom: everyone drinks hot water.
+. 在饭馆，在办公室，在火车上，到处都有热水，夏天也一样。 | zài fànguǎn, zài bàngōngshì, zài huǒchē shàng, dàochù dōu yǒu rèshuǐ, xiàtiān yě yīyàng. | En restaurantes, oficinas y trenes hay agua caliente, hasta en verano. | In restaurants, offices and trains there's hot water everywhere, even in summer.
+. 比如我感冒了，同事就说：“多喝热水。”我累了，他们也这样说！ | bǐrú wǒ gǎnmào le, tóngshì jiù shuō: duō hē rèshuǐ. wǒ lèi le, tāmen yě zhèyàng shuō! | Si me resfrío, mis compañeros dicen: «Toma agua caliente». Si estoy cansado, ¡también! | When I have a cold, colleagues say, "Drink more hot water." When I'm tired, they say it too!
+. 现在我了解了，这句话的意思其实是“我关心你”。 | xiànzài wǒ liǎojiě le, zhè jù huà de yìsi qíshí shì wǒ guānxīn nǐ. | Ahora lo entiendo: esa frase en realidad significa «me importas». | Now I understand: what that sentence really means is "I care about you".
+? ¿Qué le llamó la atención? | What did the writer notice? | Que todos toman agua caliente / Everyone drinks hot water | Que hace mucho calor / It's very hot | Que nadie toma té / Nobody drinks tea
+? ¿Qué significa de verdad la frase? | What does the sentence really mean? | Que se preocupan por ti / That they care about you | Que estás enfermo / That you're ill | Que hace frío / That it's cold
+
+@ 35 | 记 | Hasta pronto | See you soon | Despedirte y contar lo que te llevas | Say goodbye and tell what you're taking with you
++ 记 方向 分开 马 难看 刻 直到 后天
+& 钟 | zhōng
+# 154 205 | verbo + 住 o 开 | Grabárselo, separarse | Fixing it, coming apart | 住 deja algo fijo: 记住 «no olvidar». 开 lo separa: 分开 «separarse», 离开 «irse», 打开 «abrir». | 住 fixes something: 记住 "remember for good". 开 pulls it apart: 分开 "separate", 离开 "leave", 打开 "open".
+- 我记住你的名字了。 | wǒ jì zhù nǐ de míngzi le. | Ya me aprendí tu nombre. | I'll remember your name.
+- 我们不想分开。 | wǒmen bù xiǎng fēnkāi. | No queremos separarnos. | We don't want to be apart.
+- 请把这两种纸分开放。 | qǐng bǎ zhè liǎng zhǒng zhǐ fēnkāi fàng. | Pon estos dos tipos de papel por separado. | Please keep these two kinds of paper apart.
+# 166 | 直到 + momento，才 … | No fue hasta que… | Not until… | 直到 marca el momento en que por fin pasó algo y 才 lo remata. | 直到 marks the moment something finally happened, and 才 completes it.
+- 直到昨天，我才知道他要走。 | zhídào zuótiān, wǒ cái zhīdào tā yào zǒu. | No fue hasta ayer que supe que se iba. | It wasn't until yesterday that I knew he was leaving.
+- 直到晚上十点，他才回家。 | zhídào wǎnshang shí diǎn, tā cái huí jiā. | No volvió a casa hasta las diez de la noche. | He didn't get home until ten at night.
+- 我直到今天才明白。 | wǒ zhídào jīntiān cái míngbai. | Hasta hoy lo entendí. | I didn't understand until today.
+# 160 | número + 点 + 一刻 | Y cuarto | Quarter past | 刻 es un cuarto de hora: 三点一刻 son las 3:15 y 三点三刻, las 3:45. | 刻 is a quarter of an hour: 三点一刻 is 3:15 and 三点三刻 is 3:45.
+- 现在三点一刻。 | xiànzài sān diǎn yī kè. | Son las tres y cuarto. | It's a quarter past three.
+- 火车八点三刻出发。 | huǒchē bā diǎn sān kè chūfā. | El tren sale a las 8:45. | The train leaves at a quarter to nine.
+- 我等了你一刻钟！ | wǒ děng le nǐ yī kè zhōng! | ¡Te esperé un cuarto de hora! | I waited a quarter of an hour for you!
+= En la estación | At the station
+> 安安 | 现在几点了？ | xiànzài jǐ diǎn le? | ¿Qué hora es? | What time is it?
+> 小高 | 九点一刻，还有半个小时。你的票呢？ | jiǔ diǎn yī kè, hái yǒu bàn gè xiǎoshí. nǐ de piào ne? | Las nueve y cuarto, falta media hora. ¿Y tu boleto? | A quarter past nine, there's half an hour. Where's your ticket?
+> 安安 | 在这儿。后天我就到家了。直到今天，我才发现时间过得这么快。 | zài zhèr. hòutiān wǒ jiù dào jiā le. zhídào jīntiān, wǒ cái fāxiàn shíjiān guò de zhème kuài. | Aquí. Pasado mañana ya estaré en casa. Hasta hoy me di cuenta de lo rápido que pasó el tiempo. | Here. I'll be home the day after tomorrow. I didn't realise until today how fast time has gone.
+> 小高 | 别哭，哭了难看！我们又不是不再见面了。 | bié kū, kū le nánkàn! wǒmen yòu bù shì bù zài jiànmiàn le. | ¡No llores, te ves fea! Ni que no nos volviéramos a ver. | Don't cry, it doesn't suit you! It's not as if we'll never meet again.
+> 安安 | 你要记住，明年来墨西哥，我教你骑马！ | nǐ yào jì zhù, míngnián lái Mòxīgē, wǒ jiāo nǐ qí mǎ! | Acuérdate: el próximo año vienes a México, ¡y te enseño a montar a caballo! | Remember: come to Mexico next year, and I'll teach you to ride a horse!
+> 小高 | 一定！到了给我发一封信，用汉字写！ | yīdìng! dào le gěi wǒ fā yī fēng xìn, yòng Hànzì xiě! | ¡Seguro! Cuando llegues mándame una carta, ¡en caracteres! | Definitely! Send me a letter when you arrive, in Chinese characters!
+: Una carta desde México | A letter from Mexico
+. 小高，你好！我已经到家了，妈妈做了一桌子菜。 | Xiǎo Gāo, nǐ hǎo! wǒ yǐjīng dào jiā le, māma zuò le yī zhuōzi cài. | ¡Hola, Xiao Gao! Ya llegué a casa y mi mamá llenó la mesa de comida. | Hello, Xiao Gao! I'm home, and Mom made a whole table of food.
+. 刚学汉语的时候，我觉得每个字都差不多，也不知道该往哪个方向走。 | gāng xué Hànyǔ de shíhou, wǒ juéde měi gè zì dōu chàbuduō, yě bù zhīdào gāi wǎng nǎge fāngxiàng zǒu. | Cuando empecé con el chino, todos los caracteres me parecían iguales y no sabía ni hacia dónde ir. | When I started Chinese, every character looked the same and I didn't know which way to go.
+. 现在我能用汉语写信了，虽然写得慢，可是我很高兴。 | xiànzài wǒ néng yòng Hànyǔ xiě xìn le, suīrán xiě de màn, kěshì wǒ hěn gāoxìng. | Ahora puedo escribir una carta en chino; voy lento, pero estoy feliz. | Now I can write a letter in Chinese; I'm slow, but I'm happy.
+. 路还很长，咱们一起走下去吧。你的朋友，安安。 | lù hái hěn cháng, zánmen yīqǐ zǒu xiàqù ba. nǐ de péngyou, Ān'ān. | El camino todavía es largo; sigamos juntos. Tu amiga, Ana. | There's still a long road ahead; let's keep walking it together. Your friend, Ana.
+? ¿Cómo se siente Ana? | How does Ana feel? | Feliz / Happy | Cansada del chino / Tired of Chinese | Perdida / Lost
+? ¿Qué le parecían los caracteres al principio? | How did characters look to her at first? | Todos iguales / All the same | Muy bonitos / Very pretty | Fáciles / Easy

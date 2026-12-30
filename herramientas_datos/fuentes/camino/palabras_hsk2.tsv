@@ -1,0 +1,203 @@
+# Las palabras que el HSK 2 del temario de noviembre de 2025 (en vigor desde julio de 2026) agrega a las del HSK 1, con una glosa corta.
+# La lista es la del PDF oficial (《HSK 考试大纲》, chinesetest.cn). Las glosas son propias.
+# El temario cuenta 200: aquí no se repiten las que ya tienen fila con el mismo texto (点 y 花 como verbos; 过 guò y guo).
+# «pinyin» solo se llena si la palabra no está en hsk30.csv o si aquí se enseña otra lectura.
+# Dos glosas que empiezan igual (hasta la coma o el paréntesis) nunca salen juntas como opciones de un ejercicio.
+palabra	es	en	pinyin
+商场	centro comercial	shopping centre	
+颜色	color	colour	
+红色	rojo	red	
+白色	blanco	white	
+黑色	negro	black	
+绿色	verde	green	
+裤子	pantalón	trousers	
+条	(para cosas largas)	(for long things)	
+长	largo	long	
+不错	nada mal, bastante bueno	not bad, pretty good	
+比	más que, comparado con	than, compared with	
+高	alto	tall, high	
+个子	estatura	height (of a person)	
+男孩儿	niño, muchacho	boy	
+女孩儿	niña, muchacha	girl	
+小孩儿	niño pequeño	small child	
+这么	tan, así (esto)	so, this	
+那么	tan, así (aquello)	so, that	
+最	el más	the most	
+快	rápido	fast	
+慢	lento	slow	
+从	desde	from	
+往	hacia	towards	
+走	caminar, irse	to walk, to leave	
+离	a distancia de	away from	
+路	camino, calle	road, way	
+远	lejos	far	
+近	cerca	near	
+左	izquierda	left	
+右	derecha	right	
+左边	lado izquierdo	left side	
+右边	lado derecho	right side	
+前面	enfrente, delante	in front	
+后面	detrás	behind	
+旁边	al lado	beside	
+地铁	metro	underground, subway	
+公交车	autobús	bus	
+车站	parada, estación (de camión, tren)	bus stop, station	
+站	estación, estar de pie	station, to stand	
+打车	tomar un taxi	to take a taxi	
+路上	en el camino	on the way	
+等	esperar	to wait	
+票	boleto	ticket	
+次	vez (cuántas)	time (how many)	
+一会儿	un rato	a while	
+还是	o (en preguntas), todavía	or (in questions), still	
+一起	juntos	together	
+跟	con	with	
+爱好	pasatiempo	hobby	
+运动	deporte, hacer ejercicio	sport, to exercise	
+打	jugar (con las manos), pegar	to play (with hands), to hit	
+踢	patear	to kick	
+球	pelota	ball	
+篮球	basquetbol	basketball	
+足球	futbol	football, soccer	
+跑步	correr (por ejercicio)	to go running	
+跑	correr	to run	
+为什么	por qué	why	
+因为	porque	because	
+所以	por eso	so, therefore	
+虽然	aunque	although	
+但是	pero	but	
+但	pero (breve)	but (short form)	
+累	cansado	tired	
+舒服	cómodo, a gusto	comfortable, well	
+身体	cuerpo, salud	body, health	
+头	cabeza	head	
+疼	doler	to hurt	
+药	medicina	medicine	
+药店	farmacia	chemist's, pharmacy	
+眼睛	ojos	eyes	
+手	mano	hand	
+洗	lavar	to wash	
+洗手间	baño	toilet, restroom	
+别	no (hagas)	don't	
+完	terminar	to finish	
+忘	olvidar	to forget	
+动	moverse	to move	
+教室	salón de clases	classroom	
+班	grupo, turno	class, shift	
+笔	pluma, lápiz	pen, pencil	
+本子	cuaderno	notebook	
+词	palabra	word	
+题	pregunta (de examen)	question (in a test)	
+错	equivocado	wrong	
+懂	entender	to understand	
+考	hacer un examen	to take a test	
+考试	examen	exam	
+教	enseñar	to teach	
+得	(cómo sale algo)	(how it is done)	de
+游泳	nadar	to swim	
+游	ir por el agua, recorrer	to swim, to tour	
+跳舞	bailar	to dance	
+画	dibujar	to draw	
+从小	desde niño	since childhood	
+笑	reír, sonreír	to laugh, to smile	
+介绍	presentar	to introduce	
+姓	apellido, apellidarse	surname	
+姓名	nombre completo	full name	
+位	(para personas, cortés)	(for people, polite)	
+名	(para personas en listas)	(for people in lists)	
+自己	uno mismo	oneself	
+高中	preparatoria	high school	
+开学	empezar las clases	school starts	
+过	(haberlo hecho alguna vez)	(to have done before)	guo
+旅游	viajar	to travel	
+出国	ir al extranjero	to go abroad	
+外国	país extranjero	foreign country	
+飞	volar	to fly	
+机场	aeropuerto	airport	
+酒店	hotel	hotel	
+已经	ya	already	
+楼	edificio, piso	building, floor	
+间	(para cuartos)	(for rooms)	
+门	puerta	door	
+门口	entrada	doorway	
+里面	adentro	inside	
+外面	afuera	outside	
+上面	encima, arriba	on top, above	
+下面	debajo, abajo	under, below	
+床	cama	bed	
+花	flor	flower	
+着	(seguir así)	(staying that way)	
+进	entrar	to enter	
+出	salir	to go out	
+进来	pasar (hacia aquí)	to come in	
+进去	entrar (hacia allá)	to go in	
+出来	salir (hacia aquí)	to come out	
+出去	salir (hacia allá)	to go outside	
+过来	acercarse, venir	to come over	
+过去	ir para allá, pasado	to go over, the past	
+上来	subir (hacia aquí)	to come up	
+上去	subir (hacia allá)	to go up	
+下来	bajar (hacia aquí)	to come down	
+下去	bajar (hacia allá)	to go down	
+帮	ayudar	to help	
+帮忙	echar una mano	to lend a hand	
+让	dejar, hacer que	to let, to have someone do	
+就	enseguida, justo	then, right away	
+回来	regresar (aquí)	to come back	
+回去	regresar (allá)	to go back	
+起来	levantarse	to get up	
+拿	tomar, agarrar	to take, to hold	
+书包	mochila	school bag	
+出门	salir de casa	to leave the house	
+饭馆	restaurante	restaurant	
+咖啡	café	coffee	
+红茶	té negro	black tea	
+绿茶	té verde	green tea	
+奶茶	té con leche	milk tea	
+肉	carne	meat	
+鱼	pescado, pez	fish	
+包	paquete, bolsa	packet, bag	
+不好意思	disculpa, qué pena	excuse me, sorry	
+生日	cumpleaños	birthday	
+快乐	feliz	happy	
+送	regalar, acompañar	to give as a gift, to see off	
+快要	estar a punto de	about to	
+准备	preparar	to prepare	
+过年	celebrar el Año Nuevo	to celebrate New Year	
+希望	esperar que, esperanza	to hope, hope	
+啊	(exclamación)	(exclamation)	
+晴	soleado	sunny	
+阴	nublado	cloudy	
+周	semana	week	
+每	cada	every	
+时	cuando, hora	when, time	
+有时	a veces	sometimes	yǒushí
+经常	seguido, a menudo	often	
+正	justo ahora	just now	
+走路	ir a pie	to go on foot	
+爷爷	abuelo	grandpa	
+奶奶	abuela	grandma	
+妻子	esposa	wife	
+丈夫	esposo	husband	
+可能	quizá, posible	maybe, possible	
+地	(de qué manera)	(in what way)	
+鸟	pájaro	bird	
+这样	así, de esta manera	like this	
+那样	así, de esa manera	like that	
+上网	conectarse a internet	to go online	
+网上	en internet	online	
+机票	boleto de avión	plane ticket	
+门票	boleto de entrada	admission ticket	
+万	diez mil	ten thousand	
+坏	malo, descompuesto	bad, broken	
+打开	abrir	to open	
+手表	reloj de pulsera	wristwatch	
+面	cara, fideos	face, noodles	
+小时候	de niño	in childhood	
+意思	significado	meaning	
+有意思	interesante	interesting	
+没意思	aburrido	boring	
+开始	empezar	to start	
+事情	asunto, cosa	matter, thing	
+记得	recordar	to remember	
+告诉	decir, avisar	to tell	

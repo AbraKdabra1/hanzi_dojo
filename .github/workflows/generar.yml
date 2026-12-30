@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# Generar: rehace lo que sale de herramientas_datos/ cuando cambian sus fuentes
+# (en una computadora sin Python) y lo deja en la rama "ci-generado":
+#   · contenido.db y version_contenido.dart  (construir_db.py)
+#   · NotoSansSC-*.ttf, con los caracteres de la app  (recortar_fuente.py)
+# De ahí se copian al proyecto, a assets/db/, lib/datos/ y assets/fonts/.
+# ---------------------------------------------------------------------------
+name: Generar
+
+on:
+  push:
+    branches-ignore: [ci-registros, ci-analisis, ci-ios, ci-web, ci-generado, main]
+    paths:
+      - 'herramientas_datos/fuentes/**'
+      - 'herramientas_datos/*.py'
+      - .github/workflows/generar.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write   # solo para publicar en la rama ci-generado
+
+concurrency:
+  group: generar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Base de contenido
+        run: |
+          python herramientas_datos/construir_db.py
+          python herramientas_datos/validar_db.py
+
+      - name: Tipografía
+        run: |
+          pip install -q fonttools==4.55.3 brotli==1.1.0
+          curl -sSfL -o "$RUNNER_TEMP/NotoSansSC.ttf" \
+            "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
+          python herramientas_datos/recortar_fuente.py "$RUNNER_TEMP/NotoSansSC.ttf"
+
+      - name: Publicar en ci-generado
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/generado
+          cp assets/db/contenido.db lib/datos/version_contenido.dart assets/fonts/NotoSansSC-*.ttf /tmp/generado/
+          cd /tmp/generado
+          git init -q && git checkout -q -b generado
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Generado de $GITHUB_REF_NAME @ ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" generado:refs/heads/ci-generado

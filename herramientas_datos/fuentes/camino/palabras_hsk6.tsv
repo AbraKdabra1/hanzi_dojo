@@ -1,0 +1,1782 @@
+# Las palabras que el HSK 6 del temario de noviembre de 2025 (en vigor desde julio de 2026) agrega a las de los niveles anteriores, con una glosa corta.
+# La lista es la del PDF oficial (《HSK 考试大纲》, chinesetest.cn). Las glosas son propias.
+# El temario cuenta 1800: aquí no se repiten las que ya tienen fila con el mismo texto (局, 卷, 料, 散, 吐…).
+# «pinyin» solo se llena si la palabra no está en hsk30.csv o si aquí se enseña otra lectura.
+# Dos glosas que empiezan igual (hasta la coma o el paréntesis) nunca salen juntas como opciones de un ejercicio.
+palabra	es	en	pinyin
+必修	obligatorio (curso)	compulsory (course)	
+选修	optativo (curso)	optional (course)	
+学位	título universitario	university degree	
+学员	alumno de un curso	trainee, course student	
+理科	ciencias (área de estudios)	sciences (as a field)	
+文科	humanidades	arts and humanities	
+科目	asignatura	school subject	
+专科	carrera técnica, especialidad	vocational course, specialism	zhuānkē
+中等	de nivel medio	medium, secondary	
+初等	elemental, primario	primary, elementary	
+高等	superior (nivel)	higher (level)	
+招生	admitir alumnos	to enrol new students	
+补习	tomar clases de apoyo	to take extra lessons	
+补课	recuperar una clase	to make up a missed lesson	
+入门	iniciarse, introducción	to get started, introduction	
+升学	pasar al siguiente nivel escolar	to move up to the next school	
+辅导	asesorar en los estudios	to tutor, to coach	
+辅助	auxiliar, complementario	to assist, auxiliary	
+导师	asesor de tesis, tutor	supervisor, mentor	
+就读	estudiar en (una escuela)	to attend (a school)	
+念书	estudiar, leer en voz alta	to study, to read aloud	
+名额	lugar disponible, cupo	place, quota	
+学会	aprender (hasta dominar)	to learn, to master	
+年度	año (fiscal o escolar)	year (financial or academic)	
+科	materia, sección, familia (biología)	branch of study, section	
+补	remendar, completar	to mend, to make up for	
+强化	reforzar, intensificar	to strengthen, to intensify	
+步骤	paso (de un proceso)	step (in a process)	
+技巧	técnica, truco	technique, skill	
+用功	estudioso, aplicarse	to study hard	
+用心	con dedicación	attentively, with care	
+下功夫	ponerle empeño	to put in the effort	
+好学	con ganas de aprender	eager to learn	
+难点	punto difícil	difficult point	
+弱点	punto débil	weak point	
+要点	punto clave	key point	
+巩固	consolidar	to consolidate	
+解答	resolver, responder	to answer, to solve	
+讲解	explicar (una lección)	to explain	
+朗读	leer en voz alta	to read aloud	
+音节	sílaba	syllable	
+声调	tono (del chino)	tone (in Chinese)	shēngdiào
+母语	lengua materna	mother tongue	mǔyǔ
+言语	palabras, habla	speech, words	
+课题	tema de investigación	research topic	
+抄	copiar (a mano)	to copy out	
+精通	dominar a fondo	to be expert in	
+枯燥	árido, monótono	dull, dry	
+自律	autodisciplina	self-discipline	zìlǜ
+思路	hilo del pensamiento	train of thought	
+即便	aunque, aun si	even if	
+成	convertirse en, lograr	to become, to succeed	
+编	tejer, redactar, inventar	to weave, to compile, to make up	
+编辑	editar, editor	to edit, editor	
+编写	redactar, compilar	to write, to compile	
+版	edición, plana	edition, page	
+版本	versión	version	bǎnběn
+报刊	periódicos y revistas	newspapers and magazines	
+报社	redacción de un periódico	newspaper office	
+稿件	texto para publicar	contribution, article	gǎojiàn
+稿子	borrador	draft, manuscript	
+散文	ensayo, prosa	prose, essay	
+诗歌	poesía	poetry	
+诗词	poesía clásica	classical poetry	shīcí
+著作	obra escrita	written work	
+书籍	libros (en conjunto)	books (collectively)	
+书面	por escrito	written, in writing	
+章	capítulo	chapter	
+开头	comienzo	beginning, opening	
+结尾	final (de un texto)	ending	
+描绘	pintar, retratar	to depict	
+描写	describir (en un texto)	to describe	
+叙述	narrar	to narrate	
+题材	tema (de una obra)	subject matter	
+比方	ejemplo, por ejemplo	for example, analogy	
+钢笔	pluma fuente	fountain pen	
+文具	artículos de papelería	stationery	
+剧本	guion	script, screenplay	
+情节	trama	plot	
+主角	protagonista	leading role	
+主演	protagonizar	to star in	
+扮演	representar un papel	to play the part of	
+喜剧	comedia	comedy	
+悲剧	tragedia	tragedy	
+改编	adaptar (una obra)	to adapt (a work)	
+动漫	anime	anime, animation	dòngmàn
+漫画	historieta, cómic	comic, cartoon	
+科幻	ciencia ficción	science fiction	
+字幕	subtítulos	subtitles	
+镜头	toma, lente	shot, lens	
+解说	narrar, comentar	to commentate	
+童话	cuento de hadas	fairy tale	
+王子	príncipe	prince	
+公主	princesa	princess	
+国王	rey	king	
+大臣	ministro (de un rey)	minister (of a king)	
+英雄	héroe	hero	
+剑	espada	sword	
+箭	flecha	arrow	
+士兵	soldado	soldier	
+彩虹	arcoíris	rainbow	
+嘛	partícula: es obvio	particle: it's obvious	
+演奏	tocar (un instrumento)	to perform (music)	
+乐器	instrumento musical	musical instrument	
+乐曲	pieza musical	piece of music	
+曲	melodía, canción	tune, song	
+歌唱	cantar	to sing	
+民歌	canción popular	folk song	
+节奏	ritmo	rhythm	
+动听	agradable al oído	pleasant to listen to	
+旋转	girar	to spin, to rotate	
+绘画	pintura, pintar	painting, to paint	
+书画	caligrafía y pintura	calligraphy and painting	shūhuà
+图案	dibujo, diseño	pattern, design	
+审美	sentido estético	aesthetic taste	
+艺人	artista del espectáculo	performer, entertainer	
+偶像	ídolo	idol	
+相声	diálogo cómico chino	Chinese comic dialogue	
+戏曲	ópera china	Chinese opera	
+嗓子	garganta, voz	throat, voice	
+话筒	micrófono, auricular	microphone, receiver	
+麦克风	micrófono	microphone	màikèfēng
+文艺	arte y literatura	art and literature	
+才华	talento artístico	artistic talent	
+妙	genial, ingenioso	wonderful, ingenious	
+鲜艳	de colores vivos	brightly coloured	
+崇拜	adorar, admirar	to worship, to adore	
+清	claro, transparente	clear	
+脑子	cerebro, cabeza	brain, mind	
+脑袋	cabeza (coloquial)	head (informal)	
+眉毛	ceja	eyebrow	
+胡子	barba, bigote	beard, moustache	
+脖子	cuello	neck	
+肩膀	hombro	shoulder	
+胸	pecho	chest	xiōng
+肝	hígado	liver	
+肺	pulmón	lung	
+肠	intestino	intestine	
+手臂	brazo	arm	
+舌头	lengua	tongue	
+骨头	hueso	bone	
+皮	piel, cáscara	skin, peel	
+心脏	corazón (órgano)	heart (organ)	
+血管	vaso sanguíneo	blood vessel	
+血液	sangre	blood	
+血压	presión arterial	blood pressure	
+血型	tipo de sangre	blood group	xuèxíng
+神经	nervio	nerve	
+颈椎	vértebras cervicales	neck vertebrae	jǐngzhuī
+部位	parte (del cuerpo)	part (of the body)	
+面部	rostro	face, facial area	
+口腔	cavidad bucal	mouth, oral cavity	
+特	muy, especial	very, special	
+症状	síntoma	symptom	
+发病	enfermar, brotar (un mal)	to fall ill, onset	
+发炎	inflamarse	to become inflamed	
+炎症	inflamación	inflammation	
+病毒	virus	virus	
+细菌	bacteria	bacteria	
+传染	contagiar	to infect, to pass on	
+传染病	enfermedad contagiosa	infectious disease	
+肺炎	neumonía	pneumonia	fèiyán
+感染	infectarse	to be infected	
+患	padecer	to suffer from	
+患者	paciente	patient	
+免疫	inmunidad	immunity	
+消毒	desinfectar	to disinfect	
+防治	prevenir y curar	to prevent and treat	
+恶心	tener náuseas, asqueroso	to feel sick, disgusting	
+肿	hincharse	to swell	
+痒	dar comezón	to itch	
+晕	marearse	to feel dizzy	
+近视	miopía	short-sightedness	
+视力	vista (capacidad)	eyesight	
+外科	cirugía	surgery (department)	
+内科	medicina interna	internal medicine	
+儿科	pediatría	paediatrics	
+服用	tomar (medicina)	to take (medicine)	
+保健	cuidado de la salud	health care	
+长寿	vivir muchos años	longevity, long-lived	
+寿命	duración de la vida	lifespan	
+衰老	envejecer	to age	
+疲劳	cansancio	fatigue	
+康复	recuperarse	to recover	
+养老	pasar la vejez	to live out old age	
+养老院	asilo de ancianos	old people's home	
+维生素	vitamina	vitamin	
+蛋白质	proteína	protein	
+脂肪	grasa	fat	
+肥胖	obesidad	obesity	
+肥	gordo, holgado	fat, loose	
+食欲	apetito	appetite	
+胃口	ganas de comer	appetite, liking	
+清淡	ligero, poco condimentado	light, mildly flavoured	
+适度	con moderación	moderate	
+适宜	apropiado	suitable	
+调节	regular	to regulate, to adjust	
+按摩	masaje, dar masaje	massage	
+减压	aliviar la presión	to relieve stress	
+强壮	fuerte, robusto	strong, sturdy	
+体操	gimnasia	gymnastics	
+身心	cuerpo y mente	body and mind	
+不宜	no convenir	to be unsuitable	
+酱	salsa espesa	thick sauce, paste	
+酱油	salsa de soya	soy sauce	
+醋	vinagre	vinegar	
+辣椒	chile	chilli	
+粥	atole de arroz	rice porridge	
+香肠	salchicha	sausage	
+花生	cacahuate	peanut	
+面粉	harina	flour	
+奶粉	leche en polvo	powdered milk	
+汤圆	bolitas dulces de arroz	sweet rice balls	
+粽子	tamal de arroz	rice dumpling in leaves	
+薯片	papas fritas (botana)	crisps	
+糖果	dulces	sweets	
+饮用水	agua potable	drinking water	
+盘	plato, partida (medida)	plate, game (measure word)	
+壶	tetera, jarra	pot, kettle	
+电饭锅	olla arrocera eléctrica	rice cooker	
+泡	remojar, burbuja	to soak, bubble	
+滴	gota, gotear	drop, to drip	
+淋	empapar, rociar	to drench	
+烫	quemar, muy caliente	to scald, scalding hot	
+品尝	degustar	to taste, to sample	
+可口	sabroso	tasty	
+口感	textura al paladar	texture in the mouth	
+捧	sostener con ambas manos	to hold in both hands	
+粉	polvo, rosa	powder, pink	
+用餐	comer (formal)	to dine	
+套餐	menú fijo, paquete	set meal, package	
+酒水	bebidas (de la cuenta)	drinks (on the bill)	
+家常	casero, cotidiano	home-style, everyday	jiācháng
+清洗	lavar a fondo	to wash, to rinse	
+烂	podrido, muy blando	rotten, mushy	
+变质	echarse a perder	to go off	
+气味	olor	smell	
+脆	crujiente	crisp, brittle	
+味觉	sentido del gusto	sense of taste	wèijué
+听觉	oído (sentido)	hearing	tīngjué
+视觉	vista (sentido)	vision	
+吞	tragar	to swallow	
+吐	escupir, vomitar	to spit, to vomit	
+喷	rociar, echar a chorro	to spray, to spurt	
+卡片	tarjeta	card	
+实惠	económico, que conviene	good value	
+抽奖	sorteo, rifar	prize draw	
+性价比	relación calidad-precio	value for money	
+预定	reservar, programar	to book, to schedule	
+招待	atender (a invitados)	to entertain (guests)	
+账单	cuenta, recibo	bill	
+只得	no quedar más que	to have no choice but to	
+优先	tener prioridad	to take priority	
+券	vale, cupón	voucher, ticket	
+杂	mezclado, variado	mixed, miscellaneous	
+住宅	vivienda	residence, housing	
+栋	medida de edificios	measure word for buildings	
+楼道	pasillo de un edificio	corridor, landing	
+墙壁	pared	wall	
+砖	ladrillo	brick	
+水泥	cemento	cement	
+木材	madera	timber	
+栏	barandal, columna (periódico)	railing, column	
+走廊	corredor	corridor	
+浴室	cuarto de baño	bathroom	
+热水器	calentador de agua	water heater	
+暖气	calefacción	central heating	
+插座	enchufe	socket	chāzuò
+电源	fuente de corriente	power supply	
+开关	interruptor	switch	
+自来水	agua de la llave	tap water	
+天然气	gas natural	natural gas	
+煤	carbón mineral	coal	
+家居	muebles y hogar	home furnishings	jiājū
+隔壁	de al lado	next door	
+枕头	almohada	pillow	
+管道	tubería	pipe	
+房价	precio de la vivienda	house prices	
+空地	terreno baldío	open space, vacant land	
+毫无	no tener nada de	not in the least	
+解	desatar, resolver	to untie, to solve	
+清洁	limpio, limpieza	clean, cleaning	
+清理	ordenar, despejar	to clear up	
+清扫	barrer, limpiar	to sweep clean	qīngsǎo
+灰尘	polvo (suciedad)	dust	
+洗漱	asearse	to wash and brush your teeth	xǐshù
+晾	tender (la ropa)	to hang out to dry	liàng
+棉	algodón	cotton	
+布	tela	cloth	
+羽绒服	chamarra de plumas	down jacket	
+背心	chaleco, camiseta sin mangas	vest, waistcoat	
+内衣	ropa interior	underwear	
+袖子	manga	sleeve	xiùzi
+款式	modelo, estilo	style, design	
+款	tipo, modelo (medida)	style, type (measure word)	kuǎn
+时尚	moda, a la moda	fashion, fashionable	
+戒指	anillo	ring (jewellery)	
+耳环	arete	earring	ěrhuán
+项链	collar	necklace	
+珠宝	joyas	jewellery	
+珍珠	perla	pearl	
+香水	perfume	perfume	
+化妆	maquillarse	to put on make-up	
+染	teñir	to dye	
+棕色	color café	brown	zōngsè
+柔软	suave, blando	soft	
+保暖	conservar el calor	to keep warm	
+家属	familiares	family members	
+亲属	parientes	relatives	
+姑姑	tía (hermana del papá)	aunt (father's sister)	
+舅舅	tío (hermano de la mamá)	uncle (mother's brother)	
+姨	tía (hermana de la mamá)	aunt (mother's sister)	
+侄子	sobrino (hijo del hermano)	nephew (brother's son)	zhízi
+外甥	sobrino (hijo de la hermana)	nephew (sister's son)	wàisheng
+媳妇	nuera, esposa	daughter-in-law, wife	
+娃娃	bebé, muñeca	baby, doll	
+婴儿	bebé recién nacido	infant	
+怀孕	estar embarazada	to be pregnant	
+嫁	casarse (la mujer)	to marry (a husband)	
+娶	casarse (el hombre)	to marry (a wife)	
+求婚	pedir matrimonio	to propose	
+订婚	comprometerse	to get engaged	
+婚姻	matrimonio	marriage	
+夫人	señora, esposa (formal)	Mrs, wife (formal)	
+祖先	antepasado	ancestor	
+老太太	anciana, señora mayor	old lady	
+岁数	edad (de una persona)	age (of a person)	
+一辈子	toda la vida	a lifetime	
+团圆	reunirse la familia	to be reunited	
+家园	hogar, tierra propia	home, homeland	
+户	hogar (medida)	household (measure word)	
+家家户户	todas las casas	every household	
+母	madre, hembra	mother, female	
+温和	apacible, templado	mild, gentle	
+温柔	tierno, dulce	tender, gentle	
+谦虚	modesto	modest	
+勤劳	trabajador	industrious	
+老实	honrado, sincero	honest, frank	
+小气	tacaño	stingy	
+大方	generoso, desenvuelto	generous, at ease	
+淘气	travieso	naughty	
+顽强	tenaz	tenacious	
+坚定	firme (de convicción)	firm, steadfast	
+马虎	descuidado	careless	
+踏实	formal, tranquilo	steady, at ease	
+活跃	activo, animado	active, lively	
+天真	ingenuo, inocente	innocent, naive	
+狠	cruel, con dureza	ruthless, hard	
+朴素	sencillo, sobrio	simple, plain	
+平凡	común y corriente	ordinary	
+高尚	noble (de espíritu)	noble	
+气质	porte, temperamento	manner, temperament	
+自我	uno mismo	self	
+道德	moral, ética	morality, ethics	
+可怜	pobre, dar lástima	poor, pitiful	
+冒险	arriesgarse, aventura	to take risks, adventure	
+上进	con ganas de superarse	ambitious to improve	shàngjìn
+听话	obediente	obedient	
+愤怒	furioso, ira	furious, anger	
+悲伤	triste, pena	sorrowful	
+悲观	pesimista	pessimistic	
+孤独	solitario, soledad	lonely, solitude	
+寂寞	sentirse solo	lonesome	
+恐惧	temor	fear, dread	
+焦虑	ansiedad	anxiety	
+担忧	preocuparse, inquietud	to worry	
+发愁	angustiarse	to fret	
+委屈	sentirse tratado injustamente	to feel wronged	
+灰心	desanimarse	to lose heart	
+绝望	desesperarse, desesperanza	despair	
+惊讶	asombrado	astonished	
+尴尬	incómodo, penoso	awkward, embarrassing	
+不耐烦	impaciente	impatient	
+不安	inquieto	uneasy	
+恨	odiar	to hate	
+愁	preocuparse, tristeza	to worry, gloom	
+欢乐	alegre, júbilo	joyful	
+痛快	a gusto, sin rodeos	to your heart's content, frank	
+不禁	no poder evitar	can't help (doing)	
+呆	pasmado, quedarse	dumbstruck, to stay	
+大吃一惊	llevarse un gran susto	to be taken aback	
+吓	asustar	to frighten	
+疑惑	duda, desconcierto	puzzled, doubt	
+闭	cerrar (ojos, boca)	to shut (eyes, mouth)	
+看得起	tener en buen concepto	to think highly of	
+看不起	menospreciar	to look down on	
+信赖	confiar en	to trust	
+亲密	íntimo	close, intimate	
+同伴	compañero	companion	
+倾听	escuchar con atención	to listen attentively	
+交谈	conversar	to converse	
+心灵	alma, espíritu	soul, spirit	
+心底	fondo del corazón	bottom of your heart	xīndǐ
+心愿	deseo profundo	heartfelt wish	
+心目	concepto, estima	mind's eye, regard	
+心爱	muy querido	beloved	
+心疼	dar pena, dolerle a uno	to feel sorry for, to begrudge	
+贴近	acercarse, cercano	to get close to	
+思念	echar de menos	to long for	
+怀念	recordar con cariño	to remember fondly	
+向往	anhelar (un lugar)	to yearn for	
+打交道	tener trato con	to have dealings with	
+来往	tener contacto, ir y venir	to have contact, to come and go	
+往来	trato, intercambio	dealings, exchange	
+隐私	privacidad	privacy	
+认错	reconocer un error	to admit a mistake	
+为难	poner en aprietos	to feel awkward, to make things hard for	
+打动	conmover	to move (emotionally)	
+人家	los demás, yo (coloquial)	other people, I (informal)	
+求	pedir, rogar	to beg, to request	
+吵架	pelearse (de palabra)	to have a row	
+打架	pelear a golpes	to have a fight	
+争吵	discutir, reñir	to quarrel	
+争论	debatir	to debate, to argue	
+争议	controversia	controversy	
+争夺	disputarse	to compete for	
+纠纷	conflicto, litigio	dispute	
+误解	malinterpretar	to misunderstand	
+误	equivocarse, retrasar	mistake, to miss	
+指责	reprochar	to criticise, to blame	
+嘲笑	burlarse	to mock	
+欺骗	engañar	to deceive	
+骗子	estafador	swindler	
+强迫	obligar por la fuerza	to force	
+逼	presionar, forzar	to press, to drive	
+打击	golpear, golpe (moral)	to strike, blow	
+对立	oponerse	to be opposed	
+对抗	enfrentarse	to confront	
+斗争	luchar, lucha	struggle	
+冲突	choque, conflicto	conflict, clash	
+议论	comentar, hablar de	to discuss, to talk about	
+质疑	poner en duda	to call into question	
+和谐	armonioso	harmonious	
+平等	igualdad	equal, equality	
+要么	o bien	either, or else	
+理	hacer caso, razón	to pay attention to, reason	
+求职	buscar trabajo	to look for a job	
+招收	reclutar, admitir	to recruit, to take in	
+招	contratar, llamar con la mano	to hire, to beckon	
+录用	dar el empleo	to employ, to take on	lùyòng
+岗位	puesto de trabajo	post, job	
+职位	cargo	position	
+职务	funciones de un cargo	duties, office	
+职员	empleado de oficina	office worker, clerk	
+职责	responsabilidad del cargo	duty, responsibility	
+兼职	trabajo de medio tiempo	part-time job	
+值班	estar de guardia	to be on duty	
+薪水	sueldo	salary	
+福利	prestaciones	benefits, welfare	
+白领	oficinista	white-collar worker	
+同行	colega del ramo	person in the same trade	
+从业	ejercer un oficio	to work in a trade	
+称号	título honorífico	title, honour	
+才能	capacidad, talento	ability, talent	
+特长	habilidad especial	strong point	
+多才多艺	con muchos talentos	multi-talented	duōcái-duōyì
+出力	esforzarse, contribuir	to put in effort	chūlì
+考核	evaluar (el desempeño)	to appraise	
+考验	poner a prueba	to test, trial	
+看中	fijarse en, elegir	to take a fancy to	
+未必	no necesariamente	not necessarily	
+未	todavía no	not yet	
+公告	aviso oficial	public notice	
+会计	contador, contabilidad	accountant, accounting	
+财务	finanzas (de una empresa)	finance (in a company)	
+主管	encargado, estar a cargo	person in charge	
+总裁	presidente de una empresa	company president, CEO	
+助理	asistente	assistant	
+助手	ayudante	helper	
+顾问	asesor	consultant	
+上级	superior (jefe)	superior, higher-up	
+高层	alto nivel, muchos pisos	senior level, high-rise	
+档案	archivo, expediente	file, records	
+文档	documento electrónico	document (file)	wéndàng
+附件	archivo adjunto	attachment	
+打卡	checar entrada	to clock in, to check in	dǎkǎ
+汇报	informar (a un superior)	to report (to a superior)	
+提示	indicar, aviso	to prompt, hint	
+协助	colaborar, asistir	to assist	
+协调	coordinar, armónico	to coordinate	
+分工	repartir el trabajo	to divide up the work	
+事务	asuntos, gestiones	affairs, business	
+事项	punto, asunto	item, matter	
+流程	proceso, trámite	procedure, workflow	
+延期	aplazar	to postpone	
+交际	trato social	social interaction	
+转交	entregar de parte de	to pass on	
+业	oficio, sector	trade, industry	
+店铺	tienda, local	shop	diànpù
+商标	marca registrada	trademark	
+畅销	venderse muy bien	to sell well	
+推销	promover la venta	to promote, to push sales	
+定价	fijar el precio	to set a price	
+订单	pedido (comercial)	order (commercial)	
+下单	hacer un pedido	to place an order	xiàdān
+现货	producto en existencia	goods in stock	xiànhuò
+免税	libre de impuestos	duty-free	miǎnshuì
+退税	devolver impuestos	tax refund	tuìshuì
+发票	factura	invoice, receipt	
+型号	modelo (de un producto)	model (of a product)	
+保修	garantía de reparación	repair guarantee	
+收取	cobrar	to charge, to collect	
+成交	cerrar un trato	to strike a deal	
+爆	reventar, hacer explosión	to burst	
+新款	modelo nuevo	new model	
+优异	excelente, sobresaliente	outstanding	
+诚信	honradez	integrity	
+顾	atender, ocuparse de	to attend to	
+供应	abastecer	to supply	
+供给	suministro	provision, supply	
+样	tipo, apariencia	kind, appearance	
+贵重	valioso	valuable	
+打造	crear, construir	to build, to create	
+代理	representar, agente	to act for, agent	
+厂家	fabricante	manufacturer	
+厂商	empresa fabricante	manufacturers, firm	
+制品	artículo elaborado	product, goods	
+原料	materia prima	raw material	
+原材料	materias primas y materiales	raw and semi-finished materials	
+材质	tipo de material	material, texture	cáizhì
+工序	etapa de fabricación	stage of a process	
+机械	maquinaria	machinery	
+模型	maqueta, modelo	model	
+检测	examinar, detectar	to test, to detect	
+检验	inspeccionar	to inspect	
+精致	fino, delicado	delicate, refined	
+精美	precioso, bien hecho	exquisite	
+精确	exacto	precise	
+精准	certero	accurate, spot-on	jīngzhǔn
+精心	con esmero	meticulously	
+配备	equipar	to equip	
+配套	que hace juego, completo	matching, forming a set	
+产出	producir, rendimiento	output	chǎnchū
+产地	lugar de origen	place of production	
+输出	exportar, salida (datos)	to export, output	
+输送	transportar, enviar	to convey	
+制	fabricar, sistema	to make, system	
+规范	norma, normalizar	standard, to standardise	
+线	hilo, línea	thread, line	
+料	material, ingrediente	material, ingredient	
+储蓄	ahorrar, ahorros	to save, savings	
+储存	almacenar	to store	
+贷款	préstamo, pedir un préstamo	loan	
+利息	intereses (de dinero)	interest (money)	
+汇	enviar (dinero), confluir	to remit, to converge	
+汇款	transferir dinero	to send money, remittance	
+货币	moneda, divisa	currency	
+股票	acción (de bolsa)	share, stock	
+股市	bolsa de valores	stock market	
+炒股	especular en la bolsa	to play the stock market	
+理财	manejar el dinero	to manage money	
+投资	invertir, inversión	to invest, investment	
+基金	fondo de inversión	fund	
+金融	finanzas, sector bancario	finance, banking	
+资产	activos, bienes	assets	
+资本	capital (dinero)	capital (money)	
+财产	propiedades	property	
+财富	riqueza	wealth	
+收益	ganancia, rendimiento	earnings, returns	
+亏损	pérdidas, tener pérdidas	loss, to lose money	
+破产	quebrar	to go bankrupt	
+余额	saldo	balance (remaining)	
+支出	gasto, desembolsar	expenditure	
+总计	total, sumar en total	total, to total	
+共计	sumar en conjunto	to add up to	
+免	eximir, evitar	to exempt, to avoid	
+贸易	comercio (entre países)	trade	
+收购	comprar, adquirir (empresa)	to buy up, to acquire	
+采购	hacer compras para una empresa	to purchase, procurement	
+倒闭	cerrar por quiebra	to close down	
+倍增	multiplicarse	to multiply	bèizēng
+加倍	duplicar	to double	jiābèi
+百分点	punto porcentual	percentage point	
+占比	porcentaje del total	share, percentage	zhànbǐ
+比重	proporción, peso	proportion	
+概率	probabilidad	probability	
+幅度	magnitud (de un cambio)	extent, range	
+大幅	en gran medida	by a large margin	dàfú
+减弱	debilitarse	to weaken	
+跌	caer, bajar	to fall, to drop	
+限度	límite	limit	
+限于	limitarse a	to be limited to	
+短缺	escasez	shortage	
+金额	monto	amount of money	
+金钱	dinero	money	
+代价	precio, costo (de algo)	price, cost (of something)	
+经商	dedicarse al comercio	to be in business	
+集团	grupo empresarial	corporate group	
+上市	salir a la venta, cotizar en bolsa	to go on sale, to be listed	
+分期	a plazos	by instalments	fēnqī
+持有	poseer	to hold, to possess	
+城镇	ciudades y pueblos	cities and towns	
+镇	pueblo	town	
+村庄	aldea	village	
+农田	tierra de cultivo	farmland	nóngtián
+农产品	producto agrícola	farm produce	
+种地	labrar la tierra	to farm the land	zhòngdì
+播种	sembrar	to sow	bōzhǒng
+庄稼	sembradío, cosecha	crops	
+水稻	arroz (planta)	paddy rice	
+小麦	trigo	wheat	
+肥沃	fértil	fertile	
+土壤	suelo, tierra	soil	
+泥	lodo	mud	
+丰收	cosecha abundante	good harvest	
+旱灾	sequía (desastre)	drought (disaster)	
+培育	cultivar, formar	to cultivate, to nurture	
+田	campo de cultivo	field	
+富裕	próspero	well-off	
+贫困	pobreza, pobre	poverty, poor	
+都市	gran ciudad	big city	
+劳动力	mano de obra	labour force	
+割	cortar, segar	to cut, to reap	
+挖	excavar	to dig	
+水库	presa, embalse	reservoir	
+众所周知	como todos saben	as everyone knows	
+黄	amarillo, fracasar	yellow, to fall through	
+客车	autobús de pasajeros	coach, passenger vehicle	
+货车	camión de carga	lorry	
+机动车	vehículo de motor	motor vehicle	
+摩托车	motocicleta	motorcycle	mótuōchē
+刹车	frenar, freno	to brake, brakes	
+倒车	transbordar	to change (buses, trains)	
+拐	doblar (en una esquina)	to turn (a corner)	
+拐弯	dar vuelta	to turn a corner	
+人行道	banqueta	pavement	
+路程	distancia recorrida	distance travelled	
+路况	estado del camino	road conditions	
+路面	pavimento	road surface	
+时速	velocidad por hora	speed per hour	
+畅通	fluido, sin obstáculos	flowing freely	
+拥挤	abarrotado	crowded	
+故障	falla, avería	breakdown, fault	
+轮子	rueda	wheel	
+晕车	marearse en el coche	to get carsick	
+拦	cortar el paso	to block, to stop	
+钻	taladrar, meterse	to drill, to squeeze into	
+沟	zanja	ditch	
+桥梁	puente (obra)	bridge	
+轨道	vía, órbita	track, orbit	
+街头	calle, en la calle	street, on the streets	
+不时	de vez en cuando	from time to time	
+专用	de uso exclusivo	for special use	
+旅程	itinerario, viaje	journey	
+旅途	durante el viaje	journey, on the road	
+观光	hacer turismo	to go sightseeing	
+民宿	casa de huéspedes	guest house, B&B	mínsù
+景观	paisaje, panorama	landscape	
+景象	escena, espectáculo	scene, sight	
+名胜	lugar famoso	famous sight	
+古迹	monumento histórico	historic site	
+园林	jardín paisajístico	landscaped garden	
+遗址	ruinas	ruins, site	
+遗产	patrimonio, herencia	heritage, legacy	
+出境	salir del país	to leave the country	
+入境	entrar al país	to enter the country	
+出游	ir de paseo	to go on an outing	
+游人	paseante, visitante	visitor, tripper	
+人山人海	un mar de gente	a sea of people	rénshān-rénhǎi
+托运	documentar equipaje	to check in (baggage)	tuōyùn
+海拔	altitud	altitude	
+高原	altiplano	plateau	
+草原	pradera	grassland	
+山顶	cima	hilltop, summit	
+山峰	pico de montaña	mountain peak	
+山坡	ladera	hillside	
+风光	paisaje, vista	scenery	
+坡	pendiente, cuesta	slope	
+海岸	costa	coast	
+海面	superficie del mar	surface of the sea	
+海域	aguas, zona marítima	sea area, waters	
+岛	isla	island	
+岸	orilla	shore, bank	
+船只	embarcaciones	vessels	
+艘	medida de barcos	measure word for ships	
+鲨鱼	tiburón	shark	
+捕	capturar, atrapar	to catch	
+钓鱼	pescar (con caña)	to go fishing	
+漂	flotar	to float, to drift	
+浮	salir a flote	to float up	
+淹	inundar, ahogar	to flood, to drown	
+淹没	cubrir el agua, sumergir	to submerge	yānmò
+渡	cruzar (un río)	to cross (water)	
+两岸	ambas orillas	both banks	
+沿海	litoral	coastal area	
+港口	puerto	port	
+码头	muelle	wharf, pier	
+轮船	barco de vapor	steamer	
+水面	superficie del agua	water surface	
+水流	corriente de agua	current, flow	shuǐliú
+迷人	encantador	charming	
+不料	para sorpresa de todos	unexpectedly	
+一帆风顺	viento en popa	plain sailing	
+雷	trueno	thunder	léi
+打雷	tronar	to thunder	
+闪	destellar, esquivar	to flash, to dodge	
+闪电	relámpago	lightning	
+阵雨	chubasco	shower (rain)	zhènyǔ
+洪水	inundación	flood	
+台风	tifón	typhoon	
+潮湿	húmedo	damp	
+湿度	humedad (grado)	humidity	
+干燥	seco, árido	dry	
+干旱	sequía	drought	
+晴朗	despejado y soleado	sunny and clear	
+严寒	frío extremo	bitter cold	yánhán
+寒冬	pleno invierno	depths of winter	hándōng
+炎热	caluroso	scorching	
+常温	temperatura ambiente	room temperature	
+凌晨	madrugada	small hours	
+清晨	mañana temprano	early morning	
+暖	tibio, calentito	warm	
+融化	derretirse	to melt	
+中暑	sufrir un golpe de calor	to get heatstroke	zhòngshǔ
+风力	fuerza del viento	wind force	
+风雨	viento y lluvia, penurias	wind and rain, hardships	
+透	atravesar, por completo	to penetrate, thoroughly	
+一时	por un momento	for a moment	
+灾	desgracia, desastre	calamity	
+灾害	desastre natural	natural disaster	
+灾难	catástrofe	catastrophe	
+灾区	zona de desastre	disaster area	
+救灾	auxiliar a damnificados	to provide disaster relief	
+救援	rescatar, rescate	to rescue	
+救助	socorrer	to aid	
+救命	salvar la vida, ¡auxilio!	to save a life, help!	
+求救	pedir auxilio	to call for help	
+求助	pedir ayuda	to ask for help	
+急救	primeros auxilios	first aid	
+火灾	incendio	fire (disaster)	
+伤员	herido	wounded person	
+伤亡	muertos y heridos	casualties	
+伤口	herida	wound	
+扑灭	apagar (un fuego)	to put out (a fire)	pūmiè
+消防	contra incendios	firefighting	
+突发	ocurrir de repente	to break out suddenly	
+危机	crisis	crisis	
+逃	escapar	to flee	
+逃跑	huir	to run away	
+埋	enterrar	to bury	
+捐款	donar dinero	to donate money	
+捐赠	donar (cosas)	to donate (things)	
+险	peligroso, por poco	dangerous, narrowly	
+生态	ecología	ecology	
+节能	ahorrar energía	energy-saving	
+低碳	bajo en carbono	low-carbon	
+排放	emitir, descargar	to emit, to discharge	
+污水	aguas residuales	sewage	
+噪声	ruido molesto	noise	
+二氧化碳	dióxido de carbono	carbon dioxide	
+能源	energía (recurso)	energy (resource)	
+新能源	energías nuevas	new energy sources	xīnnéngyuán
+石油	petróleo	oil, petroleum	
+燃料	combustible	fuel	
+电力	energía eléctrica	electric power	
+发电	generar electricidad	to generate electricity	
+绿化	poner áreas verdes	to plant greenery	
+消耗	consumir, gastar	to consume, to use up	
+循环	circular, ciclo	to circulate, cycle	
+再生	regenerar, reciclado	to regenerate, recycled	
+净	puro, nada más que	clean, nothing but	
+治理	sanear, administrar	to bring under control, to govern	
+气体	gas	gas	
+太阳能	energía solar	solar energy	
+尽	agotar, al máximo	to exhaust, to the utmost	
+与其	más que, en vez de	rather than	
+消除	eliminar	to eliminate	
+采集	recolectar	to gather	
+密	tupido, denso	dense	
+狮子	león	lion	
+狼	lobo	wolf	
+乌龟	tortuga	tortoise	wūguī
+蚂蚁	hormiga	ant	mǎyǐ
+蜜蜂	abeja	bee	
+老鼠	ratón, rata	mouse, rat	lǎoshǔ
+野生	silvestre	wild (plants, animals)	
+兰花	orquídea	orchid	lánhuā
+梅花	flor de ciruelo	plum blossom	
+菊花	crisantemo	chrysanthemum	
+花朵	flor (en conjunto)	blossom	huāduǒ
+株	medida de plantas	measure word for plants	
+枝	rama, medida de flores	branch, measure word for sprigs	
+繁殖	reproducirse	to breed	
+生命力	vitalidad	vitality	shēngmìnglì
+化石	fósil	fossil	
+进化	evolucionar	to evolve	
+遗传	heredar (genes)	to inherit (genetically)	
+基因	gen	gene	
+细胞	célula	cell	
+发育	desarrollarse (un cuerpo)	to grow, to develop	
+灭	apagar, extinguir	to put out, to go out	
+野	salvaje	wild	
+野外	campo abierto	open country	
+属	ser del signo de, pertenecer	to be born in the year of, to belong to	
+太空	espacio exterior	outer space	
+月球	la Luna (astro)	the Moon	
+月光	luz de luna	moonlight	yuèguāng
+天文	astronomía	astronomy	
+航空	aviación	aviation	
+南极洲	Antártida	Antarctica	Nánjízhōu
+北极	Polo Norte	North Pole	
+两极	los dos polos	the two poles	liǎngjí
+大洋洲	Oceanía	Oceania	Dàyángzhōu
+北美洲	América del Norte	North America	Běiměizhōu
+南美洲	América del Sur	South America	Nánměizhōu
+遥远	lejano, remoto	distant, remote	
+远方	tierras lejanas	faraway place	
+垂直	vertical	vertical	chuízhí
+弯曲	curvo, sinuoso	winding, bent	
+探索	explorar	to explore	
+幻想	fantasía, fantasear	fantasy, to dream of	
+能量	energía (física)	energy (physics)	
+氧气	oxígeno	oxygen	
+神奇	mágico, asombroso	magical, amazing	
+神	dios, espíritu	god, spirit	
+地形	relieve, terreno	terrain	
+地质	geología	geology	
+于	en, a, de (escrito)	in, at, from (written)	
+望	mirar a lo lejos	to gaze	
+元素	elemento	element	
+物体	objeto, cuerpo (física)	object, body (physics)	
+固体	sólido	solid	gùtǐ
+液体	líquido	liquid	
+金属	metal	metal	
+银	plata	silver	
+铜	cobre	copper	
+合成	sintetizar, componer	to synthesise, to compose	
+实质	esencia	essence	
+原理	principio (ciencia)	principle (science)	
+衡量	sopesar, valorar	to weigh up, to judge	
+测量	medir	to measure	
+密度	densidad	density	
+体积	volumen	volume	
+平方	al cuadrado	square (maths)	
+平方米	metro cuadrado	square metre	
+毫米	milímetro	millimetre	
+毫升	mililitro	millilitre	
+尺	regla, pie chino	ruler, Chinese foot	
+寸	pulgada china	Chinese inch	
+尺寸	medidas, talla	size, dimensions	
+生成	generar, formarse	to generate, to form	
+推测	conjeturar	to infer, to guess	
+因	a causa de	because of	
+除	excepto, dividir	except, to divide	
+浏览器	navegador (web)	web browser	
+链接	enlace	link	liànjiē
+点击	hacer clic	to click	diǎnjī
+粘贴	pegar (texto)	to paste	zhāntiē
+撤回	retirar, borrar (mensaje)	to withdraw, to unsend	chèhuí
+撤销	anular, deshacer	to revoke, to undo	
+扫描	escanear	to scan	
+识别	reconocer, identificar	to recognise, to identify	
+识	conocer, saber	to know	
+验证	verificar	to verify	
+查询	consultar (datos)	to look up, to enquire	
+数字化	digitalizar	to digitise	shùzìhuà
+人工智能	inteligencia artificial	artificial intelligence	
+网	red, internet	net, network	
+联网	conectarse a la red	to go online	
+存储	guardar (datos)	to store (data)	cúnchǔ
+备用	de repuesto	spare, backup	
+多媒体	multimedia	multimedia	
+摄像头	cámara web	webcam, security camera	shèxiàngtóu
+摄像	filmar	to film	
+模拟	simular	to simulate	
+论坛	foro	forum	
+还原	restaurar	to restore	
+漏洞	falla de seguridad, hueco	loophole, bug	
+以便	para que, a fin de	so that	
+下线	desconectarse	to go offline	xiàxiàn
+主播	presentador, streamer	presenter, streamer	zhǔbō
+热点	tema del momento	hot topic	
+热度	popularidad, interés	popularity, buzz	rèdù
+热门	muy solicitado	popular, in demand	
+热议	discutirse mucho	to be hotly debated	rèyì
+热线	línea directa	hotline	
+频道	canal (de TV)	channel (TV)	
+频率	frecuencia	frequency	
+频繁	frecuente	frequent	
+录像	video, grabar video	video, to video	
+录制	grabar	to record	
+新媒体	nuevos medios	new media	xīnméitǐ
+负面	negativo	negative	
+正面	positivo, frente	positive, front	
+真相	la verdad (de un hecho)	the truth, the real facts	
+证实	confirmar	to confirm	
+透露	revelar	to reveal	
+公众	el público	the public	
+流量	tráfico, datos móviles	traffic, mobile data	
+实时	en tiempo real	in real time	shíshí
+闻名	ser famoso	to be well known	
+名气	fama	fame	
+传真	fax	fax	
+播	transmitir (radio, TV)	to broadcast	
+至于	en cuanto a	as for	
+棒球	beisbol	baseball	
+台球	billar	billiards, snooker	
+滑冰	patinar sobre hielo	to ice-skate	
+滑雪	esquiar	to ski	
+滑行	deslizarse	to slide, to coast	huáxíng
+跳水	clavados	diving	
+田径	atletismo	athletics	
+射击	tiro (deporte), disparar	shooting, to shoot	
+射	disparar, irradiar	to shoot, to radiate	
+亚军	subcampeón	runner-up	
+季军	tercer lugar	third place	jìjūn
+金牌	medalla de oro	gold medal	
+银牌	medalla de plata	silver medal	
+铜牌	medalla de bronce	bronze medal	
+奖牌	medalla	medal	
+奖品	premio (objeto)	prize	
+竞赛	concurso, competencia	contest	
+赛事	evento deportivo	sporting event	sàishì
+俱乐部	club	club	
+协会	asociación	association	
+场馆	recinto deportivo	venue, arena	
+场次	número de función	session, showing	chǎngcì
+击败	vencer a	to beat, to defeat	jībài
+排名	clasificación, lugar	ranking	
+评选	elegir por votación	to choose by vote	
+围棋	go (juego)	Go (board game)	wéiqí
+象棋	ajedrez chino	Chinese chess	xiàngqí
+棋子	pieza de ajedrez	chess piece	
+彩票	lotería, boleto	lottery, lottery ticket	
+中奖	ganar un premio	to win a prize	
+夏令营	campamento de verano	summer camp	
+郊外	las afueras	outskirts	
+趣味	gusto, diversión	fun, taste	
+智力	inteligencia	intelligence	
+规矩	norma, bien portado	rule, well behaved	
+轮	turno, ronda	turn, round	
+轮流	turnarse	to take turns	
+逗	hacer reír, gracioso	to amuse, funny	
+笑容	sonrisa	smile	
+激情	pasión	passion	
+活力	energía, vigor	vigour	
+猜测	adivinar, suponer	to guess, to speculate	
+夸	elogiar	to praise	
+夸奖	alabar, elogio	to compliment	
+夸张	exagerado, exagerar	exaggerated, to exaggerate	
+一口气	de un tirón	in one go	
+算了	ya, déjalo	forget it	
+得了	ya basta, listo	that's enough	
+元宵	Fiesta de los Faroles	Lantern Festival	yuánxiāo
+吉祥	de buen augurio	auspicious	
+拜年	felicitar por el Año Nuevo	to pay a New Year call	
+拜访	visitar (con respeto)	to pay a visit	
+习俗	costumbre	custom	
+仪式	ceremonia, ritual	ceremony, ritual	
+典礼	acto solemne	formal ceremony	
+祝福	bendecir, buenos deseos	blessing, good wishes	
+祝愿	desear (algo bueno)	to wish (well)	
+民俗	costumbres populares	folk customs	
+民间	popular, del pueblo	folk, among the people	
+喜事	acontecimiento feliz, boda	happy event, wedding	
+圆满	redondo, satisfactorio	satisfactory, complete	
+灯笼	farol	lantern	
+传承	transmitir (una tradición)	to pass on (a tradition)	
+继承	heredar	to inherit	
+点燃	encender (fuego)	to light, to ignite	
+来临	aproximarse, llegar	to approach, to arrive	
+盼望	esperar con ansia	to look forward to	
+衣食住行	necesidades básicas	basic necessities	
+气氛	ambiente (de un grupo)	atmosphere, mood	
+一一	uno por uno	one by one	
+趁	aprovechar (la ocasión)	to take advantage of	
+也好	sea, también está bien	whether, that's fine too	
+技艺	oficio, destreza	craft, skill	
+朝代	dinastía	dynasty	
+皇帝	emperador	emperor	
+宫	palacio	palace	
+古典	clásico	classical	
+古人	los antiguos	the ancients	
+公元	era cristiana	AD, Common Era	
+文物	reliquia, pieza histórica	cultural relic	
+考古	arqueología	archaeology	kǎogǔ
+瓷器	porcelana	porcelain	
+文献	documento histórico	historical document	
+文明	civilización, civilizado	civilisation, civilised	
+历经	pasar por (años)	to go through (years)	
+后代	descendientes	later generations	
+后人	generaciones venideras	those who come after	
+后期	última etapa	later stage	
+前期	primera etapa	early stage	
+相传	según la leyenda	according to legend	
+传授	enseñar (un oficio)	to pass on (skills)	
+师父	maestro (de un oficio)	master (of a craft)	
+徒弟	aprendiz	apprentice	
+罕见	raro, poco visto	rare	
+国宝	tesoro nacional	national treasure	
+起源	origen, originarse	origin	
+由来	procedencia de algo	how something came about	
+虽	aunque (escrito)	although (written)	
+军队	ejército	army	
+军人	militar	serviceman, soldier	
+部队	tropa	troops	
+兵	soldado raso	soldier, private	
+将军	general (rango)	general (rank)	
+枪	arma de fuego	gun	
+武器	arma	weapon	
+战争	guerra	war	
+战斗	combatir, combate	to fight, combat	
+战胜	vencer	to overcome, to defeat	
+打仗	hacer la guerra	to fight a war	
+革命	revolución	revolution	
+解放	liberar, liberación	to liberate, liberation	
+和平	paz	peace	
+牢	cárcel, firme	prison, firm	
+抵抗	resistir	to resist	
+杀	matar	to kill	
+死亡	muerte	death	
+爆炸	explotar	to explode	
+爆发	estallar	to break out, to erupt	
+暴力	violencia	violence	
+害	dañar, causar	to harm	
+祖国	patria	homeland	
+夺	arrebatar	to snatch	
+夺取	tomar por la fuerza	to seize	
+法规	leyes y reglamentos	laws and regulations	
+法官	juez	judge	
+法定	establecido por la ley	legal, statutory	fǎdìng
+罪	delito, culpa	crime, guilt	
+犯	cometer (un error, un delito)	to commit	
+处罚	sancionar	to penalise	
+惩罚	castigar	to punish	
+严禁	prohibir terminantemente	to strictly forbid	
+严厉	severo	stern	
+严	estricto, hermético	strict, tight	
+违规	infringir las reglas	to break the rules	
+投诉	quejarse, queja	to complain, complaint	
+赔偿	indemnizar	to compensate for	
+补偿	compensar	to make up for	
+小偷儿	ladrón	thief	
+偷	robar	to steal	
+偷偷	a escondidas	secretly	
+警告	advertir, advertencia	to warn, warning	
+公安	seguridad pública, policía	public security, police	
+监督	supervisar	to supervise	
+追究	investigar responsabilidades	to look into, to hold to account	
+毒	veneno, droga	poison, drugs	
+线索	pista	clue	
+跟踪	seguir a escondidas, rastrear	to tail, to track	
+明明	si es obvio que	clearly, obviously	
+官	funcionario	official (person)	
+官方	oficial, del gobierno	official (source)	
+官员	funcionario público	government official	
+总理	primer ministro	prime minister	
+中央	centro, gobierno central	centre, central government	
+政策	política (medidas)	policy	
+投票	votar	to vote	
+民主	democracia, democrático	democracy, democratic	
+公民	ciudadano	citizen	
+民众	el pueblo, la gente	the masses	
+公正	justo	just, fair	
+公开	público, hacer público	open, to make public	
+公认	reconocido por todos	generally recognised	
+正义	justicia	justice	
+权力	poder, autoridad	power, authority	
+决策	tomar decisiones, decisión	to make policy, decision	
+人士	persona (de cierto ámbito)	person, figure	
+大使	embajador	ambassador	
+外交	diplomacia	diplomacy	
+联合国	Naciones Unidas	United Nations	
+会见	reunirse con, recibir	to meet with	
+谈判	negociar	to negotiate	
+立场	postura	position, stance	
+答复	responder (formalmente)	to reply formally	
+就算	aunque, así fuera	even if	
+公	público, macho	public, male	
+群众	las masas, la gente	the masses, the people	
+人均	por persona	per capita	
+未成年人	menor de edad	minor	
+残疾	discapacidad	disability	
+盲人	persona ciega	blind person	
+移民	emigrar, migrante	to emigrate, migrant	
+少儿	niños	children	
+青春	juventud	youth	
+青春期	adolescencia	adolescence	
+公益	bien común	public good	
+奉献	entregarse, dedicar	to devote, dedication	
+互助	ayudarse mutuamente	to help each other	
+关爱	cuidar con cariño	to care for	
+关怀	atención, preocuparse por	concern, to show concern for	
+自愿	por voluntad propia	voluntarily	
+自助	autoservicio	self-service	
+轮椅	silla de ruedas	wheelchair	
+团结	unido, unirse	united, to unite	
+团体	grupo, organización	group, organisation	
+社	sociedad, agencia	society, agency	
+补贴	subsidio	subsidy	
+不顾	sin hacer caso de	regardless of	
+众人	todos, la multitud	everybody	
+诸多	numerosos	many, numerous	
+归	volver, corresponder a	to return, to belong to	
+国歌	himno nacional	national anthem	
+国旗	bandera nacional	national flag	
+国产	de fabricación nacional	home-produced	
+国情	situación de un país	conditions of a country	
+本土	local, del propio país	local, native	
+荣誉	honor, distinción	honour	
+自豪	orgulloso (en buen sentido)	proud	
+海内外	dentro y fuera del país	at home and abroad	
+融合	fusionar	to blend, to fuse	
+融入	integrarse a	to blend into	
+多元	diverso, plural	diverse	
+特性	propiedad característica	characteristic	
+兴起	surgir, ponerse en auge	to rise, to spring up	
+涌现	brotar en gran número	to emerge in large numbers	
+新兴	emergente	emerging	
+潮流	tendencia, moda	trend	
+主流	corriente principal	mainstream	
+主导	dirigir, dominante	leading, to lead	
+时机	momento oportuno	right moment	
+机遇	oportunidad (favorable)	opportunity	
+前景	perspectivas a futuro	prospects	
+前提	condición previa	prerequisite	
+渠道	vía, canal	channel (means)	
+途径	camino, medio	way, means	
+凡是	todo el que, todo lo que	every, all	
+理念	principio, filosofía	philosophy, principle	
+理性	razón, racional	reason, rational	
+信念	convicción	conviction, belief	
+抽象	abstracto	abstract	
+本能	instinto	instinct	
+本身	en sí mismo	in itself	
+动机	motivo, motivación	motive	
+反思	reflexionar sobre lo hecho	to reflect on	
+联想	asociar ideas	to associate (ideas)	
+设想	imaginar, concebir	to envisage	
+假设	suponer, hipótesis	to suppose, hypothesis	
+试图	intentar	to attempt	
+看待	considerar, ver	to regard, to view	
+层次	nivel, capa	level, layer	
+层面	plano, aspecto	level, aspect	
+内涵	contenido profundo	deeper meaning	
+含义	significado	implication, meaning	
+定义	definición, definir	definition	
+片面	parcial, unilateral	one-sided	
+认知	cognición	cognition	
+清醒	lúcido, despejarse	clear-headed	
+无疑	sin duda	undoubtedly	
+之所以	la razón por la que	the reason why	
+个体	individuo	individual	
+间接	indirecto	indirect	
+号召	llamar a, llamamiento	to call on, appeal	
+口号	consigna, lema	slogan	
+口头	oral, de palabra	oral, spoken	
+称呼	tratamiento, llamar a alguien	form of address, to address	
+称作	llamarse, denominarse	to be called	
+方言	dialecto	dialect	
+成语	frase hecha de cuatro caracteres	four-character idiom	
+赞赏	admirar, valorar	to admire, to appreciate	
+赞同	estar de acuerdo con	to agree with	
+自言自语	hablar solo	to talk to yourself	
+谈论	hablar sobre	to talk about	
+探讨	examinar, discutir	to explore, to discuss	
+研讨	deliberar, estudiar	to deliberate	
+访谈	entrevista a fondo	interview, talk	
+实话	la verdad	the truth	
+听取	oír (opiniones)	to listen to (opinions)	
+采纳	aceptar (una propuesta)	to adopt (a suggestion)	
+嘿	oye	hey	
+哇	guau	wow	wā
+啦	partícula: ¡ya!	particle: already!	
+瞧	mirar (coloquial)	to look (informal)	
+番	medida de palabras y esfuerzos	measure word for speeches and efforts	
+不至于	no llegar a tanto	not to go so far as	
+蹲	ponerse en cuclillas	to squat	
+跪	arrodillarse	to kneel	
+踩	pisar	to step on	
+砍	cortar a hachazos	to chop	
+扭	torcer	to twist	
+抛	lanzar	to toss	
+泼	echar (un líquido)	to splash, to pour out	
+扑	abalanzarse	to pounce, to throw yourself	
+拾	recoger del suelo	to pick up	
+掏	sacar (del bolsillo)	to take out (of a pocket)	
+捉	atrapar	to catch	
+招手	hacer señas con la mano	to wave, to beckon	
+搭	armar, tomar (transporte)	to put up, to take (transport)	
+披	echarse sobre los hombros	to drape over the shoulders	
+竖	vertical, poner de pie	vertical, to stand upright	
+铺	tender, extender	to spread, to lay	
+扣	abrochar, descontar	to fasten, to deduct	
+夹	sujetar, tomar con palillos	to grip, to pick up with chopsticks	
+使劲	hacer fuerza	to exert yourself	
+奔跑	correr a toda velocidad	to run, to race	
+迈	dar un paso	to stride	
+仰	mirar hacia arriba	to face upwards	
+歇	descansar un rato	to take a rest	
+睁	abrir (los ojos)	to open (your eyes)	
+赶忙	apresurarse a	hurriedly	
+立	ponerse de pie, establecer	to stand, to set up	
+尖	puntiagudo, agudo	pointed, sharp	
+横	horizontal	horizontal	
+歪	chueco	crooked	
+均匀	parejo, uniforme	even, uniform	
+对称	simétrico	symmetrical	
+圈	círculo, vuelta	circle, lap	
+环	aro, anillo	ring, hoop	
+粒	grano (medida)	grain (measure word)	
+串	brocheta, ensarta (medida)	string, skewer (measure word)	
+卷	rollo, enrollar	roll, to roll up	
+折	doblar, romper	to fold, to snap	
+塔	torre, pagoda	tower, pagoda	
+端	extremo, llevar parejo	end, to carry level	
+侧	lado, costado	side	
+顶	techo, parte más alta	top, roof	
+棍	palo	stick	
+针	aguja	needle	
+罐	lata, tarro	tin, jar	
+井	pozo	well (water)	
+塞	meter, tapar	to stuff, to plug	
+缺陷	defecto	defect	
+痕迹	huella, marca	trace, mark	
+影子	sombra	shadow	
+模样	aspecto	appearance, look	
+脚印	huella del pie	footprint	
+上旬	primeros diez días del mes	first ten days of the month	
+中旬	mediados de mes	middle ten days of the month	
+下旬	finales de mes	last ten days of the month	
+日前	hace unos días	a few days ago	
+日后	más adelante	in the future	
+日夜	día y noche	day and night	
+日益	cada día más	increasingly	
+以往	antes, en el pasado	in the past	
+往后	de aquí en adelante	from now on	
+往年	años anteriores	in previous years	
+历年	a lo largo de los años	over the years	lìnián
+年终	fin de año	end of the year	
+此刻	en este momento	at this moment	
+当代	contemporáneo	contemporary	
+当今	hoy en día	nowadays	
+当初	en aquel entonces	at the time, originally	
+起初	al principio	at first	
+近来	últimamente	recently	
+先前	anteriormente	previously	
+原先	en un inicio	formerly	
+瞬间	instante	instant	
+时光	tiempo, época	time, days	
+岁月	los años	the years	
+期限	plazo	deadline, time limit	
+钟头	hora (coloquial)	hour (informal)	
+策划	planear, idear	to plan, to mastermind	
+策略	estrategia	strategy, tactics	
+规划	plan, planificar	plan, to plan	
+筹备	preparar (un evento)	to make arrangements for	
+进度	ritmo de avance	rate of progress	
+进展	progreso, avanzar	headway, to progress	
+初步	preliminar	preliminary	
+可行	viable	feasible	
+案例	caso (de estudio)	case (study)	ànlì
+定位	ubicar, posicionamiento	to position, location	
+核心	núcleo	core	
+评估	evaluar	to assess	
+反馈	comentarios, retroalimentación	feedback	
+优化	optimizar	to optimise	
+周期	periodo, ciclo	cycle, period	
+拖	arrastrar, retrasar	to drag, to put off	
+拖延	demorar	to delay	
+耽误	hacer perder tiempo, retrasar	to hold up	
+承诺	prometer, compromiso	to promise, commitment	
+委托	encargar (a alguien)	to entrust	
+指定	designar	to designate	
+推行	implantar	to carry out, to introduce	
+重心	centro de gravedad, lo esencial	centre of gravity, focus	
+定制	hacer a la medida	to custom-make	dìngzhì
+创办	fundar (una empresa)	to set up	
+创建	crear (una organización)	to create, to establish	
+创立	fundar	to found	
+创意	idea original	creative idea	
+开创	iniciar (una época)	to pioneer	
+开启	abrir, poner en marcha	to open, to start up	
+开设	abrir (un curso, una tienda)	to open, to offer	
+专利	patente	patent	
+高新技术	alta tecnología	high technology	
+高端	de gama alta	high-end	gāoduān
+新颖	novedoso	novel	
+崭新	flamante	brand new	
+超越	superar, ir más allá	to surpass	
+突破	romper (una barrera), avance	to break through	
+率先	ser el primero en	to take the lead	
+飞速	a toda velocidad	at full speed	
+显著	notable	marked, notable	
+成效	efecto, resultado	effect, result	
+天才	genio	genius	
+大师	gran maestro	great master	
+杰出	eminente	outstanding, distinguished	
+激发	despertar (el interés)	to arouse	
+潜力	potencial	potential	
+落地	hacerse realidad, aterrizar	to be put into practice, to land	
+取代	reemplazar	to replace	
+主办	organizar (un evento)	to host	
+承办	encargarse de realizar	to undertake, to run	
+博览会	exposición, feria	expo	
+参展	participar en una exposición	to exhibit	
+入选	ser seleccionado	to be selected	
+收藏	coleccionar	to collect	
+布置	decorar, disponer	to arrange, to decorate	
+摆放	colocar	to set out	
+场地	local, espacio	venue, site	
+场面	escena	scene	
+氛围	ambiente, atmósfera	ambience	
+宴会	banquete	banquet	
+好客	hospitalario	hospitable	
+陪同	acompañar	to accompany	
+观赏	contemplar	to view and enjoy	
+上台	subir al escenario	to go on stage	
+排练	ensayar	to rehearse	
+场合	ocasión, situación	occasion	
+场景	escenario, escena	scene, setting	
+摆	poner, acomodar	to put, to arrange	
+出场	salir a escena, a la cancha	to come on (stage, field)	
+模特儿	modelo (persona)	model (person)	
+宏大	grandioso	grand	
+全程	todo el recorrido	whole way	
+周到	atento, sin descuidar nada	thoughtful, thorough	
+艰难	arduo	arduous	
+艰辛	penalidades	hardship	
+挫折	tropiezo, revés	setback	
+困扰	agobiar, inquietar	to trouble, to bother	
+障碍	obstáculo	obstacle	
+阻碍	obstaculizar	to hinder	
+阻挡	cerrar el paso	to stop, to stand in the way	
+妨碍	estorbar	to get in the way of	
+干扰	interferir	to interfere	
+遭到	ser objeto de (algo malo)	to meet with (something bad)	
+遭受	sufrir (un daño)	to suffer (harm)	
+遭遇	toparse con, mala experiencia	to encounter, misfortune	
+陷入	caer en (un problema)	to sink into	
+摆脱	librarse de	to shake off	
+忍受	aguantar	to endure	
+沉重	muy pesado, abrumador	heavy, weighty	
+恶劣	pésimo, muy malo	awful, vile	
+被动	pasivo	passive	
+被迫	verse obligado a	to be forced to	
+脆弱	frágil	fragile	
+薄弱	endeble, flojo	weak	
+落后	atrasado, quedarse atrás	backward, to fall behind	
+支撑	sostener, apoyar	to support, to hold up	
+撑	apuntalar, aguantar	to prop up, to keep going	
+总算	por fin	at long last	
+榜样	ejemplo a seguir	role model	
+激励	motivar	to motivate	
+鼓舞	animar, inspirar	to inspire	
+动力	impulso, motivación	drive, motive power	
+期望	esperar, expectativa	expectation, to hope	
+渴望	desear con fuerza	to long for	
+欲望	deseo, ansia	desire	
+佩服	tener admiración por	to admire	
+素质	cualidades de una persona	quality (of a person)	
+带领	guiar	to lead	
+率领	encabezar, ir al mando	to head, to command	
+跟随	ir detrás de	to follow	
+塑造	moldear, dar forma	to mould, to portray	
+树立	establecer (un ejemplo)	to set (an example)	
+教训	lección, dar una lección	lesson, to teach a lesson	
+肯	estar dispuesto a	to be willing to	
+勇于	atreverse a	to have the courage to	
+乐于	hacer con gusto	to be happy to	lèyú
+充实	pleno, enriquecer	full, rich	
+感激	agradecer, gratitud	to feel grateful	
+回报	corresponder, recompensa	to repay, return	
+看重	dar importancia a	to value	
+看好	ver con optimismo	to be optimistic about	
+牵	llevar de la mano	to lead by the hand	
+穿过	atravesar	to pass through	
+转身	darse la vuelta	to turn round	
+后退	retroceder	to step back	
+躲避	esquivar, esconderse de	to dodge, to hide from	
+避	evitar	to avoid	
+闯	irrumpir, abrirse paso	to rush, to barge	
+攻击	atacar	to attack	
+碰撞	chocar	to collide	
+吊	colgar	to hang	
+扎	pinchar, clavar	to prick	
+刺	espina, picar	thorn, to sting	
+撒	esparcir, regar	to scatter, to sprinkle	sǎ
+叉	tenedor, cruz	fork, cross	
+飘	flotar en el aire	to float in the air	
+露	dejar ver, rocío	to show, dew	lù
+冒	echar (humo, sudor)	to give off, to emit	
+跟前	justo enfrente de	right in front of	
+角落	rincón	corner (nook)	
+手势	gesto con la mano	hand gesture	
+回头	voltear, volver la cabeza	to turn your head, to look back	
+眼看	a punto de, ver cómo	about to, to watch helplessly	
+松	flojo, soltar	loose, to loosen	
+有劲	tener fuerza	strong, energetic	yǒujìn
+片刻	un momento	a moment	piànkè
+怀	llevar en brazos, pecho	arms, bosom	huái
+结实	resistente, fornido	sturdy	
+坚固	sólido, firme	solid	
+坚硬	duro (material)	hard	
+弹性	elasticidad, flexible	elasticity, flexible	
+胶带	cinta adhesiva	sticky tape	
+胶水	pegamento	glue	
+粘	pegar, pegajoso	to stick, sticky	
+损坏	dañar, descomponer	to damage	
+损伤	lesión, daño	injury, harm	
+修复	reparar, restaurar	to repair, to restore	
+性能	rendimiento (de un aparato)	performance (of a machine)	
+构造	estructura	structure	
+造型	forma, diseño	shape, modelling	
+美观	bonito a la vista	pleasing to the eye	
+外表	apariencia externa	outward appearance	
+昂贵	costoso	costly	
+金子	oro	gold	
+纯	puro	pure	
+天然	natural	natural (not man-made)	
+火柴	cerillo	match (for lighting)	
+多余	de sobra, innecesario	surplus, unnecessary	
+用处	utilidad	use	
+便捷	práctico y rápido	quick and convenient	
+快捷	rápido, ágil	fast	
+透明	transparente	transparent	
+通信	comunicaciones, tener correspondencia	communications, to correspond	
+通讯	comunicación (medios)	communication	
+通话	hablar por teléfono	to talk on the phone	
+通用	de uso general	in general use	
+通道	pasillo, paso	passage	
+传输	transmitir (datos)	to transmit	
+传达	comunicar (un mensaje)	to convey	
+远程	a distancia	remote, long-distance	
+窗口	ventanilla, ventana (pantalla)	window, counter	
+符号	símbolo	symbol	
+图像	imagen	image	
+图表	gráfica	chart	
+放大	ampliar	to enlarge	
+压缩	comprimir	to compress	
+提取	extraer, retirar	to extract, to withdraw	tíqǔ
+清晰	nítido	clear, distinct	
+转换	convertir, cambiar	to convert, to switch	
+监测	monitorear	to monitor	
+仪器	instrumento de medición	instrument (scientific)	
+高峰	cumbre, hora pico	peak	
+容量	capacidad (de un recipiente)	capacity	
+密集	concentrado, denso	concentrated, dense	
+定时	a hora fija	at a set time	
+覆盖	cubrir, cobertura	to cover	
+隐藏	ocultar	to hide	
+对接	acoplar, enlazar	to dock, to link up	duìjiē
+纪律	disciplina	discipline	
+秩序	orden (público)	order	
+约束	restringir, sujetar	to restrain	
+服从	obedecer	to obey	
+服	convencerse, prenda	to be convinced, clothes	
+命令	orden, ordenar	order, to order	
+指挥	dirigir, comandar	to direct, to conduct	
+指示	instrucciones, indicar	instructions, to instruct	
+履行	cumplir (un deber)	to fulfil	
+许可	permiso, permitir	permission, to permit	
+不许	no permitir	not to allow	
+不得	no se permite	must not	bùdé
+有序	en orden	orderly	
+一律	todos por igual	without exception	
+例外	excepción	exception	
+限	limitar	to limit	
+出示	mostrar (un documento)	to produce, to show	
+出入	entrar y salir, diferencia	to come and go, discrepancy	
+出于	por, a raíz de	out of (a motive)	
+维护	mantener, defender	to maintain, to uphold	
+保障	garantizar	to guarantee	
+正规	formal, reglamentario	regular, proper	
+认定	dar por cierto, reconocer	to maintain, to determine	
+以免	para que no, no sea que	so as not to	
+除非	a menos que, solo si	unless, only if	
+工地	obra (en construcción)	building site	
+建筑物	construcción, edificio	building, structure	
+拆除	demoler	to demolish	
+改造	transformar, remodelar	to transform, to redevelop	
+重建	reconstruir	to rebuild	
+基地	base (lugar)	base (place)	
+周边	alrededores	surrounding area	
+州	estado, prefectura	state, prefecture	zhōu
+一带	zona, por ahí	area around	
+地域	región, territorio	region	
+广阔	extenso, amplio	vast, wide	
+大地	la tierra	the land, the earth	
+通风	ventilar, ventilado	to ventilate, airy	
+明亮	luminoso	bright, well lit	
+照明	iluminación	lighting	
+仓库	bodega	warehouse	
+装备	equipo, equipar	equipment	
+百货	artículos de tienda departamental	department-store goods	
+运营	operar (un servicio)	to operate, to run	
+运行	funcionar, circular	to be in operation	
+扩展	extenderse	to expand	
+延伸	prolongarse	to extend, to stretch	
+相连	estar unido	to be joined	
+方位	orientación, posición	position, bearings	fāngwèi
+封闭	cerrado, clausurar	closed, to seal off	
+差异	diferencia	difference	
+区分	distinguir	to distinguish	
+划分	dividir (en partes)	to divide up	
+同类	del mismo tipo	of the same kind	
+类别	categoría	category	
+等级	grado, categoría	grade, rank	
+分级	clasificar por grados	to grade	fēnjí
+相差	diferir, llevarse	to differ by	
+相等	ser igual	to be equal	
+相应	correspondiente	corresponding	
+对应	corresponder a	to correspond to	
+长短	longitud, largo	length	
+数目	cantidad, número	number, amount	
+次数	número de veces	number of times	
+率	tasa	rate	
+前者	el primero (de dos)	the former	
+后者	el segundo (de dos)	the latter	
+较为	relativamente	relatively	jiàowéi
+一模一样	idéntico	exactly alike	
+一流	de primera	first-class	
+内外	dentro y fuera	inside and outside	
+微小	diminuto	tiny	wēixiǎo
+剩余	sobrante, restante	remaining, surplus	
+显	verse, notarse	to look, to show	
+成千上万	miles y miles	tens of thousands	
+外来	venido de fuera	from outside, foreign	
+外界	el mundo exterior	the outside world	
+引入	introducir (algo de fuera)	to introduce, to bring in	
+借鉴	inspirarse en, aprender de	to draw on	
+吸取	asimilar, sacar (una lección)	to absorb, to draw (a lesson)	
+认可	dar el visto bueno	to approve	
+认同	identificarse con	to identify with	
+好感	simpatía	good impression, liking	
+面子	prestigio, imagen	face (reputation)	
+地道	auténtico	authentic	dìdao
+科普	divulgación científica	popular science	
+学问	saber, erudición	learning, scholarship	
+延续	continuar	to continue	
+现存	que aún existe	surviving, existing	xiàncún
+浓厚	denso, intenso	dense, strong	
+鲜明	bien definido, vivo	distinct, vivid	
+特定	determinado, específico	specific	
+局限	limitarse, limitación	to confine, limitation	
+模仿	imitar	to imitate	
+搜集	reunir, recopilar	to gather, to collect	
+典型	típico	typical	
+赋予	conferir, otorgar	to endow with	
+诞生	nacer (algo nuevo)	to be born	
+命名	poner nombre a	to name	
+鉴定	dictaminar, evaluar	to appraise, to identify	
+评论	reseñar, comentario	to review, comment	
+纠正	corregir	to correct	
+修订	revisar (un texto)	to revise	
+简介	resumen, presentación	brief introduction	
+简化	simplificar	to simplify	
+解读	interpretar, descifrar	to interpret	
+目录	índice, catálogo	table of contents, catalogue	
+上述	lo antes mencionado	above-mentioned	
+涉及	involucrar, tocar (un tema)	to involve, to touch on	
+专题	tema especial	special topic	
+主张	sostener, propuesta	to advocate, view	
+征求	solicitar (opiniones)	to seek (opinions)	
+恰当	adecuado	appropriate	
+切实	práctico, efectivo	practical, in earnest	
+细致	minucioso	meticulous	
+巧妙	ingenioso	clever, ingenious	
+忽略	pasar por alto	to overlook	
+焦点	foco, punto central	focus	
+印	imprimir, sello	to print, seal	
+发行	publicar, emitir	to publish, to issue	
+启发	inspirar, inspiración	to inspire, inspiration	
+启事	anuncio, aviso	notice, announcement	
+书写	escribir (a mano)	to write	
+自杀	suicidarse	suicide	
+中毒	intoxicarse	to be poisoned	
+酒精	alcohol	alcohol	
+医药	medicinas, medicina	medicine, medical	
+功效	efecto (de una medicina)	effectiveness	
+不适	malestar	unwell, discomfort	
+有机	orgánico	organic	
+丧失	perder (una facultad)	to lose, to be deprived of	
+抑制	inhibir, contener	to inhibit, to restrain	
+剧烈	violento, intenso	violent, acute	
+加剧	agudizarse	to intensify	
+加重	agravarse	to get worse, to make heavier	
+极端	extremo	extreme	
+黑暗	oscuridad, oscuro	dark, darkness	
+暴露	exponer, quedar al descubierto	to expose	
+消灭	acabar con, exterminar	to wipe out	
+冲击	impacto, golpear	impact, to pound	
+冲动	impulso, impulsivo	impulse, impulsive	
+释放	soltar, liberar	to release	
+情形	situación, circunstancia	situation, circumstances	
+饥饿	hambre	hunger	
+受灾	ser damnificado	to be hit by a disaster	
+抵达	llegar a (un lugar)	to arrive at	
+发放	repartir, otorgar	to hand out, to grant	
+运送	transportar	to transport	
+混	mezclarse, pasarla	to mix, to muddle along	
+混合	mezclar	to blend, to mix	
+混乱	caos, desordenado	chaos, chaotic	
+添	agregar	to add	
+添加	añadir	to add in	
+搭配	combinar	to go together, to combine	
+散	disperso, suelto	loose, to come apart	sǎn
+散发	despedir, repartir	to give off, to hand out	
+分散	dispersar	to scatter, to disperse	
+聚集	juntarse, congregarse	to gather	
+流动	fluir, circular	to flow	
+流入	fluir hacia adentro	to flow into	
+流通	circular (dinero, aire)	to circulate	
+归还	devolver	to give back	
+携带	llevar consigo	to carry with you	
+保管	guardar, custodiar	to look after, to keep safe	
+财物	pertenencias	belongings, valuables	
+给予	dar (formal)	to give (formal)	
+转移	trasladar, desviar	to shift, to transfer	
+转让	traspasar, ceder	to transfer (ownership)	
+转动	dar vueltas	to turn, to rotate	zhuàndòng
+发光	emitir luz	to give out light	
+盛	servir (en un recipiente)	to ladle out	
+呈现	presentar, aparecer	to present, to appear	
+匆匆	a las prisas	in a hurry	
+匆忙	apresurado	hasty	
+繁忙	muy ocupado, con mucho movimiento	busy, bustling	
+空闲	tiempo libre, desocupado	free time, free	kòngxián
+深夜	altas horas de la noche	late at night	
+常年	todo el año	all year round	
+接连	uno tras otro	one after another	
+持久	duradero	lasting	
+间隔	intervalo	interval	
+中断	interrumpir	to break off	
+过后	después, pasado algo	afterwards	
+过时	anticuado	out of date	
+过渡	transición	transition	
+当下	el presente, de inmediato	the present moment	
+当场	ahí mismo, en el acto	on the spot	
+当天	ese mismo día	the same day	
+当面	en persona	face to face	
+事后	después de los hechos	after the event	
+大致	más o menos	roughly	
+截止	vencer (un plazo)	to close, to end (deadline)	
+截至	hasta (una fecha)	up to (a date)	
+为期	con duración de	lasting (a period)	
+为止	hasta (ese punto)	until, up to	
+顿时	de inmediato	at once	
+一阵	un rato, una ráfaga	a while, a burst	
+大伙儿	todos (coloquial)	everyone (informal)	
+长辈	mayores (de la familia)	elders	
+千家万户	miles de hogares	countless households	
+处处	en todas partes	everywhere	
+遍地	por todo el suelo	all over the place	
+方方面面	todos los aspectos	every aspect	
+万物	todas las cosas	all things	wànwù
+天下	el mundo entero	the whole world	
+默默	en silencio	silently	
+一身	todo el cuerpo	whole body	
+一道	juntos, a la vez	alongside, together	
+一同	en compañía, juntos	together	
+大都	en su mayoría	mostly	
+依赖	depender de	to depend on	
+伴随	ir acompañado de	to accompany	
+关联	relación, vincular	connection, to be linked	
+单调	monótono	monotonous	
+单纯	puro, sin malicia	pure, simple	
+惊人	asombroso	amazing	
+酷	genial, con estilo	cool	
+放飞	echar a volar	to set flying	fàngfēi
+上当	caer en un engaño	to be taken in	
+一向	siempre (hasta hoy)	always, all along	
+一贯	constante, de siempre	consistent	
+仍旧	todavía	still, as before	
+依旧	como siempre	still, as ever	
+一再	repetidas veces	again and again	
+再三	una y otra vez, con insistencia	over and over	
+不曾	nunca (en el pasado)	never (in the past)	
+从未	jamás	never once	
+不已	sin parar	endlessly	
+不成	no funcionar, no se puede	won't do, no good	
+白白	en vano, gratis	in vain, for nothing	
+毫不	en absoluto	not at all	
+异常	anormal, extraordinariamente	abnormal, exceptionally	
+十足	total, a más no poder	100 per cent, full of	
+特地	expresamente	specially	
+特意	a propósito para	on purpose for	
+干脆	directo, de plano	simply, straightforward	
+恰好	por casualidad, justo	as it happens	
+恰恰	precisamente	exactly, precisely	
+倒是	pues sí, en realidad	actually	
+好不	muy, cuánto	very, how	hǎobù
+好容易	con mucho trabajo	with great difficulty	
+多亏	gracias a	thanks to	
+为何	por qué (escrito)	why (written)	
+为此	por eso, con ese fin	for this reason	
+进而	y de ahí	and then, going further	
+得以	lograr, poder	to be able to	
+足以	ser suficiente para	to be enough to	
+足	suficiente, pie	enough, foot	
+易于	ser fácil de	to be easy to	yìyú
+源于	provenir de	to stem from	
+透过	a través de	through	
+借助	valerse de	with the help of	
+加以	someter a, además	to subject to, moreover	
+犹如	como si fuera	just like	
+只顾	solo ocuparse de	to care only about	
+无所谓	dar igual	to not mind	
+嫌	encontrarle defectos a	to mind, to dislike	
+在意	importarle a uno	to care about	
+赖	no reconocer, culpar	to go back on, to blame	
+坚决	resuelto, firmemente	resolute	
+暗示	insinuar	to hint	
+举动	acto, comportamiento	act, move	
+预料	prever	to foresee	
+预期	lo esperado, prever	expected, to anticipate	
+当选	resultar elegido	to be elected	
+败	perder (ser derrotado)	to be defeated	
+高手	experto, as	expert, ace	
+高超	magistral	superb, masterly	
+淘汰	eliminar (de un concurso)	to knock out, to eliminate	
+选拔	seleccionar (talentos)	to select (talent)	
+筛选	filtrar, cribar	to screen, to sift	
+排除	descartar	to rule out	
+局	partida, oficina	game, bureau	
+局面	situación, panorama	situation, state of play	
+势力	poder, influencia	power, influence	
+占据	ocupar	to occupy	
+占有	tener en su poder	to own, to hold	
+出名	hacerse famoso	to become famous	
+示范	hacer una demostración	to demonstrate	
+体系	sistema (conjunto)	system	
+机制	mecanismo	mechanism	
+系列	serie	series	
+一系列	una serie de	a series of	
+要素	factor esencial	essential element	
+动态	novedades, dinámico	developments, dynamic	
+形态	forma, configuración	form, shape	
+倾向	tendencia, inclinarse por	tendency	
+确立	dejar establecido	to establish firmly	
+健全	completo, en buen estado	sound, to perfect	
+效应	efecto (fenómeno)	effect (phenomenon)	
+常规	rutina, convencional	routine, conventional	
+合并	fusionar, unir	to merge	
+调动	movilizar, trasladar	to mobilise, to transfer	
+发动	arrancar, poner en acción	to start, to launch	
+引	atraer, guiar	to draw, to lead	
+引导	orientar	to guide	
+引发	provocar	to trigger	
+人为	causado por el hombre	man-made	
+人事	recursos humanos	personnel, HR	
+用人	emplear gente	to employ people	
+看似	parecer	seemingly	
+算是	considerarse, se puede decir	to count as	
+其间	durante ese tiempo	during that time	
+原本	originalmente	originally	
+原始	primitivo, original	primitive, original	
+眼光	mirada, visión	eye, vision	
+不止	no solo, más de	more than, not only	
+极为	sumamente	extremely	
+勉强	a duras penas, forzar	barely, to force	
+难免	ser inevitable	to be hard to avoid	
+庞大	enorme	huge	
+考察	investigar en el terreno	to inspect, to study on site	
+寻求	buscar (algo abstracto)	to seek	
+至关重要	de vital importancia	vitally important	
+手法	técnica (artística)	technique (artistic)	
+力度	intensidad, fuerza	strength, intensity	
+首要	primordial	primary, first	
+弥补	compensar, subsanar	to make up for (a lack)	
+工夫	tiempo, esfuerzo	time, effort	
+急切	impaciente, ansioso	eager, impatient	jíqiè
+迫切	urgente	urgent, pressing	
+益处	beneficio	benefit	
+专注	concentrado	focused	
+齐全	completo, con todo	complete, with everything	
+启动	arrancar, iniciar	to start, to boot up	
+起点	punto de partida	starting point	
+终点	meta, punto final	finishing line, end point	
+漫长	muy largo (en tiempo)	very long, endless	
+终身	de por vida	lifelong	
+头脑	mente, cabeza	mind, brains	
+感想	impresiones, sentir	thoughts, impressions	
+回顾	hacer un balance, repasar	to look back on	
+得知	enterarse de	to learn of	
+启示	revelación, enseñanza	insight, revelation	
