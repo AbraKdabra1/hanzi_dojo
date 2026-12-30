@@ -11,10 +11,10 @@ notas de cada versión (la sección `## X.Y.Z`).
 - El botón 慢 siempre suena más despacio que la velocidad que elegiste.
 - Dentro de las oraciones del camino, 哪儿, 这儿 y 那儿 ya se oyen con su «r» del final aunque el teléfono no tenga voz en chino.
 - En la versión web, las grabaciones nuevas suenan aunque ya hubieras abierto la app antes.
+- **Si tienes la beta 2 o la 3, actualiza desde la app**: Ajustes → Actualizar.
 
 **Novedades de la beta 3**
 - **Los diálogos y oraciones de HSK 1 ya no dependen de la voz de tu teléfono.** Vienen grabados de corrido, con una voz de mujer y una de hombre: en cada diálogo, cada quien tiene la suya. Es una voz sintética, no de una persona; las palabras sueltas siguen con hablantes nativos. Si prefieres la voz de tu teléfono, elígela en Ajustes → Voz.
-- **Si tienes la beta 2, instálala con el botón nuevo**: Ajustes → Actualizar.
 - **Ya no se queda callada.** En algunos teléfonos, sobre todo Huawei sin servicios de Google, había oraciones y palabras que no sonaban: la voz del teléfono aceptaba leerlas y no decía nada. Ahora, si no empieza a hablar en unos segundos, suenan las grabaciones de la app; y si no contesta, lo demás sigue sonando.
 - **Elige la voz** de las oraciones, en Ajustes → Voz: automática, la del teléfono, la de Google o solo las grabaciones. Al elegir una se oye una frase, y **Probar** dice si sonó o qué le falta. La de Google es una app aparte: hay que instalarla, y en algunos Huawei puede no funcionar.
 - **Compara tu voz con la correcta.** Después de grabarte puedes oír **Modelo** (o **Nativa**, si es de una persona), **La tuya** o **las dos seguidas**, cuantas veces quieras: al decir los diálogos, en Sonidos parecidos y en Tu tono. Mantén presionado Modelo o Nativa para oírla despacio.
