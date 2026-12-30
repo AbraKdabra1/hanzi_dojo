@@ -1192,7 +1192,7 @@
 > 大卫 | 有！我要挑战自己。 | yǒu! wǒ yào tiǎozhàn zìjǐ. | ¡Sí! Quiero ponerme a prueba. | Yes! I want to challenge myself.
 > 安安 | 我……我比较谨慎。有电梯吗？ | wǒ… wǒ bǐjiào jǐnshèn. yǒu diàntī ma? | Yo… yo soy más prudente. ¿Hay elevador? | I… I'm more careful. Is there a lift?
 > 导游 | 没有。上是这条路，下也是这条路。 | méiyǒu. shàng shì zhè tiáo lù, xià yě shì zhè tiáo lù. | No. Para subir es este camino, y para bajar, también. | No. This is the way up, and it's the way down too.
-> 大卫 | 安安，要勇敢！前进！ | Ān'ān, yào yǒnggǎn! qiánjìn! | ¡Ánimo, An'an! ¡Adelante! | Be brave, An'an! Forward!
+> 大卫 | 安安，要勇敢！前进！ | Ān'ān, yào yǒnggǎn! qiánjìn! | ¡Ánimo, Ana! ¡Adelante! | Be brave, Ana! Forward!
 > 安安 | 你前进吧，我在这儿依靠自己的智慧……找咖啡店。 | nǐ qiánjìn ba, wǒ zài zhèr yīkào zìjǐ de zhìhuì… zhǎo kāfēidiàn. | Avanza tú. Yo me quedo aquí, confiando en mi inteligencia… para hallar un café. | You go forward. I'll stay here and rely on my own wisdom… to find a café.
 : La pianista de una mano | The one-handed pianist
 . 她从小弹钢琴，性格很严肃，每天练习六个小时。 | tā cóngxiǎo tán gāngqín, xìnggé hěn yánsù, měitiān liànxí liù gè xiǎoshí. | Tocaba el piano desde niña; era seria y practicaba seis horas al día. | She had played the piano since childhood. She was serious and practised six hours a day.

@@ -387,7 +387,7 @@
 - 这件事把姑姑急哭了。 | zhè jiàn shì bǎ gūgu jí kū le. | El asunto puso tan nerviosa a mi tía que lloró. | It worried my aunt to tears.
 - 婚礼把全家人忙坏了。 | hūnlǐ bǎ quánjiā rén máng huài le. | La boda trajo a toda la familia de cabeza. | The wedding ran the whole family off their feet.
 = ¿Cómo le digo? | What do I call them?
-> 大卫 | 安安，明天去你家，我怎么叫你的亲属？ | Ān'ān, míngtiān qù nǐ jiā, wǒ zěnme jiào nǐ de qīnshǔ? | An'an, mañana voy a tu casa: ¿cómo les digo a tus parientes? | An'an, I'm coming to your place tomorrow. What do I call your relatives?
+> 大卫 | 安安，明天去你家，我怎么叫你的亲属？ | Ān'ān, míngtiān qù nǐ jiā, wǒ zěnme jiào nǐ de qīnshǔ? | Ana, mañana voy a tu casa: ¿cómo les digo a tus parientes? | Ana, I'm coming to your place tomorrow. What do I call your relatives?
 > 安安 | 爸爸的姐姐叫姑姑，妈妈的妹妹叫姨，妈妈的弟弟叫舅舅。 | bàba de jiějie jiào gūgu, māma de mèimei jiào yí, māma de dìdi jiào jiùjiu. | A la hermana de mi papá, gūgu; a la hermana de mi mamá, yí; a su hermano, jiùjiu. | Dad's sister is gūgu, Mum's sister is yí, and Mum's brother is jiùjiu.
 > 大卫 | 那娃娃呢？ | nà wáwa ne? | ¿Y el bebé? | And the baby?
 > 安安 | 那是我哥哥的儿子，是我侄子。 | nà shì wǒ gēge de érzi, shì wǒ zhízi. | Es hijo de mi hermano, mi zhízi. | That's my brother's son, so he's my zhízi.
@@ -469,7 +469,7 @@
 - 人家小王天天帮你，你说谢谢了吗？ | rénjia Xiǎo Wáng tiāntiān bāng nǐ, nǐ shuō xièxie le ma? | Xiao Wang te ayuda a diario; ¿ya le diste las gracias? | Xiao Wang helps you every day. Have you thanked him?
 - 你怎么才来？人家等了半天了！ | nǐ zěnme cái lái? rénjia děng le bàntiān le! | ¿Por qué llegas apenas? ¡Una aquí esperando! | Why are you so late? I've been waiting ages!
 = Un favor | A favour
-> 小王 | 安安，我有事求你，又怕让你为难。 | Ān'ān, wǒ yǒu shì qiú nǐ, yòu pà ràng nǐ wéinán. | An'an, quiero pedirte algo, pero me da pena ponerte en un aprieto. | An'an, I've got a favour to ask, but I don't want to put you in a difficult position.
+> 小王 | 安安，我有事求你，又怕让你为难。 | Ān'ān, wǒ yǒu shì qiú nǐ, yòu pà ràng nǐ wéinán. | Ana, quiero pedirte algo, pero me da pena ponerte en un aprieto. | Ana, I've got a favour to ask, but I don't want to put you in a difficult position.
 > 安安 | 我们来往这么多年了，你说吧。 | wǒmen láiwǎng zhème duō nián le, nǐ shuō ba. | Con tantos años de amistad… dime. | We've known each other for years. Go on.
 > 小王 | 小高的日记……我不小心看了一页。 | Xiǎo Gāo de rìjì… wǒ bù xiǎoxīn kàn le yī yè. | El diario de Xiao Gao… leí una página sin querer. | Xiao Gao's diary… I read a page by accident.
 > 安安 | 那是人家的隐私！你快去认错。 | nà shì rénjia de yǐnsī! nǐ kuài qù rèncuò. | ¡Eso es privado! Ve a disculparte ya. | That's private! Go and own up right away.
@@ -869,7 +869,7 @@
 - 山上有三株野生的兰花。 | shān shàng yǒu sān zhū yěshēng de lánhuā. | En la montaña hay tres orquídeas silvestres. | There are three wild orchids on the mountain.
 - 一滴水里有很多细胞。 | yī dī shuǐ lǐ yǒu hěn duō xìbāo. | En una gota de agua hay muchas células. | There are many cells in a drop of water.
 = ¿De qué año eres? | What's your sign?
-> 大卫 | 安安，你属什么？ | Ān'ān, nǐ shǔ shénme? | An'an, ¿de qué animal eres? | An'an, what animal sign are you?
+> 大卫 | 安安，你属什么？ | Ān'ān, nǐ shǔ shénme? | Ana, ¿de qué animal eres? | Ana, what animal sign are you?
 > 安安 | 我属老鼠。你呢？ | wǒ shǔ lǎoshǔ. nǐ ne? | Soy rata. ¿Y tú? | I'm a rat. You?
 > 大卫 | 我想属狼或者狮子，多帅！ | wǒ xiǎng shǔ láng huòzhě shīzi, duō shuài! | Yo quisiera ser lobo o león, ¡qué imponente! | I'd like to be a wolf or a lion. How cool!
 > 安安 | 没有属狼的。你是哪年出生的？ | méiyǒu shǔ láng de. nǐ shì nǎ nián chūshēng de? | No hay año del lobo. ¿En qué año naciste? | There's no year of the wolf. What year were you born?
@@ -1167,7 +1167,7 @@
 - 就算不赞成，也应该听完。 | jiùsuàn bù zànchéng, yě yīnggāi tīng wán. | Aunque no estés de acuerdo, hay que oír hasta el final. | Even if you disagree, you should hear them out.
 = Elecciones en casa | Elections at home
 > 爸爸 | 今天我们用民主的办法决定去哪儿旅行。大家投票！ | jīntiān wǒmen yòng mínzhǔ de bànfǎ juédìng qù nǎr lǚxíng. dàjiā tóupiào! | Hoy decidimos democráticamente adónde viajar. ¡A votar! | Today we'll decide where to go on holiday democratically. Everyone vote!
-> 弟弟 | 我投海边！安安也投海边！ | wǒ tóu hǎibiān! Ān'ān yě tóu hǎibiān! | ¡Yo voto por la playa! ¡Y An'an también! | I vote for the seaside! An'an does too!
+> 弟弟 | 我投海边！安安也投海边！ | wǒ tóu hǎibiān! Ān'ān yě tóu hǎibiān! | ¡Yo voto por la playa! ¡Y Ana también! | I vote for the seaside! Ana does too!
 > 妈妈 | 我的立场是去山里。 | wǒ de lìchǎng shì qù shān lǐ. | Mi postura es la montaña. | My position is the mountains.
 > 爸爸 | 二比一。 | èr bǐ yī. | Dos a uno. | Two to one.
 > 妈妈 | 我做饭，所以我有两票。 | wǒ zuòfàn, suǒyǐ wǒ yǒu liǎng piào. | Yo cocino, así que tengo dos votos. | I do the cooking, so I get two votes.
@@ -1387,7 +1387,7 @@
 > 经理 | 小高，你负责评估风险，有什么进展？ | Xiǎo Gāo, nǐ fùzé pínggū fēngxiǎn, yǒu shénme jìnzhǎn? | Xiao Gao, a ti te tocan los riesgos. ¿Avances? | Xiao Gao, you're assessing the risks. Any progress?
 > 小高 | 我发现最大的风险是……我自己。 | wǒ fāxiàn zuì dà de fēngxiǎn shì… wǒ zìjǐ. | Descubrí que el riesgo más grande… soy yo. | I've found the biggest risk is… me.
 > 经理 | 谢谢你的反馈。那怎么优化？ | xièxie nǐ de fǎnkuì. nà zěnme yōuhuà? | Gracias por el comentario. ¿Y cómo lo mejoramos? | Thanks for the feedback. So how do we improve it?
-> 小高 | 委托给安安！这是最可行的策略。 | wěituō gěi Ān'ān! zhè shì zuì kěxíng de cèlüè. | ¡Encargárselo a An'an! Es la estrategia más viable. | Hand it over to An'an! It's the most workable strategy.
+> 小高 | 委托给安安！这是最可行的策略。 | wěituō gěi Ān'ān! zhè shì zuì kěxíng de cèlüè. | ¡Encargárselo a Ana! Es la estrategia más viable. | Hand it over to Ana! It's the most workable strategy.
 : El puente de cartón | The cardboard bridge
 . 大学三年级，老师让我们用纸设计一座桥，能站一个人。 | dàxué sān niánjí, lǎoshī ràng wǒmen yòng zhǐ shèjì yī zuò qiáo, néng zhàn yī gè rén. | En tercero de la carrera nos pidieron un puente de papel que aguantara a una persona. | In our third year we were asked to design a paper bridge that would hold a person.
 . 我负责规划，写了二十页，从重心到进度，什么都有。 | wǒ fùzé guīhuà, xiě le èrshí yè, cóng zhòngxīn dào jìndù, shénme dōu yǒu. | Yo hice la planeación: veinte páginas, del centro de gravedad al calendario. | I did the planning: twenty pages covering everything from the centre of gravity to the schedule.
@@ -1809,7 +1809,7 @@
 - 她一向很准时。 | tā yīxiàng hěn zhǔnshí. | Ella siempre ha sido muy puntual. | She's always been very punctual.
 - 二十年过去了，老街依旧热闹。 | èrshí nián guòqù le, lǎo jiē yījiù rènao. | Han pasado veinte años y la calle vieja sigue animada. | Twenty years on, the old street's as lively as ever.
 = La cena de Año Nuevo | New Year's dinner
-> 长辈 | 安安，有对象了吗？工资多少？什么时候买房子？ | Ān'ān, yǒu duìxiàng le ma? gōngzī duōshao? shénme shíhou mǎi fángzi? | An'an, ¿ya tienes novio? ¿Cuánto ganas? ¿Para cuándo la casa? | An'an, have you got a boyfriend? What do you earn? When are you buying a flat?
+> 长辈 | 安安，有对象了吗？工资多少？什么时候买房子？ | Ān'ān, yǒu duìxiàng le ma? gōngzī duōshao? shénme shíhou mǎi fángzi? | Ana, ¿ya tienes novio? ¿Cuánto ganas? ¿Para cuándo la casa? | Ana, have you got a boyfriend? What do you earn? When are you buying a flat?
 > 安安 | 您一向这么关心我……先吃菜吧！ | nín yīxiàng zhème guānxīn wǒ… xiān chī cài ba! | Usted siempre tan pendiente de mí… ¡Mejor coma! | You always take such an interest… Do have some food!
 > 长辈 | 你净说吃的！大伙儿都想知道。 | nǐ jìng shuō chī de! dàhuǒr dōu xiǎng zhīdào. | ¡Puro hablar de comida! Todos queremos saber. | You talk of nothing but food! We all want to know.
 > 安安 | 您知道吗？弟弟考试得了三十分。 | nín zhīdào ma? dìdi kǎoshì de le sānshí fēn. | ¿Ya sabe que mi hermano sacó treinta en el examen? | Did you know my brother got thirty in his exam?
