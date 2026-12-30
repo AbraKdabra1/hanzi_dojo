@@ -5,6 +5,16 @@ notas de cada versión (la sección `## X.Y.Z`).
 
 ## 4.0.0
 
+**Novedades de la beta 5**
+- **La app te dice qué entendió cuando hablas.** Al grabarte en los diálogos, en Sonidos parecidos y en Tu tono, marca qué sílabas se te entendieron y cuáles sonaron a otra. Funciona sin internet, dentro del teléfono: tu voz no sale de ahí. Se puede equivocar, sobre todo con ruido o en frases muy cortas; si te estorba, se apaga en Ajustes → Voz.
+- **Ejercicio nuevo: «Decirla en voz alta»**, en Repasar → Frases esenciales. Seis frases por ronda, y la app te dice cómo se te entendieron.
+- **Ya está grabado todo lo que trae la app**: las frases esenciales, los guiones, los ejemplos, los libros de Leer y los temas de HSK 7-9, unas 4,450 grabaciones más, con las mismas voces sintéticas. Solo los libros que tú agregues usan la voz de tu teléfono.
+- **Grabaciones más claras.** Se revisaron todas con el mismo reconocimiento de voz y se repitieron 152 de HSK 1 a 6 que no se entendían bien. También se corrigieron seis oraciones de HSK 1 a 6 en las que 万一, 周一 y 唯一 tenían mal el tono.
+- La letra china ya trae todos los caracteres de los textos: ninguno sale con otra letra ni como un cuadro.
+- 不客气 se escribe igual en toda la app (bù kèqi) y Ana conserva su nombre en HSK 5 y 6.
+- La versión web trae las grabaciones nuevas, pero no el reconocimiento de voz.
+- **La descarga pesa unos 85 MB más.** Si tienes una beta anterior, actualiza desde Ajustes → Actualizar.
+
 **Novedades de la beta 4**
 - **Todo el camino, de HSK 1 a 6, ya viene grabado de corrido**: diálogos, oraciones y lecturas, más de 4,600. Suenan en cualquier teléfono y sin internet. Cada personaje tiene su voz: salen de las mismas dos de HSK 1, unas más graves y otras más agudas, y siguen siendo sintéticas. Por eso la descarga pesa unos 40 MB más.
 - **Botón de velocidad.** Arriba, en las pantallas donde se oye algo, toca **1×** y elige de 0.6× a 1.5×. Cambia al momento, también lo que esté sonando, y se queda así en toda la app. También está en Ajustes → Voz, en lugar de «Voz lenta».
