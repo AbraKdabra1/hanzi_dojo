@@ -271,6 +271,12 @@ for (const [nombre, tipo, dispositivo, extra] of navegadores) {
 
   await paso('descarga', async () => {
     await nuevaPagina();
+    // A las máquinas de Actions GitHub a veces les niega la pregunta (403: la
+    // hacen muchos desde la misma dirección). Entonces toca ver el plan B.
+    let negada = false;
+    pagina.on('response', (r) => {
+      if (r.url().startsWith('https://api.github.com/') && [403, 429].includes(r.status())) negada = true;
+    });
     await pagina.goto(new URL('descargar/', direccion).href, { waitUntil: 'load' });
     // Pregunta a GitHub cuál es la versión más reciente: el botón cambia a
     // su APK. (Si GitHub no respondiera, el botón lleva a la lista.)
@@ -279,7 +285,12 @@ for (const [nombre, tipo, dispositivo, extra] of navegadores) {
     const destino = await apk.getAttribute('href');
     const version = await pagina.locator('#version').textContent();
     anotar(`descarga: ${version} → ${destino}`);
-    if (!/_arm64\.apk$/.test(destino)) throw new Error(`el botón no lleva a un APK: ${destino}`);
+    if (negada) {
+      anotar('descarga: GitHub no dejó preguntar la versión; el botón debe llevar a la lista');
+      if (!/\/hanzi_dojo\/releases$/.test(destino)) throw new Error(`el botón no lleva a la lista: ${destino}`);
+    } else if (!/_arm64\.apk$/.test(destino)) {
+      throw new Error(`el botón no lleva a un APK: ${destino}`);
+    }
     const plataforma = await pagina.evaluate(() => document.body.dataset.plataforma);
     anotar(`descarga: plataforma ${plataforma}`);
     await pagina.waitForTimeout(1000);

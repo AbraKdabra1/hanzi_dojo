@@ -1,7 +1,9 @@
 # La voz de las oraciones
 
-Las oraciones del camino (HSK 1 a 6) vienen grabadas de corrido en
-`assets/audio/oraciones/`.
+Las oraciones y los textos de la app vienen grabados de corrido en
+`assets/audio/oraciones/`: el camino (HSK 1 a 6), las frases esenciales, los
+guiones, los libros y los temas de «Leer» (por oraciones) y los ejemplos de cada
+carácter.
 No las dice una persona: es una voz sintética,
 [Kokoro-82M v1.1](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache
 2.0), con [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).
@@ -21,7 +23,9 @@ No las dice una persona: es una voz sintética,
 El número es cuánto sube o baja de tono. Los ejemplos, que no los dice nadie,
 alternan `mujer` y `hombre`; cada lectura lleva una sola voz de principio a fin.
 El reparto está en `lista.pl`, que se detiene si en una unidad dos personajes
-sonarían igual.
+sonarían igual. Lo que no es del camino lo reparte `lista_resto.pl`: un guion
+lleva una voz por papel, un capítulo una sola, y las frases y los ejemplos se
+alternan.
 
 Kokoro lee mal algunos caracteres (en 太长了 decía «zhǎng»), así que no se le da
 el texto: se le dicta, sílaba por sílaba, el pinyin de la app con sus cambios de
@@ -45,11 +49,23 @@ $CSC -nologo -platform:x64 -out:servidor.exe Servidor.cs
 
 # 1. Qué se graba y con qué voz
 sqlite3 -separator $'\t' $P/assets/db/contenido.db "SELECT id, unidad_id, lectura, coalesce(quien,''), chino, silabas, palabras FROM oraciones WHERE unidad_id BETWEEN 100 AND 699 ORDER BY id" > oraciones.tsv
-perl $V/lista.pl oraciones.tsv > lista.tsv
+perl $V/lista.pl oraciones.tsv > camino.tsv
+q() { sqlite3 -separator $'\t' $P/assets/db/contenido.db "$1"; }
+q "SELECT 'f'||id, chino, silabas, palabras FROM frases ORDER BY id" > frases.tsv
+q "SELECT 'g'||id, papel, chino, silabas, palabras, guion_id FROM guion_frases ORDER BY id" > guiones.tsv
+q "SELECT 'p'||p.id, c.libro_id, c.orden, p.orden, p.chino, p.pinyin FROM parrafos p JOIN capitulos c ON c.id=p.capitulo_id ORDER BY p.id" > parrafos.tsv
+q "SELECT 'e'||id, chino, pinyin FROM ejemplos ORDER BY id" > ejemplos.tsv
+q "SELECT palabra, pinyin FROM palabras" > palabras.tsv
+q "SELECT palabras FROM capitulos" > vocab.tsv
+(cd $P && dart herramientas_datos/voz/ejemplos.dart "$T/ejemplos.tsv") > ej.tsv
+perl $V/lista_resto.pl camino.tsv frases.tsv guiones.tsv parrafos.tsv ej.tsv palabras.tsv vocab.tsv $P/herramientas_datos/fuentes/temas/0_palabras.txt $P/herramientas_datos/fuentes/cedict/cedict_ts.u8 > resto.tsv
+cat camino.tsv resto.tsv > lista.tsv
+#    ejemplos.dart avisa de 他一步一步地拾级而上, que no cuadra: su renglón se
+#    agregó a mano, con las sílabas tā yí bù yí bù de shè jí ér shàng.
 # 2. Del pinyin a los sonidos de Kokoro. La velocidad es 0.9; las voces que
 #    luego cambian de tono la compensan (0.9 entre su número, ver convertir.html)
 perl $V/dictado.pl lista.tsv "mujer=14:0.9,muchacha=14:0.849,nino=14:0.804,maestra=14:0.968,senora=14:1.023,hombre=60:0.9,joven=60:0.818,grave=60:0.978,mayor=60:1.047" lexico.txt dictado.tsv
-# 3. Grabar y comprobar. Todo son unas 3 horas; se puede interrumpir: lo que ya
+# 3. Grabar y comprobar. Todo son unas 6 horas; se puede interrumpir: lo que ya
 #    está en wav/ se lo salta. Para corregir unas cuantas, dejar solo sus
 #    renglones en dictado.tsv. Va igual de rápido uno solo que varios a la vez
 #    (HILOS=2 y el dictado en partes).

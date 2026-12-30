@@ -90,7 +90,7 @@ def main():
     os.makedirs(SALIDA, exist_ok=True)
     for nombre, peso in PESOS.items():
         # updateFontNames: que el nombre interno diga "Medium", "Bold"… y no "Thin".
-        fuente = instancer.instantiateVariableFont(TTFont(variable), {"wght": peso}, updateFontNames=True)
+        fuente = instancer.instantiateVariableFont(TTFont(variable, recalcTimestamp=False), {"wght": peso}, updateFontNames=True)
         opciones = subset.Options()
         opciones.layout_features = ["*"]
         opciones.name_IDs = ["*"]
