@@ -1,0 +1,55 @@
+06:35:46 [consola debug] Injecting <script> tag. Using callback.
+06:35:47 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:35:48 [consola log] Arranque: carpeta de datos
+06:35:49 [consola log] Arranque: registro de errores
+06:35:49 [consola log] Arranque: base de datos
+06:35:53 [consola log] Arranque: ajustes
+06:35:53 [consola log] Arranque: dibujos del fondo
+06:35:53 [consola log] Arranque: listo
+06:35:54 tutorial a los 7.6 s
+06:35:56 captura 00_tutorial
+06:36:01 captura 00b_desde_cero
+06:36:06 [consola debug] Injecting <script> tag. Using callback.
+06:36:06 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:36:06 [consola log] Arranque: carpeta de datos
+06:36:08 [consola log] Arranque: registro de errores
+06:36:08 [consola log] Arranque: base de datos
+06:36:08 [consola log] Arranque: ajustes
+06:36:09 [consola log] Arranque: dibujos del fondo
+06:36:09 [consola log] Arranque: listo
+06:36:10 primera vez: "Continuar" a los 4.7 s
+06:36:14 captura 01_inicio
+06:36:14 guardado en IndexedDB: {"bloques":11911,"ms":12}
+06:36:16 [falló] blob:http://localhost:8000/b7e7b9f1-cdb6-48f8-9a61-9f5d5bedae25 Load request cancelled
+06:36:16 [error de página] 
+06:36:17 captura 02_paso
+06:36:17 [consola debug] Injecting <script> tag. Using callback.
+06:36:17 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:36:18 [consola log] Arranque: carpeta de datos
+06:36:20 [consola log] Arranque: registro de errores
+06:36:20 [consola log] Arranque: base de datos
+06:36:20 [consola log] Arranque: ajustes
+06:36:20 [consola log] Arranque: dibujos del fondo
+06:36:20 [consola log] Arranque: listo
+06:36:22 de vuelta al camino: "Continuar" a los 5.3 s
+06:36:28 captura 03_repasar
+06:36:31 captura 04_niveles
+06:36:31 audio: Ogg Opus "probably", CAF Opus "", ma1 200 1457 bytes
+06:36:31 sonido: no se prueba en WebKit de Playwright (no toca Opus ni CAF)
+06:36:32 [consola debug] Injecting <script> tag. Using callback.
+06:36:32 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:36:33 [consola log] Arranque: carpeta de datos
+06:36:34 [consola log] Arranque: registro de errores
+06:36:34 [consola log] Arranque: base de datos
+06:36:34 [consola log] Arranque: ajustes
+06:36:35 [consola log] Arranque: dibujos del fondo
+06:36:35 [consola log] Arranque: listo
+06:36:36 segunda vez: "Continuar" a los 4.5 s
+06:36:40 captura 05_segunda_vez
+06:36:40 sin internet: no se prueba en WebKit de Playwright (sin service workers)
+06:36:40 [fuera del sitio] GET https://api.github.com/repos/AbraKdabra1/hanzi_dojo/releases?per_page=10
+06:36:45 descarga: Versión 4.0.0-beta.4 · 109 MB → https://github.com/AbraKdabra1/hanzi_dojo/releases/download/v4.0.0-beta.4/Meizi_Hanzi_4.0.0-beta.4_arm64.apk
+06:36:45 descarga: plataforma ios
+06:36:46 captura 07_descarga
+06:36:46 privacidad: Aviso de privacidad de Meizi Hanzi
+06:36:46 pasos completos: 7 de 7

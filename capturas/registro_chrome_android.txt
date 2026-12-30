@@ -1,0 +1,64 @@
+06:34:13 [consola debug] Injecting <script> tag. Using callback.
+06:34:13 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:34:14 [consola log] Arranque: carpeta de datos
+06:34:14 [consola log] Arranque: registro de errores
+06:34:14 [consola log] Arranque: base de datos
+06:34:23 [consola log] Arranque: ajustes
+06:34:25 [consola log] Arranque: dibujos del fondo
+06:34:25 [consola log] Arranque: listo
+06:34:26 tutorial a los 13.3 s
+06:34:28 captura 00_tutorial
+06:34:32 captura 00b_desde_cero
+06:34:37 [falló] http://localhost:8000/hanzi_dojo/sqflite_sw.js net::ERR_ABORTED
+06:34:37 [consola debug] Injecting <script> tag. Using callback.
+06:34:37 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:34:37 [consola log] Arranque: carpeta de datos
+06:34:40 [consola log] Arranque: registro de errores
+06:34:40 [consola log] Arranque: base de datos
+06:34:41 [consola log] Arranque: ajustes
+06:34:42 [consola log] Arranque: dibujos del fondo
+06:34:42 [consola log] Arranque: listo
+06:34:46 primera vez: "Continuar" a los 9.8 s
+06:34:50 captura 01_inicio
+06:34:50 guardado en IndexedDB: {"bloques":11911,"ms":1}
+06:34:53 captura 02_paso
+06:34:53 [falló] http://localhost:8000/hanzi_dojo/sqflite_sw.js net::ERR_ABORTED
+06:34:53 [consola debug] Injecting <script> tag. Using callback.
+06:34:53 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:34:53 [consola log] Arranque: carpeta de datos
+06:34:55 [consola log] Arranque: registro de errores
+06:34:55 [consola log] Arranque: base de datos
+06:34:56 [consola log] Arranque: ajustes
+06:34:58 [consola log] Arranque: dibujos del fondo
+06:34:58 [consola log] Arranque: listo
+06:35:02 de vuelta al camino: "Continuar" a los 9.7 s
+06:35:08 captura 03_repasar
+06:35:11 captura 04_niveles
+06:35:11 audio: Ogg Opus "probably", CAF Opus "", ma1 200 1457 bytes
+06:35:12 sonido: {"resultado":"true","sono":true,"desbloqueado":true,"archivo":"silabas/ma1.opus"}
+06:35:12 [consola debug] Injecting <script> tag. Using callback.
+06:35:12 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:35:13 [consola log] Arranque: carpeta de datos
+06:35:15 [consola log] Arranque: registro de errores
+06:35:15 [consola log] Arranque: base de datos
+06:35:16 [consola log] Arranque: ajustes
+06:35:17 [consola log] Arranque: dibujos del fondo
+06:35:17 [consola log] Arranque: listo
+06:35:22 segunda vez: "Continuar" a los 10.0 s
+06:35:25 captura 05_segunda_vez
+06:35:28 [consola debug] Injecting <script> tag. Using callback.
+06:35:29 [fuera del sitio] GET https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2
+06:35:29 [consola log] Arranque: carpeta de datos
+06:35:31 [consola log] Arranque: registro de errores
+06:35:31 [consola log] Arranque: base de datos
+06:35:32 [consola log] Arranque: ajustes
+06:35:34 [consola log] Arranque: dibujos del fondo
+06:35:34 [consola log] Arranque: listo
+06:35:38 sin internet: "Continuar" a los 10.2 s
+06:35:42 captura 06_sin_internet
+06:35:42 [fuera del sitio] GET https://api.github.com/repos/AbraKdabra1/hanzi_dojo/releases?per_page=10
+06:35:42 descarga: Versión 4.0.0-beta.4 · 109 MB → https://github.com/AbraKdabra1/hanzi_dojo/releases/download/v4.0.0-beta.4/Meizi_Hanzi_4.0.0-beta.4_arm64.apk
+06:35:42 descarga: plataforma android
+06:35:44 captura 07_descarga
+06:35:44 privacidad: Aviso de privacidad de Meizi Hanzi
+06:35:44 pasos completos: 7 de 7

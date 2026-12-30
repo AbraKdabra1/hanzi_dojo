@@ -1,0 +1,5 @@
+commit: b1daf18ad5c33ea34a9200b096df037247c1ad6b
+rama: v2
+compilar: success
+instalar_navegadores: success
+navegadores: success
