@@ -54,10 +54,10 @@
 : 膜 | película (de agua) | film
 : 失重 | ingravidez | weightlessness
 = 造一架大飞机 | Construir un gran avión | Building an airliner
-. 二〇二三年五月二十八日，一架从上海起飞的客机降落在北京，迎接它的是象征祝福的“水门”。这是国产大型客机C九一九的首次商业飞行，乘客们在机舱里鼓掌、合影，有人甚至把登机牌珍藏起来。
+. 二〇二三年五月二十八日，一架从上海起飞的客机降落在北京，迎接它的是象征祝福的“水门”。这是国产大型客机C九一{yī}九的首次商业飞行，乘客们在机舱里鼓掌、合影，有人甚至把登机牌珍藏起来。
 > El 28 de mayo de 2023, un avión de pasajeros que había salido de Shanghái aterrizó en Pekín y lo recibieron con un arco de agua, símbolo de buenos deseos. Era el primer vuelo comercial del C919, el gran avión de pasajeros de fabricación china. En la cabina los pasajeros aplaudieron y se tomaron fotos, y hubo quien guardó como un tesoro su pase de abordar.
 < On 28 May 2023, an airliner that had taken off from Shanghai landed in Beijing, greeted by a water arch symbolising good wishes. It was the first commercial flight of the C919, China's home-built large airliner. In the cabin passengers applauded and took photos, and some even kept their boarding pass as a treasure.
-. 一架客机由数百万个零件组成，任何一处疏漏都可能酿成灾难。从立项到载客，C九一九历经十六年，光是试飞就遍及各种极端环境：高温、严寒、侧风、结冰。试飞员的工作，就是主动去寻找危险。
+. 一架客机由数百万个零件组成，任何一处疏漏都可能酿成灾难。从立项到载客，C九一{yī}九历经十六年，光是试飞就遍及各种极端环境：高温、严寒、侧风、结冰。试飞员的工作，就是主动去寻找危险。
 > Un avión comercial está hecho de millones de piezas, y un descuido en cualquiera puede acabar en desastre. Desde que se aprobó el proyecto hasta que llevó pasajeros, el C919 tardó dieciséis años, y solo los vuelos de prueba pasaron por toda clase de condiciones extremas: calor, frío intenso, viento de costado, hielo. El trabajo de un piloto de pruebas es salir a buscar el peligro.
 < An airliner is made of millions of parts, and an oversight in any of them could lead to disaster. From approval to carrying passengers, the C919 took sixteen years, and the test flights alone covered every kind of extreme condition: high heat, bitter cold, crosswinds, icing. A test pilot's job is to go looking for danger.
 . 目前，它的发动机等关键部件仍依赖进口，要在国际市场上与老牌制造商竞争，还有漫长的路要走。不过，正如一位老工程师所说：“别人的飞机再好，也不能代替自己学会飞。”
@@ -77,7 +77,7 @@
 . 袁隆平年轻时经历过饥荒，亲眼见过饿死的人。身为农校教师，他立志要让水稻增产。当时的主流理论认为，水稻是自花授粉的作物，杂交没有优势。他却在稻田里发现了一株穗大粒多的“怪”稻，由此产生了怀疑。
 > De joven, Yuan Longping vivió la hambruna y vio con sus propios ojos a gente muerta de hambre. Maestro en una escuela agrícola, se propuso que el arroz diera más. La teoría dominante decía que el arroz se poliniza a sí mismo y que cruzarlo no traía ventajas. Pero él encontró en el campo una planta «rara», de espiga grande y mucho grano, y empezó a dudar.
 < When he was young, Yuan Longping lived through famine and saw with his own eyes people who had starved to death. As a teacher at an agricultural school, he resolved to make rice yield more. The mainstream theory at the time held that rice, being self-pollinating, gained nothing from crossing. But in a paddy he found a "strange" plant with large ears and many grains, and he began to doubt.
-. 要实现杂交，必须找到一种雄蕊退化的稻株。他顶着烈日，弯着腰，拿着放大镜，在十几万株稻穗中逐一检查，终于找到了几株。经过近十年的反复试验，一九七三年，杂交水稻终于培育成功，产量提高了约两成。
+. 要实现杂交，必须找到一种雄蕊退化的稻株。他顶着烈日，弯着腰，拿着放大镜，在十几万株稻穗中逐一{yī}检查，终于找到了几株。经过近十年的反复试验，一九七三年，杂交水稻终于培育成功，产量提高了约两成。
 > Para lograr el cruce hacía falta una planta cuyos estambres no funcionaran. Bajo un sol de justicia, doblado, con una lupa en la mano, revisó una por una más de cien mil espigas hasta dar con unas pocas. Tras casi diez años de ensayos, en 1973 el arroz híbrido fue por fin un éxito: rendía alrededor de un veinte por ciento más.
 < To achieve crossing, he had to find a rice plant whose stamens were non-functional. Under the blazing sun, bent double with a magnifying glass, he checked well over a hundred thousand ears one by one until he finally found a few. After nearly ten years of repeated trials, hybrid rice was at last successfully bred in 1973, raising yields by about twenty per cent.
 . 这项技术后来推广到亚洲、非洲和美洲的许多国家。成名之后，他依旧皮肤黝黑，裤腿沾泥，自称“泥腿子专家”。他说自己做过一个梦：稻子长得比人还高，他和助手就坐在稻穗下面乘凉。

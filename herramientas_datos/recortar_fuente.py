@@ -9,7 +9,8 @@ Qué caracteres se conservan:
     - latín básico y extendido (español, pinyin con tonos, signos)
     - todos los caracteres HSK 3.0 y todas las formas de radical
     - todos los caracteres que aparecen en las oraciones de ejemplo
-    - todos los caracteres de los libros de «Leer»
+    - todos los caracteres de «Leer», del camino, las frases, los guiones y las
+      palabras HSK (test/tipografia_test.dart lo comprueba)
 Si la app muestra un carácter que no está aquí (p. ej. uno raro en una
 búsqueda), Flutter usa automáticamente la fuente china del teléfono.
 
@@ -20,6 +21,8 @@ Requisitos (solo para correr este script, no para la app):
     pip install fonttools brotli
 Uso:
     python herramientas_datos/recortar_fuente.py ruta/a/NotoSansSC[wght].ttf
+También lo corre GitHub (.github/workflows/generar.yml) y
+deja las fuentes en la rama ci-generado.
 La fuente variable se descarga de:
     https://github.com/google/fonts/tree/main/ofl/notosanssc
 """
@@ -58,6 +61,17 @@ def caracteres_necesarios():
     for (chino,) in con.execute("SELECT chino FROM parrafos UNION ALL SELECT titulo FROM capitulos "
                                 "UNION ALL SELECT titulo FROM libros UNION ALL SELECT palabras FROM capitulos"):
         texto.update(chino)
+    for consulta in ("SELECT chino || quien FROM oraciones", "SELECT chino FROM frases", "SELECT chino FROM guion_frases",
+                     "SELECT caracter FROM guiones", "SELECT caracter || coalesce(parrafo_palabras, '') FROM unidades",
+                     "SELECT palabra FROM palabras", "SELECT coalesce(caracter, '') FROM libros"):
+        for (chino,) in con.execute(consulta):
+            texto.update(chino)
+    # Los que están escritos en las pantallas (慢, los del menú…).
+    for carpeta, _, archivos in os.walk(os.path.join(RAIZ, "lib")):
+        for nombre in archivos:
+            if nombre.endswith(".dart"):
+                with open(os.path.join(carpeta, nombre), encoding="utf-8") as f:
+                    texto.update(c for c in f.read() if "\u4e00" <= c <= "\u9fff")
     # Texto de la interfaz y significados (por si algún signo no está en los rangos).
     for (s,) in con.execute("SELECT significado_es FROM caracteres WHERE significado_es IS NOT NULL"):
         texto.update(s)
