@@ -1,0 +1,8 @@
+commit: b1daf18ad5c33ea34a9200b096df037247c1ad6b
+rama: v2
+validar_db: success
+analyze: success
+test: success
+capturas: success
+apk: success
+llave_firma: configurada
