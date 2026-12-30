@@ -4,7 +4,8 @@
 // Lo que hay que saber decir en chino sí o sí, por situación:
 //   · Arriba se elige la situación (saludos, compras…) o todas.
 //   · Dos ejercicios con esas frases (pantalla_ejercicio_frases.dart):
-//     «Escuchar y elegir» y «Armar la frase».
+//     «Escuchar y elegir» y «Armar la frase»; y decirlas en voz alta
+//     (pantalla_decir_frases.dart).
 //   · Cada frase con su pinyin, su traducción, cuándo se usa y el botón para
 //     oírla (mantenerlo presionado la dice lento). Palomita si ya la practicaste.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -14,6 +15,7 @@ import 'package:flutter/material.dart';
 import '../datos/datos_app.dart';
 import '../datos/frases.dart';
 import '../datos/repositorio_frases.dart';
+import '../plataforma/oido.dart';
 import '../tema.dart';
 import '../widgets/boton_reportar.dart';
 import '../widgets/boton_voz.dart';
@@ -25,6 +27,7 @@ import '../widgets/tarjeta_vidrio.dart';
 import '../idioma.dart';
 import '../widgets/tarjeta_frase.dart' show ModoFrase;
 import '../widgets/velocidad_voz.dart';
+import 'pantalla_decir_frases.dart';
 import 'pantalla_ejercicio_frases.dart';
 
 class PantallaFrases extends StatefulWidget {
@@ -58,6 +61,11 @@ class _PantallaFrasesState extends State<PantallaFrases> {
     );
     _cargar();
   }
+
+  void _decir() => Navigator.push(
+        context,
+        MaterialPageRoute<void>(builder: (_) => PantallaDecirFrases(situacion: _situacion)),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +110,7 @@ class _PantallaFrasesState extends State<PantallaFrases> {
         if (i == 0) {
           return _SelectorSituacion(elegida: _situacion, onCambio: (s) => setState(() => _situacion = s));
         }
-        if (i == 1) return _Ejercicios(onPracticar: _practicar);
+        if (i == 1) return _Ejercicios(onPracticar: _practicar, onDecir: _decir);
         return switch (renglones[i - fijos]) {
           final Situacion s => _Encabezado(situacion: s, practicadas: practicadas[s] ?? 0, total: totales[s] ?? 0),
           final Frase f => _TarjetaFrase(frase: f),
@@ -153,11 +161,12 @@ class _SelectorSituacion extends StatelessWidget {
   }
 }
 
-/// Los dos ejercicios, lado a lado.
+/// Los dos ejercicios, lado a lado, y abajo decirlas.
 class _Ejercicios extends StatelessWidget {
-  const _Ejercicios({required this.onPracticar});
+  const _Ejercicios({required this.onPracticar, required this.onDecir});
 
   final ValueChanged<ModoFrase> onPracticar;
+  final VoidCallback onDecir;
 
   @override
   Widget build(BuildContext context) {
@@ -181,15 +190,45 @@ class _Ejercicios extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            tarjeta('听', tr('Escuchar y elegir'), tr('Oye la frase y elige qué significa.'), ModoFrase.escuchar),
-            const SizedBox(width: 12),
-            tarjeta('组', tr('Armar la frase'), tr('Ordena las palabras para decirla en chino.'), ModoFrase.armar),
-          ],
-        ),
+      child: Column(
+        children: [
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                tarjeta('听', tr('Escuchar y elegir'), tr('Oye la frase y elige qué significa.'), ModoFrase.escuchar),
+                const SizedBox(width: 12),
+                tarjeta('组', tr('Armar la frase'), tr('Ordena las palabras para decirla en chino.'), ModoFrase.armar),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          TarjetaVidrio(
+            onTap: onDecir,
+            relleno: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                const Simbolo('说', tamano: 40),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(tr('Decirla en voz alta'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 2),
+                      Text(
+                        Oido.disponible
+                            ? tr('Te grabas y ves qué se entendió.')
+                            : tr('Te grabas y te comparas con el modelo.'),
+                        style: TextStyle(fontSize: 12, color: c.suave, height: 1.3),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

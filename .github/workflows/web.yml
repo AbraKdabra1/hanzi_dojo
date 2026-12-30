@@ -55,6 +55,9 @@ jobs:
           flutter build web --release --base-href /hanzi_dojo/ --no-web-resources-cdn --no-wasm-dry-run 2>&1 | tee build_web.txt
           # La base de contenido viaja comprimida (la app la descomprime).
           gzip -9 -k -f build/web/assets/assets/db/contenido.db
+          # En la página no se reconoce lo que dices (lib/plataforma/oido_nada.dart):
+          # los modelos y el programa pesan demasiado y nadie los pide.
+          rm -rf build/web/assets/assets/oido build/web/assets/packages/sherpa_onnx_web
           touch build/web/.nojekyll
           du -sh build/web build/web/assets/assets/db/* | tee -a build_web.txt
 

@@ -10,17 +10,20 @@
 //                    una suena su botón se pinta, y al tocarlo se calla.
 //   BotonLasDos    → solo el de las dos seguidas.
 //
-// La app no dice si se parecen: en una frase entera, la entonación mueve los
-// tonos. Para una palabra, «Tu tono» sí dibuja las dos curvas.
+// Si se dice qué toca decir ([frase]), la app además escucha tu grabación
+// (plataforma/oido.dart) y deja en [revision] qué se entendió; lo muestra
+// panel_oido.dart.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../helpers/oido.dart';
 import '../helpers/tono_voz.dart';
 import '../idioma.dart';
 import '../plataforma/microfono.dart';
+import '../plataforma/oido.dart';
 import '../tema.dart';
 import 'boton_voz.dart';
 import 'grabador.dart';
@@ -28,8 +31,13 @@ import 'grabador.dart';
 enum QueSuena { nativa, tuya }
 
 class Comparador extends ChangeNotifier {
-  Comparador({required this.nativa, required this.alGrabar, Duration pausa = const Duration(milliseconds: 700)}) {
-    grabador = Grabador(antes: callar, pausa: pausa, onVoz: _llego);
+  Comparador({
+    required this.nativa,
+    required this.alGrabar,
+    this.frase,
+    Duration pausa = const Duration(milliseconds: 700),
+  }) {
+    grabador = Grabador(antes: _antesDeGrabar, pausa: pausa, onVoz: _llego);
   }
 
   /// Dice lo que se practica ahora y vuelve cuando acaba de sonar.
@@ -38,11 +46,20 @@ class Comparador extends ChangeNotifier {
   /// Terminaste de grabarte ([voz] ya es la nueva).
   final VoidCallback alGrabar;
 
+  /// Lo que toca decir y su pinyin (una sílaba por carácter), para revisarlo.
+  final (String, List<String>) Function()? frase;
+
   late final Grabador grabador;
 
   /// Lo que grabaste, tal cual, y listo para oírse.
   VozGrabada? voz;
   VozGrabada? _paraOir;
+
+  /// Qué se entendió de [voz]; null si aún no se sabe o no se pudo.
+  Revision? revision;
+
+  /// La app está escuchando tu grabación.
+  bool revisando = false;
 
   QueSuena? suena;
 
@@ -53,8 +70,29 @@ class Comparador extends ChangeNotifier {
   void _llego(VozGrabada nueva) {
     voz = nueva;
     _paraOir = paraOir(nueva);
+    unawaited(_revisar(nueva));
     notifyListeners();
     alGrabar();
+  }
+
+  Future<void> _antesDeGrabar() {
+    // Mientras hablas se abren los modelos: así la respuesta llega enseguida.
+    if (frase != null && Oido.disponible) unawaited(Oido.actual.preparar());
+    return callar();
+  }
+
+  /// Escucha [nueva] y la compara con lo que tocaba decir.
+  Future<void> _revisar(VozGrabada nueva) async {
+    revision = null;
+    revisando = frase != null && Oido.disponible;
+    if (!revisando) return;
+    final (chino, silabas) = frase!();
+    final oido = await Oido.actual.escuchar(nueva);
+    final lecturas = await Voz.lecturas();
+    if (_cerrado || !identical(voz, nueva)) return; // ya va otra
+    revisando = false;
+    revision = oido == null ? null : Revision.de(chino, silabas, oido, lecturas);
+    notifyListeners();
   }
 
   /// Suenan en ese orden, una tras otra.
@@ -100,6 +138,8 @@ class Comparador extends ChangeNotifier {
   /// se estuviera grabando.
   Future<void> nueva() async {
     voz = _paraOir = null;
+    revision = null;
+    revisando = false;
     unawaited(grabador.descartar());
     await callar();
   }

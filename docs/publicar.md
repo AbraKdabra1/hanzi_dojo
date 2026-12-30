@@ -80,6 +80,11 @@ rastreadores ni anuncios, y todo el contenido con licencias libres
 La ficha (título, descripción, ícono, capturas y novedades) vive en
 `fastlane/metadata/android/` y F-Droid la lee de ahí.
 
+> **Pendiente antes de proponerla:** «Reconocer lo que dices» usa `sherpa_onnx`,
+> que en pub.dev trae sus bibliotecas ya compiladas (`.so`), y F-Droid pide
+> compilar todo desde el código. Habrá que compilar sherpa-onnx en la receta o
+> hacer esa versión sin el reconocimiento.
+
 Pasos (una vez):
 
 1. Crea una cuenta en <https://gitlab.com>.

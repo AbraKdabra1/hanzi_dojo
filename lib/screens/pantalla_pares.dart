@@ -4,8 +4,8 @@
 // Suena una sílaba y hay dos opciones que a quien habla español le suenan casi
 // igual (zhī y jī, shān y shāng, bāo y pāo; ver datos/pares.dart). Al contestar
 // se explica cómo se pone la boca, se pueden oír las dos cuantas veces quieras y
-// grabarte para compararte de oído: aquí la app no califica tu voz, solo te la
-// regresa.
+// grabarte para compararte: la app te dice cuál de las dos sonó a otra cosa, pero
+// eso no cuenta para la ronda.
 //
 // Empieza en el sonido en el que más fallas.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -29,6 +29,7 @@ import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/grabador.dart';
+import '../widgets/panel_oido.dart';
 import '../widgets/velocidad_voz.dart';
 
 class PantallaPares extends StatefulWidget {
@@ -50,6 +51,10 @@ class _PantallaParesState extends State<PantallaPares> {
   late final Comparador _comparador = Comparador(
     nativa: _decirPareja,
     alGrabar: () => _comparador.oir(const [QueSuena.tuya, QueSuena.nativa]),
+    frase: () {
+      final (par, _) = _ronda![_indice];
+      return ('${par.a.caracter}${par.b.caracter}', [par.a.pinyin, par.b.pinyin]);
+    },
   );
 
   Contraste _contraste = Contraste.aire;
@@ -277,7 +282,9 @@ class _PantallaParesState extends State<PantallaPares> {
                         ? const SizedBox.shrink()
                         : Padding(
                             padding: const EdgeInsets.only(top: 10),
-                            child: PanelComparar(comparador: _comparador),
+                            child: Column(
+                              children: [PanelOido(comparador: _comparador), PanelComparar(comparador: _comparador)],
+                            ),
                           ),
                   ),
                   AvisoMicrofono(grabador: _comparador.grabador),

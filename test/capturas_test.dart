@@ -36,7 +36,9 @@ import 'package:hanzi_dojo/helpers/motor_voz.dart';
 import 'package:hanzi_dojo/idioma.dart';
 import 'package:hanzi_dojo/painters/geometria.dart';
 import 'package:hanzi_dojo/painters/rama_ciruelo.dart';
+import 'package:hanzi_dojo/helpers/oido.dart';
 import 'package:hanzi_dojo/plataforma/microfono.dart';
+import 'package:hanzi_dojo/plataforma/oido.dart';
 import 'package:hanzi_dojo/plataforma/red.dart';
 import 'package:hanzi_dojo/screens/pantalla_ajustes.dart';
 import 'package:hanzi_dojo/screens/pantalla_bateria.dart';
@@ -52,7 +54,10 @@ import 'package:hanzi_dojo/screens/pantalla_estadisticas.dart';
 import 'package:hanzi_dojo/screens/pantalla_estudio.dart';
 import 'package:hanzi_dojo/screens/pantalla_examen.dart';
 import 'package:hanzi_dojo/screens/pantalla_familia_radical.dart';
+import 'package:hanzi_dojo/screens/pantalla_decir_frases.dart';
 import 'package:hanzi_dojo/screens/pantalla_frases.dart';
+import 'package:hanzi_dojo/datos/frases.dart';
+import 'package:hanzi_dojo/widgets/tarjeta_dialogo.dart';
 import 'package:hanzi_dojo/screens/pantalla_guiones.dart';
 import 'package:hanzi_dojo/screens/pantalla_inicio.dart';
 import 'package:hanzi_dojo/screens/pantalla_lectura.dart';
@@ -271,6 +276,9 @@ void main() {
     }))!;
 
     // El tutorial de la primera vez: la portada y la última pantalla.
+    final oido = OidoDeMentira(null);
+    Oido.actual = oido;
+    await tester.runAsync(Voz.lecturas);
     await capturar(tester, '00a_bienvenida', const PantallaBienvenida());
     await capturar(tester, '00b_primer_caracter', const PantallaBienvenida(), accion: (t) async {
       for (var i = 1; i < PantallaBienvenida.paginas; i++) {
@@ -368,15 +376,30 @@ void main() {
     // Ya grabada: los botones para compararse, con tu voz sonando.
     final deAntes = Microfono.actual;
     Microfono.actual = MicrofonoDeMentira(() => voz(tonoDe(1)))..dura = const Duration(minutes: 1);
-    await capturar(tester, '01h2_paso_decir_comparar', paso(PasoUnidad.decir), accion: (t) async {
-      for (var i = 0; i < 40 && find.byIcon(Icons.mic_rounded).evaluate().isEmpty; i++) {
-        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-        await t.pump(const Duration(milliseconds: 50));
-      }
-      await t.tap(find.byIcon(Icons.mic_rounded));
-      await t.pump(const Duration(milliseconds: 100));
-      await t.tap(find.text('Ya la dije: comparar'));
-    });
+    Future<void> Function(WidgetTester) grabarLinea({bool bien = true}) => (t) async {
+          for (var i = 0; i < 40 && find.byIcon(Icons.mic_rounded).evaluate().isEmpty; i++) {
+            await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+            await t.pump(const Duration(milliseconds: 50));
+          }
+          // Se oye lo que tocaba; si no, la segunda sílaba y la última suenan a otra cosa.
+          final tarjeta = t.widget<TarjetaDecir>(find.byType(TarjetaDecir));
+          final linea = tarjeta.dialogo.firstWhere((l) => tarjeta.papel == null || l.quien == tarjeta.papel);
+          final dichas = [for (final s in linea.silabas) if (s.isNotEmpty && s != 'r') s];
+          if (!bien) dichas[1] = 'sì';
+          if (!bien) dichas.last = 'lè';
+          oido.loOido = LoOido(sonidos: dichas, escrito: '');
+          await t.tap(find.byIcon(Icons.mic_rounded));
+          await t.pump(const Duration(milliseconds: 100));
+          await t.tap(find.text('Ya la dije: comparar'));
+          for (var i = 0; i < 10; i++) {
+            await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+            await t.pump(const Duration(milliseconds: 50));
+          }
+        };
+    await capturar(tester, '01h2_paso_decir_comparar', paso(PasoUnidad.decir), accion: grabarLinea());
+    await capturar(tester, '01h3_paso_decir_otra', paso(PasoUnidad.decir), accion: grabarLinea(bien: false));
+    await capturar(tester, '11c_frases_decir', const PantallaDecirFrases(situacion: Situacion.compras),
+        accion: grabarLinea(bien: false));
     Microfono.actual = deAntes;
     final deDos = camino.unidades.firstWhere((u) => u.id == 205);
     PantallaPaso pasoDeDos(PasoUnidad p) => PantallaPaso(unidad: deDos, paso: p);
@@ -603,6 +626,7 @@ void main() {
     var tonoDicho = 0;
     final mic = MicrofonoDeMentira(() => voz(tonoDe(tonoDicho)));
     Microfono.actual = mic;
+    oido.loOido = const LoOido(sonidos: ['zuǎn', 'jī'], escrito: '');
     Future<void> Function(WidgetTester) decir({required bool bien, String? silaba}) => (t) async {
           final s = silaba ?? t.widget<PinyinPorTonos>(find.byType(PinyinPorTonos)).silabas.first;
           final tono = int.parse(s[s.length - 1]);

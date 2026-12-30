@@ -2201,4 +2201,36 @@ const textosEn = <String, String>{
       'HSK 1 to 6 sentences (audio)',
   'Kokoro (voz de las oraciones de HSK 1 a 6)':
       'Kokoro (voice of the HSK 1 to 6 sentences)',
+  'Escuchando lo que dijiste…':
+      'Listening to what you said…',
+  'Casi no te entendí. Dilo más cerca del teléfono, o más despacio.':
+      'I could barely make that out. Try closer to the phone, or more slowly.',
+  'Se entendió todo':
+      'All of it came through',
+  'Se entendió. Cuida esto:':
+      'It came through. Watch this:',
+  'Se entendieron {0} de {1} sílabas':
+      '{0} of {1} syllables came through',
+  'y {0} más':
+      'and {0} more',
+  'no se oyó':
+      'not heard',
+  'sonó {0}':
+      'sounded like {0}',
+  'Reconocer lo que dices':
+      'Recognize what you say',
+  'Al grabarte, te dice qué sílabas se entendieron y cuáles sonaron a otra cosa. Tu voz no sale del teléfono.':
+      'When you record yourself, it tells you which syllables came through and which sounded like something else. Your voice never leaves the phone.',
+  'sherpa-onnx y sus modelos (reconocer lo que dices)':
+      'sherpa-onnx and its models (recognizing what you say)',
+  'sherpa-onnx (github.com/k2-fsa/sherpa-onnx) y dos de sus modelos: zipformer-zh-en-3M (los sonidos con su tono) y streaming-zipformer-small-ctc-zh (los caracteres). Trabajan dentro del teléfono.':
+      'sherpa-onnx (github.com/k2-fsa/sherpa-onnx) and two of its models: zipformer-zh-en-3M (the sounds with their tones) and streaming-zipformer-small-ctc-zh (the characters). They run inside the phone.',
+  'Decirla en voz alta':
+      'Say it out loud',
+  'Te grabas y ves qué se entendió.':
+      'Record yourself and see what came through.',
+  'Te grabas y te comparas con el modelo.':
+      'Record yourself and compare with the model.',
+  'El sonido fue otro:':
+      'The sound was different:',
 };

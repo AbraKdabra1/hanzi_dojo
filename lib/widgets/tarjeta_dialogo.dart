@@ -7,7 +7,8 @@
 //                    tus líneas en voz alta; luego oyes cómo suena y sigues o
 //                    la repites. Si quieres, te grabas: oyes tu voz y enseguida
 //                    el modelo, y puedes volver a oír cada una o las dos
-//                    seguidas (comparador.dart).
+//                    seguidas (comparador.dart). La app te dice qué se entendió
+//                    (panel_oido.dart).
 //
 // Cada quien tiene su voz grabada (assets/audio/oraciones.txt). Con la
 // voz del teléfono, la segunda persona habla un poco más grave.
@@ -22,6 +23,7 @@ import 'boton_voz.dart';
 import 'comparador.dart';
 import 'ejercicio.dart';
 import 'grabador.dart';
+import 'panel_oido.dart';
 
 /// Quién habla primero va a la izquierda; los demás, a la derecha.
 bool _esPrimera(List<OracionCamino> dialogo, OracionCamino linea) => linea.quien == dialogo.first.quien;
@@ -186,6 +188,7 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
       _dicha();
       _comparador.oir(const [QueSuena.tuya, QueSuena.nativa]);
     },
+    frase: () => (widget.dialogo[_i].chino, widget.dialogo[_i].silabas),
     pausa: const Duration(milliseconds: 1300),
   );
 
@@ -316,7 +319,12 @@ class _TarjetaDecirState extends State<TarjetaDecir> {
         if (_comparada)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-            child: PanelComparar(comparador: _comparador, modelo: tr('Modelo')),
+            child: Column(
+              children: [
+                PanelOido(comparador: _comparador),
+                PanelComparar(comparador: _comparador, modelo: tr('Modelo')),
+              ],
+            ),
           ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),

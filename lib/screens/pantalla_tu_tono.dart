@@ -3,8 +3,8 @@
 //
 // Sale una palabra, suena la grabación nativa y se ve la curva de su tono. La
 // dices: tu curva se dibuja encima y la app te dice, sílaba por sílaba, si salió
-// el tono que tocaba o a cuál se pareció, y qué hacer con la voz. Se puede
-// repetir cuantas veces quieras; cuenta el último intento.
+// el tono que tocaba o a cuál se pareció, y qué hacer con la voz; y también si el
+// sonido se entendió (widgets/panel_oido.dart). Se puede repetir cuantas veces quieras; cuenta el último intento.
 //
 // La grabación se analiza en el teléfono (helpers/tono_voz.dart y
 // juez_tono.dart) y vive en la memoria hasta que pasas a la siguiente. Solo se
@@ -20,6 +20,7 @@ import '../datos/practica.dart';
 import '../datos/repositorio_hablar.dart';
 import '../datos/repositorio_practica.dart';
 import '../helpers/juez_tono.dart';
+import '../helpers/oido.dart';
 import '../helpers/pinyin_entrada.dart';
 import '../helpers/tono_voz.dart';
 import '../idioma.dart';
@@ -32,6 +33,7 @@ import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/grabador.dart';
 import '../widgets/grafica_tono.dart';
+import '../widgets/panel_oido.dart';
 import '../widgets/velocidad_voz.dart';
 
 /// Qué hacer con la voz para que salga cada tono.
@@ -55,10 +57,17 @@ class PantallaTuTono extends StatefulWidget {
 class _PantallaTuTonoState extends State<PantallaTuTono> {
   static const _porRonda = 10;
 
-  late final Comparador _comparador = Comparador(nativa: _decirNativa, alGrabar: _alGrabar);
+  late final Comparador _comparador = Comparador(
+    nativa: _decirNativa,
+    alGrabar: _alGrabar,
+    frase: () => (_actual.palabra.palabra, _actual.palabra.pinyinPorCaracter),
+  );
 
   /// Una o dos sílabas.
   int _silabas = 1;
+
+  /// Para que se vea aunque quede abajo de la pantalla.
+  final _panelOido = GlobalKey();
   List<PalabraParaDecir>? _palabras;
   int _indice = 0;
   int _aciertos = 0;
@@ -76,6 +85,22 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _nuevaRonda());
+    _comparador.addListener(_verPanelOido);
+  }
+
+  /// Lo último que se enseñó en el panel.
+  Revision? _vista;
+
+  void _verPanelOido() {
+    final r = _comparador.revision;
+    if (identical(r, _vista)) return;
+    _vista = r;
+    if (!PanelOido.avisa(r)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final donde = _panelOido.currentContext;
+      if (donde == null || !donde.mounted) return;
+      Scrollable.ensureVisible(donde, alignment: 1, duration: const Duration(milliseconds: 250));
+    });
   }
 
   @override
@@ -242,6 +267,7 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
                 ),
                 const SizedBox(height: 10),
                 _resultado(context),
+                PanelOido(key: _panelOido, comparador: _comparador, soloSonido: true),
                 AvisoMicrofono(grabador: _comparador.grabador),
               ],
             ),

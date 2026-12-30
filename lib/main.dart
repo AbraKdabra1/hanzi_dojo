@@ -41,6 +41,7 @@ import 'idioma.dart';
 import 'helpers/habito.dart';
 import 'painters/rama_ciruelo.dart';
 import 'plataforma/base_web.dart';
+import 'plataforma/oido.dart';
 import 'plataforma/reproductor.dart';
 import 'screens/pantalla_inicio.dart';
 import 'tema.dart';
@@ -123,6 +124,7 @@ class _HanziDojoAppState extends State<HanziDojoApp> with WidgetsBindingObserver
       Idioma.actual.value = Idioma.desdeTexto(await repo.idioma());
       Sensaciones.vibracion = await repo.vibracion();
       Sensaciones.sonidoPincel = await repo.sonidoPincel();
+      Oido.activo = await repo.reconocerVoz();
       Voz.ritmo.value = await repo.velocidadVoz();
       MotorVoz.fuente = await repo.fuenteVoz();
       MotorVoz.mudos = await repo.vocesMudas();
@@ -290,6 +292,7 @@ void _registrarLicencias() {
     'chinese-poetry (textos clásicos de «Leer»)': 'assets/licencias/chinese_poetry_MIT.txt',
     'audio-cmn (grabaciones de pronunciación)': 'assets/licencias/audio_cmn_CC-BY-SA.txt',
     'Kokoro (voz de las oraciones de HSK 1 a 6)': 'assets/licencias/kokoro_APACHE-2.0.txt',
+    'sherpa-onnx y sus modelos (reconocer lo que dices)': 'assets/licencias/sherpa_onnx_APACHE-2.0.txt',
   };
   LicenseRegistry.addLicense(() async* {
     for (final entrada in licencias.entries) {

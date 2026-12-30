@@ -86,6 +86,11 @@ class PantallaCreditos extends StatelessWidget {
       tr('Apache 2.0'),
     ),
     (
+      tr('Reconocer lo que dices'),
+      tr('sherpa-onnx (github.com/k2-fsa/sherpa-onnx) y dos de sus modelos: zipformer-zh-en-3M (los sonidos con su tono) y streaming-zipformer-small-ctc-zh (los caracteres). Trabajan dentro del teléfono.'),
+      tr('Apache 2.0'),
+    ),
+    (
       tr('Calendario de repasos'),
       tr('FSRS-6, de Open Spaced Repetition (github.com/open-spaced-repetition): fórmulas y parámetros publicados, escritos de nuevo para la app.'),
       'MIT',

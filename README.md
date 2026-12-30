@@ -46,8 +46,9 @@ avisarte de versiones nuevas.
 | Mis libros | Agrega tus propios textos: TXT (UTF-8, UTF-16 o GBK), EPUB sin DRM o texto pegado. La app los parte en capítulos, calcula el pinyin y estima su nivel HSK. Se quedan solo en el teléfono (no van en el respaldo). Los caracteres tradicionales se consultan como simplificados. |
 | Voz | Grabaciones de hablantes nativos incluidas en la app (sílabas y ~8,500 palabras HSK): suenan en cualquier teléfono, sin internet. Las oraciones del camino (HSK 1 a 6) vienen completas, con dos voces sintéticas, de mujer y de hombre, que cambian de tono según quién habla. Las demás usan la voz del teléfono si habla chino y, si no suena, las grabaciones palabra por palabra. En Ajustes → Voz se elige cuál: automática, la del teléfono, la de Google (si está instalada) o solo las grabaciones. El botón **1×** de arriba cambia la velocidad, de 0.6× a 1.5×, en toda la app. |
 | Practicar con audio | En Repasar. **Tonos**: oye una sílaba y elige su tono entre cuatro botones que dibujan su curva (o los dos tonos de una palabra). **Escucha**: oye una palabra y elige su carácter o su significado. **Vocabulario**: repaso espaciado de las ~12,100 palabras HSK (no solo caracteres), empezando por las que usan caracteres que ya estudiaste. **Pinyin**: escribe cómo se lee una palabra (`ni3hao3` o `nǐhǎo`). Mantén presionado un botón de sonido para oírlo lento, o cambia la velocidad con el botón **1×**. |
-| Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
-| Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte de oído. |
+| Tu tono | En Repasar. Oyes una palabra, la dices y tu curva de tono se dibuja sobre la del hablante nativo. La app dice, sílaba por sílaba, si salió el tono o a cuál se pareció, y si se entendió otro sonido. La grabación se analiza en el teléfono, vive en la memoria y nunca se guarda ni se envía. |
+| Reconocer lo que dices | Al grabarte en los diálogos del camino, las frases esenciales, «Tu tono» y «Sonidos parecidos», la app dice qué sílabas se entendieron y cuáles sonaron a otra («qián sonó jiān»). Funciona sin internet, con dos modelos que vienen en la app; tu voz no sale del teléfono. Se apaga en Ajustes → Voz. En la web no está: ahí te comparas de oído. |
+| Sonidos parecidos | En Repasar. Los que a quien habla español le suenan iguales: b y p, zh y j, ch y q, sh y x, -n y -ng, z y c, r y l, u y ü. Oyes una y eliges cuál fue; luego, cómo se pone la boca, y te grabas para compararte. |
 | Escribir con teclado | En Repasar. Suena una oración de las unidades que ya empezaste y la escribes en chino con el teclado del teléfono; sin teclado chino, con fichas. |
 | Simulacro HSK | Al final de cada nivel de la rama y en Repasar. Los de HSK 1 a 6 tienen el tamaño del examen nuevo: 40 preguntas en 32 minutos, 60 en 55, 70 en 78, 70 en 75, 70 en 60 y 80 en 70, con escucha, lectura y, de HSK 2 a 4, escritura (los tipos de pregunta son de la app, no los oficiales). En HSK 5 y 6 la escritura del examen son dos redacciones, que la app no sabe calificar: en otros 40 y 45 minutos. Al terminar se ofrecen una parte oral y, desde HSK 4, un párrafo, que no cuentan. El de 7-9, 30 preguntas en 12 minutos. No dice si acertaste hasta el final; se aprueba con 60 y se recuerda tu mejor calificación. |
 | Examen de ubicación | En Repasar. Cinco preguntas por nivel, de HSK 1 hacia arriba, hasta encontrar el nivel por el que te conviene empezar: las unidades de los niveles de abajo se dan por sabidas. |
@@ -114,6 +115,24 @@ que se copia al teléfono la primera vez (por eso la app abre rápido).
 | Preguntas de comprensión | Escritas para Meizi Hanzi en español e inglés (`herramientas_datos/fuentes/libros/preguntas.json`); las opciones se barajan de forma fija al construir la base | 3 por capítulo, con 4 opciones distintas en cada idioma |
 | Pronunciación (audio) | [audio-cmn](https://github.com/hugolpz/audio-cmn): 1,707 sílabas (voz de Chen Wang) y 8,569 palabras HSK (voz de Yue Tan), en `assets/audio/` (Opus, ~23 MB) | `test/audio_test.dart`: cada palabra de la lista tiene su archivo |
 | Oraciones de HSK 1 a 6 (audio) | Voz sintética [Kokoro-82M v1.1](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), en `assets/audio/oraciones/`; cómo se hacen, en [herramientas_datos/voz/LEEME.md](herramientas_datos/voz/LEEME.md) | `test/oraciones_grabadas_test.dart`: están todas, con el pinyin de la app, y en cada diálogo cada quien tiene su voz |
+
+### El reconocimiento de voz
+
+`lib/plataforma/oido_sherpa.dart` corre, en otro hilo y dentro del teléfono, dos
+modelos de [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) que están en
+`assets/oido/` (32 MB):
+
+- `sonidos_*`: `kws-zipformer-zh-en-3M-2025-12-20`, que escribe sílabas de
+  pinyin con su tono, tal como suenan;
+- `letras.onnx`: `streaming-zipformer-small-ctc-zh-int8-2025-04-01`, que escribe
+  caracteres.
+
+`lib/helpers/oido.dart` alinea lo que oyó cada uno con lo que tocaba decir. Una
+sílaba está bien si la entendió cualquiera de los dos: es preferible dejar pasar
+un error que marcar uno donde no lo hay. Medido antes de incluirlos: de 325
+sílabas dichas por hablantes nativos, palabra por palabra, entiende el 97 %; de 47
+oraciones con una sílaba cambiada a propósito (voz sintética), los sonidos los
+nota en 34 de 38 y los tonos en 7 de 9.
 
 ### Las curvas de tono
 
@@ -329,6 +348,7 @@ lib/
 │   ├── zip_simple.dart           Lector mínimo de ZIP (para EPUB)
 │   ├── tono_voz.dart             De tu voz a su curva de tono
 │   ├── juez_tono.dart            A qué tono se parece esa curva
+│   ├── oido.dart                 Compara lo que se te entendió con lo que tocaba decir
 │   ├── pinyin_entrada.dart       Lee el pinyin que escribes (números, acentos, sin tono)
 │   ├── motor_voz.dart            Qué voz del teléfono lee el chino y si de verdad suena
 │   ├── habito.dart               Recordatorio, widget y compartir (canal con Android)
@@ -350,6 +370,7 @@ lib/
 │   ├── boton_voz.dart            Pronunciación: grabaciones (just_audio) o voz del teléfono
 │   ├── grabador.dart             El botón de grabar: se detiene solo cuando te callas
 │   ├── comparador.dart           Oír el modelo y tu voz, una tras otra
+│   ├── panel_oido.dart           Qué sílabas se entendieron y cuáles sonaron a otra
 │   ├── grafica_tono.dart         Tu tono dibujado sobre el nativo
 │   ├── tarjeta_dialogo.dart, tarjeta_gramatica.dart, tarjeta_pregunta.dart,
 │   │   tarjeta_lectura.dart, tarjeta_teclado.dart, tarjeta_parrafo.dart
@@ -360,7 +381,7 @@ lib/
 │   ├── preguntas_comprension.dart Preguntas al final de cada capítulo de «Leer»
 │   ├── apoyo.dart                Apoyar el proyecto (donativo voluntario; oculto en Google Play)
 │   └── comunes.dart, …           Piezas de interfaz reutilizables
-├── plataforma/                   Lo que cambia entre Android, iPhone y la web (archivos, sonido, micrófono)
+├── plataforma/                   Lo que cambia entre Android, iPhone y la web (archivos, sonido, micrófono, reconocimiento)
 └── screens/                      Inicio (las cuatro pestañas), camino, unidad, paso, Chino desde
                                   cero, sesión («Continuar»), selección, radicales, familia,
                                   estudio, estadísticas, ajustes, errores, créditos,
@@ -438,6 +459,7 @@ Los datos y la fuente tienen sus propias licencias (el texto completo está en
 | chinese-poetry (textos clásicos de «Leer») | MIT |
 | audio-cmn (grabaciones de pronunciación) | CC BY-SA |
 | Kokoro (voz de las oraciones de HSK 1 a 6) | Apache 2.0 |
+| sherpa-onnx y sus dos modelos (reconocer lo que dices) | Apache 2.0 |
 
 Las traducciones al español de significados y ejemplos derivan de CC-CEDICT y
 Tatoeba, por lo que se comparten bajo sus mismas licencias. Igual las grabaciones

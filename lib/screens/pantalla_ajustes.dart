@@ -30,6 +30,7 @@ import '../helpers/actualizaciones.dart';
 import '../helpers/archivos.dart';
 import '../helpers/habito.dart';
 import '../helpers/sensaciones.dart';
+import '../plataforma/oido.dart';
 import '../widgets/apoyo.dart';
 import '../widgets/aviso_version.dart';
 import '../widgets/ajuste_voz.dart';
@@ -553,6 +554,25 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
             const SizedBox(height: 12),
             const AjusteVoz(),
             const SizedBox(height: 12),
+            if (Oido.actual.sePuede) ...[
+              TarjetaVidrio(
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tr('Reconocer lo que dices'),
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  subtitle: Text(
+                    tr('Al grabarte, te dice qué sílabas se entendieron y cuáles sonaron a otra cosa. Tu voz no sale del teléfono.'),
+                    style: TextStyle(fontSize: 13, color: context.colores.suave, height: 1.3),
+                  ),
+                  value: Oido.activo,
+                  onChanged: (v) {
+                    setState(() => Oido.activo = v);
+                    DatosApp.de(context).guardarReconocerVoz(v);
+                  },
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             TarjetaVidrio(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

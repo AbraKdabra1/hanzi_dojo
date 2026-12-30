@@ -27,8 +27,9 @@ agregues. Si prefieres que no salga nada, elige **Solo las grabaciones**.
 
 ## Tu voz
 
-En «Tu tono», en «Sonidos parecidos» y al decir los diálogos del camino puedes
-grabarte. Es opcional: todo se puede hacer sin grabar nada.
+En «Tu tono», en «Sonidos parecidos» y al decir los diálogos del camino o las
+frases esenciales puedes grabarte. Es opcional: todo se puede hacer sin grabar
+nada.
 
 - El micrófono se abre **solo cuando tocas el botón de grabar** y se cierra
   cuando te callas, cuando lo tocas otra vez o si sales de la app.
@@ -36,6 +37,8 @@ grabarte. Es opcional: todo se puede hacer sin grabar nada.
   mismo, te la deja oír y la borra al pasar a la siguiente. No se guarda en
   ningún archivo, no se envía a nadie y no va en los respaldos ni en los
   reportes de problemas.
+- Para decirte qué se entendió, la escuchan dos modelos que vienen **dentro de
+  la app**: no usan internet. Se apaga en Ajustes → Reconocer lo que dices.
 - Lo único que se guarda es el resultado, como en los demás ejercicios: qué
   palabra era, si salió el tono y a cuál se pareció.
 

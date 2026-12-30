@@ -5,8 +5,10 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:hanzi_dojo/datos/base_datos.dart';
+import 'package:hanzi_dojo/helpers/oido.dart';
 import 'package:hanzi_dojo/helpers/tono_voz.dart';
 import 'package:hanzi_dojo/plataforma/microfono.dart';
+import 'package:hanzi_dojo/plataforma/oido.dart';
 
 /// Deja terminadas las unidades del camino hasta [hasta] (todas, si no se
 /// dice). Sin camino pendiente, «Continuar» da además cosas nuevas por nivel.
@@ -43,6 +45,32 @@ double Function(double) tonoDe(int t) => switch (t) {
       3 => (x) => x < 0.55 ? 1 - 9 * x : -4 + 12 * (x - 0.55),
       _ => (x) => x < 0.2 ? 4 : 4 - 11 * (x - 0.2),
     };
+
+/// Un oído que siempre entiende [loOido].
+class OidoDeMentira implements Oido {
+  OidoDeMentira(this.loOido);
+
+  LoOido? loOido;
+  bool hay = true;
+  int preparado = 0, escuchadas = 0;
+
+  /// Si no es null, contesta hasta que se complete.
+  Completer<void>? espera;
+
+  @override
+  bool get sePuede => hay;
+
+  @override
+  Future<void> preparar() async => preparado++;
+
+  @override
+  Future<LoOido?> escuchar(VozGrabada voz) async {
+    escuchadas++;
+    final respuesta = loOido;
+    await espera?.future;
+    return respuesta;
+  }
+}
 
 /// Un micrófono que «oye» lo que diga [siguiente].
 class MicrofonoDeMentira implements Microfono {

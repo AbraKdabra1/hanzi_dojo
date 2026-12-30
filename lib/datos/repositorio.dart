@@ -632,6 +632,11 @@ class Repositorio {
 
   Future<void> guardarVibracion(bool activa) => base.guardarAjuste('vibracion', activa ? '1' : '0');
 
+  /// ¿Reconocer lo que dices al grabarte? (Activo por defecto; plataforma/oido.dart.)
+  Future<bool> reconocerVoz() async => await base.leerAjuste('reconocer_voz') != '0';
+
+  Future<void> guardarReconocerVoz(bool activo) => base.guardarAjuste('reconocer_voz', activo ? '1' : '0');
+
   /// ¿Sonido de pincel al acertar un trazo? (Apagado por defecto.)
   Future<bool> sonidoPincel() async => await base.leerAjuste('sonido_pincel') == '1';
 

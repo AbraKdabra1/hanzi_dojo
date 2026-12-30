@@ -171,6 +171,9 @@ class Voz {
   static const margenAntesMs = 150;
   static const margenDespuesMs = 250;
 
+  /// Cómo suena cada carácter suelto (ver Audio.leerLecturas).
+  static Future<Map<String, String>> lecturas() => _cargarLecturas();
+
   /// Palabras y sílabas grabadas: (palabras, sílabas).
   static Future<(Set<String>, Set<String>)> listas() => _cargarListas();
 
