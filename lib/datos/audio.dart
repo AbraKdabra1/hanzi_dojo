@@ -5,7 +5,7 @@
 // herramientas_datos/preparar_audio.py):
 //   · silabas/ma1.opus  — las 1,707 sílabas del mandarín, con su tono.
 //   · palabras/<código>.opus — ~8,500 palabras y caracteres HSK.
-//   · oraciones/<código>.opus — las oraciones de HSK 1, de corrido. Estas no son
+//   · oraciones/<código>.opus — las oraciones de HSK 1 a 6, de corrido. Estas no son
 //     de una persona: son de una voz sintética (herramientas_datos/voz/).
 //
 // Aquí está solo la lógica (sin reproducir nada), para poder probarla:
@@ -19,11 +19,14 @@
 //     ella, de la misma voz que las palabras, si en el texto se lee así.
 //   · leerOraciones(...) → qué oraciones tienen su propia grabación
 //     (assets/audio/oraciones.txt).
+//   · enOraciones(...) → un texto como esas grabaciones, una tras otra.
 //
 // Las grabaciones ya vienen recortadas, con un margen corto y fundidos
 // suaves (preparar_audio.py): encadenadas suenan de corrido, sin chasquidos.
 // La reproducción está en widgets/boton_voz.dart.
 // ─────────────────────────────────────────────────────────────────────────────
+
+import 'dart:math';
 
 /// Una pieza de la lectura: una grabación o una pausa breve.
 class Clip {
@@ -171,6 +174,35 @@ class Audio {
       if (partes.length == 4 && !linea.startsWith('#')) oraciones[partes[1]] = partes[0];
     }
     return oraciones;
+  }
+
+  /// [texto] como una o varias oraciones grabadas, con una pausa entre una y
+  /// otra (la lectura de una unidad son varias); null si algo no está grabado.
+  static List<Clip>? enOraciones(String texto, Map<String, String> oraciones) {
+    final runas = texto.runes.toList();
+    final n = runas.length;
+    if (oraciones[texto] case final archivo?) return [Clip.oracion(archivo, inicio: 0, fin: n)];
+    if (n == 0 || oraciones.isEmpty) return null;
+    final masLarga = oraciones.keys.fold(0, (m, o) => max(m, o.length));
+    // Desde cada runa, hasta dónde llega la oración que empieza ahí y deja
+    // cubierto todo lo que sigue. Se corta solo después de un signo.
+    final hasta = List<int?>.filled(n + 1, null)..[n] = n;
+    for (var i = n - 1; i >= 0; i--) {
+      for (var j = min(n, i + masLarga); j > i; j--) {
+        if (hasta[j] == null || (j < n && esHan(runas[j - 1]))) continue;
+        if (oraciones.containsKey(String.fromCharCodes(runas, i, j))) {
+          hasta[i] = j;
+          break;
+        }
+      }
+    }
+    if (hasta[0] == null) return null;
+    final clips = <Clip>[];
+    for (var i = 0; i < n; i = hasta[i]!) {
+      if (i > 0) clips.add(const Clip.pausa(400));
+      clips.add(Clip.oracion(oraciones[String.fromCharCodes(runas, i, hasta[i]!)]!, inicio: i, fin: hasta[i]!));
+    }
+    return clips;
   }
 
   /// '图书馆' → '56fe-4e66-9986' (igual que en preparar_audio.py).

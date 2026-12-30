@@ -1,4 +1,4 @@
-// Las oraciones de HSK 1 grabadas de corrido (assets/audio/oraciones.txt): que
+// Las oraciones del camino (HSK 1 a 6) grabadas de corrido (assets/audio/oraciones.txt): que
 // estén todas, que se dictaran con el pinyin que hoy muestra la app y que en un
 // diálogo cada quien tenga su voz.   flutter test test/oraciones_grabadas_test.dart
 //
@@ -52,14 +52,14 @@ void main() {
     }
   });
 
-  test('están todas las de HSK 1, con el pinyin de la app, y cada quien con su voz', () async {
+  test('están todas las del camino, con el pinyin de la app, y cada quien con su voz', () async {
     sqfliteFfiInit();
     final db = await databaseFactoryFfi.openDatabase(p.absolute('assets/db/contenido.db'),
         options: OpenDatabaseOptions(readOnly: true, singleInstance: false));
     addTearDown(db.close);
     final filas = await db.rawQuery('SELECT unidad_id, quien, chino, silabas FROM oraciones '
-        'WHERE unidad_id BETWEEN 100 AND 199 ORDER BY unidad_id, orden');
-    expect(filas.length, greaterThan(400));
+        'WHERE unidad_id BETWEEN 100 AND 699 ORDER BY unidad_id, orden');
+    expect(filas.length, greaterThan(4600));
     final voces = <int, Map<String, String>>{};
     for (final f in filas) {
       final chino = f['chino'] as String;
@@ -73,6 +73,17 @@ void main() {
     }
     for (final MapEntry(key: unidad, value: v) in voces.entries) {
       expect(v.values.toSet().length, v.length, reason: 'unidad $unidad: dos personas con la misma voz, $v');
+    }
+  });
+
+  test('en la web, las grabaciones se guardan para siempre, pero su lista no', () {
+    final sw = File('web/sw_hanzi.js').readAsStringSync();
+    final fijo = RegExp(RegExp(r'const FIJO = /(.+)/;').firstMatch(sw)!.group(1)!);
+    const base = '/hanzi_dojo/assets/assets';
+    expect(fijo.hasMatch('$base/audio/oraciones/${grabadas.values.first.archivo}.opus'), isTrue);
+    expect(fijo.hasMatch('$base/fonts/NotoSansSC-Regular.ttf'), isTrue);
+    for (final f in Directory('assets/audio').listSync().whereType<File>()) {
+      expect(fijo.hasMatch('$base/audio/${p.basename(f.path)}'), isFalse, reason: f.path);
     }
   });
 

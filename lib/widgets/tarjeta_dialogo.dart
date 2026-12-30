@@ -9,7 +9,7 @@
 //                    el modelo, y puedes volver a oír cada una o las dos
 //                    seguidas (comparador.dart).
 //
-// En HSK 1 cada quien tiene su voz grabada (assets/audio/oraciones.txt). Con la
+// Cada quien tiene su voz grabada (assets/audio/oraciones.txt). Con la
 // voz del teléfono, la segunda persona habla un poco más grave.
 // ─────────────────────────────────────────────────────────────────────────────
 

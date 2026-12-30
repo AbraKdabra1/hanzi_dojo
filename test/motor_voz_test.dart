@@ -326,6 +326,21 @@ void main() {
       expect(telefono.llamadas.where((l) => l != 'stop'), isEmpty);
     });
 
+    test('una lectura suena oración por oración, con sus pausas', () async {
+      _Telefono({_huawei: _Motor.bueno});
+      const otra = '我在一家电脑公司工作。';
+      final marcas = <(int, int)>[];
+      const n = _grabada.length, m = otra.length;
+      expect(await Voz.leerResaltando('$_grabada$otra$_grabada', alSonar: (a, b) => marcas.add((a, b))), isTrue);
+      expect(tocado.where((c) => !c.esPausa).map((c) => c.ruta), everyElement(startsWith('assets/audio/oraciones/')));
+      expect(tocado.map((c) => c.esPausa), [false, true, false, true, false]);
+      expect(marcas, [(0, n), (n, n + m), (n + m, 2 * n + m), (-1, -1)]);
+      // Si falta una, todo lo dice la voz del teléfono.
+      tocado = const [];
+      expect(await Voz.decir('谢谢！$_oracion'), ResultadoVoz.vozDelTelefono);
+      expect(tocado, isEmpty);
+    });
+
     test('también con «Solo las grabaciones»', () async {
       _Telefono({_huawei: _Motor.bueno});
       Voz.elegir(FuenteVoz.grabaciones);

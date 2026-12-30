@@ -294,10 +294,15 @@ extension PracticaRepositorio on Repositorio {
 
   Future<void> guardarNivelPractica(int nivel) => base.guardarAjuste('practica_nivel', '$nivel');
 
-  /// ¿Las grabaciones suenan más lentas? (Ajustes › Voz lenta.)
-  Future<bool> vozLenta() async => await base.leerAjuste('voz_lenta') == '1';
+  /// La velocidad de la voz en toda la app (una de AjustesLectura.velocidades).
+  Future<double> velocidadVoz() async {
+    final elegida = double.tryParse(await base.leerAjuste('voz_velocidad') ?? '');
+    if (AjustesLectura.velocidades.contains(elegida)) return elegida!;
+    // Hasta la 4.0.0-beta.3 solo se podía elegir «Voz lenta».
+    return await base.leerAjuste('voz_lenta') == '1' ? 0.8 : 1;
+  }
 
-  Future<void> guardarVozLenta(bool lenta) => base.guardarAjuste('voz_lenta', lenta ? '1' : '0');
+  Future<void> guardarVelocidadVoz(double v) => base.guardarAjuste('voz_velocidad', '$v');
 
   /// Quién lee las oraciones (Ajustes › Voz).
   Future<FuenteVoz> fuenteVoz() async {

@@ -81,7 +81,7 @@ class PantallaCreditos extends StatelessWidget {
       'CC BY-SA',
     ),
     (
-      tr('Oraciones de HSK 1 (audio)'),
+      tr('Oraciones de HSK 1 a 6 (audio)'),
       tr('Voz sintética, no de una persona: Kokoro-82M v1.1 (huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), con sherpa-onnx (github.com/k2-fsa/sherpa-onnx). Cada sílaba se le dictó con el pinyin de la app.'),
       tr('Apache 2.0'),
     ),

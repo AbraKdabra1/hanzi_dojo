@@ -40,6 +40,7 @@ import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_frase.dart' show FichasParaOrdenar;
 import '../widgets/tarjeta_lectura.dart' show TextoParaLeer;
 import '../widgets/tarjeta_vidrio.dart';
+import '../widgets/velocidad_voz.dart';
 import 'pantalla_parrafo.dart';
 import 'pantalla_parte_oral.dart';
 
@@ -271,6 +272,8 @@ class _PantallaExamenState extends State<PantallaExamen> {
                   ),
                 ),
               ),
+            if (!_terminado && !_cargando && _indice < _preguntas.length && _preguntas[_indice].suena)
+              const BotonVelocidad(),
             BotonReportar(donde: () {
               final titulo = widget.esUbicacion ? tr('Examen de ubicación') : tr('Simulacro {0}', [nombreDeNivel(widget.nivel!)]);
               if (_indice >= _preguntas.length) return titulo;

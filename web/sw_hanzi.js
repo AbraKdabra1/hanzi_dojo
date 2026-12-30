@@ -6,13 +6,14 @@
 //     para recibir las versiones nuevas; sin red o si tarda, la copia
 //     guardada.
 //   · Grabaciones y tipografías: primero la copia guardada (no cambian), y se
-//     guardan la primera vez que suenan o se usan.
+//     guardan la primera vez que suenan o se usan. Las listas de grabaciones
+//     (.txt) sí cambian: van con la app.
 //   · La base de contenido no pasa por aquí: la app la guarda en IndexedDB.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CACHE_APP = 'hanzi-dojo-app';
 const CACHE_FIJO = 'hanzi-dojo-grabaciones-v1';
-const FIJO = /\/assets\/assets\/(audio|sonidos|fonts)\//;
+const FIJO = /\/assets\/assets\/(audio|sonidos|fonts)\/(?!.*\.txt$)/;
 const NUNCA = /\/assets\/assets\/db\//;
 const ESPERA_RED_MS = 5000;
 

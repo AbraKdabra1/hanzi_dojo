@@ -77,8 +77,11 @@ El mismo enlace en Chrome, Edge o Safari. Se puede escribir con el mouse.
 - [ ] **Repasar → Tu tono**: grábate y dinos si la curva se parece a cómo
       hablaste, y qué teléfono usas. Hasta ahora solo se ha probado con
       grabaciones.
-- [ ] **Oír los diálogos de HSK 1**: ahora los dicen una voz de mujer y una de
-      hombre, hechas por computadora. ¿Se entienden? ¿Alguna palabra suena mal?
+- [ ] **Oír los diálogos y las lecturas, de HSK 1 a 6**: los dicen voces hechas
+      por computadora. ¿Se entienden? ¿Alguna palabra suena mal? ¿Se distingue
+      quién habla?
+- [ ] **El botón 1×** de arriba: cambia la velocidad. ¿Suena bien despacio y
+      rápido?
 - [ ] **Decir un diálogo del camino**: grábate y toca **Oír las dos voces**. ¿Se
       oyen bien las dos? ¿Al seguir empieza limpia la frase nueva?
 - [ ] **Al día siguiente**, los repasos que te pida.

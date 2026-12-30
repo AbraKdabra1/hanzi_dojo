@@ -20,6 +20,7 @@ import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_palabra.dart';
+import '../widgets/velocidad_voz.dart';
 import '../idioma.dart';
 
 class PantallaVocabulario extends StatefulWidget {
@@ -84,6 +85,7 @@ class _PantallaVocabularioState extends State<PantallaVocabulario> {
               ? nombreDeNivel(widget.nivel)
               : tr('{0} repasadas · {1} nuevas', [sesion.repasados, sesion.nuevos]),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(donde: () {
               final p = _actual;
               return p == null

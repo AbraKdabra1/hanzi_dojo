@@ -23,6 +23,7 @@ import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
+import '../widgets/velocidad_voz.dart';
 import '../idioma.dart';
 
 enum _ModoEscucha { caracter, significado }
@@ -134,6 +135,7 @@ class _PantallaEscuchaState extends State<PantallaEscucha> {
           titulo: tr('Escucha'),
           subtitulo: nombreDeNivel(widget.nivel),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(donde: () {
               if (_indice >= _preguntas.length) return tr('Escucha · {0}', [nombreDeNivel(widget.nivel)]);
               final p = _preguntas[_indice].objetivo;

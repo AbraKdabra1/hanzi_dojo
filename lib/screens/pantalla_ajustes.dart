@@ -33,7 +33,6 @@ import '../helpers/sensaciones.dart';
 import '../widgets/apoyo.dart';
 import '../widgets/aviso_version.dart';
 import '../widgets/ajuste_voz.dart';
-import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart' show SelectorNivel;
 import '../widgets/fondo_tinta.dart';
@@ -64,7 +63,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
   String? _idioma;
   bool? _vibracion;
   bool? _sonidoPincel;
-  bool? _vozLenta;
 
   int? _metaDiaria;
 
@@ -110,7 +108,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
     final n = await repo.limiteNuevosPorDia();
     final ajuste = await repo.ajusteCaligrafico();
     final limitePalabras = await repo.limitePalabrasPorDia();
-    final vozLenta = await repo.vozLenta();
     final idioma = await repo.idioma();
     final vibracion = await repo.vibracion();
     final sonidoPincel = await repo.sonidoPincel();
@@ -126,7 +123,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
         _limite = n;
         _ajuste = ajuste;
         _limitePalabras = limitePalabras;
-        _vozLenta = vozLenta;
         _idioma = idioma;
         _vibracion = vibracion;
         _sonidoPincel = sonidoPincel;
@@ -562,22 +558,6 @@ class _PantallaAjustesState extends State<PantallaAjustes> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(tr('Práctica con audio'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(tr('Voz lenta'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-                    subtitle: Text(
-                      tr('Todas las grabaciones suenan un poco más despacio. Sin activarlo, mantén presionado un botón de sonido para oírlo lento.'),
-                      style: TextStyle(fontSize: 13, color: context.colores.suave, height: 1.3),
-                    ),
-                    value: _vozLenta ?? false,
-                    onChanged: _vozLenta == null
-                        ? null
-                        : (v) {
-                            setState(() => _vozLenta = v);
-                            Voz.velocidad = v ? 0.75 : 1.0;
-                            DatosApp.de(context).guardarVozLenta(v);
-                          },
-                  ),
                   Text(tr('Palabras nuevas por día'),
                       style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: context.colores.tinta)),
                   if (_limitePalabras != null)

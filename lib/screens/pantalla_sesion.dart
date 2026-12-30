@@ -34,6 +34,7 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_escribir.dart';
 import '../widgets/tarjeta_frase.dart';
 import '../widgets/tarjeta_palabra.dart';
+import '../widgets/velocidad_voz.dart';
 import 'pantalla_reporte.dart';
 
 class PantallaSesion extends StatefulWidget {
@@ -207,6 +208,7 @@ class _PantallaSesionState extends State<PantallaSesion> {
           },
           subtitulo: v == null ? null : (v.tarjeta.conocer ? tr('Nuevo') : (v.nuevo ? null : tr('Repaso'))),
           acciones: [
+            if (v != null) const BotonVelocidad(),
             if (v != null)
               IconButton(
                 icon: Icon(Icons.flag_outlined, color: c.icono),

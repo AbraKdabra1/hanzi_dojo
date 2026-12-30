@@ -123,7 +123,7 @@ class _HanziDojoAppState extends State<HanziDojoApp> with WidgetsBindingObserver
       Idioma.actual.value = Idioma.desdeTexto(await repo.idioma());
       Sensaciones.vibracion = await repo.vibracion();
       Sensaciones.sonidoPincel = await repo.sonidoPincel();
-      Voz.velocidad = await repo.vozLenta() ? 0.75 : 1.0;
+      Voz.ritmo.value = await repo.velocidadVoz();
       MotorVoz.fuente = await repo.fuenteVoz();
       MotorVoz.mudos = await repo.vocesMudas();
       MotorVoz.alCambiarMudos = repo.guardarVocesMudas;
@@ -289,7 +289,7 @@ void _registrarLicencias() {
     'OpenCC (tradicional → simplificado)': 'assets/licencias/opencc_APACHE-2.0.txt',
     'chinese-poetry (textos clásicos de «Leer»)': 'assets/licencias/chinese_poetry_MIT.txt',
     'audio-cmn (grabaciones de pronunciación)': 'assets/licencias/audio_cmn_CC-BY-SA.txt',
-    'Kokoro (voz de las oraciones de HSK 1)': 'assets/licencias/kokoro_APACHE-2.0.txt',
+    'Kokoro (voz de las oraciones de HSK 1 a 6)': 'assets/licencias/kokoro_APACHE-2.0.txt',
   };
   LicenseRegistry.addLicense(() async* {
     for (final entrada in licencias.entries) {

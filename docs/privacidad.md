@@ -19,7 +19,7 @@ Nadie más tiene acceso a esa información, ni siquiera quien hizo la app.
 
 ## La voz que lee
 
-Las oraciones de HSK 1 vienen grabadas en la app. Las demás las puede leer la voz
+Las oraciones del camino vienen grabadas en la app. Las demás las puede leer la voz
 de tu teléfono o la de Google, si la instalas (Ajustes → Voz). Son de otras
 empresas y tienen sus propias reglas de privacidad: algunas usan internet para
 leer, así que reciben el texto que se lee, también el de los libros que

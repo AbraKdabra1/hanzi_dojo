@@ -32,6 +32,7 @@ import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/grabador.dart';
 import '../widgets/grafica_tono.dart';
+import '../widgets/velocidad_voz.dart';
 
 /// Qué hacer con la voz para que salga cada tono.
 String consejoDeTono(int tono) => switch (tono) {
@@ -149,6 +150,7 @@ class _PantallaTuTonoState extends State<PantallaTuTono> {
           titulo: tr('Tu tono'),
           subtitulo: nombreDeNivel(widget.nivel),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(
               donde: () => palabras == null || _indice >= palabras.length
                   ? tr('Tu tono · {0}', [nombreDeNivel(widget.nivel)])

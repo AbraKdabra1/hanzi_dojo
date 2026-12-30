@@ -137,10 +137,6 @@ const textosEn = <String, String>{
       'New characters per day',
   'Práctica con audio':
       'Audio practice',
-  'Voz lenta':
-      'Slow voice',
-  'Todas las grabaciones suenan un poco más despacio. Sin activarlo, mantén presionado un botón de sonido para oírlo lento.':
-      'All recordings play a little slower. Without it, press and hold any sound button to hear it slowly.',
   'Palabras nuevas por día':
       'New words per day',
   'Acomodar mis trazos a la caligrafía':
@@ -2187,16 +2183,22 @@ const textosEn = <String, String>{
       'Record mine',
   'Oír las dos voces':
       'Hear both voices',
-  'Las oraciones de HSK 1 ya vienen grabadas. Las demás, con la voz de tu teléfono y, si no suena, palabra por palabra.':
-      'HSK 1 sentences are already recorded. The rest use your phone’s voice and, if it stays silent, word by word.',
-  'Las oraciones de HSK 1, completas. Las demás, palabra por palabra.':
-      'HSK 1 sentences in full. The rest, word by word.',
-  'Oraciones de HSK 1 (audio)':
-      'HSK 1 sentences (audio)',
   'Voz sintética, no de una persona: Kokoro-82M v1.1 (huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), con sherpa-onnx (github.com/k2-fsa/sherpa-onnx). Cada sílaba se le dictó con el pinyin de la app.':
       'A synthetic voice, not a person: Kokoro-82M v1.1 (huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), with sherpa-onnx (github.com/k2-fsa/sherpa-onnx). Every syllable was dictated to it from the app’s pinyin.',
-  'Kokoro (voz de las oraciones de HSK 1)':
-      'Kokoro (voice of the HSK 1 sentences)',
   'Modelo':
       'Model',
+  'Velocidad de la voz':
+      'Voice speed',
+  'Se queda así en toda la app.':
+      'It stays like this across the whole app.',
+  'También con el botón «1×» de las lecciones. Para oír algo lento una sola vez, mantén presionado su botón de sonido.':
+      'Also with the “1×” button in the lessons. To hear something slowly just once, press and hold its sound button.',
+  'Las oraciones del camino (HSK 1 a 6) ya vienen grabadas. Las demás, con la voz de tu teléfono y, si no suena, palabra por palabra.':
+      'The sentences in the path (HSK 1 to 6) are already recorded. The rest use your phone’s voice and, if it stays silent, word by word.',
+  'Las oraciones del camino (HSK 1 a 6), completas. Las demás, palabra por palabra.':
+      'The sentences in the path (HSK 1 to 6), in full. The rest, word by word.',
+  'Oraciones de HSK 1 a 6 (audio)':
+      'HSK 1 to 6 sentences (audio)',
+  'Kokoro (voz de las oraciones de HSK 1 a 6)':
+      'Kokoro (voice of the HSK 1 to 6 sentences)',
 };

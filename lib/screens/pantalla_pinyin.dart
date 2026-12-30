@@ -22,6 +22,7 @@ import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
+import '../widgets/velocidad_voz.dart';
 import '../idioma.dart';
 
 class PantallaPinyin extends StatefulWidget {
@@ -139,6 +140,7 @@ class _PantallaPinyinState extends State<PantallaPinyin> {
           titulo: tr('Pinyin'),
           subtitulo: nombreDeNivel(widget.nivel),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(donde: () {
               if (_indice >= _palabras.length) return tr('Pinyin · {0}', [nombreDeNivel(widget.nivel)]);
               final p = _palabras[_indice];

@@ -5,6 +5,13 @@ notas de cada versión (la sección `## X.Y.Z`).
 
 ## 4.0.0
 
+**Novedades de la beta 4**
+- **Todo el camino, de HSK 1 a 6, ya viene grabado de corrido**: diálogos, oraciones y lecturas, más de 4,600. Suenan en cualquier teléfono y sin internet. Cada personaje tiene su voz: salen de las mismas dos de HSK 1, unas más graves y otras más agudas, y siguen siendo sintéticas. Por eso la descarga pesa unos 40 MB más.
+- **Botón de velocidad.** Arriba, en las pantallas donde se oye algo, toca **1×** y elige de 0.6× a 1.5×. Cambia al momento, también lo que esté sonando, y se queda así en toda la app. También está en Ajustes → Voz, en lugar de «Voz lenta».
+- El botón 慢 siempre suena más despacio que la velocidad que elegiste.
+- Dentro de las oraciones del camino, 哪儿, 这儿 y 那儿 ya se oyen con su «r» del final aunque el teléfono no tenga voz en chino.
+- En la versión web, las grabaciones nuevas suenan aunque ya hubieras abierto la app antes.
+
 **Novedades de la beta 3**
 - **Los diálogos y oraciones de HSK 1 ya no dependen de la voz de tu teléfono.** Vienen grabados de corrido, con una voz de mujer y una de hombre: en cada diálogo, cada quien tiene la suya. Es una voz sintética, no de una persona; las palabras sueltas siguen con hablantes nativos. Si prefieres la voz de tu teléfono, elígela en Ajustes → Voz.
 - **Si tienes la beta 2, instálala con el botón nuevo**: Ajustes → Actualizar.

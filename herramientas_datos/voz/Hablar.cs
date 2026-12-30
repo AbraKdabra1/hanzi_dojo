@@ -1,6 +1,8 @@
 // Genera frases con Kokoro (biblioteca de sherpa-onnx). Cada renglón de la
 // lista: voz <tab> velocidad <tab> archivo.wav <tab> texto (UTF-8).
 //   hablar.exe <carpeta de la biblioteca> <carpeta del modelo> <lexicones> <lista.tsv> <carpeta de salida>
+// Lo que ya está grabado se lo salta: si se interrumpe, se vuelve a correr y sigue.
+// HILOS=2 para correr varios a la vez; siempre cede el paso a los demás programas.
 using System;
 using System.Diagnostics;
 using System.Globalization;
@@ -33,6 +35,7 @@ static class Hablar {
   }
 
   static int Main(string[] a) {
+    Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.BelowNormal;
     SetDllDirectory(a[0]);
     foreach (var d in new[] { "onnxruntime.dll", "sherpa-onnx-c-api.dll" })
       if (LoadLibrary(Path.Combine(a[0], d)) == IntPtr.Zero) { Console.WriteLine("no cargó " + d + " " + Marshal.GetLastWin32Error()); return 1; }
@@ -40,7 +43,7 @@ static class Hablar {
     var c = new Config();
     c.model.kokoro.model = U(m + "/model.onnx"); c.model.kokoro.voices = U(m + "/voices.bin"); c.model.kokoro.tokens = U(m + "/tokens.txt");
     c.model.kokoro.dataDir = U(m + "/espeak-ng-data"); c.model.kokoro.lengthScale = 1; c.model.kokoro.lexicon = U(a[2]);
-    c.model.hilos = 4; c.model.provider = U("cpu"); c.maxOraciones = 1; c.silencio = 0.2f;
+    int hilos; c.model.hilos = int.TryParse(Environment.GetEnvironmentVariable("HILOS"), out hilos) ? hilos : 4; c.model.provider = U("cpu"); c.maxOraciones = 1; c.silencio = 0.2f;
     c.ruleFsts = U(""); // el texto ya viene dictado: nada que convertir
     c.model.debug = Environment.GetEnvironmentVariable("DETALLE") == "1" ? 1 : 0;
     var reloj = Stopwatch.StartNew();
@@ -50,6 +53,7 @@ static class Hablar {
     double total = 0; reloj.Restart(); int hechas = 0;
     foreach (var r in File.ReadAllLines(a[3], Encoding.UTF8)) {
       var x = r.Split('\t'); if (x.Length < 4) continue;
+      var ruta = Path.Combine(a[4], x[2]); if (File.Exists(ruta)) continue;
       var t = U(x[3]);
       var p = SherpaOnnxOfflineTtsGenerate(tts, t, int.Parse(x[0]), float.Parse(x[1], CultureInfo.InvariantCulture));
       Marshal.FreeHGlobal(t);
@@ -58,7 +62,7 @@ static class Hablar {
       var f = new float[s.n]; if (s.n > 0) Marshal.Copy(s.muestras, f, 0, s.n);
       SherpaOnnxDestroyOfflineTtsGeneratedAudio(p);
       if (s.n == 0) { Console.WriteLine("VACIA " + x[2]); continue; }
-      Guardar(Path.Combine(a[4], x[2]), f, s.tasa); total += (double)s.n / s.tasa; hechas++;
+      Guardar(ruta + ".tmp", f, s.tasa); File.Move(ruta + ".tmp", ruta); total += (double)s.n / s.tasa; hechas++;
     }
     Console.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0} frases, {1:F1} s de voz en {2:F1} s", hechas, total, reloj.Elapsed.TotalSeconds));
     return 0;

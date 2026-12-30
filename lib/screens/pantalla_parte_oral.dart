@@ -18,6 +18,7 @@ import '../idioma.dart';
 import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_dialogo.dart';
+import '../widgets/velocidad_voz.dart';
 
 class PantallaParteOral extends StatefulWidget {
   const PantallaParteOral({super.key, required this.nivel});
@@ -60,7 +61,11 @@ class _PantallaParteOralState extends State<PantallaParteOral> {
     final oraciones = _oraciones;
     return FondoTintaChina(
       child: Scaffold(
-        appBar: BarraSuperior(titulo: tr('Parte oral'), subtitulo: 'HSK ${widget.nivel}'),
+        appBar: BarraSuperior(
+          titulo: tr('Parte oral'),
+          subtitulo: 'HSK ${widget.nivel}',
+          acciones: const [BotonVelocidad(), SizedBox(width: 8)],
+        ),
         body: SafeArea(
           top: false,
           child: oraciones == null

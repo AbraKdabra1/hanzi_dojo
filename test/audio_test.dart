@@ -9,6 +9,28 @@ import 'package:hanzi_dojo/helpers/grabaciones.dart';
 import 'package:hanzi_dojo/helpers/ogg_a_caf.dart';
 
 void main() {
+  group('oraciones grabadas, una tras otra', () {
+    const grabadas = {'好。': 'a', '你好！': 'b', '你好！再见。': 'c', '他说：': 'd', '“好。”': 'e'};
+    List<(String, int, int)>? partes(String texto) => Audio.enOraciones(texto, grabadas)
+        ?.where((c) => !c.esPausa)
+        .map((c) => (c.ruta.split('/').last.split('.').first, c.inicio, c.fin))
+        .toList();
+
+    test('la más larga que deje cubrir el resto', () {
+      expect(partes('好。'), [('a', 0, 2)]);
+      expect(partes('你好！再见。好。'), [('c', 0, 6), ('a', 6, 8)]);
+      expect(partes('你好！好。'), [('b', 0, 3), ('a', 3, 5)]);
+      expect(partes('他说：“好。”'), [('d', 0, 3), ('e', 3, 7)]);
+    });
+
+    test('si falta un pedazo, ninguna', () {
+      expect(partes('你好！再见！'), isNull);
+      expect(partes('好。。'), isNull);
+      expect(partes(''), isNull);
+      expect(Audio.enOraciones('好。', const {}), isNull);
+    });
+  });
+
   group('claveSilaba', () {
     test('marcas de tono y números', () {
       expect(Audio.claveSilaba('zhǎng'), 'zhang3');

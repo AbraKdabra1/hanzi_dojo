@@ -30,6 +30,7 @@ import '../widgets/boton_voz.dart';
 import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
+import '../widgets/velocidad_voz.dart';
 import '../idioma.dart';
 
 enum _ModoTonos { silabas, palabras }
@@ -203,6 +204,7 @@ class _PantallaTonosState extends State<PantallaTonos> {
           titulo: tr('Tonos'),
           subtitulo: nombreDeNivel(widget.nivel),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(donde: () {
               if (_indice >= _total) return tr('Tonos · {0}', [nombreDeNivel(widget.nivel)]);
               if (_modo == _ModoTonos.silabas) {

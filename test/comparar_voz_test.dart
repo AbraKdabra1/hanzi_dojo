@@ -80,7 +80,7 @@ void main() {
   });
 
   testWidgets('al seguir se calla lo que estaba sonando', (t) async {
-    mic.dura = const Duration(seconds: 3);
+    mic.dura = const Duration(minutes: 1); // en una computadora ocupada, 3 s se acaban antes de mirar
     await abrir(t);
     await toca(t, find.byIcon(Icons.mic_rounded));
     await pasan(t, 2500);

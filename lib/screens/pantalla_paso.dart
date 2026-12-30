@@ -42,6 +42,7 @@ import '../widgets/tarjeta_parrafo.dart';
 import '../widgets/tarjeta_palabra.dart';
 import '../widgets/tarjeta_pregunta.dart';
 import '../widgets/tarjeta_teclado.dart';
+import '../widgets/velocidad_voz.dart';
 
 class PantallaPaso extends StatefulWidget {
   const PantallaPaso({super.key, required this.unidad, required this.paso});
@@ -231,7 +232,7 @@ class _PantallaPasoState extends State<PantallaPaso> {
         appBar: BarraSuperior(
           titulo: widget.paso.nombre,
           subtitulo: tr('Unidad {0} · {1}', [u.numero, u.titulo]),
-          acciones: [if (f != null) BotonReportar(donde: () => _donde)],
+          acciones: [if (f != null) ...[const BotonVelocidad(), BotonReportar(donde: () => _donde)]],
         ),
         body: SafeArea(
           top: false,

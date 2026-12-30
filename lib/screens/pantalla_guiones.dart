@@ -24,6 +24,7 @@ import '../widgets/comunes.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
+import '../widgets/velocidad_voz.dart';
 
 class PantallaGuiones extends StatefulWidget {
   const PantallaGuiones({super.key, required this.nivel});
@@ -134,7 +135,11 @@ class _PantallaGuionState extends State<PantallaGuion> {
         );
     return FondoTintaChina(
       child: Scaffold(
-        appBar: BarraSuperior(titulo: guion.titulo, subtitulo: 'HSK ${guion.nivel}'),
+        appBar: BarraSuperior(
+          titulo: guion.titulo,
+          subtitulo: 'HSK ${guion.nivel}',
+          acciones: const [BotonVelocidad(), SizedBox(width: 8)],
+        ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [

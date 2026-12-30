@@ -29,6 +29,7 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/piezas_desde_cero.dart';
 import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
+import '../widgets/velocidad_voz.dart';
 
 /// Un paso de una lección: título, explicación y algo que hacer.
 class PasoLeccion {
@@ -561,6 +562,7 @@ class _PantallaLeccionState extends State<PantallaLeccion> {
           titulo: leccion.titulo,
           subtitulo: tr('Paso {0} de {1}', [_paso + 1, total]),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(
               donde: () => tr('Chino desde cero · lección {0} «{1}» · paso {2}: {3}',
                   [widget.indice + 1, leccion.titulo, _paso + 1, leccion.pasos[_paso].titulo]),

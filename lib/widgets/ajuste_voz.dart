@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// ajuste_voz.dart — Ajustes › Voz: quién lee las oraciones
+// ajuste_voz.dart — Ajustes › Voz: quién lee las oraciones y qué tan rápido
 //
 // Las opciones de FuenteVoz (helpers/motor_voz.dart). Al elegir una se oye una
 // frase con ella, y abajo dice si sonó; si no, por qué y qué se puede hacer.
@@ -21,6 +21,7 @@ import '../idioma.dart';
 import '../tema.dart';
 import 'boton_voz.dart';
 import 'tarjeta_vidrio.dart';
+import 'velocidad_voz.dart';
 
 class AjusteVoz extends StatefulWidget {
   const AjusteVoz({super.key});
@@ -79,6 +80,9 @@ class _AjusteVozState extends State<AjusteVoz> {
     });
   }
 
+  /// Con otra velocidad, la frase se vuelve a oír.
+  void _oirVelocidad() => Voz.decir(AjusteVoz.frase, pinyin: AjusteVoz.pinyin);
+
   Future<void> _abrir(Future<bool> Function() que) async {
     final ok = await que().catchError((Object _) => false);
     if (ok || !mounted) return;
@@ -86,12 +90,12 @@ class _AjusteVozState extends State<AjusteVoz> {
   }
 
   String _detalle(FuenteVoz fuente) => switch (fuente) {
-        FuenteVoz.automatica => tr('Las oraciones de HSK 1 ya vienen grabadas. Las demás, con la voz de tu teléfono y, si no suena, palabra por palabra.'),
+        FuenteVoz.automatica => tr('Las oraciones del camino (HSK 1 a 6) ya vienen grabadas. Las demás, con la voz de tu teléfono y, si no suena, palabra por palabra.'),
         FuenteVoz.telefono => MotorVoz.porDefecto.isEmpty
             ? tr('La que esté elegida en los ajustes del teléfono.')
             : tr('La que está elegida en los ajustes del teléfono: {0}.', [MotorVoz.nombre(MotorVoz.porDefecto)]),
         FuenteVoz.google => MotorVoz.hayGoogle ? tr('Está instalada.') : tr('No está instalada.'),
-        FuenteVoz.grabaciones => tr('Las oraciones de HSK 1, completas. Las demás, palabra por palabra.'),
+        FuenteVoz.grabaciones => tr('Las oraciones del camino (HSK 1 a 6), completas. Las demás, palabra por palabra.'),
       };
 
   /// Cómo quedó la voz elegida.
@@ -170,6 +174,13 @@ class _AjusteVozState extends State<AjusteVoz> {
               ],
             ],
           ),
+          const SizedBox(height: 14),
+          Text(tr('Velocidad de la voz'), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          SelectorVelocidad.deLaVoz(alCambiar: _oirVelocidad),
+          const SizedBox(height: 8),
+          Text(tr('También con el botón «1×» de las lecciones. Para oír algo lento una sola vez, mantén presionado su botón de sonido.'),
+              style: suave),
         ],
       ),
     );

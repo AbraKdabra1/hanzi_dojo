@@ -24,6 +24,7 @@ import '../widgets/simbolo.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import '../idioma.dart';
 import '../widgets/tarjeta_frase.dart' show ModoFrase;
+import '../widgets/velocidad_voz.dart';
 import 'pantalla_ejercicio_frases.dart';
 
 class PantallaFrases extends StatefulWidget {
@@ -63,7 +64,11 @@ class _PantallaFrasesState extends State<PantallaFrases> {
     final frases = _frases;
     return FondoTintaChina(
       child: Scaffold(
-        appBar: BarraSuperior(titulo: tr('Frases esenciales'), subtitulo: tr('Lo que hay que saber decir')),
+        appBar: BarraSuperior(
+          titulo: tr('Frases esenciales'),
+          subtitulo: tr('Lo que hay que saber decir'),
+          acciones: const [BotonVelocidad(), SizedBox(width: 8)],
+        ),
         body: frases == null ? const Center(child: CircularProgressIndicator()) : _lista(frases),
       ),
     );

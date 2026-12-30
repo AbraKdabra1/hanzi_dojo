@@ -357,6 +357,11 @@ void main() {
     await capturar(tester, '01d_unidad_olvidada', PantallaUnidad(unidad: camino.unidades.firstWhere((u) => u.id == 107)));
     PantallaPaso paso(PasoUnidad p) => PantallaPaso(unidad: unidad, paso: p);
     await capturar(tester, '01e_paso_oir', paso(PasoUnidad.oir));
+    await capturar(tester, '01e2_velocidad', paso(PasoUnidad.oir), accion: (t) async {
+      await t.tap(find.text('1×'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+    });
     await capturar(tester, '01f_paso_palabras', paso(PasoUnidad.palabras), accion: (t) => _avanzarHasta(t, TarjetaPregunta));
     await capturar(tester, '01g_paso_armar', paso(PasoUnidad.armar));
     await capturar(tester, '01h_paso_decir', paso(PasoUnidad.decir));

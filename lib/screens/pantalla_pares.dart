@@ -29,6 +29,7 @@ import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/grabador.dart';
+import '../widgets/velocidad_voz.dart';
 
 class PantallaPares extends StatefulWidget {
   const PantallaPares({super.key, this.contraste});
@@ -166,6 +167,7 @@ class _PantallaParesState extends State<PantallaPares> {
         appBar: BarraSuperior(
           titulo: tr('Sonidos parecidos'),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(
               donde: () => ronda == null || _indice >= ronda.length
                   ? tr('Sonidos parecidos · {0}', [_contraste.nombre])

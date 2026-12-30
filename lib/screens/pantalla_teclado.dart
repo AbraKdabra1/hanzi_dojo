@@ -19,6 +19,7 @@ import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_frase.dart';
 import '../widgets/tarjeta_teclado.dart';
+import '../widgets/velocidad_voz.dart';
 
 class PantallaTeclado extends StatefulWidget {
   const PantallaTeclado({super.key});
@@ -73,6 +74,7 @@ class _PantallaTecladoState extends State<PantallaTeclado> {
         appBar: BarraSuperior(
           titulo: tr('Escribir con teclado'),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(
               donde: () => ronda != null && _indice < ronda.length
                   ? '${tr('Escribir con teclado')}: ${ronda[_indice].chino}'

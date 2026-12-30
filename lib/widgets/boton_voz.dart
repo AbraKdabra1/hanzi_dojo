@@ -4,7 +4,7 @@
 // Dos fuentes de sonido:
 //   1. Grabaciones de hablantes nativos que trae la app (assets/audio/, ver
 //      datos/audio.dart). Funcionan en cualquier teléfono, sin internet.
-//      Las oraciones de HSK 1 vienen además completas, dichas de corrido por una
+//      Las oraciones de HSK 1 a 6 vienen además completas, dichas de corrido por una
 //      voz sintética de mujer o de hombre (herramientas_datos/voz/).
 //   2. La voz del teléfono (texto a voz, zh-CN). Suena más natural que ir
 //      palabra por palabra, pero muchos teléfonos no la tienen (p. ej. los
@@ -23,9 +23,10 @@
 // informa; si no, con las grabaciones. Pausa, velocidad y detener funcionan con
 // las dos.
 //
-// Velocidad: Voz.velocidad (1.0 normal; 0.75 con «Voz lenta» en Ajustes). Los
+// Velocidad: Voz.velocidad, de 0.6× a 1.5×. Se elige con el botón «1×» de arriba
+// o en Ajustes › Voz (widgets/velocidad_voz.dart), también mientras suena. Los
 // ejercicios tienen además un botón 慢 para repetir algo más despacio, y Leer
-// tiene su propia velocidad (0.6× a 1.5×) que se puede cambiar mientras suena.
+// tiene su propia velocidad.
 //
 // Varias grabaciones seguidas (una oración, un párrafo) se tocan como UNA lista
 // de reproducción: el reproductor encadena una con otra. Las grabaciones ya
@@ -47,6 +48,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -73,11 +75,19 @@ class Voz {
   /// Cada toque nuevo interrumpe al anterior.
   static int _turno = 0;
 
-  /// Velocidad normal de las grabaciones (1.0; 0.75 con «Voz lenta»).
-  static double velocidad = 1.0;
+  /// La velocidad elegida para toda la app (1 = normal).
+  static final ritmo = ValueNotifier<double>(1);
+  static double get velocidad => ritmo.value;
 
-  /// Velocidad del botón 慢 (lento) de los ejercicios.
-  static const velocidadLenta = 0.7;
+  /// La cambia también para lo que esté sonando.
+  static Future<void> elegirVelocidad(double v) async {
+    ritmo.value = v;
+    if (!desactivada) await cambiarVelocidad(v);
+  }
+
+  /// Velocidad del botón 慢 (lento) de los ejercicios: siempre más despacio que
+  /// la elegida.
+  static double get velocidadLenta => max(0.5, min(0.7, velocidad * 0.75));
 
   /// Solo para las pruebas automáticas: no se intenta sonar nada (en la
   /// computadora no hay reproductor de audio).
@@ -145,14 +155,13 @@ class Voz {
   /// Oraciones grabadas de corrido (ver Audio.leerOraciones).
   static Future<Map<String, String>>? _oraciones;
 
-  /// [texto] completo en una sola grabación, o null si no la tiene.
+  /// [texto] con sus oraciones grabadas, o null si no las tiene todas.
   static Future<List<Clip>?> _deCorrido(String texto) async {
     final oraciones = await (_oraciones ??= rootBundle
         .loadString('assets/audio/oraciones.txt')
         .then(Audio.leerOraciones)
         .catchError((Object _) => <String, String>{}));
-    final archivo = oraciones[texto];
-    return archivo == null ? null : [Clip.oracion(archivo, inicio: 0, fin: texto.runes.length)];
+    return Audio.enOraciones(texto, oraciones);
   }
 
   /// Para las pausas de la puntuación dentro de una lista de reproducción.
@@ -322,8 +331,8 @@ class Voz {
 
   /// Lee en voz alta [texto] (un párrafo) y avisa con [alSonar] qué runas
   /// [inicio, fin) suenan en cada momento; al terminar avisa (-1, -1).
-  /// Con la grabación de la oración si la tiene (entonces todo [texto] suena de
-  /// una vez); si no, con la voz del teléfono (la elegida en Ajustes › Voz); y
+  /// Con las oraciones grabadas si las tiene (entonces avisa oración por
+  /// oración); si no, con la voz del teléfono (la elegida en Ajustes › Voz); y
   /// si no la hay, palabra por palabra. Devuelve false si se interrumpió (otro sonido,
   /// detener()).
   ///

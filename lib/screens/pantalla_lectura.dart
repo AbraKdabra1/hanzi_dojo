@@ -40,6 +40,7 @@ import '../widgets/fondo_tinta.dart';
 import '../widgets/preguntas_comprension.dart';
 import '../widgets/tarjeta_vidrio.dart';
 import '../widgets/texto_lectura.dart';
+import '../widgets/velocidad_voz.dart';
 import '../tema.dart';
 import '../idioma.dart';
 import 'pantalla_sesion.dart';
@@ -518,8 +519,6 @@ class _BarraLectura extends StatelessWidget {
   final VoidCallback onDetener;
   final ValueChanged<double> onVelocidad;
 
-  static String _etiqueta(double v) => '${v.toString().replaceFirst(RegExp(r'\.0$'), '')}×';
-
   @override
   Widget build(BuildContext context) {
     final c = context.colores;
@@ -556,42 +555,7 @@ class _BarraLectura extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Row(
-                children: [
-                  for (final v in AjustesLectura.velocidades)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 3),
-                        child: Semantics(
-                          button: true,
-                          selected: v == velocidad,
-                          label: tr('Velocidad {0}', [_etiqueta(v)]),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(12),
-                            onTap: () => onVelocidad(v),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              height: 34,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: v == velocidad ? c.boton : c.separador,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                _etiqueta(v),
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: v == velocidad ? FontWeight.w700 : FontWeight.w500,
-                                  color: v == velocidad ? c.textoBoton : c.suave,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+              SelectorVelocidad(velocidad: velocidad, onCambiar: onVelocidad, alto: 34),
             ],
           ),
         ),

@@ -22,6 +22,7 @@ import '../widgets/comunes.dart';
 import '../widgets/ejercicio.dart';
 import '../widgets/fondo_tinta.dart';
 import '../widgets/tarjeta_frase.dart';
+import '../widgets/velocidad_voz.dart';
 import '../idioma.dart';
 
 class PantallaEjercicioFrases extends StatefulWidget {
@@ -95,6 +96,7 @@ class _PantallaEjercicioFrasesState extends State<PantallaEjercicioFrases> {
           titulo: _escuchando ? tr('Escuchar y elegir') : tr('Armar la frase'),
           subtitulo: widget.situacion?.nombre ?? tr('Frases esenciales'),
           acciones: [
+            const BotonVelocidad(),
             BotonReportar(
               donde: () => _indice < _ronda.length
                   ? tr('Frase esencial: {0} ({1})', [_ronda[_indice].chino, _ronda[_indice].pinyin])
