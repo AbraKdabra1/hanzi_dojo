@@ -228,8 +228,10 @@ void main() {
   });
 
   /// El inicio hace muchas consultas (y pasa de pantalla en pantalla).
-  Future<void> esperarInicio(WidgetTester tester) async {
-    for (var i = 0; i < 12; i++) {
+  /// Con [hasta], sigue esperando a que se cumpla: en una computadora ocupada,
+  /// las consultas tardan más.
+  Future<void> esperarInicio(WidgetTester tester, {bool Function()? hasta}) async {
+    for (var i = 0; i < 12 || (i < 200 && hasta != null && !hasta()); i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
       await tester.pump(const Duration(milliseconds: 150));
     }
@@ -242,14 +244,17 @@ void main() {
 
   String continuar(WidgetTester tester) => tester.widget<BotonContinuar>(find.byType(BotonContinuar)).detalle;
 
+  bool dice(WidgetTester tester, String detalle) =>
+      find.byType(BotonContinuar).evaluate().isNotEmpty && continuar(tester) == detalle;
+
   testWidgets('tras el tutorial pregunta; desde cero, «Continuar» son las lecciones', (tester) async {
     await tester.runAsync(repo.marcarTutorialVisto);
     await mostrar(tester, const PantallaInicio(), alto: 800);
-    await esperarInicio(tester);
+    await esperarInicio(tester, hasta: () => find.text('¿Nunca has estudiado chino?').evaluate().isNotEmpty);
     expect(find.text('¿Nunca has estudiado chino?'), findsOneWidget);
 
     await tester.tap(find.text('Empezar desde cero'));
-    await esperarInicio(tester);
+    await esperarInicio(tester, hasta: () => dice(tester, 'Chino desde cero, lección 1'));
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.enCurso);
     expect(continuar(tester), 'Chino desde cero, lección 1');
     await tester.tap(find.text('Continuar'));
@@ -261,9 +266,9 @@ void main() {
   testWidgets('omitir la pregunta: «Continuar» va a la primera unidad y las lecciones siguen ahí', (tester) async {
     await tester.runAsync(repo.marcarTutorialVisto);
     await mostrar(tester, const PantallaInicio(), alto: 800);
-    await esperarInicio(tester);
+    await esperarInicio(tester, hasta: () => find.text('Omitir').evaluate().isNotEmpty);
     await tester.tap(find.text('Omitir'));
-    await esperarInicio(tester);
+    await esperarInicio(tester, hasta: () => dice(tester, 'Unidad 1: Oír'));
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.omitida);
     expect(continuar(tester), 'Unidad 1: Oír');
     await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
@@ -283,7 +288,7 @@ void main() {
       await terminarTodas();
     });
     await mostrar(tester, const PantallaInicio(), alto: 800);
-    await esperarInicio(tester);
+    await esperarInicio(tester, hasta: () => find.text('¡Terminaste «Chino desde cero»!').evaluate().isNotEmpty);
     expect(find.text('¡Terminaste «Chino desde cero»!'), findsOneWidget);
     expect(await tester.runAsync(repo.rutaDesdeCero), RutaDesdeCero.terminada);
     await tester.tap(find.widgetWithText(FilledButton, 'Continuar').last);

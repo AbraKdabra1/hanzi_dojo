@@ -94,8 +94,10 @@ void main() {
   });
 
   group('En pantalla', () {
-    Future<void> esperar(WidgetTester tester, [int veces = 8]) async {
-      for (var i = 0; i < veces; i++) {
+    /// Deja que se lean los datos. Con [hasta], sigue esperando a que se cumpla:
+    /// en una computadora ocupada, leer y guardar tarda más.
+    Future<void> esperar(WidgetTester tester, {int veces = 8, bool Function()? hasta}) async {
+      for (var i = 0; i < veces || (i < 200 && hasta != null && !hasta()); i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
         await tester.pump(const Duration(milliseconds: 100));
       }
@@ -123,31 +125,34 @@ void main() {
         expect(find.text(m), findsNothing); // nadie ha elegido
       }
       await tester.tap(find.text(uno.quien));
-      await esperar(tester, 2);
+      await esperar(tester, veces: 2);
       expect(find.text(uno.metas.first), findsOneWidget);
       expect(find.text(otro.metas.first), findsNothing);
       await tester.tap(find.text(otro.quien));
-      await esperar(tester, 2);
+      await esperar(tester, veces: 2);
       expect(find.text(uno.metas.first), findsNothing);
       expect(find.text(otro.metas.first), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Ya lo practicamos'), 250, scrollable: find.byType(Scrollable).last);
       await tester.ensureVisible(find.text('Ya lo practicamos'));
       await tester.pump();
       await tester.tap(find.text('Ya lo practicamos'));
-      await esperar(tester);
+      await esperar(tester,
+          hasta: () =>
+              find.byType(PantallaGuion).evaluate().isEmpty && find.byIcon(Icons.check_rounded).evaluate().isNotEmpty);
       expect(find.byType(PantallaGuion), findsNothing);
       expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     });
 
     testWidgets('en el camino están al terminar cada nivel', (tester) async {
       await abrir(tester, Scaffold(body: PestanaCamino(onProgreso: () {})));
+      await esperar(tester, hasta: () => find.byTooltip('Ir a otro nivel').evaluate().isNotEmpty);
       await tester.tap(find.byTooltip('Ir a otro nivel'));
-      await esperar(tester, 4);
+      await esperar(tester, veces: 4);
       await tester.tap(find.widgetWithText(PopupMenuItem<int>, 'HSK 2'));
-      await esperar(tester, 4);
+      await esperar(tester, veces: 4);
       // Justo antes de HSK 2, el final de HSK 1.
       await tester.drag(find.byType(ListView).first, const Offset(0, 130));
-      await esperar(tester, 4);
+      await esperar(tester, veces: 4);
       await tester.tap(find.text('Practica con alguien'));
       await esperar(tester);
       expect(tester.widget<PantallaGuiones>(find.byType(PantallaGuiones)).nivel, 1);

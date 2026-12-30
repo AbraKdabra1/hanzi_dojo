@@ -69,8 +69,10 @@ void main() {
     await carpeta.delete(recursive: true);
   });
 
-  Future<void> esperar(WidgetTester tester) async {
-    for (var i = 0; i < 14; i++) {
+  /// Con [hasta], sigue esperando a que se cumpla: en una computadora ocupada,
+  /// las consultas tardan más.
+  Future<void> esperar(WidgetTester tester, {bool Function()? hasta}) async {
+    for (var i = 0; i < 14 || (i < 200 && hasta != null && !hasta()); i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
       await tester.pump(const Duration(milliseconds: 150));
     }
@@ -85,7 +87,9 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (llamada) async => null);
     await tester.pumpWidget(DatosApp(repo: repo, child: const MaterialApp(home: PantallaInicio())));
-    await esperar(tester);
+    await esperar(tester,
+        hasta: () =>
+            find.byType(BotonContinuar).evaluate().isNotEmpty && find.byTooltip('Ir a otro nivel').evaluate().isNotEmpty);
   }
 
   Future<void> cerrar(WidgetTester tester) async {
@@ -256,6 +260,7 @@ void main() {
         .setMockMethodCallHandler(const MethodChannel('hanzi_dojo/archivos'), null));
     await tester.runAsync(() => repo.guardarAvisarVersiones(true));
     await mostrarInicio(tester);
+    await esperar(tester, hasta: () => find.byTooltip('Yo: hay una versión nueva').evaluate().isNotEmpty);
 
     expect(find.byTooltip('Yo: hay una versión nueva'), findsOneWidget);
     expect(find.byType(TarjetaVersionNueva), findsNothing); // en el inicio no estorba
