@@ -90,12 +90,12 @@ class _AjusteVozState extends State<AjusteVoz> {
   }
 
   String _detalle(FuenteVoz fuente) => switch (fuente) {
-        FuenteVoz.automatica => tr('Las oraciones del camino (HSK 1 a 6) ya vienen grabadas. Las demás, con la voz de tu teléfono y, si no suena, palabra por palabra.'),
+        FuenteVoz.automatica => tr('Las oraciones y los textos de la app ya vienen grabados. Los libros que tú agregues, con la voz de tu teléfono y, si no suena, palabra por palabra.'),
         FuenteVoz.telefono => MotorVoz.porDefecto.isEmpty
             ? tr('La que esté elegida en los ajustes del teléfono.')
             : tr('La que está elegida en los ajustes del teléfono: {0}.', [MotorVoz.nombre(MotorVoz.porDefecto)]),
         FuenteVoz.google => MotorVoz.hayGoogle ? tr('Está instalada.') : tr('No está instalada.'),
-        FuenteVoz.grabaciones => tr('Las oraciones del camino (HSK 1 a 6), completas. Las demás, palabra por palabra.'),
+        FuenteVoz.grabaciones => tr('Las oraciones y los textos de la app, completos. Los libros que tú agregues, palabra por palabra.'),
       };
 
   /// Cómo quedó la voz elegida.

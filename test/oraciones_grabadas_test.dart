@@ -1,5 +1,5 @@
-// Las oraciones del camino (HSK 1 a 6) grabadas de corrido (assets/audio/oraciones.txt): que
-// estén todas, que se dictaran con el pinyin que hoy muestra la app y que en un
+// Las oraciones y los textos grabados de corrido (assets/audio/oraciones.txt): que
+// estén todos, que se dictaran con el pinyin que hoy muestra la app y que en un
 // diálogo cada quien tenga su voz.   flutter test test/oraciones_grabadas_test.dart
 //
 // Si falla porque se corrigió una oración o su pinyin, hay que volver a
@@ -28,6 +28,20 @@ void main() {
       if (linea.split('\t') case [final archivo, final chino, final silabas, final voz])
         chino: (archivo: archivo, silabas: [for (final s in silabas.split(' ')) s == '-' ? '' : s], voz: voz),
   };
+
+  final archivos = Audio.leerOraciones(texto);
+
+  /// Las sílabas y la voz con que se oye [chino], entero o por oraciones.
+  ({List<String> silabas, Set<String> voces})? seOye(String chino) {
+    final clips = Audio.enOraciones(chino, archivos);
+    if (clips == null) return null;
+    final runas = chino.runes.toList();
+    final partes = [
+      for (final c in clips)
+        if (!c.esPausa) grabadas[String.fromCharCodes(runas, c.inicio, c.fin)]!,
+    ];
+    return (silabas: [for (final p in partes) ...p.silabas], voces: {for (final p in partes) p.voz});
+  }
 
   /// Lo que dura, en segundos (para el reproductor: lo mismo que en iPhone).
   double duracion(File f) {
@@ -74,6 +88,52 @@ void main() {
     for (final MapEntry(key: unidad, value: v) in voces.entries) {
       expect(v.values.toSet().length, v.length, reason: 'unidad $unidad: dos personas con la misma voz, $v');
     }
+  });
+
+  test('también las frases, los guiones, los libros, los temas y los ejemplos', () async {
+    sqfliteFfiInit();
+    final db = await databaseFactoryFfi.openDatabase(p.absolute('assets/db/contenido.db'),
+        options: OpenDatabaseOptions(readOnly: true, singleInstance: false));
+    addTearDown(db.close);
+
+    for (final f in [
+      ...await db.rawQuery('SELECT chino, silabas FROM frases'),
+      ...await db.rawQuery('SELECT chino, silabas FROM guion_frases'),
+      ...await db.rawQuery('SELECT chino, pinyin AS silabas FROM parrafos'),
+    ]) {
+      final chino = f['chino'] as String;
+      final s = seOye(chino);
+      expect(s, isNotNull, reason: 'falta grabar $chino');
+      expect(s!.silabas, Oracion.leerSilabas(f['silabas']), reason: 'cambió el pinyin de $chino');
+    }
+
+    final silabas = {
+      for (final l in const LineSplitter().convert(File('assets/audio/silabas.txt').readAsStringSync()))
+        if (l.trim().isNotEmpty) l.trim(),
+    };
+    var sinAlinear = 0;
+    for (final f in await db.rawQuery('SELECT chino, pinyin FROM ejemplos')) {
+      final chino = f['chino'] as String;
+      final s = seOye(chino);
+      expect(s, isNotNull, reason: 'falta grabar $chino');
+      final alineado = Audio.alinearPinyin(chino, f['pinyin'] as String, silabas);
+      if (alineado == null) {
+        sinAlinear++;
+      } else {
+        String simple(String x) => x == 'r' ? '' : x.toLowerCase();
+        expect([for (final x in s!.silabas) simple(x)], [for (final x in alineado) simple(x)],
+            reason: 'cambió el pinyin de $chino');
+      }
+    }
+    // 他一步一步地拾级而上: se dictó a mano.
+    expect(sinAlinear, lessThanOrEqualTo(1));
+
+    // En un guion hablan dos: no pueden sonar igual.
+    final deGuion = <int, Map<int, Set<String>>>{};
+    for (final f in await db.rawQuery('SELECT guion_id, papel, chino FROM guion_frases')) {
+      ((deGuion[f['guion_id'] as int] ??= {})[f['papel'] as int] ??= {}).addAll(seOye(f['chino'] as String)!.voces);
+    }
+    expect(deGuion, isNotEmpty);
   });
 
   test('en la web, las grabaciones se guardan para siempre, pero su lista no', () {

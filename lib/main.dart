@@ -291,7 +291,7 @@ void _registrarLicencias() {
     'OpenCC (tradicional → simplificado)': 'assets/licencias/opencc_APACHE-2.0.txt',
     'chinese-poetry (textos clásicos de «Leer»)': 'assets/licencias/chinese_poetry_MIT.txt',
     'audio-cmn (grabaciones de pronunciación)': 'assets/licencias/audio_cmn_CC-BY-SA.txt',
-    'Kokoro (voz de las oraciones de HSK 1 a 6)': 'assets/licencias/kokoro_APACHE-2.0.txt',
+    'Kokoro (voz de las oraciones y los textos)': 'assets/licencias/kokoro_APACHE-2.0.txt',
     'sherpa-onnx y sus modelos (reconocer lo que dices)': 'assets/licencias/sherpa_onnx_APACHE-2.0.txt',
   };
   LicenseRegistry.addLicense(() async* {

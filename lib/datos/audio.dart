@@ -5,7 +5,7 @@
 // herramientas_datos/preparar_audio.py):
 //   · silabas/ma1.opus  — las 1,707 sílabas del mandarín, con su tono.
 //   · palabras/<código>.opus — ~8,500 palabras y caracteres HSK.
-//   · oraciones/<código>.opus — las oraciones de HSK 1 a 6, de corrido. Estas no son
+//   · oraciones/<código>.opus — las oraciones y los textos de la app, de corrido. Estas no son
 //     de una persona: son de una voz sintética (herramientas_datos/voz/).
 //
 // Aquí está solo la lógica (sin reproducir nada), para poder probarla:

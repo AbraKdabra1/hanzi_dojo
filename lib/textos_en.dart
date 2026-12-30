@@ -2193,14 +2193,6 @@ const textosEn = <String, String>{
       'It stays like this across the whole app.',
   'También con el botón «1×» de las lecciones. Para oír algo lento una sola vez, mantén presionado su botón de sonido.':
       'Also with the “1×” button in the lessons. To hear something slowly just once, press and hold its sound button.',
-  'Las oraciones del camino (HSK 1 a 6) ya vienen grabadas. Las demás, con la voz de tu teléfono y, si no suena, palabra por palabra.':
-      'The sentences in the path (HSK 1 to 6) are already recorded. The rest use your phone’s voice and, if it stays silent, word by word.',
-  'Las oraciones del camino (HSK 1 a 6), completas. Las demás, palabra por palabra.':
-      'The sentences in the path (HSK 1 to 6), in full. The rest, word by word.',
-  'Oraciones de HSK 1 a 6 (audio)':
-      'HSK 1 to 6 sentences (audio)',
-  'Kokoro (voz de las oraciones de HSK 1 a 6)':
-      'Kokoro (voice of the HSK 1 to 6 sentences)',
   'Escuchando lo que dijiste…':
       'Listening to what you said…',
   'Casi no te entendí. Dilo más cerca del teléfono, o más despacio.':
@@ -2233,4 +2225,12 @@ const textosEn = <String, String>{
       'Record yourself and compare with the model.',
   'El sonido fue otro:':
       'The sound was different:',
+  'Las oraciones y los textos de la app ya vienen grabados. Los libros que tú agregues, con la voz de tu teléfono y, si no suena, palabra por palabra.':
+      'The app’s sentences and texts are already recorded. Books you add use your phone’s voice and, if it stays silent, word by word.',
+  'Las oraciones y los textos de la app, completos. Los libros que tú agregues, palabra por palabra.':
+      'The app’s sentences and texts, in full. Books you add, word by word.',
+  'Oraciones y textos (audio)':
+      'Sentences and texts (audio)',
+  'Kokoro (voz de las oraciones y los textos)':
+      'Kokoro (voice of the sentences and texts)',
 };

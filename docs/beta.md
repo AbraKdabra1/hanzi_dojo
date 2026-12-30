@@ -84,6 +84,9 @@ El mismo enlace en Chrome, Edge o Safari. Se puede escribir con el mouse.
       rápido?
 - [ ] **Decir un diálogo del camino**: grábate y toca **Oír las dos voces**. ¿Se
       oyen bien las dos? ¿Al seguir empieza limpia la frase nueva?
+- [ ] **Lo que se te entendió**: al grabarte, la app dice qué sílabas entendió.
+      ¿Acierta? Prueba diciendo una mal a propósito. ¿Tarda mucho?
+- [ ] **Leer** y **Repasar → Frases esenciales**: ahora también vienen grabados.
 - [ ] **Al día siguiente**, los repasos que te pida.
 - [ ] **Repasar**: un ejercicio de tonos y uno de escucha.
 - [ ] **Leer**: un capítulo con 🎧 y cambia la velocidad en la barra de abajo.
@@ -134,7 +137,7 @@ GitHub cuál es la versión más reciente. Ver [privacidad.md](privacidad.md).
   estamos revisando; si a ti sí te suenan, ¡dinos!
 - **iPhone (versión web):** no hay recordatorio diario ni carácter del día (el
   navegador no puede avisar con la app cerrada).
-- **Leer en voz alta** encadena grabaciones de palabras sueltas: se entiende
-  bien, pero no suena como un locutor.
+- **Los libros que tú agregues** los lee la voz de tu teléfono; si no tiene voz en
+  chino, suenan palabra por palabra: se entiende, pero no de corrido.
 - Las **traducciones al español** de las palabras de los niveles HSK 7-9 se
   prepararon en lote y pueden tener errores: si ves una rara, avísanos.

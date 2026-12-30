@@ -4,7 +4,7 @@
 // Dos fuentes de sonido:
 //   1. Grabaciones de hablantes nativos que trae la app (assets/audio/, ver
 //      datos/audio.dart). Funcionan en cualquier teléfono, sin internet.
-//      Las oraciones de HSK 1 a 6 vienen además completas, dichas de corrido por una
+//      Las oraciones y los textos de la app vienen además completos, dichos de corrido por una
 //      voz sintética de mujer o de hombre (herramientas_datos/voz/).
 //   2. La voz del teléfono (texto a voz, zh-CN). Suena más natural que ir
 //      palabra por palabra, pero muchos teléfonos no la tienen (p. ej. los
@@ -365,7 +365,9 @@ class Voz {
       final (palabras, silabas) = await _cargarListas();
       final plan = Audio.planDeLectura(texto,
           pinyin: pinyin, palabras: palabras, silabas: silabas, lecturas: await _cargarLecturas());
-      final clips = desde == 0 ? deCorrido ?? plan.clips : plan.clips.skipWhile((c) => c.fin <= desde).toList();
+      // Al seguir después del teléfono, desde el principio de la oración que iba.
+      final todos = deCorrido ?? plan.clips;
+      final clips = desde == 0 ? todos : todos.skipWhile((c) => c.fin <= desde).toList();
       return await _reproducir(clips, turno, rapidez ?? velocidad, alCambiar: (k) {
         final clip = clips[k];
         if (!clip.esPausa) alSonar(clip.inicio, clip.fin);

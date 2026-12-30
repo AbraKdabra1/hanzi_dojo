@@ -77,3 +77,25 @@ perl $V/comprobar.pl kokoro/tokens.txt lexico.txt lista.tsv dictado.tsv wav regi
 # 5. A la app
 perl $V/guardar.pl lista.tsv opus $P
 ```
+
+## Comprobar que se entienden
+
+`revisar/` pasa cada grabación por los dos modelos de reconocimiento de la app y
+señala las sílabas que no entendió ninguno. Así se encontraron, por ejemplo,
+«晚安» y «晚上好», que dichas solas sonaban a «wèn».
+
+```bash
+R=$V/revisar; CE=$P/herramientas_datos/fuentes/cedict/cedict_ts.u8; mkdir -p otras
+PROGRAMA=$T/programa $R/oir.sh wav sonidos.txt letras.txt
+perl $R/cotejo.pl $CE lista.tsv sonidos.txt letras.txt
+# Cinco versiones de cada una de esas (con pausa antes, más rápida, más lenta)
+# y, de ellas, la que mejor se entienda. 0: la que ya estaba.
+perl $R/variantes.pl $CE lista.tsv dictado.tsv sonidos.txt letras.txt lexico.txt > otras.tsv
+./hablar.exe "$T/programa/lib" "$T/kokoro" "$T/lexico.txt" "$T/otras.tsv" "$T/otras" > otras.txt 2>&1
+PROGRAMA=$T/programa $R/oir.sh otras sonidos2.txt letras2.txt
+perl $R/elige.pl $CE lista.tsv sonidos.txt letras.txt sonidos2.txt letras2.txt
+```
+
+Los modelos también se equivocan: confunden 吗 con 门, y casi todo lo que
+marcan en una oración larga se oye bien. Si una frase muy corta no sale con
+ninguna versión, se graba dentro de otra más larga (谢谢你，晚安！) y se recorta.
